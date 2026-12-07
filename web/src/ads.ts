@@ -434,6 +434,8 @@ export function adCheckSection(c: ToolContext) {
     const imgs = [...a.images].sort((x, y) => x.index - y.index)
     const first = imgs.find((im) => sent[im.index])
     const loc = a.localized
+    // demande de Flo : l'affiche « {place}版 » montre directement l'image retouchée (plus besoin de cliquer 一键改图)
+    const autoFix = !!(own && first && a.imageEdit && first.edit?.instruction && sent[first.index])
     // la photo de l'affiche : l'image lue par le serveur, sinon la photo du produit déjà connue
     const pic = first ? sent[first.index] : (c.lesson.item?.image ?? null)
     const poster =
@@ -452,12 +454,12 @@ export function adCheckSection(c: ToolContext) {
                 : ''
             }
             <figure class="ad-poster${pic ? '' : ' is-text'}">
-              ${pic ? `<img class="ad-poster-pic"${first ? ` data-i="${first.index}"` : ''} src="${esc(pic)}" alt="你的广告" />` : ''}
+              ${pic ? `<div class="ad-poster-media"><img class="ad-poster-pic"${first ? ` data-i="${first.index}"` : ''} src="${esc(pic)}" alt="你的广告" /><div class="ad-poster-wait" hidden><span class="tl-spin" aria-hidden="true"></span><p>正在生成${place}版图片…</p><small>大约 30 到 60 秒</small></div></div>` : ''}
               ${loc ? `<figcaption><b>${esc(loc.after)}</b>${loc.afterZh && loc.afterZh !== loc.after ? `<small>${esc(loc.afterZh)}</small>` : ''}</figcaption>` : ''}
               ${own ? `<span class="ad-poster-tag">${place}版</span>` : ''}
             </figure>
             </div>
-            <p class="ad-new-note">${first && first.edit ? '下面有每张图要改的地方，可以一键改图。' : '下面是每一处要改的地方和原因。'}</p>
+            <p class="ad-new-note">${autoFix ? `图片正在自动改成${place}版；下面是每一处要改的地方和原因。` : first && first.edit ? '下面有每张图要改的地方，可以一键改图。' : '下面是每一处要改的地方和原因。'}</p>
           </div>`
         : ''
     const pn = a.panel
@@ -535,6 +537,11 @@ export function adCheckSection(c: ToolContext) {
       if (!btn || !im?.edit) return
       btn.addEventListener('click', () => void fixImage(card, btn, sent[im.index], im.edit!.instruction))
     })
+    if (autoFix) {
+      const card = out.querySelector<HTMLElement>(`.ad-img[data-i="${first!.index}"]`)
+      const btn = card?.querySelector<HTMLButtonElement>('.ad-fix-btn')
+      if (card && btn) void fixImage(card, btn, sent[first!.index], first!.edit!.instruction)
+    }
     ;(out.querySelector('.ad-new') ?? out).scrollIntoView({ behavior: 'smooth', block: 'start' })
     klack(0)
   }
@@ -546,6 +553,10 @@ export function adCheckSection(c: ToolContext) {
     box.hidden = false
     box.innerHTML = `<div class="tl-wait"><span class="tl-spin" aria-hidden="true"></span><p>正在改图，大约 30 到 60 秒…</p></div>`
     btn.disabled = true
+    const pic = out.querySelector<HTMLImageElement>(`.ad-poster-pic[data-i="${card.dataset.i}"]`)
+    const wait = pic?.parentElement?.querySelector<HTMLElement>('.ad-poster-wait')
+    if (wait) wait.hidden = false
+    pic?.classList.add('is-fixing')
     try {
       const r = await fetch(`/api/tools/${encodeURIComponent(job)}/adcheck/edit`, {
         method: 'POST',
@@ -555,12 +566,14 @@ export function adCheckSection(c: ToolContext) {
       })
       if (!r.ok) throw new Error(String(r.status))
       const { image: after } = (await r.json()) as { image: string }
-      const pic = out.querySelector<HTMLImageElement>(`.ad-poster-pic[data-i="${card.dataset.i}"]`)
       if (pic) pic.src = after
       box.innerHTML = `<div class="ad-ba"><figure><img src="${image}" alt="修改前" /><figcaption>修改前</figcaption></figure><figure><img src="${after}" alt="修改后" /><figcaption>修改后</figcaption></figure></div><a class="ad-dl" href="${after}" download="ad-fixed.png">下载改好的图</a>`
     } catch (e) {
       box.innerHTML = `<p class="tl-soft">${String(e).includes('503') ? '改图服务还没开通，先按上面的表格手动改。' : '这次没改成，稍后再试。'}</p>`
       btn.disabled = false
+    } finally {
+      if (wait) wait.hidden = true
+      pic?.classList.remove('is-fixing')
     }
   }
 

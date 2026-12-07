@@ -7,7 +7,6 @@
 // sert que pour le cours d'exemple : pour un vrai cours, si le serveur échoue, on le dit et on propose de réessayer,
 // plutôt que de faire vendre en silence le produit de quelqu'un d'autre.
 
-import { frDeep, frLoader, frOn, langSwitch } from './fr-hook'
 import './practice.css'
 import type { Mood, Story, StoryChoice, StoryCustomer, StoryLine } from '../../ai/story'
 import sample from '../../ai/story.sample.json'
@@ -536,14 +535,6 @@ export function openPractice(o: PracticeOptions) {
     }
   }
 
-  // version française de l'équipe (dev) : toute l'histoire est traduite avant de commencer.
-  // Passer en français en cours de partie relance l'exercice depuis le début, traduit.
-  const sw = langSwitch(() => {
-    close()
-    window.setTimeout(() => openPractice(o), 320)
-  })
-  if (sw) $('.vn-lang').append(sw)
-
   // l'histoire n'a pas pu être préparée : on le dit, avec « 再试一次 » (pas d'histoire d'un autre produit)
   const fail = () => {
     if (closed) return
@@ -565,12 +556,6 @@ export function openPractice(o: PracticeOptions) {
     if (closed) return
     market = raw.market
     story = renameCast(raw)
-    if (frOn()) {
-      const stop = frLoader('Traduction de l’histoire en français…', root)
-      story = await frDeep(story, `Jeu de rôle de vente : Liu Kanshan aide le joueur à vendre ${story.product || 'son produit'} à des clients (${story.place})`)
-      stop()
-      if (closed) return
-    }
     // le décor et les deux personnages du pays ; à défaut, le monument et un portrait dessiné
     // le décor existe en deux tailles : 1536 px de large, et 3072 px (agrandi) pour les grands écrans
     // et les écrans très fins. On ne télécharge la grande que si l'écran en a vraiment besoin.
@@ -602,9 +587,7 @@ export function openPractice(o: PracticeOptions) {
       const lm = await tryImg(`/landmarks/${market}.webp`)
       if (lm) bgHost.append(lm)
     }
-    root.querySelector('.vn-title b')!.textContent = frOn()
-      ? `Vendre ${story.product || 'ton produit'} · ${story.place}${/示例|exemple/i.test(story.title) ? ' (exemple)' : ''}`
-      : `在${story.place}卖${story.product || '你的产品'}${/示例/.test(story.title) ? '（示例）' : ''}`
+    root.querySelector('.vn-title b')!.textContent = `在${story.place}卖${story.product || '你的产品'}${/示例/.test(story.title) ? '（示例）' : ''}`
     $('.vn-load').classList.add('is-gone')
     void run()
   }, fail)

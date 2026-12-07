@@ -2240,13 +2240,6 @@
   box-shadow: 0 0 0 3px rgba(34, 192, 138, 0.18);
 }
 
-/* version de travail : le bouton « 中 / FR » de l'équipe est en bas à gauche, on laisse sa place */
-@media (min-width: 861px) {
-  body:has(.dev-lang) .ideas .st-side {
-    padding-bottom: 58px;
-  }
-}
-
 @media (max-width: 640px) {
   .ideas .id-enter {
     margin: 0 -14px;

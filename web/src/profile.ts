@@ -16,7 +16,6 @@ import { LOGO } from './logo'
 import { requireZhihu, zhihuReturn } from './zhihu'
 import { aboutFromPick, clearPick, loadPick } from './idea-pick'
 // version française pour l'équipe (développement seulement)
-if (import.meta.env.DEV) void import('./devlang')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('#app introuvable')

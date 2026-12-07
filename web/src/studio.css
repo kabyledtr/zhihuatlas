@@ -5828,13 +5828,6 @@ a.vo-card:hover .vo-go {
   }
 }
 
-/* téléphone : pas de choix « 中文 | Français » en haut du studio (il poussait tout le contenu vers le bas) */
-@media (max-width: 860px) {
-  .st-top .fr-switch {
-    display: none !important;
-  }
-}
-
 /* ---------- 课程视频 : l'aperçu du cours se fond dans le blanc (comme le parcours sans produit, ideas.css) ----------
    Plus de cadre gris ni de voile sombre : le mur s'efface en blanc sur les bords, le bouton lecture reste au centre
    dans une pastille blanche. Les cartes de chapitres du bas disparaissent : la barre de gauche les a déjà. */

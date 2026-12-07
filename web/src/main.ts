@@ -17,7 +17,6 @@ import { INTRO_BTN, INTRO_CARD, mountIntroCard, mountIntroVideo } from './intro-
 import { CASES_HTML, mountCases } from './cases'
 import './cases.css'
 // version française pour l'équipe (développement seulement)
-if (import.meta.env.DEV) void import('./devlang')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('#app introuvable')

@@ -197,14 +197,6 @@
     display: none;
   }
 
-  .st-main:has(> .st-sections > .st-sec.mg.is-on .mg-room) > .st-top > .fr-switch {
-    position: absolute;
-    top: 92px;
-    right: 10px;
-    scale: 0.82;
-    transform-origin: 100% 0;
-  }
-
   /* la barre du haut devient blanche, comme la scène */
   .studio:has(.st-sec.mg.is-on .mg-room) .st-side {
     background: rgba(255, 255, 255, 0.96);

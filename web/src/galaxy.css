@@ -295,10 +295,6 @@
     margin: 0;
     font-size: 11px;
   }
-  /* le choix de langue sert seulement à l'équipe : pas sur téléphone ici */
-  .st-main:has(.st-sec-galaxy.is-on) > .st-top .fr-switch {
-    display: none;
-  }
   .gx-title {
     top: var(--gx-tt, 42px);
   }

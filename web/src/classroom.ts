@@ -26,7 +26,6 @@ import { mountOrb } from './orb'
 import { typeOut } from './typewriter'
 import { azureReady, prefetch, say, setLiveVolume, type Speech } from './voice'
 import { attachMic } from './dictate'
-import { frDeep, frLoader, frOn, langSwitch } from './fr-hook'
 
 export interface ClassroomOptions {
   lesson: Lesson
@@ -111,42 +110,13 @@ function keywordMarker(lesson: Lesson) {
   return { split, mark }
 }
 
-/**
- * Ouvre la salle de classe. Version française de l'équipe (dev) : le cours est d'abord traduit en entier
- * (écran « Traduction… »), puis affiché en français ; Liu Kanshan continue de parler chinois.
- * Le choix « 中文 | Français » en haut rouvre le cours traduit là où on en était.
- */
+/** Ouvre la salle de classe. */
 export function openClassroom(o: ClassroomOptions) {
-  let cur: ReturnType<typeof mountClassroom> | null = null
-  let gone = false
-  let stopWait: (() => void) | null = null
-  const open = async (start = o.start) => {
-    let lesson = o.lesson
-    if (frOn()) {
-      stopWait = frLoader('Traduction du cours en français…')
-      lesson = await frDeep(o.lesson, `Cours vidéo de Liu Kanshan : vendre sur le marché « ${o.lesson.place} »`)
-      stopWait()
-      stopWait = null
-    }
-    if (gone) return
-    cur = mountClassroom({ ...o, lesson, start }, o.lesson, (at) => {
-      cur?.dispose()
-      cur = null
-      void open(at)
-    })
-  }
-  void open()
-  return {
-    close: (chain = false) => {
-      gone = true
-      stopWait?.()
-      if (cur) cur.close(chain)
-      else o.onClose()
-    },
-  }
+  const cur = mountClassroom(o, o.lesson)
+  return { close: (chain = false) => cur.close(chain) }
 }
 
-function mountClassroom(o: ClassroomOptions, spoken: Lesson, onSwitch: (at: { ci: number; si: number }) => void) {
+function mountClassroom(o: ClassroomOptions, spoken: Lesson) {
   const { lesson, costume, flag } = o
   const kw = keywordMarker(lesson)
   const beats: Beat[] = []
@@ -795,7 +765,7 @@ function mountClassroom(o: ClassroomOptions, spoken: Lesson, onSwitch: (at: { ci
       chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' })
       pet.classList.add('is-talking')
       // en français (équipe), la voix chinoise ne lit pas la réponse traduite : elle se tait
-      speech = say(liu.textContent ?? '', { volume: muted || frOn() ? 0 : volume, onEnd: () => pet.classList.remove('is-talking') })
+      speech = say(liu.textContent ?? '', { volume: muted ? 0 : volume, onEnd: () => pet.classList.remove('is-talking') })
     }, 1400)
   }
 
@@ -1053,9 +1023,6 @@ function mountClassroom(o: ClassroomOptions, spoken: Lesson, onSwitch: (at: { ci
   }
   document.addEventListener('keydown', onKey)
 
-  // version française de l'équipe : on rouvre le cours traduit à la scène en cours
-  const sw = langSwitch(() => onSwitch({ ci: beats[idx].ci, si: beats[idx].si }))
-  if (sw) $('.cr-ctrl').prepend(sw)
   function dispose() {
     writer?.finish()
     token++

@@ -1558,3 +1558,41 @@ details.cd-info:not([open]) textarea {
   font-size: 11.5px;
   color: #6b7790;
 }
+
+/* l'affiche « {place}版 » pendant la retouche automatique de l'image (ads.ts, fixImage) */
+.ad-poster-media {
+  position: relative;
+}
+
+.ad-poster-pic.is-fixing {
+  filter: blur(3px) saturate(0.7);
+  transition: filter 0.4s;
+}
+
+.ad-poster-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(2px);
+  text-align: center;
+}
+
+.ad-poster-wait[hidden] {
+  display: none;
+}
+
+.ad-poster-wait p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f1b33;
+}
+
+.ad-poster-wait small {
+  font-size: 12.5px;
+  color: #4b5873;
+}

@@ -33,7 +33,6 @@ import { openCompare } from './compare'
 import { lockEl } from './access'
 import { ESSAI_START, isEssai, prepareEssai } from './essai'
 // version française pour l'équipe (développement seulement)
-if (import.meta.env.DEV) void import('./devlang')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('#app introuvable')

@@ -28,7 +28,6 @@ import { LOGO } from './logo'
 import { goLinkZhihu, zhihuMe, zhihuReturn } from './zhihu'
 import { KIND_TEXT, fetchFinds, loadFinds, nicheKey, pickFromFind, startWith, type Find } from './idea-pick'
 // version française pour l'équipe (développement seulement)
-if (import.meta.env.DEV) void import('./devlang')
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)

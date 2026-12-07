@@ -6,14 +6,6 @@
 
 import { scribble } from './sound'
 
-const devFr = () => {
-  if (!import.meta.env.DEV) return false
-  try {
-    return localStorage.getItem('dev-lang') === 'fr'
-  } catch {
-    return false
-  }
-}
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const running = new WeakMap<HTMLElement, () => void>()
 
@@ -47,7 +39,6 @@ function split(root: HTMLElement) {
 export function typeOut(root: HTMLElement, { delay = 0, step = 30, pause = 260, sound = true } = {}) {
   running.get(root)?.()
   // version française de l'équipe : pas d'écriture lettre par lettre (le texte doit rester entier pour être traduit)
-  if (devFr()) return () => undefined
   const letters = split(root)
   if (reduced() || !letters.length) {
     letters.forEach((l) => l.el.classList.add('on'))

@@ -25,8 +25,7 @@ import { loadDraft } from './journey'
 import { loadLesson, prepareLesson, type Chapter, type Lesson, type Persona, type Proof, type Quote, type Scene } from './lesson'
 import { flagOf, goWord, isLive, marketById } from './markets'
 import { burst, openClassroom } from './classroom'
-import { buildRoadmap, mountRoadmap } from './roadmap'
-import { frDeep, frOn, langSwitch } from './fr-hook'
+import { mountRoadmap } from './roadmap'
 import { complianceSection } from './tools'
 import { adCheckSection } from './ads'
 import { exportSection } from './export-cost'
@@ -68,7 +67,6 @@ const JURY_LOCAL = (() => {
 const ACCESS = await getAccess()
 const JURY = ACCESS.lite ? ACCESS.jury : JURY_LOCAL
 // version française pour l'équipe (développement seulement)
-if (import.meta.env.DEV) void import('./devlang')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('#app introuvable')
@@ -304,17 +302,11 @@ app.innerHTML = `
 `
 
 const $ = <T extends HTMLElement>(s: string) => app.querySelector<T>(s)!
-// version française de l'équipe (dev) : « 中文 | Français » en haut ; en passant au français, la page se recharge
-// au même endroit, toute traduite (le cours, la feuille de route, le 实战演练 compris)
 if (demo) {
   const crumb = app.querySelector('.st-crumb')!
   // les trois cas de l'accueil (« 实战案例 ») : pas de visite guidée, on vit le parcours comme un vrai responsable
   crumb.insertAdjacentHTML('beforeend', `<small class="st-demo-note">演示案例，与品牌无关</small>${showcase ? '' : '<button type="button" class="st-demo-again">演示导览</button>'}`)
   crumb.querySelector('.st-demo-again')?.addEventListener('click', () => startGuide())
-}
-{
-  const sw = langSwitch(() => location.reload())
-  if (sw) app.querySelector('.st-top')!.append(sw)
 }
 app.querySelectorAll<HTMLElement>('.st-others a').forEach((a) => a.prepend(flagStatic(a.dataset.flag!)))
 const sections = $('.st-sections')
@@ -2096,10 +2088,6 @@ void serverLesson.then((l) => l ?? loadLesson(market, company)).then((l) => {
   sections.append(rmSec, buyerSec, practiceSec, chatSection(l, ctx.lessonJobId), wechatSection(l), zhihuSection(l), galaxySection({ lesson: l, company, market, logo }), listingSec, pitchSec, complianceSection(ctx), adCheckSection(ctx), exportSection(ctx))
   const rmHost = rmSec.querySelector<HTMLElement>('.st-rm')!
   const rmKey = `roadmap:${market.id}:${company}`
-  // version française de l'équipe (dev) : les étapes sont traduites avant d'être affichées
-  // (et le cours est traduit tout de suite, en arrière-plan : il s'ouvrira sans attendre)
-  if (frOn()) void frDeep(l, `Cours vidéo de Liu Kanshan : vendre sur le marché « ${l.place} »`)
-  if (frOn()) void frDeep(buildRoadmap(l), `Feuille de route du marché « ${l.place} »`).then((st) => (roadmap = mountRoadmap(rmHost, l, costume, flag, rmKey, st)))
-  else roadmap = mountRoadmap(rmHost, l, costume, flag, rmKey)
+  roadmap = mountRoadmap(rmHost, l, costume, flag, rmKey)
   show(location.hash.slice(1) || 'video', false)
 })

@@ -18,7 +18,6 @@ import { loadDraft, saveDraft, stepsHtml, type CompanyDraft, PICK_MAX } from './
 import { LOGO } from './logo'
 import { requireZhihu, zhihuReturn } from './zhihu'
 // version française pour l'équipe (développement seulement)
-if (import.meta.env.DEV) void import('./devlang')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('#app introuvable')

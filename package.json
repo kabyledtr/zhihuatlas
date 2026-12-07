@@ -1,6 +1,7 @@
 {
   "name": "zhihuatlas",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "tsx watch server/src/index.ts",

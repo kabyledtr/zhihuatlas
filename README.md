@@ -2,6 +2,8 @@
 
 **用知乎真声，把产品卖向世界。** 贴一个官网或商品链接，6 分钟后拿到一堂句句有出处的出海课。
 
+**在线体验：<https://zhihu.2-25-5-92.sslip.io/>** · 演示视频：<https://zhihu.2-25-5-92.sslip.io/demo>
+
 知乎探界是为知乎黑客松开发的出海助手：它先读懂你的品牌和产品，再去“听”——知乎上中国卖家的真实经验，加上目标国家顾客写下的真话——由代码计算、由 Claude 写成结论，每一句都能点回原文。
 
 ## 功能
@@ -21,6 +23,7 @@ web/      前端（Vite 多页面 + TypeScript，无框架）：首页、工作�
 server/   后端（Node.js + Express）：API 路由、分析引擎 engine/、基准测试 bench/、演示案例 demo/
 ai/       与 Claude 相关的生成逻辑：课程、周报、商机、标签、上架文案等
 shared/   前后端共用的类型（types.ts）
+docs/     美术素材的生成说明（实战演练的场景与人物）
 ```
 
 ## 本地运行
@@ -46,3 +49,7 @@ npm run web               # 前端：http://localhost:5173（/api 自动转发�
 
 - 交互开关参考 Bencho 的 Liquid toggle（MIT 许可）。
 - 由 Claude（Anthropic）提供分析与写作能力。
+
+## 许可证
+
+[MIT](LICENSE)

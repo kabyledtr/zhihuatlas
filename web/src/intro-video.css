@@ -106,7 +106,7 @@
 /* le lecteur : une seule carte nette, exactement en 16:9 (largeur limitée aussi par la hauteur de l'écran, pour ne
    jamais laisser de bandes noires à l'intérieur), bord noir et ombre décalée bleue */
 .iv {
-  width: min(1100px, calc(100vw - 96px), calc((100vh - 120px) * 16 / 9));
+  width: min(1680px, calc(100vw - 72px), calc((100svh - 72px) * 16 / 9));
   max-width: none;
   max-height: none;
   padding: 0;

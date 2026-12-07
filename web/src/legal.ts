@@ -1,6 +1,6 @@
 // Pages « 用户协议 » (/terms) et « 隐私政策 » (/privacy). Même fichier pour les deux : terms.html et privacy.html
 // mettent data-doc="terms" ou "privacy" sur #app. Texte écrit pour notre appli (inspiré de la structure de MeetMind).
-// Pas d'e-mail de support pour l'instant : on renvoie vers le dépôt GitHub (bientôt public) et les organisateurs.
+// Pas d'e-mail de support pour l'instant : on renvoie vers le dépôt GitHub public (Issues) et les organisateurs.
 
 import './legal.css'
 import { LOGO } from './logo'
@@ -49,7 +49,7 @@ const TERMS: Sec[] = [
     '本协议适用中华人民共和国法律。因本协议产生的争议，双方应先友好协商；协商不成的，提交被告所在地有管辖权的人民法院处理。',
   ]],
   ['联系我们', [
-    '我们暂未开通客服邮箱。如有问题或建议，可通过本站的 GitHub 代码仓库（整理中，即将开源）提交反馈，或通过知乎黑客松主办方联系我们。',
+    '我们暂未开通客服邮箱。如有问题或建议，可在本站的 <a href="https://github.com/kabyledtr/zhihuatlas/issues" target="_blank" rel="noopener">GitHub 代码仓库</a> 提交反馈（Issues），或通过知乎黑客松主办方联系我们。',
   ]],
 ]
 
@@ -83,7 +83,7 @@ const PRIVACY: Sec[] = [
     '本政策更新后会在本页面公布并修改生效日期；重大变化会在页面上明显提示。',
   ]],
   ['联系我们', [
-    '我们暂未开通客服邮箱。如有问题，可通过本站的 GitHub 代码仓库（整理中，即将开源）提交反馈，或通过知乎黑客松主办方联系我们。',
+    '我们暂未开通客服邮箱。如有问题，可在本站的 <a href="https://github.com/kabyledtr/zhihuatlas/issues" target="_blank" rel="noopener">GitHub 代码仓库</a> 提交反馈（Issues），或通过知乎黑客松主办方联系我们。',
   ]],
 ]
 

@@ -1,0 +1,747 @@
+/* Page « 我的知乎收藏 » : une seule colonne centrée, épurée. Fond blanc avec une lueur bleue en haut, Liu qui
+   salue au-dessus du titre, puis les produits triés (课程已做好 → 正在制作 → 正在读 → 以前的收藏), en lignes
+   séparées par un filet, sans cartes ni pastilles. Toujours en clair, comme le reste de l'appli. */
+
+html:has(.zf:not(.is-embedded)),
+html:has(.zf:not(.is-embedded)) body {
+  color-scheme: light;
+  background: #fff;
+  overflow-x: clip;
+}
+
+.zf {
+  --blue: #1f4fd1;
+  --ink: #0f1a33;
+  --soft: #5f6b84;
+  --faint: #98a1b3;
+  --line: rgba(15, 26, 51, 0.08);
+  --hl: rgba(31, 79, 209, 0.16);
+  position: relative;
+  isolation: isolate;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 24px 96px;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI',
+    Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* la lueur bleue derrière Liu */
+.zf-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -180px;
+  left: 50%;
+  width: min(900px, 100vw);
+  height: 560px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(31, 79, 209, 0.13), rgba(31, 79, 209, 0.04) 60%, transparent);
+  pointer-events: none;
+}
+
+.zf button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* pas encore connecté : tout au milieu de l'écran */
+.zf.is-out {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-bottom: 40px;
+}
+
+.zf.is-out .zf-hero {
+  padding-top: 40px;
+}
+
+/* --- en-tête --- */
+
+.zf-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(18px, 4vw, 40px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(1.6) blur(16px);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+}
+
+.zf-logo {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.zf-logo .zl {
+  --zl-h: 30px;
+}
+
+.zf-back {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.zf-back::before {
+  content: '← ';
+}
+
+.zf-back:hover {
+  color: var(--ink);
+}
+
+/* --- ouverture : Liu, titre, phrase, champ --- */
+
+.zf-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 104px;
+  animation: zf-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.zf-liu {
+  position: relative;
+  width: 118px;
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+}
+
+.zf-liu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* un clignement d'yeux de temps en temps */
+/* l'œil fermé est un petit morceau d'image : posé sur l'œil (cases de mascot.ts, WAVE, dans un cadre carré), pas étiré */
+.zf-liu img.zf-blink {
+  inset: auto;
+  left: 46.71%;
+  top: 23.44%;
+  width: 10.09%;
+  height: auto;
+}
+
+.zf-blink {
+  opacity: 0;
+  animation: zf-blink 5.5s 1.5s infinite;
+}
+
+.zf-eye {
+  animation: zf-open 5.5s 1.5s infinite;
+}
+
+@keyframes zf-blink {
+  0%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+  97.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes zf-open {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  97.5% {
+    opacity: 0;
+  }
+}
+
+.zf-hero h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.zf-lead {
+  margin: 12px 0 0;
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+/* le champ « coller un lien » : une pilule, le bouton noir dedans */
+.zf-paste {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 30px;
+  padding: 6px 6px 6px 20px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 10px 30px -12px rgba(15, 26, 51, 0.18);
+  transition: box-shadow 0.25s;
+}
+
+.zf-paste:focus-within {
+  box-shadow:
+    0 0 0 1px rgba(31, 79, 209, 0.45),
+    0 0 0 5px rgba(31, 79, 209, 0.08),
+    0 10px 30px -12px rgba(15, 26, 51, 0.18);
+}
+
+.zf-paste input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.zf-paste input::placeholder {
+  color: var(--faint);
+}
+
+.zf .zf-paste button {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.zf .zf-paste button:hover {
+  background: #23314f;
+}
+
+.zf .zf-paste button:active {
+  transform: scale(0.96);
+}
+
+/* sous le champ : vérifier, le compte, se déconnecter */
+.zf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.zf-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.zf .zf-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--blue);
+  transition: opacity 0.2s;
+}
+
+.zf .zf-text:hover {
+  opacity: 0.7;
+}
+
+.zf .zf-text.is-soft {
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.zf-note {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--blue);
+  animation: zf-rise 0.4s both;
+}
+
+.zf-warn {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: #b42318;
+}
+
+.zf-empty {
+  margin: 56px 0 0;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--faint);
+}
+
+/* pas encore connecté : trois mots pour comprendre, puis un seul bouton */
+.zf-how {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.zf-how li + li::before {
+  content: '→';
+  margin-right: 12px;
+  color: var(--faint);
+}
+
+.zf .zf-cta {
+  margin-top: 30px;
+  height: 50px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -12px rgba(15, 26, 51, 0.5);
+  transition: transform 0.15s, background 0.2s;
+}
+
+.zf .zf-cta:hover {
+  background: #23314f;
+}
+
+.zf .zf-cta:active {
+  transform: scale(0.97);
+}
+
+.zf-fine {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+/* --- les listes triées --- */
+
+.zf-sec {
+  margin-top: 56px;
+  animation: zf-rise 0.7s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.zf-sec + .zf-sec {
+  margin-top: 44px;
+}
+
+.zf-sec h2,
+.zf-off summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--soft);
+}
+
+.zf-sec h2 span,
+.zf-off summary span {
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.zf-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zf-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.zf-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.zf-row-act {
+  flex: none;
+}
+
+.zf-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.zf-name span {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.zf-why {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+/* le marché, surligné comme au feutre (pas de pastille) */
+.zf-hl {
+  font-weight: 600;
+  color: var(--blue);
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+}
+
+.zf-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.zf-src svg {
+  flex: none;
+  opacity: 0;
+  translate: -3px 3px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+
+.zf-src:hover {
+  color: var(--blue);
+}
+
+.zf-src:hover svg {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* les lignes sans produit : le lien est le titre */
+.zf-row.is-old .zf-src,
+.zf-row.is-wait .zf-src,
+.zf-row.is-off .zf-src {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.zf-row.is-old .zf-src:hover,
+.zf-row.is-wait .zf-src:hover {
+  color: var(--blue);
+}
+
+.zf-row.is-old,
+.zf-row.is-wait {
+  padding: 16px 0;
+}
+
+.zf-row.is-off .zf-src {
+  color: var(--soft);
+}
+
+.zf-row.is-off .zf-why {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.zf .zf-open {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.zf .zf-open::after {
+  content: ' →';
+}
+
+.zf .zf-open:hover {
+  background: var(--blue);
+}
+
+.zf .zf-open:active {
+  transform: scale(0.96);
+}
+
+.zf-quiet {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* l'avancée du cours : un petit anneau */
+.zf-ring {
+  --p: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff 82%, transparent 84%),
+    conic-gradient(var(--blue) calc(var(--p) * 1%), rgba(31, 79, 209, 0.12) 0);
+  transition: --p 0.6s;
+}
+
+.zf-ring b {
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.zf-ring small {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--faint);
+}
+
+/* « en train de lire » : trois points qui respirent */
+.zf-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.zf-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: zf-breathe 1.2s infinite ease-in-out;
+}
+
+.zf-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.zf-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes zf-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* les collections sans produit : repliées tout en bas */
+.zf-off {
+  margin-top: 44px;
+}
+
+.zf-off summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.zf-off summary::-webkit-details-marker {
+  display: none;
+}
+
+.zf-off summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -3px;
+  align-self: center;
+  transition: rotate 0.25s;
+}
+
+.zf-off[open] summary::after {
+  rotate: 225deg;
+  translate: 0 1px;
+}
+
+@keyframes zf-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zf-hero,
+  .zf-sec,
+  .zf-note,
+  .zf-dots i,
+  .zf-eye,
+  .zf-blink {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .zf {
+    padding: 16px 18px 72px;
+  }
+
+  .zf-hero {
+    padding-top: 88px;
+  }
+
+  .zf-liu {
+    width: 96px;
+  }
+
+  .zf-lead {
+    font-size: 15px;
+  }
+
+  .zf-paste {
+    margin-top: 24px;
+  }
+
+  .zf-row {
+    gap: 14px;
+  }
+
+  .zf-name {
+    font-size: 16.5px;
+  }
+
+  .zf .zf-open {
+    height: 34px;
+    padding: 0 14px;
+  }
+}
+
+/* --- dans le studio : un compartiment comme les autres (la barre latérale est à gauche, pas d'en-tête à nous) --- */
+.zf.is-embedded {
+  padding: 8px 0 40px;
+}
+
+.zf.is-embedded .zf-hero {
+  padding-top: 12px;
+}
+
+.zf.is-embedded.is-out {
+  min-height: 0;
+  padding-top: 40px;
+}
+
+.zf.is-embedded.is-out .zf-hero {
+  padding-top: 0;
+}
+
+/* --- « 收藏里的产品 » : produits repérés par l'IA, la personne choisit le marché puis lance le cours --- */
+.zf-sec-sub {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.zf-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zf-mkt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  color: var(--soft);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.zf-mkt:focus-within {
+  border-color: rgba(31, 79, 209, 0.45);
+  box-shadow: 0 0 0 3px var(--hl);
+}
+
+.zf-mkt span {
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.zf-mkt select {
+  height: 100%;
+  padding: 0 8px 0 2px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  .zf-row.is-found {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .zf-pick {
+    justify-content: space-between;
+  }
+}

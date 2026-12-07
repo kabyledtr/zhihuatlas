@@ -1,0 +1,2001 @@
+{
+ "market": "us",
+ "place": "美国",
+ "company": "Beneunder",
+ "title": "Flow防晒外套·美国",
+ "landmark": "us",
+ "chapters": [
+  {
+   "id": "zhihu",
+   "title": "知乎上怎么说",
+   "sub": "先听听知乎怎么说 Flow 的市场",
+   "scenes": [
+    {
+     "title": "知乎上的看法",
+     "lines": [
+      "大家好，我是刘看山。出发去美国之前，我们先回知乎看看。",
+      "今天的主角是Beneunder的「Beneunder Flow 女款凉感速干防晒外套 UPF100+」。",
+      "我读了知乎上 525 条关于「女款防晒外套（户外服装）」出海美国的讨论，大家最常说的有 5 点。",
+      "比如答主「葡萄美式」说：「涂层（多数几十元款）：表面喷防晒膜，洗3-5次就掉，防晒力断崖式下跌，还闷汗。」",
+      "这些看法在美国到底对不对？接下来我们去听听当地网友的真实讨论。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "知乎上大家常说",
+      "items": [
+       {
+        "title": "葡萄美式 · 15 赞同",
+        "text": "涂层款洗几次就失效，原纱款更耐洗，是最大分水岭"
+       },
+       {
+        "title": "小舞 · 8 赞同",
+        "text": "美国标准与国标不同，UPF15+即算合格，舒适感更重要"
+       },
+       {
+        "title": "Molicjz · 3 赞同",
+        "text": "闷热不透气是共同痛点，凉感常是一次性助剂"
+       },
+       {
+        "title": "米粽 · 31 赞同",
+        "text": "虚标UPF、买报告的乱象让消费者不信任，需权威认证"
+       }
+      ]
+     },
+     "note": "5 个看法，接下来一个个拿到美国去验证。",
+     "points": [
+      "材料几乎都是中国市场，没有美国消费者的直接证据",
+      "涂层款洗几次就失效，原纱款更耐洗，是最大分水岭（原话：「涂层（多数几十元款）：表面喷防晒膜，洗3-5次就掉，防晒力断崖式下跌，还闷汗。」——葡萄美式，15 赞同）",
+      "美国标准与国标不同，UPF15+即算合格，舒适感更重要（原话：「在美国加拿大等国家UPF15+就是合格的防晒衣了。」——小舞，8 赞同）",
+      "闷热不透气是共同痛点，凉感常是一次性助剂（原话：「市面多数凉感防晒衣仅做表层冰感助剂处理，只能实现短暂接触降温」——Molicjz，3 赞同）",
+      "虚标UPF、买报告的乱象让消费者不信任，需权威认证（原话：「300块钱就买到的合格报告，应该是通常模板，没有实测面料」——米粽，31 赞同）"
+     ]
+    },
+    {
+     "title": "拿到当地验证",
+     "lines": [
+      "五个常见看法，说对了 0 个，只对一半 2 个。",
+      "其余三个数据不足，别直接照搬。",
+      "Flow 的打法，要靠美国买家的话来定。"
+     ],
+     "visual": {
+      "kind": "stats",
+      "items": [
+       {
+        "label": "说对了",
+        "value": "0",
+        "note": "当地讨论证实"
+       },
+       {
+        "label": "只对一半",
+        "value": "2",
+        "note": "有人提，但不是重点"
+       },
+       {
+        "label": "说反了 / 看不出",
+        "value": "3",
+        "note": "要小心照搬"
+       }
+      ]
+     },
+     "note": "知乎说的，不能照单全收。",
+     "points": [
+      "美国消费者偏好的美版防晒衣袖长和衣长普遍偏长、适合叠穿；美式剪裁肩宽胸围偏大，亚洲体型需选小一码，存在不合身风险。 → ≈ 部分成立：评价褒贬不一：负面占比29%（区间13%–53%，17条有态度的评价）",
+      "美国户外品牌（Columbia、Coolibar）被视为专业防晒标杆，UPF标注规范，在美国受认可；Coolibar深耕UPF50+面料并获欧美中高端人群认可。 → ≈ 部分成立：评价褒贬不一：负面占比48%（区间23%–77%，9条有态度的评价）",
+      "美国标准对防晒服较宽松，UPF 15+即可标注防晒，因此美国消费者对超高UPF数值并不敏感，更看重轻薄透气的舒适度。 → ? 数据不足：市场样本中只有2位作者提到，不足以判断",
+      "欧美消费者看重防晒服的UPF值与穿着感受，高达70%的户外运动爱好者称其为选购装备时的首要决策因素。 → ? 数据不足：市场样本中只有2位作者提到，不足以判断",
+      "美国消费者的防晒装备需求涵盖连帽、凉感透气和多场景（通勤与户外出游），防晒衣被视为兼顾日常通勤和户外的实用单品。 → ? 数据不足：市场样本中只有3位作者提到，不足以判断"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "label": "知乎讨论",
+     "value": "525 条"
+    },
+    {
+     "label": "常见看法",
+     "value": "5 个"
+    },
+    {
+     "label": "说对了",
+     "value": "0 个"
+    },
+    {
+     "label": "知乎没人提的盲点",
+     "value": "3 个"
+    }
+   ],
+   "quotes": [
+    {
+     "user": "鱼鱼鱼（知乎）",
+     "text": "美版防晒衣普遍袖长偏长，衣长也更长，适合叠穿。",
+     "votes": 0,
+     "url": "https://zhuanlan.zhihu.com/p/2107180959074407371"
+    },
+    {
+     "user": "SocialBook（知乎）",
+     "text": "Coolibar凭借科技防晒与美学设计的双重优势，迅速赢得了欧美中高端消费人群的认可",
+     "votes": 1,
+     "url": "https://www.zhihu.com/question/23944746/answer/1926200069096473828"
+    },
+    {
+     "user": "镀金小锄头（知乎）",
+     "text": "美国等很多国家只需要UPF 15+就可以标注防晒产品",
+     "votes": 44,
+     "url": "https://www.zhihu.com/question/288245649/answer/2393106532"
+    },
+    {
+     "user": "SocialBook（知乎）",
+     "text": "选购装备时，面料的UPF值与穿着感受是决策首要因素",
+     "votes": 1,
+     "url": "https://www.zhihu.com/question/23944746/answer/1926200069096473828"
+    }
+   ]
+  },
+  {
+   "id": "overview",
+   "title": "市场概况",
+   "sub": "Flow 面对的美国市场有多大",
+   "scenes": [
+    {
+     "title": "我们读了什么",
+     "lines": [
+      "这次读了34条亚马逊美国评价，来自5个讨论串。",
+      "样本里没人提到 Beneunder，品牌认知看不准。",
+      "数据不多，结论要谨慎。"
+     ],
+     "visual": {
+      "kind": "stats",
+      "items": [
+       {
+        "label": "读过的发言",
+        "value": "34",
+        "note": "亚马逊买家评价"
+       },
+       {
+        "label": "讨论串",
+        "value": "5",
+        "note": "独立的讨论"
+       },
+       {
+        "label": "网友",
+        "value": "34",
+        "note": "其中 33 位真正用过"
+       }
+      ]
+     },
+     "note": "数据偏少，先当方向看。",
+     "points": [
+      "数据来源：亚马逊买家评价，以及知乎 525 条。",
+      "33 位网友明确说自己用过这类产品。",
+      "局限：统计只覆盖34条亚马逊美国评价（5个讨论帖），所有方面都标为“不稳”，其中多数是外套、雨衣等泛品类评价，不一定是防晒衣；Reddit与Quora的条目仅作定性参考。样本中没有任何关于Beneunder（蕉下）的评价，品牌表也只有Columbia一个品牌，无法判断美国消费者对中国品牌的认知。"
+     ]
+    },
+    {
+     "title": "今天的主角",
+     "lines": [
+      "主角是 Beneunder Flow 女款凉感速干防晒外套 UPF100+。",
+      "官网售价 $115，UPF100+，防护率 99.7%，重量 230g。",
+      "洗涤 100 次后仍有防护效果，这是你们的底气。"
+     ],
+     "visual": {
+      "kind": "product",
+      "name": "Beneunder Flow 女款凉感速干防晒外套 UPF100+",
+      "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156",
+      "price": "$115",
+      "category": "女款防晒外套（户外服装）",
+      "specs": [
+       "防晒等级 UPF100+",
+       "紫外线防护率 99.7%",
+       "防晒耐洗性 洗涤 100 次后仍具防护效果",
+       "重量 230g"
+      ]
+     },
+     "note": "研究对象：「Beneunder Flow 女款凉感速干防晒外套 UPF100+」",
+     "points": [
+      "产品：Beneunder Flow 女款凉感速干防晒外套 UPF100+（女款防晒外套（户外服装））",
+      "官网售价：$115",
+      "参数：防晒等级 UPF100+",
+      "参数：紫外线防护率 99.7%",
+      "参数：防晒耐洗性 洗涤 100 次后仍具防护效果",
+      "参数：重量 230g"
+     ]
+    },
+    {
+     "title": "你的产品在这里",
+     "lines": [
+      "Beneunder Flow 女款凉感速干防晒外套 UPF100+ 官网售价 $115，230g，走中高端。",
+      "美国买家聊得最多的是尺码与版型，53% 提到，其中 29% 负面。",
+      "数据偏少，只读了34条评价，要边做边验证。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "你的产品在这里",
+      "items": [
+       {
+        "title": "机会",
+        "text": "UPF100+、230g、洗100次仍有效，是硬卖点"
+       },
+       {
+        "title": "风险",
+        "text": "品牌无名，$115 远超 $50 以内的预算"
+       },
+       {
+        "title": "先做什么",
+        "text": "先按美国体型放码，再补第三方检测"
+       }
+      ]
+     },
+     "note": "先合身，再讲防晒，最后谈溢价。",
+     "points": [
+      "机会：UPF100+、230g、洗100次仍有效，是硬卖点",
+      "风险：品牌无名，$115 远超 $50 以内的预算",
+      "先做什么：先按美国体型放码，再补第三方检测"
+     ]
+    },
+    {
+     "title": "大家最常聊",
+     "lines": [
+      "尺码与版型 53%，颜色与款式外观 50%。",
+      "轻便与便携 29%，面料厚薄 26%。",
+      "对 Flow 来说，合身和好看比 UPF 数字更常被提起。"
+     ],
+     "visual": {
+      "kind": "hbars",
+      "title": "话题提及率（% 网友）",
+      "unit": "%",
+      "items": [
+       {
+        "label": "尺码与版型",
+        "value": 53
+       },
+       {
+        "label": "颜色与款式外观",
+        "value": 50
+       },
+       {
+        "label": "轻便与便携",
+        "value": 29
+       },
+       {
+        "label": "面料厚薄",
+        "value": 26
+       },
+       {
+        "label": "做工与耐用性",
+        "value": 26
+       },
+       {
+        "label": "面料触感与舒适",
+        "value": 18
+       }
+      ]
+     },
+     "note": "先聊尺码，再聊颜色。",
+     "points": [
+      "尺码与版型：53% 的网友提到，29% 的意见是负面的。",
+      "颜色与款式外观：50% 的网友提到，9% 的意见是负面的。",
+      "轻便与便携：29% 的网友提到，10% 的意见是负面的。",
+      "面料厚薄：26% 的网友提到，44% 的意见是负面的。",
+      "做工与耐用性：26% 的网友提到，48% 的意见是负面的。",
+      "面料触感与舒适：18% 的网友提到，17% 的意见是负面的。"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "label": "读过的发言",
+     "value": "34"
+    },
+    {
+     "label": "讨论串",
+     "value": "5"
+    },
+    {
+     "label": "最热话题",
+     "value": "尺码与版型"
+    },
+    {
+     "label": "提炼结论",
+     "value": "8 条"
+    }
+   ],
+   "quotes": [
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "面料和颜色不错，但胸部和肩部偏小，衣长也太短。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA"
+    },
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "真希望它能再轻一点，穿着的时候我觉得有点热。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/RDKCNJQAEI6YY"
+    }
+   ]
+  },
+  {
+   "id": "consumers",
+   "title": "消费者洞察",
+   "sub": "Flow 的买家要凉爽、好看",
+   "scenes": [
+    {
+     "title": "他们想要什么",
+     "lines": [
+      "美国买家在炎热天徒步、跑步、骑行，最怕闷热。",
+      "这正好对上 Flow 的凉感速干和透气网眼。",
+      "颜色款式 50% 提到，负面只有 9%。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "买家的期待",
+      "items": [
+       {
+        "title": "温度舒适度",
+        "text": "主要使用场景是炎热天的徒步、跑步、骑行和日常步行。用户最在意透气不闷热：有人穿着太热，有人说湿热天出力时连帽衫不如袖套。跑步用户还要求重量110 g以下，并且有能稳稳放手机的口袋。这与蕉下“凉感速干”的卖点吻合。"
+       },
+       {
+        "title": "颜色与款式外观",
+        "text": "颜色和款式是第二大话题：50%的作者讨论（17位，5个帖子），负面只有9%。不少人因为喜欢颜色而一次买好几件。中国侧没人提到这一点，是明显的盲区。"
+       }
+      ]
+     },
+     "note": "凉爽加好看，Flow 都能讲。",
+     "points": [
+      "主要使用场景是炎热天的徒步、跑步、骑行和日常步行。用户最在意透气不闷热：有人穿着太热，有人说湿热天出力时连帽衫不如袖套。跑步用户还要求重量110 g以下，并且有能稳稳放手机的口袋。这与蕉下“凉感速干”的卖点吻合。（8 条发言支持）",
+      "颜色和款式是第二大话题：50%的作者讨论（17位，5个帖子），负面只有9%。不少人因为喜欢颜色而一次买好几件。中国侧没人提到这一点，是明显的盲区。（7 条发言支持）"
+     ]
+    },
+    {
+     "title": "知乎说 vs 当地实际",
+     "lines": [
+      "知乎上答主「SocialBook」说：「Coolibar凭借科技防晒与美学设计的双重优势，迅速赢得了欧美中高端消费人群…」",
+      "当地网友说：「Love this shirt (plus info on getting rid of creases in the fabric from the pac…」，26% 的当地网友提到。",
+      "对 Flow 来说，专业形象有用，但负面占比 48% 的区间很宽。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "知乎说 vs 当地实际",
+      "items": [
+       {
+        "title": "知乎上的看法",
+        "text": "美国户外品牌（Columbia、Coolibar）被视为专业防晒标杆，UPF标注规范，在美国受认可；Coolibar深…"
+       },
+       {
+        "title": "美国的实际情况",
+        "text": "≈ 部分成立。评价褒贬不一：负面占比48%（区间23%–77%，9条有态度的评价）"
+       },
+       {
+        "title": "知乎原话",
+        "text": "Coolibar凭借科技防晒与美学设计的双重优势，迅速赢得了欧美中高端消费人群的认可"
+       },
+       {
+        "title": "当地网友原话·亚马逊买家评价",
+        "text": "喜欢这件衬衫（还有如何去除包装留下的面料折痕的信息）。"
+       },
+       {
+        "title": "当地网友原文",
+        "text": "Love this shirt (plus info on getting rid of creases in the fabric from the pac…"
+       },
+       {
+        "title": "当地提到比例",
+        "text": "26% 的当地网友提到（9/34 位）"
+       }
+      ]
+     },
+     "note": "≈ 说对一半",
+     "points": [
+      "知乎：美国户外品牌（Columbia、Coolibar）被视为专业防晒标杆，UPF标注规范，在美国受认可；Coolibar深耕UPF50+面料并获欧美中高端人群认可。（「Coolibar凭借科技防晒与美学设计的双重优势，迅速赢得了欧美中高端消费人群的认可」——SocialBook）",
+      "美国：≈ 部分成立，评价褒贬不一：负面占比48%（区间23%–77%，9条有态度的评价）",
+      "当地网友原话：「Love this shirt (plus info on getting rid of creases in the fabric from the packaging). I find this shirt very comforta…」（亚马逊买家评价）"
+     ]
+    },
+    {
+     "title": "最常见的抱怨",
+     "lines": [
+      "价格与性价比 50% 负面，但只有5条意见。",
+      "做工与耐用性 48% 负面，区间 23%–77%，还不稳。",
+      "像 Flow 这样的产品，先把品控和折痕管好。"
+     ],
+     "visual": {
+      "kind": "hbars",
+      "title": "负面意见占比（%）",
+      "unit": "%",
+      "items": [
+       {
+        "label": "价格与性价比",
+        "value": 50
+       },
+       {
+        "label": "做工与耐用性",
+        "value": 48
+       },
+       {
+        "label": "面料厚薄",
+        "value": 44
+       },
+       {
+        "label": "尺码与版型",
+        "value": 29
+       },
+       {
+        "label": "防雨防水性",
+        "value": 25
+       }
+      ]
+     },
+     "note": "价格有声音，做工要盯紧。",
+     "points": [
+      "价格与性价比：5 条有态度的意见中 50% 负面，常见问题是「great buy」。",
+      "做工与耐用性：9 条有态度的意见中 48% 负面，常见问题是「arrives creased from flat packaging steam needed」。",
+      "面料厚薄：9 条有态度的意见中 44% 负面，常见问题是「lightweight top」。",
+      "尺码与版型：17 条有态度的意见中 29% 负面，常见问题是「fits well」。",
+      "防雨防水性：4 条有态度的意见中 25% 负面，常见问题是「great protection from rain」。"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "label": "最大痛点",
+     "value": "价格与性价比"
+    },
+    {
+     "label": "负面占比",
+     "value": "50%"
+    },
+    {
+     "label": "真实用户",
+     "value": "33"
+    },
+    {
+     "label": "主要期待",
+     "value": "温度舒适度"
+    }
+   ],
+   "quotes": [
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "真希望它能再轻一点，穿着的时候我觉得有点热。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/RDKCNJQAEI6YY"
+    },
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "完美的绿色——很爱这款轻薄拉链衫，我已经有4件不同颜色的了。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R34A3UIHOQ0S6P"
+    },
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "面料和颜色不错，但胸部和肩部偏小，衣长也太短。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "title": "产品与包装",
+   "sub": "Flow 的尺码、厚薄、做工要改",
+   "scenes": [
+    {
+     "title": "三条产品建议",
+     "lines": [
+      "Flow 按美国体型重新放码，胸围、肩宽各加 2–3 cm。",
+      "详情页写明克重，以及能否单穿。",
+      "出厂 100% 外观检验，改对折加衬纸包装。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "产品建议",
+      "items": [
+       {
+        "title": "重新放码",
+        "text": "Flow 胸围、肩宽各加放 2–3 cm，衣长盖住臀线"
+       },
+       {
+        "title": "标明克重",
+        "text": "详情页写克重，说明是否透肤、能否单穿"
+       },
+       {
+        "title": "品控包装",
+        "text": "100% 外观检验，改对折加衬纸包装"
+       }
+      ]
+     },
+     "note": "放码、标克重、查外观。",
+     "points": [
+      "尺码是美国买家谈得最多的话题：53%的作者（18位，5个帖子）提到，其中29%为负面。问题两头都有：有人说胸围、肩宽偏小、衣长太短，也有人说按尺码表选了M却整体偏大。中国侧从未讨论尺码准确，这是一个盲区；“亚洲体型需选小一码”的说法只部分成立。 → Flow、WindGlow等女款防晒外套按美国体型重新放码：胸围、肩宽各加放2–3 cm，衣长至少盖住臀线。官网尺码表除身高体重外，补上胸围、肩宽、衣长和袖长的成衣实测值，并按XS–3X全码段标注。每个新款上线前，找10名以上美国体型试穿者试穿。",
+      "面料厚薄的评价分化明显：9位作者提到，44%为负面（区间很宽，0%–75%）。有4位抱怨“太薄”，也有4位说“厚度刚好”。中国侧完全没人提这一点。 → 在详情页标明每款的面料克重（g/m²），以及是否透肤、能否单穿。同一版型建议做两个厚度：夏季凉感款约80–100 g/m²，春秋款约130–150 g/m²。出厂前对浅色款做透光检查，避免出现“单穿不好看”的评价。",
+      "做工质量的负面占比约48%（9位作者，区间23%–77%）。问题包括前片有明显瑕疵、“缺乏品控”，以及Columbia外套穿3天logo就磨掉。另有买家反映，超扁平包装导致衣服到手满是折痕，需要蒸汽熨烫才能去掉。 → 出厂做到100%外观检验，前片瑕疵零容忍。印刷logo做50次洗涤测试，加1万次摩擦（Martindale）测试，确保不脱落。改为对折加衬纸包装，减少折痕。吊牌标明可否烘干。",
+      "对防晒效果的怀疑虽然只有少数声音，但值得注意。有人不确定“50+”是否真的有效；有人说UPF是“用来抬价的营销词”；还有人指出“100%防UV”是误导，没有面料能挡住全部紫外线。中国侧关于“美国人不在乎高UPF数值”的说法，样本不足以判断。 → UPF100+宣称必须附上第三方实验室的AATCC 183或ASTM D6544报告，报告需含洗涤20次后的复测值，并在详情页公开。不要使用“100%防晒”字样。要说明防晒来自面料结构还是后整理涂层，以回应“涂层会洗掉”的顾虑。"
+     ]
+    },
+    {
+     "title": "知乎说 vs 当地实际",
+     "lines": [
+      "知乎上答主「鱼鱼鱼」说：「美版防晒衣普遍袖长偏长，衣长也更长，适合叠穿。」",
+      "当地网友说：「This top is lightweight and the colour is really rich. This top is lightweight …」，53% 的当地网友提到。",
+      "Flow 的尺码表要补胸围、肩宽、衣长。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "知乎说 vs 当地实际",
+      "items": [
+       {
+        "title": "知乎上的看法",
+        "text": "美国消费者偏好的美版防晒衣袖长和衣长普遍偏长、适合叠穿；美式剪裁肩宽胸围偏大，亚洲体型需选小一码，存在不合身风险。"
+       },
+       {
+        "title": "美国的实际情况",
+        "text": "≈ 部分成立。评价褒贬不一：负面占比29%（区间13%–53%，17条有态度的评价）"
+       },
+       {
+        "title": "知乎原话",
+        "text": "美版防晒衣普遍袖长偏长，衣长也更长，适合叠穿。"
+       },
+       {
+        "title": "当地网友原话·亚马逊买家评价",
+        "text": "这件上衣很轻，颜色非常饱满。这件上衣很轻，颜色非常饱满。"
+       },
+       {
+        "title": "当地网友原文",
+        "text": "This top is lightweight and the colour is really rich. This top is lightweight …"
+       },
+       {
+        "title": "当地提到比例",
+        "text": "53% 的当地网友提到（18/34 位）"
+       }
+      ]
+     },
+     "note": "≈ 说对一半",
+     "points": [
+      "知乎：美国消费者偏好的美版防晒衣袖长和衣长普遍偏长、适合叠穿；美式剪裁肩宽胸围偏大，亚洲体型需选小一码，存在不合身风险。（「美版防晒衣普遍袖长偏长，衣长也更长，适合叠穿。」——鱼鱼鱼）",
+      "美国：≈ 部分成立，评价褒贬不一：负面占比29%（区间13%–53%，17条有态度的评价）",
+      "当地网友原话：「This top is lightweight and the colour is really rich. This top is lightweight and the colour is really rich. Sizing is…」（亚马逊买家评价）"
+     ]
+    },
+    {
+     "title": "国内的盲点",
+     "lines": [
+      "颜色与款式外观，中国侧没人提，市场 50% 讨论。",
+      "合身尺码准确，有10位作者提到。",
+      "Flow 可以多做几个好看的颜色。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "出海盲点",
+      "items": [
+       {
+        "title": "颜色与款式外观",
+        "text": "中国侧没人提，但市场50%的作者讨论（第2/12位）"
+       },
+       {
+        "title": "合身尺码准确（尺码与版型）",
+        "text": "中国侧没人提，但市场有10位作者（5个讨论帖）提到"
+       },
+       {
+        "title": "颜色好看鲜艳（颜色与款式外观）",
+        "text": "中国侧没人提，但市场有8位作者（5个讨论帖）提到"
+       }
+      ]
+     },
+     "note": "颜色是被忽略的机会。",
+     "points": [
+      "颜色与款式外观：中国侧没人提，但市场50%的作者讨论（第2/12位）",
+      "合身尺码准确（尺码与版型）：中国侧没人提，但市场有10位作者（5个讨论帖）提到",
+      "颜色好看鲜艳（颜色与款式外观）：中国侧没人提，但市场有8位作者（5个讨论帖）提到"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "label": "建议优先级",
+     "value": "尺码与版型"
+    },
+    {
+     "label": "反对意见",
+     "value": "4 条"
+    },
+    {
+     "label": "出海盲点",
+     "value": "3 个"
+    },
+    {
+     "label": "结论可信度",
+     "value": "中"
+    }
+   ],
+   "quotes": [
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "面料和颜色不错，但胸部和肩部偏小，衣长也太短。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA"
+    },
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "很合身，但面料对我所在的气候来说太薄了。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R3DHLPD0KV5FG3"
+    },
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "才穿了3天，Columbia的logo就开始磨掉了，非常难看。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R2WT8DFW7ZXW5W"
+    }
+   ]
+  },
+  {
+   "id": "pricing",
+   "title": "定价策略",
+   "sub": "Flow 的 $115 要讲清值在哪",
+   "scenes": [
+    {
+     "title": "网友提到的价格",
+     "lines": [
+      "价格样本太少，建议上线后做价格测试。",
+      "有人预算 $50 以内，Flow 是 $115。",
+      "可开 $49–69 入门款引流，高价款要量化价值。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "价格",
+      "items": [
+       {
+        "title": "数据不足",
+        "text": "提到具体价格的发言太少，建议上线后做价格测试。"
+       }
+      ]
+     },
+     "note": "价格先测试，别急着定。",
+     "points": [
+      "价格相关讨论很少（5位作者，负面占比50%，结论不稳）。可以看到的是：有人的防晒连帽衫预算是50美元以内；有人觉得Columbia雨衣“有点贵但值”；也有人认为低价款面料偷工减料、手感发塑料。 → 你们主力防晒外套$115–149，远高于论坛上提到的“$50以内”预算。建议在亚马逊开一条$49–69的入门款，用于引流。高价款要在页面量化价值：克重、实测UPF、凉感测试数据。面料手感要做到柔软无塑料感，可做客观手感测试，以此和白牌拉开差距。"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "label": "主流价格",
+     "value": "—"
+    },
+    {
+     "label": "建议价格",
+     "value": "待测试"
+    },
+    {
+     "label": "价格样本",
+     "value": "0"
+    },
+    {
+     "label": "价格相关结论",
+     "value": "1 条"
+    }
+   ],
+   "quotes": [
+    {
+     "user": "亚马逊买家评价 · www.amazon.com",
+     "text": "我理解要卖这个价，总得在哪里省成本。",
+     "votes": 0,
+     "url": "https://www.amazon.com/gp/customer-reviews/R3W2GDIY6K2GUQ"
+    }
+   ]
+  },
+  {
+   "id": "channels",
+   "title": "竞争与落地",
+   "sub": "Flow 怎么在美国站稳脚跟",
+   "scenes": [
+    {
+     "title": "比较哪些品牌",
+     "lines": [
+      "样本里只有 Columbia 被提到 2 次。",
+      "国内四个看法，被验证 0 个。",
+      "Flow 要靠自己的数据和口碑，去建立认知。"
+     ],
+     "visual": {
+      "kind": "hbars",
+      "title": "品牌被提及次数（次）",
+      "unit": "",
+      "items": [
+       {
+        "label": "Columbia",
+        "value": 2,
+        "mine": false
+       }
+      ]
+     },
+     "note": "对手少，但认知为零。",
+     "points": [
+      "Columbia：2 次提及，1 次负面（Columbia Sportswear Company）。",
+      "国内的看法「美国标准对防晒服较宽松，UPF 15+即可标注防晒，因此美国消费者对超高UPF数值并不敏感，更看重轻薄透气的舒适度。」：? 数据不足。市场样本中只有2位作者提到，不足以判断",
+      "国内的看法「欧美消费者看重防晒服的UPF值与穿着感受，高达70%的户外运动爱好者称其为选购装备时的首要决策因素。」：? 数据不足。市场样本中只有2位作者提到，不足以判断",
+      "国内的看法「美国消费者偏好的美版防晒衣袖长和衣长普遍偏长、适合叠穿；美式剪裁肩宽胸围偏大，亚洲体型需选小一码，存在不合身风险。」：≈ 部分成立。评价褒贬不一：负面占比29%（区间13%–53%，17条有态度的评价）",
+      "国内的看法「美国户外品牌（Columbia、Coolibar）被视为专业防晒标杆，UPF标注规范，在美国受认可；Coolibar深耕UPF50+面料并获欧美中高端人群认可。」：≈ 部分成立。评价褒贬不一：负面占比48%（区间23%–77%，9条有态度的评价）"
+     ]
+    },
+    {
+     "title": "出海须知",
+     "lines": [
+      "美国自2025年8月29日起暂停低价包裹免税。",
+      "Flow 的「全球包邮含税」要按应缴关税重算。",
+      "退货处理费也要算进成本。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "出海须知（公开资料）",
+      "items": [
+       {
+        "title": "关税与清关",
+        "text": "按每单应缴关税重算“全球包邮含税”的成本，不要再按免税报价。"
+       },
+       {
+        "title": "关税与清关",
+        "text": "服装进口先按商品编码核对基础税率，再留意301调查结果，预留关税涨幅。"
+       },
+       {
+        "title": "退换货与平台",
+        "text": "定价时把退货处理费计入成本，并跟踪退货报告。"
+       }
+      ]
+     },
+     "note": "含税包邮，成本要重算。",
+     "points": [
+      "标签与说明：据美国联邦贸易委员会指引（2025年起沿用）：纺织服装须有标签，写明纤维成分、原产国，以及制造商、进口商或经销商的名称或RN编号。 → 每件外套缝制永久标签，写全三项信息，并留存标签记录。（来源：https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts）",
+      "标签与说明：依据16 CFR第303部分：RN编号由联邦贸易委员会发给在美国居住的合格人员；纤维成分和公司名称或RN可与原产国同标，也可分标。 → 中国公司无RN时，标签写公司全名，或与美国进口商协商使用其RN。（来源：https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-303）",
+      "标签与说明：依据联邦贸易委员会护理标签规则：服装制造商和进口商必须附上洗涤、干燥、熨烫、漂白等永久性护理说明，未附属违法，可被处罚。 → 在外套上加缝永久护理标签，说明洗涤和熨烫方式，或使用规定的标准符号。（来源：https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule、https://www.foley.com/insights/publications/2026/03/navigating-the-ftc-care-labeling-rule-in-the-modern-age/）",
+      "产品标准与认证：依据美国消费品安全委员会的16 CFR第1610部分：成衣面料须通过易燃性测试，一级（正常可燃）面料才可用于服装。 → 让实验室按1610方法测面料，保存测试报告备查。（来源：https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Flammable-Fabrics-Act、https://www.ecfr.gov/current/title-16/chapter-II/subchapter-D/part-1610/subpart-C）",
+      "广告与宣传用语：据美国材料与试验协会2001年1月发布的D6603指南：防晒服标注UPF值，范围15至50+；可称防晒伤，不得称防皮肤癌或光老化。 → UPF值须有检测依据；宣传不写防癌、抗光老化等功效。（来源：https://atsko.com/astm-releases-u-s-standards-for-uv-protective-textiles/）",
+      "化学品与环保：据2024年10月律所解读：加州AB 1817自2025年1月1日起，禁售有意添加PFAS或总有机氟超过100 ppm的新纺织品；2027年1月1日起降为50 ppm。 → 拒水整理剂改用无氟方案，并让供应商出具合规证明和检测报告。（来源：https://www.venable.com/insights/publications/2024/10/fashion-industry-beware-pfas-bans-on-apparel）",
+      "化学品与环保：据同一来源：加州要求纺织品制造商向销售方提供AB 1817合规证书；严酷湿况户外服装含PFAS超标，须标注“Made with PFAS chemicals”。 → 向加州销售前备好合规证书；户外功能外套不要含氟。（来源：https://www.venable.com/insights/publications/2024/10/fashion-industry-beware-pfas-bans-on-apparel）",
+      "关税与清关：据2025年物流行业指南：进口须有进口商编号，可用IRS税号或CBP分配编号，并备有海关保单；该指南称连续保单最低金额为5万美元。 → 确定美国进口商，办理CBP Form 5106登记和海关保单，委托报关行。（来源：https://www.exfreight.com/what-is-isf-102-complete-guide-to-importer-security-filing-for-us-imports/、https://www.odfl.com/content/dam/odfl/us/en/documents/resources/US_Department_of_Homeland_Security_Frequently_Asked_Questions_FAQ.pdf）",
+      "关税与清关：据2025年物流行业指南：海运进口须在货物装船前提交ISF 10+2申报，申报中的进口商编号须与正式报关单一致。 → 装船前由报关行提交ISF，核对进口商编号一致，避免罚款。（来源：https://www.exfreight.com/what-is-isf-102-complete-guide-to-importer-security-filing-for-us-imports/、https://www.odfl.com/content/dam/odfl/us/en/documents/resources/US_Department_of_Homeland_Security_Frequently_Asked_Questions_FAQ.pdf）",
+      "关税与清关：800美元以下小包免关税（de minimis）已暂停：中国内地和香港的包裹自2025年5月2日起，其他国家自2025年8月29日起；2026年6月美国海关规则改为无限期暂停。小包也要报关并缴纳关税。 → 按正常关税定价；直邮小包请物流商代为正式报关。（来源：https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other）",
+      "上市前义务：受美国消费品安全委员会监管的产品须有符合性证书（儿童产品还需第三方检测）；自2026年7月8日起，进口时须电子申报证书信息。 → 确认产品是否受监管，准备证书，请报关行电子申报。（来源：https://www.cpsc.gov/eFiling）",
+      "税务与经营：美国没有全国增值税，由各州征收销售税：自2018年最高法院 Wayfair 案起，卖家在某州的销售额或订单数超过该州门槛（经济关联），即使在当地没有公司或仓库，也须在该州登记并代收销售税（平台通常代收）。 → 确认平台是否代收；独立站按州统计销售额。（来源：https://www.law.cornell.edu/supremecourt/text/17-494）",
+      "标签与说明：卖到加州的产品若含加州「65号提案」清单上的化学物质，须附警示语。 → 向供应商确认材料，含清单物质就加警示。（来源：https://www.p65warnings.ca.gov/）"
+     ]
+    },
+    {
+     "title": "一年落地计划",
+     "lines": [
+      "前三个月先给 Flow 重新放码。",
+      "第4–6个月做轻量化，第7–9个月标克重。",
+      "每一步都要有数据，可信度都是中等。"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "一年落地计划",
+      "items": [
+       {
+        "title": "第 1–3 个月",
+        "text": "Flow 重新放码，补全尺码表并找10名试穿"
+       },
+       {
+        "title": "第 4–6 个月",
+        "text": "补第三方 UPF 报告，开 $49–69 入门款测价"
+       },
+       {
+        "title": "第 7–12 个月",
+        "text": "多推几个颜色，送测 20–30 件攒口碑"
+       }
+      ]
+     },
+     "note": "先小规模验证，再扩大投入。",
+     "points": [
+      "Flow、WindGlow等女款防晒外套按美国体型重新放码：胸围、肩宽各加放2–3 cm，衣长至少盖住臀线。官网尺码表除身高体重外，补上胸围、肩宽、衣长和袖长的成衣实测值，并按XS–3X全码段标注。每个新款上线前，找10名以上美国体型试穿者试穿。（可信度：中）",
+      "Flow凉感款将M码成衣重量控制在110 g以内，详情页写明克重。加腋下或背部透气网眼。加一个能容纳6.1寸手机的贴身弹力口袋，防止跑步时晃动。并公布凉感测试值（如Q-max ≥0.2）作为卖点证据。（可信度：中）",
+      "在详情页标明每款的面料克重（g/m²），以及是否透肤、能否单穿。同一版型建议做两个厚度：夏季凉感款约80–100 g/m²，春秋款约130–150 g/m²。出厂前对浅色款做透光检查，避免出现“单穿不好看”的评价。（可信度：中）",
+      "主打款每季至少推出6–8个饱和色，加入高可见度亮色（适合骑行和通勤）。尺码问题解决后，推“多色组合价”（如2件9折）提升复购，这比单纯强调UPF数值更能打动人。（可信度：中）",
+      "Beneunder的知名度在美国为零，$115–149已经和Patagonia同价位。要多付溢价的理由需要讲清楚。可以用“30天无理由退换加7天内换新”，对比Columbia 4–6周的保修流程。同时在r/Ultralight、r/femalefashionadvice等社区送测20–30件，积累真实测评。（可信度：中）",
+      "出厂做到100%外观检验，前片瑕疵零容忍。印刷logo做50次洗涤测试，加1万次摩擦（Martindale）测试，确保不脱落。改为对折加衬纸包装，减少折痕。吊牌标明可否烘干。（可信度：中）",
+      "UPF100+宣称必须附上第三方实验室的AATCC 183或ASTM D6544报告，报告需含洗涤20次后的复测值，并在详情页公开。不要使用“100%防晒”字样。要说明防晒来自面料结构还是后整理涂层，以回应“涂层会洗掉”的顾虑。（可信度：中）",
+      "你们主力防晒外套$115–149，远高于论坛上提到的“$50以内”预算。建议在亚马逊开一条$49–69的入门款，用于引流。高价款要在页面量化价值：克重、实测UPF、凉感测试数据。面料手感要做到柔软无塑料感，可做客观手感测试，以此和白牌拉开差距。（可信度：中）"
+     ]
+    },
+    {
+     "title": "回到知乎继续聊",
+     "lines": [
+      "去关注有调评测、镀金小锄头、bluluflamingo 这几位答主。",
+      "再把问题发到知乎：做过美国市场的朋友，能分享经验吗？",
+      "Beneunder，祝 Flow 在美国一路顺利，好运！"
+     ],
+     "visual": {
+      "kind": "list",
+      "title": "回到知乎",
+      "items": [
+       {
+        "title": "关注 有调评测",
+        "text": "4778 赞同 · 全面防晒一篇搞定, 有调评测让你想晒黑都难"
+       },
+       {
+        "title": "关注 镀金小锄头",
+        "text": "78 赞同 · 什么颜色的防晒衣最防晒?"
+       },
+       {
+        "title": "关注 bluluflamingo",
+        "text": "63 赞同 · 扒一扒美国户外运动品牌一哥 哥伦比亚Columbia 到底…"
+       },
+       {
+        "title": "去回答",
+        "text": "有没有什么平价的防晒衣推荐？"
+       },
+       {
+        "title": "去回答",
+        "text": "有没有什么好穿平价的防晒衣推荐?"
+       },
+       {
+        "title": "发个问题",
+        "text": "我们是做防晒衣的Beneunder，准备进入美国市场。当地消费者很在意「颜色与款式外观」，知乎上却很少有人聊，有做过美…"
+       }
+      ]
+     },
+     "note": "知乎上的经验 + 当地的声音 = 更稳的出海。",
+     "points": [
+      "有调评测：全面防晒一篇搞定, 有调评测让你想晒黑都难（https://zhuanlan.zhihu.com/p/35971950",
+      "镀金小锄头：什么颜色的防晒衣最防晒?（https://www.zhihu.com/question/288245649/answer/2393106532",
+      "bluluflamingo：扒一扒美国户外运动品牌一哥 哥伦比亚Columbia 到底…（https://zhuanlan.zhihu.com/p/443595357",
+      "可以去回答的知乎问题：有没有什么平价的防晒衣推荐？（https://www.zhihu.com/question/15733525899%EF%BC%89",
+      "可以去回答的知乎问题：有没有什么好穿平价的防晒衣推荐?（https://www.zhihu.com/question/1915150763803533878%EF%BC%89",
+      "可以去回答的知乎问题：各位大佬买到过比较满意的防晒衣吗？（https://www.zhihu.com/question/654169051%EF%BC%89",
+      "可以去回答的知乎问题：防晒衣是不是智商税？（https://www.zhihu.com/question/398086368%EF%BC%89",
+      "可以发到知乎的问题：我们是做防晒衣的Beneunder，准备进入美国市场。当地消费者很在意「颜色与款式外观」，知乎上却很少有人聊，有做过美国市场的朋友能分享一下经验吗？"
+     ]
+    }
+   ],
+   "kpis": [
+    {
+     "label": "最常提到",
+     "value": "Columbia"
+    },
+    {
+     "label": "与中国有关的品牌",
+     "value": "0 个"
+    },
+    {
+     "label": "国内看法被验证",
+     "value": "0/4"
+    },
+    {
+     "label": "本次分析成本",
+     "value": "$1.57"
+    }
+   ],
+   "quotes": [
+    {
+     "user": "Reddit · r/Ultralight",
+     "text": "我在亚马逊上看了一圈，一个品牌都不认识。",
+     "votes": 0,
+     "url": "https://www.reddit.com/r/Ultralight/comments/wejhhy/"
+    }
+   ]
+  }
+ ],
+ "zhihu": {
+  "experts": [
+   {
+    "name": "有调评测",
+    "votes": 4778,
+    "title": "全面防晒一篇搞定, 有调评测让你想晒黑都难",
+    "url": "https://zhuanlan.zhihu.com/p/35971950"
+   },
+   {
+    "name": "镀金小锄头",
+    "votes": 78,
+    "title": "什么颜色的防晒衣最防晒?",
+    "url": "https://www.zhihu.com/question/288245649/answer/2393106532"
+   },
+   {
+    "name": "bluluflamingo",
+    "votes": 63,
+    "title": "扒一扒美国户外运动品牌一哥 哥伦比亚Columbia 到底…",
+    "url": "https://zhuanlan.zhihu.com/p/443595357"
+   }
+  ],
+  "question": "我们是做防晒衣的Beneunder，准备进入美国市场。当地消费者很在意「颜色与款式外观」，知乎上却很少有人聊，有做过美国市场的朋友能分享一下经验吗？",
+  "openQuestions": [
+   {
+    "title": "有没有什么平价的防晒衣推荐？",
+    "url": "https://www.zhihu.com/question/15733525899"
+   },
+   {
+    "title": "有没有什么好穿平价的防晒衣推荐?",
+    "url": "https://www.zhihu.com/question/1915150763803533878"
+   },
+   {
+    "title": "各位大佬买到过比较满意的防晒衣吗？",
+    "url": "https://www.zhihu.com/question/654169051"
+   },
+   {
+    "title": "防晒衣是不是智商税？",
+    "url": "https://www.zhihu.com/question/398086368"
+   }
+  ],
+  "beliefs": [
+   {
+    "claim": "美国消费者偏好的美版防晒衣袖长和衣长普遍偏长、适合叠穿；美式剪裁肩宽胸围偏大，亚洲体型需选小一码，存在不合身风险。",
+    "verdict": "≈ 部分成立",
+    "reason": "评价褒贬不一：负面占比29%（区间13%–53%，17条有态度的评价）",
+    "quote": "美版防晒衣普遍袖长偏长，衣长也更长，适合叠穿。",
+    "author": "鱼鱼鱼",
+    "votes": 0,
+    "url": "https://zhuanlan.zhihu.com/p/2107180959074407371"
+   },
+   {
+    "claim": "美国户外品牌（Columbia、Coolibar）被视为专业防晒标杆，UPF标注规范，在美国受认可；Coolibar深耕UPF50+面料并获欧美中高端人群认可。",
+    "verdict": "≈ 部分成立",
+    "reason": "评价褒贬不一：负面占比48%（区间23%–77%，9条有态度的评价）",
+    "quote": "Coolibar凭借科技防晒与美学设计的双重优势，迅速赢得了欧美中高端消费人群的认可",
+    "author": "SocialBook",
+    "votes": 1,
+    "url": "https://www.zhihu.com/question/23944746/answer/1926200069096473828"
+   },
+   {
+    "claim": "美国标准对防晒服较宽松，UPF 15+即可标注防晒，因此美国消费者对超高UPF数值并不敏感，更看重轻薄透气的舒适度。",
+    "verdict": "? 数据不足",
+    "reason": "市场样本中只有2位作者提到，不足以判断",
+    "quote": "美国等很多国家只需要UPF 15+就可以标注防晒产品",
+    "author": "镀金小锄头",
+    "votes": 44,
+    "url": "https://www.zhihu.com/question/288245649/answer/2393106532"
+   },
+   {
+    "claim": "欧美消费者看重防晒服的UPF值与穿着感受，高达70%的户外运动爱好者称其为选购装备时的首要决策因素。",
+    "verdict": "? 数据不足",
+    "reason": "市场样本中只有2位作者提到，不足以判断",
+    "quote": "选购装备时，面料的UPF值与穿着感受是决策首要因素",
+    "author": "SocialBook",
+    "votes": 1,
+    "url": "https://www.zhihu.com/question/23944746/answer/1926200069096473828"
+   },
+   {
+    "claim": "美国消费者的防晒装备需求涵盖连帽、凉感透气和多场景（通勤与户外出游），防晒衣被视为兼顾日常通勤和户外的实用单品。",
+    "verdict": "? 数据不足",
+    "reason": "市场样本中只有3位作者提到，不足以判断",
+    "quote": "防晒衣的连帽结构、专业防晒性能与凉感透气三大核心卖点，能够全面满足夏季户外防晒需求",
+    "author": "方信国际知识产权",
+    "votes": 1,
+    "url": "https://zhuanlan.zhihu.com/p/2065050075626201891"
+   }
+  ]
+ },
+ "proofs": {
+  "尺码与版型": {
+   "label": "尺码与版型",
+   "authors": 18,
+   "of": 34,
+   "percent": 53,
+   "negative": 29,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R23W76EVQ1GK7E",
+     "sentiment": "positive",
+     "detail": "sizing is perfect",
+     "text": "This top is lightweight and the colour is really rich. This top is lightweight and the colour is really rich. Sizing is perfect. Plan to order another colour. [Rated 5/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R107RBF9127I97",
+     "sentiment": "mixed",
+     "detail": "medium ran a little big, order down",
+     "text": "Thin. Order down a size.. Pretty thin. I ordered a medium, it was a little big. [Rated 4/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA",
+     "sentiment": "negative",
+     "detail": "runs small across chest and shoulders",
+     "text": "Nice material and color but runs small across the chest and shoulders and too short. Nice material and color. Shirts runs small across the chest and shoulders and too short. [Rated 3/5 · verified purchase · Reviewed in the United States on October 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA",
+     "sentiment": "negative",
+     "detail": "runs small across chest and shoulders",
+     "text": "Nice material and color but runs small across the chest and shoulders and too short. Nice material and color. Shirts runs small across the chest and shoulders and too short. [Rated 3/5 · verified purchase · Reviewed in the United States on October 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2XI1SCQQB2EM1",
+     "sentiment": "positive",
+     "detail": "fits well",
+     "text": "fits well and very soft. fits well and very soft [Rated 5/5 · verified purchase · Reviewed in the United States on November 5, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3HNG358T4RERD",
+     "sentiment": "positive",
+     "detail": "fits well",
+     "text": "Active wear. Really like the fabric and look of this top. Fits well and seems like good quality so far [Rated 5/5 · verified purchase · Reviewed in the United States on November 28, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R36FB28EZJNX8W",
+     "sentiment": "mixed",
+     "detail": "sleeves long, adjustable wrist helps",
+     "text": "Good lightweight rain jacket. This Columbia rain jacket is very lightweight, perfect for FL afternoon storms. The sleeves are long, as others mentioned, but with the adjustable wrist option it's not a problem for me. I bought a medium, I'm usually a small, to allow mw to also we…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ZBB3JMRF1XVF",
+     "sentiment": "positive",
+     "detail": "fits well",
+     "text": "Quality lightweight hoodie.. Looks great. Fits well. and don't forget it is lightweight! Perfect for 80 degree weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 12, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1H7DYMVMWU2S4",
+     "sentiment": "positive",
+     "detail": "sized up from 2x to 3x",
+     "text": "This jacket is cute.. This jacket is cute. I sized up from 2x to 3x and it was perfect. [Rated 5/5 · verified purchase · Reviewed in the United States on November 28, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3VHKGUZBUGE6Q",
+     "sentiment": "negative",
+     "detail": "runs small",
+     "text": "Runs small Very thin material. Runs small. Very thin material. [Rated 3/5 · verified purchase · Reviewed in the United States on November 16, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/ROALR90YN2LXA",
+     "sentiment": "neutral",
+     "detail": "length hits lower hip",
+     "text": "Will buy another!. Perfect in every way. No smell upon opening, Washed well. Love the 4 pocket options, two with zippers outside, two deep pockets that are open and located inside. Thin material if you are looking for warmth, but exactly the thickness I was looking for. No hoodi…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R128HR968SFAVW",
+     "sentiment": "positive",
+     "detail": "fits well",
+     "text": "Love the blue violet stormwatch color.. Good quality. fitss well. Love the blue violet storm watch color [Rated 5/5 · verified purchase · Reviewed in the United States on November 27, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R26BFSK9HCMZR8",
+     "sentiment": "positive",
+     "detail": "true to size",
+     "text": "Nice jacket, and true to size. Nice jacket, and true to size. [Rated 5/5 · verified purchase · Reviewed in the United States on November 25, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3CMP7DLG6GEOW",
+     "sentiment": "positive",
+     "detail": "true fit",
+     "text": "Light weight hoodie. Tru fit, good quality, very comfortable, light material, worth the money, casual or sport wear, product is as shown and described online. [Rated 5/5 · verified purchase · Reviewed in the United States on September 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1KGSUJRWB12QQ",
+     "sentiment": "positive",
+     "detail": "fits great",
+     "text": "Perfect for outdoor adventure. Fits great, nice quality [Rated 5/5 · verified purchase · Reviewed in the United States on November 26, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3DHLPD0KV5FG3",
+     "sentiment": "positive",
+     "detail": "fits great",
+     "text": "Fits great but fabric is too thin. Fits great but fabric is too thin for my climate [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R32FL8TPFPEWJO",
+     "sentiment": "negative",
+     "detail": "fits a little tight",
+     "text": "Fits a little tight but it's light and keeps you warm. Fits a little tight but it's light and keeps you warm without overheating. [Rated 4/5 · verified purchase · Reviewed in the United States on November 20, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1ZDL5DZPNGGRR",
+     "sentiment": "negative",
+     "detail": "too big, runs larger than size chart",
+     "text": "Too Big. I really likes the design of this sun hoodie, unfortuantely it was way too big. I'm usually between a small and medium. Per the size chart I should have fit into a medium. Too big in the shoulders, bust, waist and hips. . Sent it back. [Rated 3/5 · verified purchase · R…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R35RG5TYEK4WMQ",
+     "sentiment": "positive",
+     "detail": "great fit",
+     "text": "Great fit. Just the right thickness. Love this jacket!. Great fit. Just the right thickness. Love this jacket! [Rated 5/5 · verified purchase · Reviewed in the United States on November 13, 2026]"
+    }
+   ]
+  },
+  "颜色与款式外观": {
+   "label": "颜色与款式外观",
+   "authors": 17,
+   "of": 34,
+   "percent": 50,
+   "negative": 9,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R23W76EVQ1GK7E",
+     "sentiment": "positive",
+     "detail": "rich colour",
+     "text": "This top is lightweight and the colour is really rich. This top is lightweight and the colour is really rich. Sizing is perfect. Plan to order another colour. [Rated 5/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1GKC64X27XD3F",
+     "sentiment": "positive",
+     "detail": "stylish look",
+     "text": "My daughter loves this jacket. My daughter loves this jacket. It's lightweight, stylish, and provides great protection from the rain. Perfect for a college student on the go [Rated 5/5 · verified purchase · Reviewed in the United States on November 30, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RQQ36GPA96BKM",
+     "sentiment": "positive",
+     "detail": "beautiful classic style and great color",
+     "text": "Beautiful jacket. Great color. Beautiful classic style. [Rated 5/5 · verified purchase · Reviewed in the United States on November 26, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2I1YD87G5PVIU",
+     "sentiment": "positive",
+     "detail": "liked the piece overall",
+     "text": "Buena. Me gusto, pero es como delicada [Rated 4/5 · verified purchase · Reviewed in the United States on November 9, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA",
+     "sentiment": "positive",
+     "detail": "nice color",
+     "text": "Nice material and color but runs small across the chest and shoulders and too short. Nice material and color. Shirts runs small across the chest and shoulders and too short. [Rated 3/5 · verified purchase · Reviewed in the United States on October 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3HNG358T4RERD",
+     "sentiment": "positive",
+     "detail": "likes fabric and look",
+     "text": "Active wear. Really like the fabric and look of this top. Fits well and seems like good quality so far [Rated 5/5 · verified purchase · Reviewed in the United States on November 28, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2JG91YMROTNLD",
+     "sentiment": "positive",
+     "detail": "so cute, exactly what wanted",
+     "text": "Fabulous Buy!. Exactly what I was looking for. So cute. Pockets and a nice zipper. Warm but light. What a great buy. [Rated 5/5 · verified purchase · Reviewed in the United States on November 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3W2GDIY6K2GUQ",
+     "sentiment": "negative",
+     "detail": "color not quite as expected",
+     "text": "I love the style - but the fabric...?. I was hopeful about this shirt, because I love this type of long sleeve - with a hood and thumbholes - great for cold weather runs. The color wasn't quite what I expected, but I could live with that. The style was everything I wanted...real…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3W2GDIY6K2GUQ",
+     "sentiment": "negative",
+     "detail": "color not quite as expected",
+     "text": "I love the style - but the fabric...?. I was hopeful about this shirt, because I love this type of long sleeve - with a hood and thumbholes - great for cold weather runs. The color wasn't quite what I expected, but I could live with that. The style was everything I wanted...real…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ZBB3JMRF1XVF",
+     "sentiment": "positive",
+     "detail": "looks great",
+     "text": "Quality lightweight hoodie.. Looks great. Fits well. and don't forget it is lightweight! Perfect for 80 degree weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 12, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R128HR968SFAVW",
+     "sentiment": "positive",
+     "detail": "blue violet stormwatch color",
+     "text": "Love the blue violet stormwatch color.. Good quality. fitss well. Love the blue violet storm watch color [Rated 5/5 · verified purchase · Reviewed in the United States on November 27, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RPGVX64YWAN7T",
+     "sentiment": "positive",
+     "detail": "vibrant color",
+     "text": "Great material and vibrant color!. Great material and vibrant color. Great protection from the sun. I find it keeps me cool in the heat and warm in the fall with the cooler weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R29BGYSH1ZX3GP",
+     "sentiment": "positive",
+     "detail": "highly visible for safety",
+     "text": "Highly recommend! Lightweight and highly visible. I love this so much. I bought this for bike riding and I am safe and seen and it’s not too thick so I can wear it even when it’s a little warm. Excellent find. If I could have more than 5 stars I would. [Rated 5/5 · verified purc…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RDKCNJQAEI6YY",
+     "sentiment": "positive",
+     "detail": "look and feel are great",
+     "text": "Overall good. Love this product! The look and feel are great, and the overall quality is impressive. I do wish it were a little lighter, as I found myself getting a bit warm while using it. Overall, I'm happy with my purchase! [Rated 4/5 · verified purchase · Reviewed in the Uni…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R35CES285O3QSQ",
+     "sentiment": "negative",
+     "detail": "does not look nice alone or layered",
+     "text": "Material very thin. I am a little disappointed. It’s as advertised. For me it didn’t look nice to wear alone or for layering. [Rated 3/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1ZDL5DZPNGGRR",
+     "sentiment": "positive",
+     "detail": "likes the design",
+     "text": "Too Big. I really likes the design of this sun hoodie, unfortuantely it was way too big. I'm usually between a small and medium. Per the size chart I should have fit into a medium. Too big in the shoulders, bust, waist and hips. . Sent it back. [Rated 3/5 · verified purchase · R…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ISEFK8HKMVNY",
+     "sentiment": "positive",
+     "detail": "available in several colors",
+     "text": "Love them. Have in several different colors. Light weight. Can use year round.. Love them. Have in several different colors. Light weight. Can use year round. [Rated 5/5 · verified purchase · Reviewed in the United States on December 2, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R34A3UIHOQ0S6P",
+     "sentiment": "positive",
+     "detail": "perfect green color",
+     "text": "PERFECT green- love these lightweight zip up shirts. PERFECT green- love these lightweight zip up shirts. Have 4 of these in different colors. [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    }
+   ]
+  },
+  "轻便与便携": {
+   "label": "轻便与便携",
+   "authors": 10,
+   "of": 34,
+   "percent": 29,
+   "negative": 10,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1GKC64X27XD3F",
+     "sentiment": "positive",
+     "detail": "lightweight jacket",
+     "text": "My daughter loves this jacket. My daughter loves this jacket. It's lightweight, stylish, and provides great protection from the rain. Perfect for a college student on the go [Rated 5/5 · verified purchase · Reviewed in the United States on November 30, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R36FB28EZJNX8W",
+     "sentiment": "positive",
+     "detail": "very lightweight rain jacket",
+     "text": "Good lightweight rain jacket. This Columbia rain jacket is very lightweight, perfect for FL afternoon storms. The sleeves are long, as others mentioned, but with the adjustable wrist option it's not a problem for me. I bought a medium, I'm usually a small, to allow mw to also we…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ZBB3JMRF1XVF",
+     "sentiment": "positive",
+     "detail": "lightweight hoodie",
+     "text": "Quality lightweight hoodie.. Looks great. Fits well. and don't forget it is lightweight! Perfect for 80 degree weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 12, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3CMP7DLG6GEOW",
+     "sentiment": "positive",
+     "detail": "light material",
+     "text": "Light weight hoodie. Tru fit, good quality, very comfortable, light material, worth the money, casual or sport wear, product is as shown and described online. [Rated 5/5 · verified purchase · Reviewed in the United States on September 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2WT8DFW7ZXW5W",
+     "sentiment": "positive",
+     "detail": "lightweight and packable",
+     "text": "the quality is terrible. I ordered this for a trip and after only 3 days of wear, the Columbia logo is wearing off. Looks awful. Not only that, but the jacket seemed water resistant but not waterproof. It’s lightweight and packable, but the quality is terrible. Can’t receive a r…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R29BGYSH1ZX3GP",
+     "sentiment": "positive",
+     "detail": "lightweight",
+     "text": "Highly recommend! Lightweight and highly visible. I love this so much. I bought this for bike riding and I am safe and seen and it’s not too thick so I can wear it even when it’s a little warm. Excellent find. If I could have more than 5 stars I would. [Rated 5/5 · verified purc…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RDKCNJQAEI6YY",
+     "sentiment": "negative",
+     "detail": "wishes it were lighter",
+     "text": "Overall good. Love this product! The look and feel are great, and the overall quality is impressive. I do wish it were a little lighter, as I found myself getting a bit warm while using it. Overall, I'm happy with my purchase! [Rated 4/5 · verified purchase · Reviewed in the Uni…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R32FL8TPFPEWJO",
+     "sentiment": "positive",
+     "detail": "light",
+     "text": "Fits a little tight but it's light and keeps you warm. Fits a little tight but it's light and keeps you warm without overheating. [Rated 4/5 · verified purchase · Reviewed in the United States on November 20, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ISEFK8HKMVNY",
+     "sentiment": "positive",
+     "detail": "light weight",
+     "text": "Love them. Have in several different colors. Light weight. Can use year round.. Love them. Have in several different colors. Light weight. Can use year round. [Rated 5/5 · verified purchase · Reviewed in the United States on December 2, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R34A3UIHOQ0S6P",
+     "sentiment": "positive",
+     "detail": "lightweight zip up",
+     "text": "PERFECT green- love these lightweight zip up shirts. PERFECT green- love these lightweight zip up shirts. Have 4 of these in different colors. [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    }
+   ]
+  },
+  "面料厚薄": {
+   "label": "面料厚薄",
+   "authors": 9,
+   "of": 34,
+   "percent": 26,
+   "negative": 44,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R23W76EVQ1GK7E",
+     "sentiment": "positive",
+     "detail": "lightweight top",
+     "text": "This top is lightweight and the colour is really rich. This top is lightweight and the colour is really rich. Sizing is perfect. Plan to order another colour. [Rated 5/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R107RBF9127I97",
+     "sentiment": "negative",
+     "detail": "material is pretty thin",
+     "text": "Thin. Order down a size.. Pretty thin. I ordered a medium, it was a little big. [Rated 4/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2JG91YMROTNLD",
+     "sentiment": "positive",
+     "detail": "warm but light",
+     "text": "Fabulous Buy!. Exactly what I was looking for. So cute. Pockets and a nice zipper. Warm but light. What a great buy. [Rated 5/5 · verified purchase · Reviewed in the United States on November 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3VHKGUZBUGE6Q",
+     "sentiment": "negative",
+     "detail": "very thin material",
+     "text": "Runs small Very thin material. Runs small. Very thin material. [Rated 3/5 · verified purchase · Reviewed in the United States on November 16, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/ROALR90YN2LXA",
+     "sentiment": "positive",
+     "detail": "thickness exactly what wanted",
+     "text": "Will buy another!. Perfect in every way. No smell upon opening, Washed well. Love the 4 pocket options, two with zippers outside, two deep pockets that are open and located inside. Thin material if you are looking for warmth, but exactly the thickness I was looking for. No hoodi…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R29BGYSH1ZX3GP",
+     "sentiment": "positive",
+     "detail": "not too thick, wearable when warm",
+     "text": "Highly recommend! Lightweight and highly visible. I love this so much. I bought this for bike riding and I am safe and seen and it’s not too thick so I can wear it even when it’s a little warm. Excellent find. If I could have more than 5 stars I would. [Rated 5/5 · verified purc…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3DHLPD0KV5FG3",
+     "sentiment": "negative",
+     "detail": "fabric too thin for climate",
+     "text": "Fits great but fabric is too thin. Fits great but fabric is too thin for my climate [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R35CES285O3QSQ",
+     "sentiment": "negative",
+     "detail": "material very thin",
+     "text": "Material very thin. I am a little disappointed. It’s as advertised. For me it didn’t look nice to wear alone or for layering. [Rated 3/5 · verified purchase · Reviewed in the United States on December 1, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R35RG5TYEK4WMQ",
+     "sentiment": "positive",
+     "detail": "just the right thickness",
+     "text": "Great fit. Just the right thickness. Love this jacket!. Great fit. Just the right thickness. Love this jacket! [Rated 5/5 · verified purchase · Reviewed in the United States on November 13, 2026]"
+    }
+   ]
+  },
+  "做工与耐用性": {
+   "label": "做工与耐用性",
+   "authors": 9,
+   "of": 34,
+   "percent": 26,
+   "negative": 48,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ET141JU3MA4Z",
+     "sentiment": "mixed",
+     "detail": "arrives creased from flat packaging, steam needed",
+     "text": "Love this shirt (plus info on getting rid of creases in the fabric from the packaging). I find this shirt very comfortable & like the feel of it on the inside when I'm wearing it. Am surprised I haven't seen any reviews addressing how creased the shirts arrive from the super fla…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2I1YD87G5PVIU",
+     "sentiment": "negative",
+     "detail": "seems delicate",
+     "text": "Buena. Me gusto, pero es como delicada [Rated 4/5 · verified purchase · Reviewed in the United States on November 9, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3HNG358T4RERD",
+     "sentiment": "positive",
+     "detail": "seems good quality so far",
+     "text": "Active wear. Really like the fabric and look of this top. Fits well and seems like good quality so far [Rated 5/5 · verified purchase · Reviewed in the United States on November 28, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1CAMHK7BECD5M",
+     "sentiment": "negative",
+     "detail": "noticeable defect on front",
+     "text": "Unusable. This is a cool weather shirt so I had not worn it until now . It has a defect in the middle or the front that is noticeable . [Rated 1/5 · verified purchase · Reviewed in the United States on November 2, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R128HR968SFAVW",
+     "sentiment": "positive",
+     "detail": "good quality",
+     "text": "Love the blue violet stormwatch color.. Good quality. fitss well. Love the blue violet storm watch color [Rated 5/5 · verified purchase · Reviewed in the United States on November 27, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1KGSUJRWB12QQ",
+     "sentiment": "positive",
+     "detail": "nice quality",
+     "text": "Perfect for outdoor adventure. Fits great, nice quality [Rated 5/5 · verified purchase · Reviewed in the United States on November 26, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2WT8DFW7ZXW5W",
+     "sentiment": "negative",
+     "detail": "logo wearing off after three days",
+     "text": "the quality is terrible. I ordered this for a trip and after only 3 days of wear, the Columbia logo is wearing off. Looks awful. Not only that, but the jacket seemed water resistant but not waterproof. It’s lightweight and packable, but the quality is terrible. Can’t receive a r…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RDKCNJQAEI6YY",
+     "sentiment": "positive",
+     "detail": "overall quality is impressive",
+     "text": "Overall good. Love this product! The look and feel are great, and the overall quality is impressive. I do wish it were a little lighter, as I found myself getting a bit warm while using it. Overall, I'm happy with my purchase! [Rated 4/5 · verified purchase · Reviewed in the Uni…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RLVO9DBKFQZJQ",
+     "sentiment": "negative",
+     "detail": "lacking quality control",
+     "text": "lacking quality control. inspect once it arrives [Rated 1/5 · verified purchase · Reviewed in the United States on November 24, 2026]"
+    }
+   ]
+  },
+  "面料触感与舒适": {
+   "label": "面料触感与舒适",
+   "authors": 6,
+   "of": 34,
+   "percent": 18,
+   "negative": 17,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ET141JU3MA4Z",
+     "sentiment": "positive",
+     "detail": "very comfortable soft inside feel",
+     "text": "Love this shirt (plus info on getting rid of creases in the fabric from the packaging). I find this shirt very comfortable & like the feel of it on the inside when I'm wearing it. Am surprised I haven't seen any reviews addressing how creased the shirts arrive from the super fla…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2NQY178BVNDBA",
+     "sentiment": "positive",
+     "detail": "nice material",
+     "text": "Nice material and color but runs small across the chest and shoulders and too short. Nice material and color. Shirts runs small across the chest and shoulders and too short. [Rated 3/5 · verified purchase · Reviewed in the United States on October 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2XI1SCQQB2EM1",
+     "sentiment": "positive",
+     "detail": "very soft fabric",
+     "text": "fits well and very soft. fits well and very soft [Rated 5/5 · verified purchase · Reviewed in the United States on November 5, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3W2GDIY6K2GUQ",
+     "sentiment": "negative",
+     "detail": "fabric feels plasticky, not soft",
+     "text": "I love the style - but the fabric...?. I was hopeful about this shirt, because I love this type of long sleeve - with a hood and thumbholes - great for cold weather runs. The color wasn't quite what I expected, but I could live with that. The style was everything I wanted...real…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3CMP7DLG6GEOW",
+     "sentiment": "positive",
+     "detail": "very comfortable",
+     "text": "Light weight hoodie. Tru fit, good quality, very comfortable, light material, worth the money, casual or sport wear, product is as shown and described online. [Rated 5/5 · verified purchase · Reviewed in the United States on September 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RPGVX64YWAN7T",
+     "sentiment": "positive",
+     "detail": "great material",
+     "text": "Great material and vibrant color!. Great material and vibrant color. Great protection from the sun. I find it keeps me cool in the heat and warm in the fall with the cooler weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    }
+   ]
+  },
+  "价格与性价比": {
+   "label": "价格与性价比",
+   "authors": 5,
+   "of": 34,
+   "percent": 15,
+   "negative": 50,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2JG91YMROTNLD",
+     "sentiment": "positive",
+     "detail": "great buy",
+     "text": "Fabulous Buy!. Exactly what I was looking for. So cute. Pockets and a nice zipper. Warm but light. What a great buy. [Rated 5/5 · verified purchase · Reviewed in the United States on November 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R36FB28EZJNX8W",
+     "sentiment": "mixed",
+     "detail": "a little pricey but worth it",
+     "text": "Good lightweight rain jacket. This Columbia rain jacket is very lightweight, perfect for FL afternoon storms. The sleeves are long, as others mentioned, but with the adjustable wrist option it's not a problem for me. I bought a medium, I'm usually a small, to allow mw to also we…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3W2GDIY6K2GUQ",
+     "sentiment": "negative",
+     "detail": "cost-cutting evident at this price",
+     "text": "I love the style - but the fabric...?. I was hopeful about this shirt, because I love this type of long sleeve - with a hood and thumbholes - great for cold weather runs. The color wasn't quite what I expected, but I could live with that. The style was everything I wanted...real…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3CMP7DLG6GEOW",
+     "sentiment": "positive",
+     "detail": "worth the money",
+     "text": "Light weight hoodie. Tru fit, good quality, very comfortable, light material, worth the money, casual or sport wear, product is as shown and described online. [Rated 5/5 · verified purchase · Reviewed in the United States on September 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2WT8DFW7ZXW5W",
+     "sentiment": "negative",
+     "detail": "warranty process takes weeks",
+     "text": "the quality is terrible. I ordered this for a trip and after only 3 days of wear, the Columbia logo is wearing off. Looks awful. Not only that, but the jacket seemed water resistant but not waterproof. It’s lightweight and packable, but the quality is terrible. Can’t receive a r…"
+    }
+   ]
+  },
+  "温度舒适度": {
+   "label": "温度舒适度",
+   "authors": 5,
+   "of": 34,
+   "percent": 15,
+   "negative": 20,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ZBB3JMRF1XVF",
+     "sentiment": "positive",
+     "detail": "perfect for 80 degree weather",
+     "text": "Quality lightweight hoodie.. Looks great. Fits well. and don't forget it is lightweight! Perfect for 80 degree weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 12, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RPGVX64YWAN7T",
+     "sentiment": "positive",
+     "detail": "keeps cool in heat and warm in fall",
+     "text": "Great material and vibrant color!. Great material and vibrant color. Great protection from the sun. I find it keeps me cool in the heat and warm in the fall with the cooler weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RDKCNJQAEI6YY",
+     "sentiment": "negative",
+     "detail": "gets warm while wearing",
+     "text": "Overall good. Love this product! The look and feel are great, and the overall quality is impressive. I do wish it were a little lighter, as I found myself getting a bit warm while using it. Overall, I'm happy with my purchase! [Rated 4/5 · verified purchase · Reviewed in the Uni…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R32FL8TPFPEWJO",
+     "sentiment": "positive",
+     "detail": "keeps warm without overheating",
+     "text": "Fits a little tight but it's light and keeps you warm. Fits a little tight but it's light and keeps you warm without overheating. [Rated 4/5 · verified purchase · Reviewed in the United States on November 20, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ISEFK8HKMVNY",
+     "sentiment": "positive",
+     "detail": "usable year round",
+     "text": "Love them. Have in several different colors. Light weight. Can use year round.. Love them. Have in several different colors. Light weight. Can use year round. [Rated 5/5 · verified purchase · Reviewed in the United States on December 2, 2026]"
+    }
+   ]
+  },
+  "防雨防水性": {
+   "label": "防雨防水性",
+   "authors": 4,
+   "of": 34,
+   "percent": 12,
+   "negative": 25,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1GKC64X27XD3F",
+     "sentiment": "positive",
+     "detail": "great protection from rain",
+     "text": "My daughter loves this jacket. My daughter loves this jacket. It's lightweight, stylish, and provides great protection from the rain. Perfect for a college student on the go [Rated 5/5 · verified purchase · Reviewed in the United States on November 30, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R36FB28EZJNX8W",
+     "sentiment": "positive",
+     "detail": "good for FL afternoon storms",
+     "text": "Good lightweight rain jacket. This Columbia rain jacket is very lightweight, perfect for FL afternoon storms. The sleeves are long, as others mentioned, but with the adjustable wrist option it's not a problem for me. I bought a medium, I'm usually a small, to allow mw to also we…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1GV9J68MUMJT",
+     "sentiment": "positive",
+     "detail": "worked perfectly on rainy trip",
+     "text": "PERFECT BUY !!. BEST JACKET, I WAS ON A VERY RAINING TRIP AND IT WORKED PERFECTLY. [Rated 5/5 · verified purchase · Reviewed in the United States on November 16, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2WT8DFW7ZXW5W",
+     "sentiment": "negative",
+     "detail": "water resistant but not waterproof",
+     "text": "the quality is terrible. I ordered this for a trip and after only 3 days of wear, the Columbia logo is wearing off. Looks awful. Not only that, but the jacket seemed water resistant but not waterproof. It’s lightweight and packable, but the quality is terrible. Can’t receive a r…"
+    }
+   ]
+  },
+  "使用场景适配": {
+   "label": "使用场景适配",
+   "authors": 3,
+   "of": 34,
+   "percent": 9,
+   "negative": 0,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3HNG358T4RERD",
+     "sentiment": "positive",
+     "detail": "used for active wear",
+     "text": "Active wear. Really like the fabric and look of this top. Fits well and seems like good quality so far [Rated 5/5 · verified purchase · Reviewed in the United States on November 28, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1KGSUJRWB12QQ",
+     "sentiment": "positive",
+     "detail": "perfect for outdoor adventure",
+     "text": "Perfect for outdoor adventure. Fits great, nice quality [Rated 5/5 · verified purchase · Reviewed in the United States on November 26, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R29BGYSH1ZX3GP",
+     "sentiment": "positive",
+     "detail": "good for bike riding",
+     "text": "Highly recommend! Lightweight and highly visible. I love this so much. I bought this for bike riding and I am safe and seen and it’s not too thick so I can wear it even when it’s a little warm. Excellent find. If I could have more than 5 stars I would. [Rated 5/5 · verified purc…"
+    }
+   ]
+  },
+  "其他": {
+   "label": "其他",
+   "authors": 2,
+   "of": 34,
+   "percent": 6,
+   "negative": null,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2ET141JU3MA4Z",
+     "sentiment": "positive",
+     "detail": "seller responded promptly to care question",
+     "text": "Love this shirt (plus info on getting rid of creases in the fabric from the packaging). I find this shirt very comfortable & like the feel of it on the inside when I'm wearing it. Am surprised I haven't seen any reviews addressing how creased the shirts arrive from the super fla…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1ZDL5DZPNGGRR",
+     "sentiment": "negative",
+     "detail": "returned the item",
+     "text": "Too Big. I really likes the design of this sun hoodie, unfortuantely it was way too big. I'm usually between a small and medium. Per the size chart I should have fit into a medium. Too big in the shoulders, bust, waist and hips. . Sent it back. [Rated 3/5 · verified purchase · R…"
+    }
+   ]
+  },
+  "口袋与功能细节": {
+   "label": "口袋与功能细节",
+   "authors": 2,
+   "of": 34,
+   "percent": 6,
+   "negative": null,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2JG91YMROTNLD",
+     "sentiment": "positive",
+     "detail": "pockets and nice zipper",
+     "text": "Fabulous Buy!. Exactly what I was looking for. So cute. Pockets and a nice zipper. Warm but light. What a great buy. [Rated 5/5 · verified purchase · Reviewed in the United States on November 29, 2026]"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/ROALR90YN2LXA",
+     "sentiment": "positive",
+     "detail": "four pockets with zippers",
+     "text": "Will buy another!. Perfect in every way. No smell upon opening, Washed well. Love the 4 pocket options, two with zippers outside, two deep pockets that are open and located inside. Thin material if you are looking for warmth, but exactly the thickness I was looking for. No hoodi…"
+    }
+   ]
+  },
+  "防晒UPF防护": {
+   "label": "防晒UPF防护",
+   "authors": 2,
+   "of": 34,
+   "percent": 6,
+   "negative": null,
+   "posts": [
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/ROALR90YN2LXA",
+     "sentiment": "neutral",
+     "detail": "unsure about 50+ sun protection",
+     "text": "Will buy another!. Perfect in every way. No smell upon opening, Washed well. Love the 4 pocket options, two with zippers outside, two deep pockets that are open and located inside. Thin material if you are looking for warmth, but exactly the thickness I was looking for. No hoodi…"
+    },
+    {
+     "author": null,
+     "where": "亚马逊买家评价 · www.amazon.com",
+     "url": "https://www.amazon.com/gp/customer-reviews/RPGVX64YWAN7T",
+     "sentiment": "positive",
+     "detail": "great protection from the sun",
+     "text": "Great material and vibrant color!. Great material and vibrant color. Great protection from the sun. I find it keeps me cool in the heat and warm in the fall with the cooler weather. [Rated 5/5 · verified purchase · Reviewed in the United States on November 17, 2026]"
+    }
+   ]
+  }
+ },
+ "item": {
+  "name": "Beneunder Flow 女款凉感速干防晒外套 UPF100+",
+  "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156",
+  "price": "$115"
+ },
+ "rules": [
+  {
+   "topic": "标签与说明",
+   "text": "据美国联邦贸易委员会指引（2025年起沿用）：纺织服装须有标签，写明纤维成分、原产国，以及制造商、进口商或经销商的名称或RN编号。",
+   "action": "每件外套缝制永久标签，写全三项信息，并留存标签记录。",
+   "sources": [
+    {
+     "title": "Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts（美国联邦贸易委员会）",
+     "url": "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+    }
+   ]
+  },
+  {
+   "topic": "标签与说明",
+   "text": "依据16 CFR第303部分：RN编号由联邦贸易委员会发给在美国居住的合格人员；纤维成分和公司名称或RN可与原产国同标，也可分标。",
+   "action": "中国公司无RN时，标签写公司全名，或与美国进口商协商使用其RN。",
+   "sources": [
+    {
+     "title": "16 CFR Part 303 纺织纤维产品标识法规则（eCFR）",
+     "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-303"
+    }
+   ]
+  },
+  {
+   "topic": "标签与说明",
+   "text": "依据联邦贸易委员会护理标签规则：服装制造商和进口商必须附上洗涤、干燥、熨烫、漂白等永久性护理说明，未附属违法，可被处罚。",
+   "action": "在外套上加缝永久护理标签，说明洗涤和熨烫方式，或使用规定的标准符号。",
+   "sources": [
+    {
+     "title": "Clothes Captioning: Complying with the Care Labeling Rule（美国联邦贸易委员会）",
+     "url": "https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule"
+    },
+    {
+     "title": "Navigating the FTC Care Labeling Rule in the Modern Age（2026年3月）",
+     "url": "https://www.foley.com/insights/publications/2026/03/navigating-the-ftc-care-labeling-rule-in-the-modern-age/"
+    }
+   ]
+  },
+  {
+   "topic": "产品标准与认证",
+   "text": "依据美国消费品安全委员会的16 CFR第1610部分：成衣面料须通过易燃性测试，一级（正常可燃）面料才可用于服装。",
+   "action": "让实验室按1610方法测面料，保存测试报告备查。",
+   "sources": [
+    {
+     "title": "Flammable Fabrics Act（美国消费品安全委员会）",
+     "url": "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Flammable-Fabrics-Act"
+    },
+    {
+     "title": "16 CFR Part 1610 Subpart C（eCFR）",
+     "url": "https://www.ecfr.gov/current/title-16/chapter-II/subchapter-D/part-1610/subpart-C"
+    }
+   ]
+  },
+  {
+   "topic": "广告与宣传用语",
+   "text": "据美国材料与试验协会2001年1月发布的D6603指南：防晒服标注UPF值，范围15至50+；可称防晒伤，不得称防皮肤癌或光老化。",
+   "action": "UPF值须有检测依据；宣传不写防癌、抗光老化等功效。",
+   "sources": [
+    {
+     "title": "ASTM Releases U.S. Standards for UV-Protective Textiles",
+     "url": "https://atsko.com/astm-releases-u-s-standards-for-uv-protective-textiles/"
+    }
+   ]
+  },
+  {
+   "topic": "化学品与环保",
+   "text": "据2024年10月律所解读：加州AB 1817自2025年1月1日起，禁售有意添加PFAS或总有机氟超过100 ppm的新纺织品；2027年1月1日起降为50 ppm。",
+   "action": "拒水整理剂改用无氟方案，并让供应商出具合规证明和检测报告。",
+   "sources": [
+    {
+     "title": "Fashion Industry Beware—PFAS Bans on Apparel Effective January 1, 2025（Venable）",
+     "url": "https://www.venable.com/insights/publications/2024/10/fashion-industry-beware-pfas-bans-on-apparel"
+    }
+   ]
+  },
+  {
+   "topic": "化学品与环保",
+   "text": "据同一来源：加州要求纺织品制造商向销售方提供AB 1817合规证书；严酷湿况户外服装含PFAS超标，须标注“Made with PFAS chemicals”。",
+   "action": "向加州销售前备好合规证书；户外功能外套不要含氟。",
+   "sources": [
+    {
+     "title": "Fashion Industry Beware—PFAS Bans on Apparel Effective January 1, 2025（Venable）",
+     "url": "https://www.venable.com/insights/publications/2024/10/fashion-industry-beware-pfas-bans-on-apparel"
+    }
+   ]
+  },
+  {
+   "topic": "关税与清关",
+   "text": "据2025年物流行业指南：进口须有进口商编号，可用IRS税号或CBP分配编号，并备有海关保单；该指南称连续保单最低金额为5万美元。",
+   "action": "确定美国进口商，办理CBP Form 5106登记和海关保单，委托报关行。",
+   "sources": [
+    {
+     "title": "What Is ISF 10+2? Importer Security Filing Guide",
+     "url": "https://www.exfreight.com/what-is-isf-102-complete-guide-to-importer-security-filing-for-us-imports/"
+    },
+    {
+     "title": "List of FAQs for the Importer Security Filing（美国国土安全部问答）",
+     "url": "https://www.odfl.com/content/dam/odfl/us/en/documents/resources/US_Department_of_Homeland_Security_Frequently_Asked_Questions_FAQ.pdf"
+    }
+   ]
+  },
+  {
+   "topic": "关税与清关",
+   "text": "据2025年物流行业指南：海运进口须在货物装船前提交ISF 10+2申报，申报中的进口商编号须与正式报关单一致。",
+   "action": "装船前由报关行提交ISF，核对进口商编号一致，避免罚款。",
+   "sources": [
+    {
+     "title": "What Is ISF 10+2? Importer Security Filing Guide",
+     "url": "https://www.exfreight.com/what-is-isf-102-complete-guide-to-importer-security-filing-for-us-imports/"
+    },
+    {
+     "title": "List of FAQs for the Importer Security Filing（美国国土安全部问答）",
+     "url": "https://www.odfl.com/content/dam/odfl/us/en/documents/resources/US_Department_of_Homeland_Security_Frequently_Asked_Questions_FAQ.pdf"
+    }
+   ]
+  },
+  {
+   "topic": "关税与清关",
+   "text": "800美元以下小包免关税（de minimis）已暂停：中国内地和香港的包裹自2025年5月2日起，其他国家自2025年8月29日起；2026年6月美国海关规则改为无限期暂停。小包也要报关并缴纳关税。",
+   "action": "按正常关税定价；直邮小包请物流商代为正式报关。",
+   "sources": [
+    {
+     "title": "Federal Register – Indefinite suspension of the de minimis exemption (24 June 2026)",
+     "url": "https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other"
+    }
+   ]
+  },
+  {
+   "topic": "上市前义务",
+   "text": "受美国消费品安全委员会监管的产品须有符合性证书（儿童产品还需第三方检测）；自2026年7月8日起，进口时须电子申报证书信息。",
+   "action": "确认产品是否受监管，准备证书，请报关行电子申报。",
+   "sources": [
+    {
+     "title": "CPSC – eFiling of certificates of compliance",
+     "url": "https://www.cpsc.gov/eFiling"
+    }
+   ]
+  },
+  {
+   "topic": "税务与经营",
+   "text": "美国没有全国增值税，由各州征收销售税：自2018年最高法院 Wayfair 案起，卖家在某州的销售额或订单数超过该州门槛（经济关联），即使在当地没有公司或仓库，也须在该州登记并代收销售税（平台通常代收）。",
+   "action": "确认平台是否代收；独立站按州统计销售额。",
+   "sources": [
+    {
+     "title": "South Dakota v. Wayfair, Inc., 585 U.S. 162 (2018)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/17-494"
+    }
+   ]
+  },
+  {
+   "topic": "标签与说明",
+   "text": "卖到加州的产品若含加州「65号提案」清单上的化学物质，须附警示语。",
+   "action": "向供应商确认材料，含清单物质就加警示。",
+   "sources": [
+    {
+     "title": "California OEHHA – Proposition 65 warnings",
+     "url": "https://www.p65warnings.ca.gov/"
+    }
+   ]
+  }
+ ]
+}

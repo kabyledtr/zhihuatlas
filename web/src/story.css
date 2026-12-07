@@ -1,0 +1,1379 @@
+/* Accueil : l'histoire au défilement (story.ts). Police du site (aucune police à part), surlignage au pinceau bleu
+   du titre de l'accueil (.highlight), graisses légères. À gauche le texte ; à droite une fenêtre sur une grande
+   planche que la caméra parcourt. */
+
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* défilement bloqué pendant l'histoire (la molette fait avancer l'histoire, pas la page) */
+html.story-lock,
+html.story-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.story-anchor {
+  height: 0;
+}
+
+/* ---------- le menu du haut, toujours affiché ---------- */
+
+/* l'accueil n'enferme plus ses calques : le menu peut passer au-dessus de l'histoire */
+html.nav-pin .page {
+  isolation: auto;
+}
+
+html.nav-pin .page > .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+}
+
+/* son fond blanc, sur toute la largeur (le menu lui-même est limité en largeur) */
+html.nav-pin .page > .nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100vw;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 0 rgba(24, 33, 63, 0.07);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+html.nav-solid .page > .nav::before {
+  opacity: 1;
+}
+
+/* ---------- l'histoire ---------- */
+
+.story {
+  --s-ink: #18213f;
+  --s-ink-2: #4a5670;
+  --s-muted: #7b869c;
+  --s-blue: #1f56d0;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(330px, 0.56fr) minmax(0, 1.44fr);
+  gap: clamp(24px, 2.6vw, 48px);
+  padding: calc(var(--nav-h, 80px) + clamp(12px, 2.4vh, 28px)) clamp(16px, 2.6vw, 48px) clamp(74px, 10vh, 92px);
+  font-family: var(--font-text, system-ui, sans-serif);
+  font-weight: 400;
+  color: var(--s-ink);
+  background:
+    radial-gradient(50% 60% at 85% 30%, rgba(120, 170, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, #fbfcff, #f3f7ff);
+  opacity: var(--in, 0);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.story.is-in {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* tout au bout, on continue à descendre : l'histoire commence à remonter (--lift, 0 → 1) */
+.story {
+  translate: 0 calc(var(--lift, 0) * -36px);
+}
+
+/* fin : l'histoire remonte comme un rideau et s'efface, la partie suivante arrive dessous */
+.story.is-out {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -14vh;
+  transition:
+    opacity 0.6s ease,
+    translate 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.75s;
+}
+
+/* ---------- la ligne de progression, collée sous le menu : elle se remplit, et au bout c'est fini ---------- */
+
+.story-progress {
+  position: fixed;
+  top: calc(var(--nav-h, 80px) - 1px);
+  left: 0;
+  right: 0;
+  z-index: 81;
+  height: 2px;
+  background: linear-gradient(90deg, #8fb6ff, #1f56d0 60%, #1a3f9e);
+  transform: scaleX(var(--prog, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+html.story-lock .story-progress.is-on {
+  opacity: 1;
+}
+
+/* au bout : « continuer » annonce la suite */
+.story-next .is-last {
+  display: none;
+}
+
+.story.is-end .story-next .is-last {
+  display: block;
+}
+
+.story.is-end .story-next .is-mid {
+  display: none;
+}
+
+/* ---------- colonne de gauche ---------- */
+
+.story-left {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  opacity: clamp(0, (var(--in, 0) - 0.45) * 2, 1);
+  translate: 0 calc((1 - var(--in, 0)) * 24px);
+}
+
+.story-kicker {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--s-blue);
+}
+
+.story-title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(26px, 2.3vw, 38px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.story .highlight {
+  font-weight: 600;
+  white-space: normal;
+}
+
+/* le chapitre : centré dans la hauteur qui reste, un peu plus bas que le milieu */
+.story-main {
+  align-self: center;
+  padding: 4vh 0 0;
+}
+
+.story-copies {
+  display: grid;
+  margin-top: clamp(18px, 3.6vh, 40px);
+}
+
+/* un chapitre : il arrive en glissant un peu, l'ancien s'en va de la même façon */
+.story-copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 22px;
+  transition:
+    opacity 0.4s ease,
+    translate 0.6s var(--ease, ease),
+    visibility 0s linear 0.4s;
+}
+
+.story-copy.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 0.5s ease 0.1s,
+    translate 0.7s var(--ease, ease) 0.1s;
+}
+
+.story-label {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--s-blue);
+}
+
+.story-copy h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(26px, 2.4vw, 40px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* le mot clé se surligne au pinceau pendant le chapitre */
+.story-copy .highlight::before {
+  clip-path: inset(0 calc((1 - clamp(0, (var(--q, 0) - 0.12) * 4, 1)) * 100%) 0 0);
+}
+
+.story-sub {
+  max-width: 30em;
+  margin: 0 0 clamp(16px, 3vh, 28px);
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.8;
+  color: var(--s-ink-2);
+}
+
+/* la petite conversation : ta question, puis Liu qui répond */
+.story-chat {
+  display: grid;
+  gap: 10px;
+}
+
+.story-me,
+.story-liu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.story-me {
+  opacity: clamp(0, (var(--q, 0) - 0.02) * 10, 1);
+}
+
+.story-liu {
+  opacity: clamp(0, (var(--q, 0) - 0.1) * 10, 1);
+}
+
+.story-me i,
+.story-ava {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.story-me i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--s-ink-2);
+  background: #fff;
+  border: 1px solid rgba(24, 33, 63, 0.16);
+}
+
+/* Liu : le corps et ses yeux, l'un sur l'autre, cadrés sur la tête */
+.story-ava {
+  position: relative;
+  overflow: hidden;
+  background: #e8f0ff;
+  border: 1px solid rgba(31, 86, 208, 0.2);
+}
+
+.story-ava img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+
+.story-me span,
+.story-liu span {
+  padding: 8px 14px;
+  border-radius: 16px;
+}
+
+.story-me span {
+  color: var(--s-ink);
+  background: #fff;
+  border: 1px solid rgba(24, 33, 63, 0.1);
+  border-top-left-radius: 4px;
+}
+
+.story-liu span {
+  color: #fff;
+  background: var(--s-blue);
+  border-top-left-radius: 4px;
+}
+
+/* tout en bas, au centre : « défiler » (cliquable) ; « passer » dans le coin */
+.story-foot {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 2.6vh, 24px);
+  z-index: 2;
+  translate: -50% 0;
+  opacity: clamp(0, (var(--in, 0) - 0.45) * 2, 1);
+}
+
+.story-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--s-ink);
+  background: none;
+  cursor: pointer;
+}
+
+.story-next b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.story-next small {
+  display: block;
+  font-size: 12px;
+  color: var(--s-blue);
+}
+
+/* la souris, avec la molette qui descend */
+.story-mouse {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 36px;
+  border: 1.6px solid rgba(24, 33, 63, 0.45);
+  border-radius: 12px;
+}
+
+.story-mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--s-blue);
+  animation: story-wheel 1.6s ease-in-out infinite;
+}
+
+@keyframes story-wheel {
+  0% {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.story-skip {
+  position: absolute;
+  right: clamp(16px, 2.6vw, 48px);
+  bottom: clamp(20px, 3.2vh, 30px);
+  z-index: 2;
+  opacity: clamp(0, (var(--in, 0) - 0.45) * 2, 1);
+  padding: 6px 0;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--s-muted);
+  background: none;
+  cursor: pointer;
+}
+
+.story-skip:hover {
+  color: var(--s-blue);
+}
+
+/* ---------- la fenêtre de droite ---------- */
+
+.story-win {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(24, 33, 63, 0.08);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 40px 90px -50px rgba(20, 40, 110, 0.45);
+  scale: calc(0.96 + var(--in, 0) * 0.04);
+}
+
+.story-view {
+  position: relative;
+  overflow: hidden;
+  background: #f6f9ff;
+}
+
+/* la grande planche : la caméra la déplace et la met à l'échelle */
+.story-board {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2700px;
+  height: 2600px;
+  transform-origin: 0 0;
+  will-change: transform;
+  background-image: radial-gradient(circle, rgba(31, 86, 208, 0.14) 1.4px, transparent 1.6px);
+  background-size: 30px 30px;
+}
+
+.story-scene {
+  position: absolute;
+  width: 1200px;
+  height: 700px;
+}
+
+/* la première scène est là dès le début */
+.story-scene[data-i='0'] {
+  --p: 1 !important;
+}
+
+.story-svg {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  width: 720px;
+  height: 566px;
+  overflow: visible;
+}
+
+/* un écran de l'appli : il glisse en place quand le schéma est presque fini */
+.story-shot {
+  --k: clamp(0, (var(--p) - var(--s)) / 0.16, 1);
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(24, 33, 63, 0.08),
+    0 36px 70px -30px rgba(20, 40, 110, 0.5);
+  opacity: var(--k);
+  translate: 0 calc((1 - var(--k)) * 70px);
+  rotate: calc(var(--r, 0deg) * var(--k));
+  scale: calc(0.94 + var(--k) * 0.06);
+}
+
+.story-shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(24, 33, 63, 0.06);
+  background: #fbfcff;
+}
+
+.story-shot-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(24, 33, 63, 0.14);
+}
+
+.story-shot-bar em {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--s-ink-2);
+}
+
+.story-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* le curseur, et le petit cercle quand il clique */
+.story-cursor {
+  position: absolute;
+  left: -5px;
+  top: -3px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(20, 40, 110, 0.3));
+  transition:
+    scale 0.15s ease,
+    opacity 0.3s ease;
+  transform-origin: 5px 3px;
+}
+
+.story-cursor path {
+  fill: var(--s-ink);
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.story-cursor.is-press {
+  scale: 0.84;
+}
+
+.story-cursor.is-hidden {
+  opacity: 0;
+}
+
+.story-click {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--s-blue);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.story-click.is-on {
+  animation: story-ring 0.7s var(--ease, ease) both;
+}
+
+@keyframes story-ring {
+  from {
+    opacity: 0.9;
+    scale: 0.2;
+  }
+  to {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+
+.story-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(24, 33, 63, 0.06);
+  font-size: 14px;
+  color: var(--s-muted);
+  background: #fff;
+}
+
+.story-cap b {
+  font-weight: 600;
+  color: var(--s-blue);
+}
+
+/* ---------- scène 0 : par où commencer ---------- */
+
+.story-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 36px;
+  padding: 30px 20px;
+}
+
+.story-start-h,
+.story-start-f {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display, inherit);
+}
+
+.story-start-h {
+  margin-bottom: 36px;
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.story-start-f {
+  margin-top: 30px;
+  font-size: 24px;
+  color: var(--s-muted);
+}
+
+.story-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 34px;
+  border: 1px solid rgba(24, 33, 63, 0.1);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 60px -40px rgba(20, 40, 110, 0.4);
+}
+
+.story-entry.is-hot {
+  border-color: rgba(31, 86, 208, 0.5);
+  box-shadow:
+    0 0 0 6px rgba(31, 86, 208, 0.07),
+    0 30px 60px -36px rgba(20, 40, 110, 0.5);
+}
+
+.story-entry-ic {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border-radius: 22px;
+  background: #eaf1ff;
+}
+
+.story-entry-ic svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--s-blue);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-entry small {
+  font-size: 22px;
+  color: var(--s-muted);
+}
+
+.story-entry b {
+  font-size: 38px;
+  font-weight: 500;
+}
+
+.story-entry span {
+  font-size: 21px;
+  color: var(--s-ink-2);
+}
+
+.story-entry-go {
+  position: absolute;
+  right: 34px;
+  bottom: 34px;
+  font-style: normal;
+  font-size: 34px;
+  color: var(--s-blue);
+}
+
+/* ---------- scène « 怎么用 » : les cinq étapes arrivent l'un après l'autre ---------- */
+
+.story-how > * {
+  --k: clamp(0, (var(--p) - var(--s)) / 0.14, 1);
+  opacity: var(--k);
+  translate: 0 calc((1 - var(--k)) * 40px);
+}
+
+/* cinq étapes sur une ligne : cartes compactes, de la hauteur de leur texte, flèche entre deux ; le tout centré dans la scène */
+.story-how {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: 30px;
+  padding: 0 10px;
+}
+
+.story-how .story-start-h {
+  margin-bottom: 44px;
+}
+
+.story-how .story-start-f {
+  margin-top: 40px;
+}
+
+.story-step {
+  gap: 8px;
+  padding: 24px 20px 26px;
+  border: 1px solid rgba(24, 33, 63, 0.08);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 22px 44px -30px rgba(20, 40, 110, 0.45);
+}
+
+.story-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.story-step .story-entry-ic {
+  width: 54px;
+  height: 54px;
+  margin: 0;
+  border-radius: 16px;
+}
+
+.story-step .story-entry-ic svg {
+  width: 28px;
+  height: 28px;
+}
+
+.story-entry .story-how-n {
+  font-family: var(--font-display, inherit);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(31, 86, 208, 0.35);
+}
+
+.story-step small {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--s-blue);
+}
+
+.story-step b {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.story-entry.story-step span:not([class]) {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--s-muted);
+}
+
+/* la flèche, posée au milieu de l'espace entre deux cartes */
+.story-step-go {
+  position: absolute;
+  top: 50%;
+  right: -26px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  color: rgba(31, 86, 208, 0.6);
+  translate: 0 -50%;
+}
+
+/* le bouton de la vidéo, sous le texte du chapitre « 怎么用 » : pastille blanche, rond lecture bleu, petite flèche */
+.story-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  margin: 0 0 clamp(16px, 3vh, 26px);
+  padding: 0 18px 0 6px;
+  border: 1px solid rgba(31, 86, 208, 0.28);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 10px 24px -16px rgba(20, 40, 110, 0.5);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--s-blue);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.3s var(--ease, ease),
+    transform 0.3s var(--ease, ease);
+}
+
+.story-play-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4d86ff, #1f56d0);
+}
+
+/* le triangle est dessiné autour de son centre de gravité (8, 8) : il tombe pile au milieu du rond */
+.story-play-ic svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  fill: #fff;
+}
+
+.story-play-go {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease, ease);
+}
+
+.story-play:hover {
+  border-color: rgba(31, 86, 208, 0.55);
+  box-shadow: 0 14px 28px -16px rgba(20, 40, 110, 0.6);
+  transform: translateY(-1px);
+}
+
+.story-play:hover .story-play-go {
+  transform: translateX(3px);
+}
+
+/* ---------- les schémas ---------- */
+
+.story-ink {
+  fill: none;
+  stroke: var(--s-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* un trait qui se dessine : de --s à --s + --l (fraction du schéma) */
+.story .dr {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--s)) / var(--l), 1));
+}
+
+.story .fa {
+  opacity: clamp(0, (var(--p) - var(--s)) / var(--l), 1);
+}
+
+.story .card {
+  fill: #fff;
+  fill-opacity: clamp(0, (var(--p) - var(--s)) / var(--l), 1);
+  stroke: rgba(24, 33, 63, 0.7);
+}
+
+.story .shade {
+  fill: #e3ecff;
+  stroke: none;
+}
+
+.story .soft {
+  stroke: rgba(24, 33, 63, 0.22);
+}
+
+.story .blue {
+  stroke: var(--s-blue);
+}
+
+.story .pick {
+  stroke: var(--s-blue);
+  stroke-width: 2.6;
+}
+
+.story .mark {
+  stroke: rgba(31, 86, 208, 0.18);
+  stroke-width: 9;
+}
+
+.story .on-blue {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+
+.story .bar {
+  stroke: var(--s-blue);
+  stroke-width: 12;
+}
+
+.story .bar.soft-bar {
+  stroke: #c9d6f3;
+}
+
+.story .bar.thin {
+  stroke-width: 4;
+}
+
+/* les lignes en pointillé (trajets) : le pointillé apparaît avec le trait */
+.story .dr.dash {
+  stroke: var(--s-blue);
+  stroke-width: 1.6;
+  opacity: clamp(0, (var(--p) - var(--s)) / var(--l), 1);
+  stroke-dasharray: 0.012 0.018;
+  stroke-dashoffset: 0;
+}
+
+.story .dr.dash.soft-dash {
+  stroke: rgba(24, 33, 63, 0.22);
+  stroke-width: 1.2;
+}
+
+.story .dot-blue {
+  fill: var(--s-blue);
+  stroke: none;
+}
+
+.story .dot-ink {
+  fill: var(--s-ink);
+  stroke: none;
+}
+
+.story .dot-soft {
+  fill: rgba(24, 33, 63, 0.22);
+  stroke: none;
+}
+
+.story .fill-pale {
+  fill: #eaf1ff;
+  stroke: none;
+}
+
+.story .fill-white {
+  fill: #fff;
+  stroke: none;
+}
+
+.story-svg .t {
+  font-family: var(--font-text, system-ui, sans-serif);
+  font-weight: 400;
+  fill: var(--s-ink);
+  stroke: none;
+}
+
+.story-svg .t.h {
+  font-weight: 600;
+}
+
+.story-svg .t.b {
+  font-weight: 500;
+  fill: var(--s-blue);
+}
+
+.story-svg .t.m {
+  fill: var(--s-muted);
+}
+
+.story-svg .sup {
+  font-weight: 500;
+  fill: var(--s-blue);
+}
+
+.story-svg .t.w {
+  fill: #fff;
+}
+
+/* ---------- téléphone et tablette : le texte en haut, la fenêtre en dessous ---------- */
+
+@media (max-width: 900px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 0;
+    padding: calc(var(--nav-h, 56px) + 10px) 16px 64px;
+  }
+
+  .story-left,
+  .story-main {
+    display: contents;
+  }
+
+  .story-head,
+  .story-copies {
+    opacity: clamp(0, (var(--in, 0) - 0.45) * 2, 1);
+  }
+
+  .story-head {
+    grid-row: 1;
+  }
+
+  .story-kicker {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .story-title {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .story-copies {
+    grid-row: 2;
+    margin-top: 10px;
+  }
+
+  .story-label {
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .story-copy h3 {
+    margin-bottom: 6px;
+    font-size: 21px;
+  }
+
+  .story-sub {
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .story-chat {
+    gap: 6px;
+  }
+
+  .story-me,
+  .story-liu {
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .story-me i,
+  .story-ava {
+    width: 26px;
+    height: 26px;
+  }
+
+  .story-me i {
+    font-size: 11px;
+  }
+
+  .story-me span,
+  .story-liu span {
+    padding: 5px 10px;
+  }
+
+  .story-win {
+    grid-row: 3;
+    margin-top: 8px;
+    border-radius: 16px;
+  }
+
+
+  .story-cap {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .story-foot {
+    bottom: 12px;
+  }
+
+  .story-skip {
+    bottom: 16px;
+    font-size: 12px;
+  }
+
+  .story-mouse {
+    width: 20px;
+    height: 30px;
+  }
+
+  .story-next b {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-copy {
+    transition: none;
+  }
+
+  .story-mouse::after {
+    animation: none;
+  }
+}
+
+/* juste après l'histoire : « 你的报告长这样 » monte en place pendant que le rideau se lève, morceau par morceau */
+@media (prefers-reduced-motion: no-preference) {
+  html.nav-pin #case .io {
+    transition-delay: calc(0.18s + var(--d, 0) * 140ms);
+  }
+
+  html.nav-pin #case .case-meta.io {
+    --d: 0.6;
+  }
+
+  html.nav-pin #case .sec-lead.io {
+    --d: 0.3;
+  }
+
+  html.nav-pin #case .steps .io {
+    translate: 0 40px;
+    transition-delay: calc(0.5s + var(--d, 0) * 140ms);
+  }
+
+  html.nav-pin #case .steps .io.in {
+    translate: 0 0;
+  }
+}
+
+/* ---------- téléphone : moins de choses à la fois ----------
+   en haut, seulement l'étape (son nom, la phrase clé, une ligne d'explication) ; la fenêtre prend la place ;
+   la petite conversation flotte en bas à droite, posée sur les écrans de l'appli */
+@media (max-width: 900px) {
+  .story {
+    grid-template-rows: 0 auto minmax(0, 1fr);
+    padding-top: calc(var(--nav-h, 56px) + 18px);
+  }
+
+  /* le grand titre de l'histoire se répétait à chaque étape : sur téléphone, l'étape parle d'elle-même */
+  .story-head {
+    display: none;
+  }
+
+  .story-copies {
+    margin: 0 0 14px;
+  }
+
+  /* pas de glissement : la conversation se place par rapport à tout l'écran, pas au texte */
+  .story-copy,
+  .story-copy.is-on {
+    translate: none;
+  }
+
+  .story-label {
+    margin-bottom: 6px;
+  }
+
+  .story-copy h3 {
+    margin-bottom: 8px;
+    font-size: 23px;
+    line-height: 1.35;
+  }
+
+  .story-sub {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--s-muted);
+  }
+
+  /* la légende sous la fenêtre faisait doublon avec le texte du haut */
+  .story-cap {
+    display: none;
+  }
+
+  .story-win {
+    margin-top: 0;
+  }
+
+  .story-chat {
+    position: absolute;
+    right: 26px;
+    bottom: 76px;
+    z-index: 3;
+    justify-items: end;
+    max-width: min(78%, 300px);
+    pointer-events: none;
+  }
+
+  .story-me,
+  .story-liu {
+    flex-direction: row-reverse;
+  }
+
+  .story-me span,
+  .story-liu span {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 4px;
+    box-shadow: 0 10px 24px -12px rgba(20, 40, 110, 0.45);
+  }
+
+  .story-me span {
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  /* chaque bulle arrive en montant un peu */
+  .story-me {
+    translate: 0 calc((1 - clamp(0, (var(--q, 0) - 0.02) * 10, 1)) * 8px);
+  }
+
+  .story-liu {
+    translate: 0 calc((1 - clamp(0, (var(--q, 0) - 0.1) * 10, 1)) * 8px);
+  }
+}
+
+/* ---------- la fenêtre se fond dans le fond : plus de carte blanche, les bords s'effacent doucement ----------
+   (on croirait que les schémas et les écrans de l'appli sont posés sur le fond de la page) */
+.story .story-win {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.story .story-view {
+  background: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+/* les points de la planche, plus légers : un motif du fond, pas une feuille */
+.story .story-board {
+  background-image: radial-gradient(circle, rgba(31, 86, 208, 0.09) 1.3px, transparent 1.5px);
+}
+
+.story .story-cap {
+  justify-content: center;
+  border-top: 0;
+  background: none;
+}
+
+/* l'histoire arrive un peu plus tard : on voit d'abord l'accueil partir morceau par morceau */
+.story {
+  opacity: clamp(0, calc((var(--in, 0) - 0.3) / 0.7), 1);
+}
+
+/* les schémas n'arrivent qu'une fois l'accueil presque parti (pas de mélange au milieu) */
+.story .story-view {
+  opacity: clamp(0, calc((var(--in, 0) - 0.55) / 0.45), 1);
+}
+
+/* ---------- téléphone : les scènes en cartes (适合谁, 怎么用) passent en colonne ----------
+   La scène prend sa vraie hauteur (story.ts cadre toute la colonne) : les cartes remplissent l'écran au lieu d'une
+   bande de 5 cartes minuscules, et plus rien n'est coupé sur les côtés. */
+@media (max-width: 900px) {
+  .story-scene.is-cards {
+    width: 600px;
+    height: auto;
+  }
+
+  .story-scene.is-cards .story-start {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .story-scene.is-cards .story-start-h,
+  .story-scene.is-cards .story-start-f,
+  .story-scene.is-cards .story-entry-go,
+  .story-scene.is-cards .story-step-go {
+    display: none;
+  }
+
+  .story-scene.is-cards .story-entry {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 4px;
+    padding: 24px 28px;
+    border-radius: 24px;
+  }
+
+  .story-scene.is-cards .story-step-top {
+    display: contents;
+  }
+
+  .story-scene.is-cards .story-entry-ic {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 84px;
+    height: 84px;
+    margin: 0;
+    border-radius: 24px;
+  }
+
+  .story-scene.is-cards .story-entry-ic svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .story-scene.is-cards .story-entry small,
+  .story-scene.is-cards .story-entry b,
+  .story-scene.is-cards .story-entry span:not([class]) {
+    grid-column: 2;
+  }
+
+  .story-scene.is-cards .story-entry small {
+    font-size: 26px;
+    color: var(--s-blue);
+  }
+
+  .story-scene.is-cards .story-entry b {
+    font-size: 40px;
+    line-height: 1.25;
+  }
+
+  .story-scene.is-cards .story-entry span:not([class]) {
+    font-size: 26px;
+    line-height: 1.4;
+    color: var(--s-muted);
+  }
+
+  .story-scene.is-cards .story-how-n {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-self: start;
+    font-size: 30px;
+  }
+
+  /* les cinq étapes : un cran plus serrées, sans la petite phrase (le texte du haut la dit déjà) */
+  .story-scene.is-cards .story-step {
+    padding: 20px 26px;
+  }
+
+  .story-scene.is-cards .story-step span:not([class]) {
+    display: none;
+  }
+
+  .story-scene.is-cards .story-step .story-entry-ic {
+    grid-row: 1 / span 2;
+    width: 76px;
+    height: 76px;
+  }
+
+  /* quand la caméra a glissé vers les écrans de l'appli, le schéma coupé au bord gauche s'efface */
+  .story-scene:has(.story-shot) .story-svg {
+    opacity: calc(1 - clamp(0, (var(--p) - 0.62) / 0.2, 1));
+  }
+
+  /* le texte du chapitre en entier (avant : coupé après deux lignes) */
+  .story-sub {
+    display: block;
+    -webkit-line-clamp: none;
+  }
+}
+
+/* ---------- téléphone : la scène occupe toute la hauteur libre ----------
+   La fenêtre passe sous le texte du chapitre (rangées 2 et 3) : story.ts cadre chaque scène entre le bas du texte
+   et la conversation. Plus de bande vide en haut quand un chapitre a un texte court. */
+@media (max-width: 900px) {
+  /* pas de position ici : la conversation reste placée par rapport à tout l'écran (z-index marche en grille) */
+  .story-copies {
+    z-index: 2;
+    grid-area: 2 / 1;
+    align-self: start;
+  }
+  .story-win {
+    grid-area: 2 / 1 / 4 / 2;
+  }
+  /* rien de la planche ne passe sous le texte : la fenêtre ne commence vraiment qu'en dessous (--top, story.ts) */
+  .story .story-view {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+      linear-gradient(180deg, transparent var(--top, 0px), #000 calc(var(--top, 0px) + 28px), #000 90%, transparent);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+      linear-gradient(180deg, transparent var(--top, 0px), #000 calc(var(--top, 0px) + 28px), #000 90%, transparent);
+  }
+  /* le bouton « 看 74 秒介绍视频 » : centré, un tout petit peu plus bas */
+  .story-play {
+    display: flex;
+    width: fit-content;
+    margin: 18px auto 0;
+  }
+}

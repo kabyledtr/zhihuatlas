@@ -1,0 +1,488 @@
+/* Barre de question des chats IA (« 问刘看山 » dans la vidéo, sa bulle au tableau, « 刘看山助手 ») :
+   la « neon prompt bar » de uimaxx.ing refaite dans le bleu de l'appli (neon.ts ajoute les calques).
+   Économe : la lueur ne bouge que quand on survole ou qu'on écrit, et seulement par déplacement (rien à recalculer). */
+
+form.neon-bar.neon-bar {
+  --nb: 31, 86, 208;
+  --nb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px 10px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: 0 24px 60px -24px rgba(20, 40, 110, 0.38);
+  transition: box-shadow 0.25s ease;
+}
+
+form.neon-bar.neon-bar:focus-within {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 4px rgba(var(--nb), 0.06),
+    0 24px 60px -22px rgba(20, 40, 110, 0.45);
+}
+
+/* liseré « aurore » d'un demi-pixel : clair en haut à droite, bleu profond à gauche */
+form.neon-bar.neon-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 22% 160% at 72% 0%, rgba(255, 255, 255, 0.95), transparent 60%),
+    radial-gradient(ellipse 45% 320% at 100% 50%, rgba(140, 185, 255, 0.95), rgba(140, 185, 255, 0) 70%),
+    radial-gradient(ellipse 24% 160% at 80% 100%, rgba(91, 141, 238, 0.8), transparent 60%),
+    linear-gradient(to left, #8fb6ff 0%, #4f86f0 30%, #1f56d0 60%, #1a3f9e 100%);
+  background-size: 140% 140%;
+  background-position: 50% 50%;
+  opacity: 0.55;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+form.neon-bar.neon-bar:focus-within::before,
+form.neon-bar.neon-bar.is-lit::before {
+  opacity: 0.9;
+}
+
+/* ---------- la lueur autour (derrière la barre) ---------- */
+
+.nb-halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nb-drift {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.nb-halo i {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(18px);
+  transition: opacity 0.4s ease;
+}
+
+.nb-g1 {
+  top: -14px;
+  left: 0;
+  width: 62%;
+  height: 52px;
+  background: #7fb0ff;
+  opacity: 0.22;
+}
+
+.nb-g2 {
+  bottom: -14px;
+  left: 6%;
+  width: 52%;
+  height: 46px;
+  background: #4f8cff;
+  opacity: 0.12;
+}
+
+.nb-g3 {
+  bottom: -18px;
+  right: 4%;
+  width: 48%;
+  height: 52px;
+  background: #1f56d0;
+  opacity: 0.3;
+}
+
+/* le néon serré contre le bord, caché par la barre opaque sauf sur le pourtour */
+.nb-halo i.nb-rim {
+  inset: -3px;
+  width: auto;
+  height: auto;
+  border-radius: 25px;
+  background: linear-gradient(
+    115deg,
+    rgba(127, 176, 255, 0.45),
+    rgba(79, 140, 255, 0.25) 28%,
+    rgba(31, 86, 208, 0.5) 55%,
+    rgba(91, 141, 238, 0.35) 78%,
+    transparent 96%
+  );
+  filter: blur(8px);
+  opacity: 1;
+}
+
+form.neon-bar:focus-within .nb-g1,
+form.neon-bar.is-lit .nb-g1 {
+  opacity: 0.34;
+}
+
+form.neon-bar:focus-within .nb-g3,
+form.neon-bar.is-lit .nb-g3 {
+  opacity: 0.42;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* le reflet glisse d'un côté à l'autre, seulement quand on s'en sert */
+  form.neon-bar:is(:hover, :focus-within) .nb-drift {
+    animation: nb-drift 9s ease-in-out infinite;
+  }
+
+  form.neon-bar.neon-bar:is(:hover, :focus-within)::before {
+    animation: nb-shimmer 9s ease-in-out infinite;
+  }
+}
+
+@keyframes nb-drift {
+  0%,
+  100% {
+    transform: translateX(-1.5%);
+  }
+  50% {
+    transform: translateX(1.5%);
+  }
+}
+
+@keyframes nb-shimmer {
+  0%,
+  100% {
+    background-position: 38% 55%;
+  }
+  50% {
+    background-position: 62% 45%;
+  }
+}
+
+/* ---------- l'onde au clic : part du point cliqué et se propage dans la barre ---------- */
+
+/* un calque à la forme de la barre, qui garde l'onde à l'intérieur */
+.nb-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  /* le fond de la barre est ici, au-dessus de la lueur */
+  background: linear-gradient(180deg, #fff 0%, #f8faff 45%, #eef3ff 100%);
+  pointer-events: none;
+}
+
+.nb-wave {
+  position: absolute;
+  width: var(--d, 600px);
+  height: var(--d, 600px);
+  margin: calc(var(--d, 600px) / -2) 0 0 calc(var(--d, 600px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(127, 176, 255, 0) 30%,
+    rgba(127, 176, 255, 0.3) 52%,
+    rgba(31, 86, 208, 0.16) 62%,
+    rgba(31, 86, 208, 0) 70%
+  );
+  scale: 0;
+  animation: nb-wave 0.9s var(--nb-ease) forwards;
+}
+
+/* un simple clic : une petite tache de lumière, à peine visible */
+.nb-wave.is-soft {
+  background: radial-gradient(circle, rgba(127, 176, 255, 0.16), rgba(127, 176, 255, 0) 70%);
+  animation-duration: 0.5s;
+}
+
+@keyframes nb-wave {
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+/* ---------- le champ ---------- */
+
+.nb-field {
+  position: relative;
+  display: block;
+  flex: 1 0 100%;
+  order: -1;
+  min-width: 0;
+  height: 30px;
+  margin: 0 0 4px;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 30px;
+  color: #18213f;
+  z-index: 2;
+}
+
+.nb-view {
+  position: absolute;
+  inset: 0 8px;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.nb-mirror {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+}
+
+.nb-mirror > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.nb-ph {
+  color: #9aa3b8;
+}
+
+/* chaque lettre monte d'un flou en arrivant */
+.nb-in {
+  animation: nb-roll 420ms var(--nb-ease) both;
+}
+
+@keyframes nb-roll {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(0.42em) scaleY(1.08);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+
+
+/* le curseur : glisse d'une lettre à l'autre, respire au lieu de clignoter */
+.nb-caret {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 1.5px;
+  height: 1.05em;
+  border-radius: 1px;
+  background: #1f56d0;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 110ms var(--nb-ease);
+}
+
+.nb-field:focus-within .nb-caret {
+  opacity: 1;
+  animation: nb-caret 1.15s var(--nb-ease) infinite;
+}
+
+.nb-field.is-typing .nb-caret {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes nb-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* le vrai champ, transparent, par-dessus */
+form.neon-bar.neon-bar .nb-field input {
+  position: absolute;
+  inset: 0 8px;
+  width: calc(100% - 16px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  color: transparent;
+  caret-color: transparent;
+  background: none;
+}
+
+form.neon-bar.neon-bar .nb-field input::placeholder {
+  color: transparent;
+}
+
+form.neon-bar.neon-bar .nb-field input::selection {
+  color: transparent;
+  background: rgba(var(--nb), 0.18);
+}
+
+/* micro (ou envoyer, s'il n'y a pas de micro) poussé à droite */
+form.neon-bar.neon-bar > .nb-field + * {
+  margin-left: auto;
+}
+
+form.neon-bar.neon-bar .mic {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+/* ---------- envoyer : la sphère bleue ---------- */
+
+form.neon-bar.neon-bar button[type='submit'] {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background:
+    radial-gradient(circle at 68% 8%, rgba(200, 222, 255, 0.9), rgba(200, 222, 255, 0) 34%),
+    radial-gradient(circle at 26% 22%, rgba(140, 185, 255, 0.95), rgba(140, 185, 255, 0) 48%),
+    radial-gradient(circle at 30% 80%, rgba(120, 220, 255, 0.55), rgba(120, 220, 255, 0) 45%),
+    radial-gradient(circle at 50% 50%, #3d7bff 0%, #1f56d0 60%, #15379a 100%);
+  box-shadow: 0 0 24px -4px rgba(var(--nb), 0.6);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--nb-ease),
+    box-shadow 160ms var(--nb-ease);
+}
+
+form.neon-bar.neon-bar button[type='submit']:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 28px -2px rgba(var(--nb), 0.7);
+}
+
+form.neon-bar.neon-bar button[type='submit']:active {
+  transform: scale(0.975);
+  transition-duration: 90ms;
+}
+
+form.neon-bar.neon-bar button[type='submit'] svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 200ms var(--nb-ease);
+}
+
+form.neon-bar.neon-bar button[type='submit']:hover svg {
+  transform: translateY(-1px) translateX(1px);
+}
+
+/* ---------- la grande barre de 刘看山助手 ---------- */
+
+form.neon-bar.is-big {
+  padding: 18px 12px 12px;
+  border-radius: 26px;
+}
+
+form.neon-bar.is-big .nb-field {
+  height: 34px;
+  font-size: 16px;
+  line-height: 34px;
+}
+
+form.neon-bar.is-big button[type='submit'],
+form.neon-bar.is-big .mic {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---------- la petite bulle sur le tableau : une seule ligne ---------- */
+
+form.neon-bar.is-mini {
+  flex-wrap: nowrap;
+  padding: 4px 4px 4px 6px;
+  border-radius: 999px;
+}
+
+form.neon-bar.is-mini .nb-field {
+  flex: 1 1 auto;
+  order: 0;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+form.neon-bar.is-mini .nb-halo i {
+  filter: blur(12px);
+}
+
+form.neon-bar.is-mini button[type='submit'],
+form.neon-bar.is-mini .mic {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- vide : la lueur se fait discrète (elle revient dès qu'on écrit ou qu'on clique dedans) ---------- */
+
+form.neon-bar.is-empty:not(:focus-within, .is-lit) .nb-halo {
+  opacity: 0.35;
+}
+
+form.neon-bar.is-empty:not(:focus-within, .is-lit) .nb-halo i.nb-rim {
+  opacity: 0.5;
+}
+
+form.neon-bar.neon-bar.is-empty:not(:focus-within, .is-lit)::before {
+  opacity: 0.35;
+}
+
+form.neon-bar.neon-bar.is-empty:not(:focus-within, .is-lit) {
+  box-shadow: 0 18px 44px -26px rgba(20, 40, 110, 0.28);
+}
+
+.nb-halo {
+  transition: opacity 0.4s ease;
+}
+
+/* ---------- 刘看山 répond : l'orbe à la place de la flèche ---------- */
+
+form.neon-bar .nb-orb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+}
+
+form.neon-bar.is-replying button[type='submit'] svg {
+  opacity: 0;
+}
+
+form.neon-bar.neon-bar.is-replying button[type='submit'] {
+  box-shadow:
+    0 0 0 1.5px rgba(var(--nb), 0.25),
+    0 0 22px -4px rgba(var(--nb), 0.55);
+  cursor: progress;
+}

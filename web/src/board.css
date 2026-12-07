@@ -1,0 +1,1220 @@
+/* Le tableau (voir board.ts) : cadre en bois clair et fin, surface blanche, accroché par une
+   attache en bois et une ficelle. Les autres styles du tableau sont dans studio.css (.bd-…). */
+
+/* le cadre : l'image du tableau (web/public/scenery/board.webp, 1671 × 941), découpée en 9 morceaux
+   pour s'agrandir sans déformer ses coins arrondis. 120 px d'image = 7,18 % de la largeur. */
+.bd::before {
+  border-radius: 0;
+  border: 7.18cqw solid transparent;
+  border-image: url('/scenery/board.webp') 120 fill / 7.18cqw stretch;
+  background: none;
+  box-shadow: none;
+}
+
+/* la surface blanche : à l'intérieur du cadre de l'image (40, 52, 40, 48 px) */
+.bd .bd-panel {
+  inset: 3.11cqw 2.39cqw 2.87cqw;
+  border-radius: 1.7cqw;
+  background: none;
+  box-shadow: none;
+}
+
+.bd .bd-in {
+  inset: 3.4cqw 4cqw 3cqw;
+}
+
+.bd .bd-cloud {
+  background: rgba(200, 212, 245, 0.35);
+}
+
+/* l'attache en bois et sa ficelle (web/public/scenery/hanger.webp, 481 × 863) : posée sur le haut du
+   cadre, elle fait partie du tableau et bouge avec lui */
+.bd {
+  isolation: isolate;
+}
+
+/* glissée derrière le haut du cadre : on dirait qu'elle y est fixée */
+.bd .bd-hanger {
+  position: absolute;
+  left: 50%;
+  top: -5.7cqw;
+  z-index: -1;
+  width: 4.4cqw;
+  translate: -50% 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0.2cqw 0.25cqw rgba(110, 70, 20, 0.18));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%);
+  mask-image: linear-gradient(180deg, transparent, #000 35%);
+}
+
+/* plus de brosse */
+.bd .bd-eraser {
+  display: none;
+}
+
+/* le monument du pays, discret, en haut à droite derrière la note */
+.bd .bd-landmark {
+  top: 16cqh;
+  right: 3cqw;
+  bottom: auto;
+  width: 17cqw;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+
+/* la note se pose en bas à droite, devant le monument */
+.bd .bd-note {
+  align-self: end;
+  margin-bottom: 1cqw;
+}
+
+/* =====================================================================
+   Contenu épuré : plus de titre ni de cartes en relief. Le graphique et la note s'écrivent
+   directement sur le tableau, avec une vraie hiérarchie de texte.
+   ===================================================================== */
+
+.bd .bd-in {
+  inset: 5cqw 5.4cqw 4.4cqw;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.bd .bd-body {
+  grid-template-columns: minmax(0, 1fr) 30%;
+  gap: 5cqw;
+  align-items: center;
+  margin-top: 0;
+}
+
+/* plus de cartes : le contenu est posé sur le tableau */
+.bd .bd-viz {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  /* --fit : réduit par board.ts quand le contenu ne tient pas dans le tableau ; relative : repère de mesure */
+  position: relative;
+  font-size: calc(2.2cqw * var(--fit, 1));
+}
+
+.bd .viz-title {
+  margin: 0 0 0.9em;
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #18254a;
+}
+
+/* la petite pastille devient un simple repère en couleur */
+.bd .viz-badge {
+  position: static;
+  display: inline-block;
+  margin: -0.5em 0 1em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #1f4fd1;
+  background: none;
+  box-shadow: none;
+}
+
+.bd .viz-badge::before,
+.bd .viz-badge::after {
+  display: none;
+}
+
+/* colonnes : fines, arrondies, une seule en couleur */
+.bd .viz-col i {
+  border-radius: 0.8cqw 0.8cqw 0.3cqw 0.3cqw;
+  background: #e3e9f8;
+}
+
+.bd .viz-col.is-hi i {
+  background: #1f4fd1;
+}
+
+.bd .viz-col b {
+  font-weight: 700;
+  color: #18254a;
+}
+
+.bd .viz-col span {
+  color: #8a94ab;
+}
+
+/* barres horizontales : piste fine */
+.bd .viz-track {
+  height: 0.9cqw;
+  border-radius: 999px;
+  background: #edf1fa;
+}
+
+.bd .viz-track i {
+  border-radius: 999px;
+}
+
+/* liste : numéros discrets, beaucoup d'air */
+.bd .viz-list ol {
+  gap: 1.6cqw;
+}
+
+.bd .viz-list li {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bd .viz-list em {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  font-size: 0.8em;
+  color: #1f4fd1;
+  background: #edf2ff;
+  box-shadow: none;
+}
+
+.bd .viz-list b {
+  color: #18254a;
+}
+
+.bd .viz-list span {
+  color: #5f6b84;
+}
+
+/* gros chiffres : sans cartes, séparés par un trait fin */
+.bd .viz-stat {
+  padding: 0 0 0 1.6cqw;
+  border: 0;
+  border-left: 0.25cqw solid #e3e9f8;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bd .viz-stat:first-child {
+  border-left-color: #1f4fd1;
+  background: none;
+}
+
+.bd .viz-stat b {
+  color: #18254a;
+}
+
+.bd .viz-stat:first-child b {
+  color: #1f4fd1;
+}
+
+/* profils : simple contour fin */
+.bd .viz-persona {
+  border: 0.15cqw solid #e6ebf7;
+  border-radius: 1.4cqw;
+  background: #fff;
+  box-shadow: none;
+}
+
+/* la note : un texte posé, avec un trait de couleur à gauche */
+.bd .bd-note {
+  align-self: center;
+  margin: 0;
+  padding: 0.4cqw 0 0.4cqw 2.2cqw;
+  border-radius: 0;
+  border-left: 0.35cqw solid #1f4fd1;
+  background: none;
+  box-shadow: none;
+}
+
+.bd .bd-note p {
+  font-size: 2.45cqw;
+  line-height: 1.8;
+  color: #26345a;
+}
+
+/* le monument, très discret derrière */
+.bd .bd-landmark {
+  opacity: 0.18;
+}
+
+.bd .bd-cloud {
+  display: none;
+}
+
+/* la note : coins arrondis et fond léger dès le départ (comme au survol), trait de couleur à gauche */
+.bd .bd-note {
+  padding: 1.6cqw 2.2cqw;
+  border-radius: 1.6cqw;
+  background: rgba(31, 79, 209, 0.05);
+}
+
+/* =====================================================================
+   Zhihu : « 知乎说 vs 当地实际 » et la fin « 回到知乎继续聊 » (bleu Zhihu #0066FF)
+   ===================================================================== */
+
+.bd .viz-versus,
+.bd .viz-zhihu {
+  --zh: #0066ff;
+}
+
+/* apparition l'un après l'autre */
+.bd .viz-versus > *,
+.bd .viz-zhihu > * {
+  opacity: 0;
+  translate: 0 1.2cqw;
+  transition:
+    opacity 0.5s ease,
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 160ms);
+}
+
+.bd .viz.is-in.viz-versus > *,
+.bd .viz.is-in.viz-zhihu > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.bd.bd-wide .bd-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bd.bd-wide .bd-note {
+  display: none;
+}
+
+.bd.bd-wide .bd-landmark {
+  opacity: 0.2;
+}
+
+.bd .viz-versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2cqw;
+  font-size: 1.12em;
+}
+
+.bd .viz-zhihu {
+  max-width: 72cqw;
+  margin: 0 auto;
+  width: 100%;
+  font-size: 0.9em;
+}
+
+.bd .viz-zhihu .viz-title {
+  margin-bottom: 0.6em;
+}
+
+.bd .vs-side {
+  display: grid;
+  align-content: start;
+  gap: 1cqw;
+  min-height: 22cqw;
+  padding: 2.4cqw;
+  border-radius: 1.6cqw;
+}
+
+.bd .vs-zhihu {
+  background: #eef4ff;
+}
+
+.bd .vs-local {
+  background: #f6f7fa;
+}
+
+.bd .vs-h {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #5f6b84;
+}
+
+.bd .vs-zhihu .vs-h {
+  color: var(--zh);
+}
+
+.bd .vs-zh {
+  display: grid;
+  place-items: center;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 0.6cqw;
+  font-size: 0.8em;
+  color: #fff;
+  background: var(--zh);
+}
+
+.bd .vs-t {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #18254a;
+}
+
+.bd .vs-side small {
+  font-size: 0.75em;
+  color: #6b7a99;
+}
+
+.bd .vs-mid {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.6cqw;
+  width: 9cqw;
+  text-align: center;
+}
+
+.bd .vs-mid b {
+  display: grid;
+  place-items: center;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+  font-size: 1.3em;
+  color: #fff;
+  background: #8a94ab;
+}
+
+.bd .vs-mid span {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #5f6b84;
+}
+
+.bd .viz-versus.is-yes .vs-mid b {
+  background: #16a34a;
+}
+
+.bd .viz-versus.is-half .vs-mid b {
+  background: #f59e0b;
+}
+
+.bd .viz-versus.is-no .vs-mid b {
+  background: #dc2626;
+}
+
+.bd .viz-versus.is-yes .vs-mid span {
+  color: #15803d;
+}
+
+.bd .viz-versus.is-half .vs-mid span {
+  color: #b45309;
+}
+
+.bd .viz-versus.is-no .vs-mid span {
+  color: #b91c1c;
+}
+
+/* fin du cours : les 答主 à suivre, la question à poster */
+.bd .zh-experts {
+  display: grid;
+  gap: 1cqw;
+}
+
+.bd .zh-expert {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 0.8cqw 1.4cqw;
+  border-radius: 1.4cqw;
+  color: inherit;
+  text-decoration: none;
+  background: #f5f8ff;
+  transition: background 0.2s;
+}
+
+.bd .zh-expert:hover {
+  background: #e8f0ff;
+}
+
+.bd .zh-av {
+  display: grid;
+  place-items: center;
+  width: 3.6cqw;
+  height: 3.6cqw;
+  border-radius: 50%;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #fff;
+  background: var(--zh);
+}
+
+.bd .zh-who {
+  display: grid;
+  min-width: 0;
+}
+
+.bd .zh-who b {
+  font-size: 0.95em;
+  color: #18254a;
+}
+
+.bd .zh-who small {
+  overflow: hidden;
+  font-size: 0.72em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #6b7a99;
+}
+
+.bd .zh-follow {
+  padding: 0.5cqw 1.4cqw;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #fff;
+  background: var(--zh);
+}
+
+.bd .zh-ask {
+  display: grid;
+  gap: 1cqw;
+  margin-top: 1.2cqw;
+  padding: 1.1cqw 1.6cqw;
+  border: 0.15cqw dashed rgba(0, 102, 255, 0.35);
+  border-radius: 1.4cqw;
+}
+
+.bd .zh-ask p {
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.55;
+  color: #18254a;
+}
+
+.bd .zh-ask-btns {
+  display: flex;
+  gap: 1cqw;
+}
+
+.bd .zh-copy,
+.bd .zh-go {
+  padding: 0.6cqw 1.6cqw;
+  border: 0.15cqw solid var(--zh);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bd .zh-copy {
+  color: var(--zh);
+  background: #fff;
+}
+
+.bd .zh-go {
+  color: #fff;
+  background: var(--zh);
+}
+
+/* un chiffre avec ses preuves : souligné en pointillés + « 依据 » */
+.has-proof > span:first-child,
+li.has-proof b {
+  text-decoration: underline dotted rgba(31, 79, 209, 0.55);
+  text-underline-offset: 0.25em;
+}
+
+.has-proof > span:first-child::after,
+li.has-proof b::after {
+  content: '依据';
+  margin-left: 0.4em;
+  padding: 0 0.35em;
+  border-radius: 0.4em;
+  font-size: 0.62em;
+  font-weight: 600;
+  vertical-align: 0.2em;
+  color: #1f4fd1;
+  background: rgba(31, 79, 209, 0.1);
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* =====================================================================
+   « 知乎说 vs 当地实际 » : les deux phrases face à face (答主 / client du marché) et la part des gens
+   ===================================================================== */
+
+.bd .viz-versus {
+  align-items: stretch;
+  font-size: 1em;
+}
+
+.bd .vs-side {
+  gap: 0.8cqw;
+}
+
+.bd .vs-q {
+  margin: 0;
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #18254a;
+}
+
+.bd .vs-zhihu .vs-q {
+  color: #0a3fb0;
+}
+
+.bd .vs-who {
+  display: grid;
+  gap: 0.3cqw;
+  font-size: 0.72em;
+  font-weight: 600;
+  color: #6b7a99;
+}
+
+/* l'original (français, anglais…) en petit, sur une ligne */
+.bd .vs-orig {
+  overflow: hidden;
+  font-weight: 400;
+  font-style: italic;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* sous les citations, le constat en plus petit */
+.bd .vs-side .vs-t {
+  font-size: 0.82em;
+  font-weight: 500;
+  color: #3b4a6b;
+}
+
+/* jauge : part des gens du marché qui en parlent */
+.bd .vs-share {
+  display: grid;
+  gap: 0.5cqw;
+  margin-top: auto;
+}
+
+.bd .vs-share i {
+  position: relative;
+  display: block;
+  height: 0.9cqw;
+  border-radius: 0.45cqw;
+  background: #e3e7f0;
+  overflow: hidden;
+}
+
+.bd .vs-share i::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: inherit;
+  background: #1f4fd1;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+.bd .viz.is-in .vs-share i::after {
+  width: var(--p);
+}
+
+.bd .vs-share span {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #1f4fd1;
+}
+
+/* =====================================================================
+   « 今天的主角 » : la photo de l'article étudié, son nom exact, son prix, ses caractéristiques
+   ===================================================================== */
+
+.bd .viz-product {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 4cqw;
+  max-width: 78cqw;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.bd .viz-product > * {
+  opacity: 0;
+  translate: 0 1.2cqw;
+  transition:
+    opacity 0.5s ease,
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 180ms);
+}
+
+.bd .viz.is-in.viz-product > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.bd .pd-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 34cqw;
+  padding: 2cqw;
+  border-radius: 2cqw;
+  background: #fff;
+}
+
+.bd .pd-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bd .pd-photo span {
+  font-size: 8cqw;
+  font-weight: 700;
+  color: #c3cbe0;
+}
+
+.bd .pd-info {
+  display: grid;
+  gap: 1cqw;
+  align-content: center;
+}
+
+.bd .pd-kicker {
+  margin: 0;
+  font-size: 1.8cqw;
+  font-weight: 700;
+  color: #1f4fd1;
+}
+
+.bd .pd-name {
+  margin: 0;
+  font-size: 2.9cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #18254a;
+}
+
+.bd .pd-cat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4cqw 1.6cqw;
+  margin: 0;
+  font-size: 2cqw;
+  color: #5f6b84;
+}
+
+.bd .pd-cat b {
+  color: #18254a;
+  background: linear-gradient(180deg, transparent 58%, rgba(31, 79, 209, 0.18) 58%);
+}
+
+.bd .pd-specs {
+  display: grid;
+  gap: 0.5cqw;
+  margin: 0.6cqw 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.8cqw;
+  color: #3b4a6b;
+}
+
+.bd .pd-specs li::before {
+  content: '· ';
+  color: #1f4fd1;
+  font-weight: 700;
+}
+
+/* la photo de l'article, en petit dans la note, pendant tout le cours */
+.bd .bd-item {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin: 0 0 1.2cqw;
+}
+
+.bd .bd-item img {
+  flex: none;
+  width: 6cqw;
+  height: 6cqw;
+  padding: 0.5cqw;
+  border-radius: 1cqw;
+  object-fit: contain;
+  background: #fff;
+}
+
+.bd .bd-item figcaption {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1.6cqw;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #18254a;
+}
+
+/* cours d'exemple : dit clairement, en texte surligné (pas de pastille) */
+.bd .bd-demo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  font-size: 1.6cqw;
+  font-weight: 700;
+  color: #b45309;
+  background: linear-gradient(180deg, transparent 58%, rgba(245, 158, 11, 0.25) 58%);
+  z-index: 2;
+}
+
+/* =====================================================================
+   Finition « keynote » du contenu du tableau (le cadre ne change pas)
+   - une seule couleur forte (le bleu), tout le reste en encre et gris doux
+   - filets très fins plutôt que des cartes, beaucoup d'air
+   - chaque élément apparaît à son tour, avec un léger « projecteur » qui passe dessus
+   - les chiffres défilent jusqu'à leur valeur (board.ts, data-count)
+   ===================================================================== */
+
+.bd {
+  --b-ink: #14213d;
+  --b-muted: #66728c;
+  --b-faint: #9aa3b8;
+  --b-line: rgba(20, 33, 61, 0.08);
+  --b-blue: #1f4fd1;
+  --b-blue-2: #5b8cff;
+  --b-soft: #eef3ff;
+  --b-hl: rgba(31, 79, 209, 0.16);
+}
+
+/* le projecteur : un voile bleu très léger qui passe sur l'élément quand il arrive, puis s'efface */
+@keyframes bd-spot {
+  0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 rgba(31, 79, 209, 0);
+  }
+  35% {
+    background-color: rgba(31, 79, 209, 0.07);
+    box-shadow: 0 0 0 0.5cqw rgba(31, 79, 209, 0.07);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 rgba(31, 79, 209, 0);
+  }
+}
+
+/* --- titre : gras, serré, souligné d'un petit trait bleu --- */
+.bd .viz-title {
+  position: relative;
+  margin: 0 0 1.3em;
+  padding-bottom: 0.55em;
+  font-size: 1.22em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--b-ink);
+}
+
+.bd .viz-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.2em;
+  height: 0.16em;
+  border-radius: 0.08em;
+  background: linear-gradient(90deg, var(--b-blue), var(--b-blue-2));
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bd .viz.is-in .viz-title::after {
+  scale: 1 1;
+}
+
+/* le repère (« 年均增长 +4.6% ») : texte surligné */
+.bd .viz-badge {
+  margin: -0.9em 0 1.2em;
+  font-size: 0.9em;
+  font-weight: 800;
+  color: var(--b-blue);
+  background: linear-gradient(180deg, transparent 58%, var(--b-hl) 58%);
+  width: fit-content;
+}
+
+/* --- colonnes : lignes de repère fines, colonnes en dégradé, la colonne clé en bleu avec un halo --- */
+.bd .viz-cols {
+  gap: 7%;
+  padding: 2.8em 5% 0;
+  border-bottom: 0.12cqw solid rgba(20, 33, 61, 0.18);
+  background-image: repeating-linear-gradient(0deg, var(--b-line) 0 0.1cqw, transparent 0.1cqw 25%);
+  background-position: 0 100%;
+}
+
+.bd .viz-col i {
+  border-radius: 0.55em 0.55em 0.12em 0.12em;
+  background: linear-gradient(180deg, #dbe4fb, #edf2fd);
+}
+
+.bd .viz-col.is-hi i {
+  background: linear-gradient(180deg, var(--b-blue-2), var(--b-blue));
+  box-shadow: 0 0.8em 1.6em -0.7em rgba(31, 79, 209, 0.6);
+}
+
+.bd .viz-col b {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: var(--b-muted);
+}
+
+.bd .viz-col.is-hi b {
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--b-blue);
+}
+
+.bd .viz-col span {
+  font-size: 0.85em;
+  color: var(--b-faint);
+}
+
+.bd .viz-col.is-hi span {
+  font-weight: 700;
+  color: var(--b-ink);
+}
+
+/* --- barres horizontales : pistes épaisses et douces, la barre clé en bleu --- */
+.bd .viz-rows {
+  gap: 1em;
+}
+
+.bd .viz-row {
+  grid-template-columns: 7.5em minmax(0, 1fr) 3.6em;
+  gap: 1em;
+  padding: 0.25em 0.4em;
+  margin: -0.25em -0.4em;
+  border-radius: 0.6em;
+  font-size: 0.95em;
+  color: var(--b-ink);
+}
+
+.bd .viz.is-in .viz-row {
+  animation: bd-spot 1.4s ease calc(0.35s + var(--i) * 0.12s) both;
+}
+
+.bd .viz-row span {
+  font-weight: 600;
+}
+
+.bd .viz-track {
+  height: 1.05em;
+  border-radius: 0.3em;
+  background: #f1f4fa;
+}
+
+.bd .viz-track i {
+  border-radius: 0.3em;
+  background: linear-gradient(90deg, #cbd8fb, #aebff3);
+}
+
+.bd .viz-row b {
+  font-weight: 800;
+  color: var(--b-ink);
+}
+
+.bd .viz-hbars .viz-rows:not(:has(.is-mine)) .viz-row:first-child .viz-track i,
+.bd .viz-row.is-mine .viz-track i {
+  background: linear-gradient(90deg, var(--b-blue-2), var(--b-blue));
+  box-shadow: 0 0.4em 1em -0.5em rgba(31, 79, 209, 0.7);
+}
+
+.bd .viz-hbars .viz-rows:not(:has(.is-mine)) .viz-row:first-child b,
+.bd .viz-row.is-mine b {
+  color: var(--b-blue);
+}
+
+/* l'entreprise elle-même (« 你们 ») : orange, pour se repérer tout de suite */
+.bd .viz-row.is-mine {
+  color: #c2410c;
+}
+
+.bd .viz-row.is-mine .viz-track i {
+  background: linear-gradient(90deg, #fdba74, #ea580c);
+  box-shadow: 0 0.4em 1em -0.5em rgba(234, 88, 12, 0.6);
+}
+
+.bd .viz-row.is-mine b {
+  color: #c2410c;
+}
+
+/* --- liste : grands numéros « 01 », filets fins entre les idées --- */
+.bd .viz-list ol {
+  gap: 0;
+}
+
+.bd .viz-list li {
+  gap: 1.1em;
+  align-items: baseline;
+  padding: 0.85em 0.6em;
+  margin: 0 -0.6em;
+  border-top: 0.1cqw solid var(--b-line);
+  border-radius: 0.5em;
+}
+
+.bd .viz-list li:first-child {
+  border-top: 0;
+}
+
+.bd .viz.is-in .viz-list li {
+  animation: bd-spot 1.5s ease calc(0.4s + var(--i) * 0.18s) both;
+}
+
+.bd .viz-list em {
+  width: auto;
+  min-width: 1.6em;
+  height: auto;
+  border-radius: 0;
+  font-size: 1.45em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  background: linear-gradient(160deg, var(--b-blue-2), var(--b-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.bd .viz-list b {
+  font-size: 1.05em;
+  font-weight: 800;
+  color: var(--b-ink);
+}
+
+.bd .viz-list span {
+  margin-top: 0.3em;
+  font-size: 0.92em;
+  line-height: 1.6;
+  color: var(--b-muted);
+}
+
+/* --- gros chiffres : très grands, le premier en dégradé bleu, séparés par un filet --- */
+.bd .viz-stats {
+  gap: 0;
+}
+
+.bd .viz-stat {
+  gap: 0.35em;
+  padding: 0.4em 0.9em;
+  border-left: 0.1cqw solid var(--b-line);
+}
+
+.bd .viz-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.bd .viz-stat b {
+  order: -1;
+  font-size: 3em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--b-ink);
+}
+
+.bd .viz-stat:first-child b {
+  color: transparent;
+  background: linear-gradient(160deg, var(--b-blue-2), var(--b-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.bd .viz-stat span {
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--b-ink);
+}
+
+.bd .viz-stat small {
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--b-muted);
+  opacity: 1;
+}
+
+/* --- profils : cartes blanches nettes, ombre douce, le premier souligné de bleu en haut --- */
+.bd .viz-persona {
+  border: 0.1cqw solid var(--b-line);
+  border-radius: 1em;
+  background: #fff;
+  box-shadow: 0 1em 2em -1.4em rgba(20, 33, 61, 0.35);
+}
+
+.bd .viz-persona:first-child {
+  background: #fff;
+  box-shadow:
+    inset 0 0.25em 0 var(--b-blue),
+    0 1em 2em -1.2em rgba(31, 79, 209, 0.45);
+}
+
+.bd .viz-persona-top em {
+  font-size: 1.7em;
+  letter-spacing: -0.02em;
+  color: transparent;
+  background: linear-gradient(160deg, var(--b-blue-2), var(--b-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.bd .viz-persona-top b {
+  font-weight: 800;
+  color: var(--b-ink);
+}
+
+.bd .viz-persona dt {
+  color: var(--b-faint);
+}
+
+/* --- versus : grands guillemets, fonds en léger dégradé, verdict cerclé --- */
+.bd .vs-side {
+  position: relative;
+  overflow: hidden;
+  border: 0.1cqw solid var(--b-line);
+}
+
+.bd .vs-zhihu {
+  border-color: rgba(0, 102, 255, 0.14);
+  background: linear-gradient(160deg, #eaf2ff, #f7faff 70%);
+}
+
+.bd .vs-local {
+  background: linear-gradient(160deg, #f4f6fa, #fbfcfd 70%);
+}
+
+/* le guillemet en filigrane, dans le coin */
+.bd .vs-side::after {
+  content: '“';
+  position: absolute;
+  right: 0.25em;
+  top: -0.2em;
+  font-size: 5em;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(20, 33, 61, 0.05);
+  pointer-events: none;
+}
+
+.bd .vs-zhihu::after {
+  color: rgba(0, 102, 255, 0.08);
+}
+
+.bd .vs-q {
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+
+.bd .vs-mid b {
+  box-shadow:
+    0 0 0 0.45em #fff,
+    0 0 0 0.6em var(--b-line),
+    0 0.8em 1.4em -0.6em rgba(20, 33, 61, 0.5);
+}
+
+/* --- produit : photo sur fond doux avec ombre, nom en très gras --- */
+.bd .pd-photo {
+  background: radial-gradient(circle at 50% 40%, #fff, #f1f4fa 75%);
+  box-shadow:
+    inset 0 0 0 0.1cqw var(--b-line),
+    0 1.6em 3em -2em rgba(20, 33, 61, 0.45);
+}
+
+.bd .pd-name {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--b-ink);
+}
+
+.bd .pd-specs li {
+  padding: 0.35em 0;
+  border-top: 0.1cqw solid var(--b-line);
+}
+
+.bd .pd-specs li:first-child {
+  border-top: 0;
+}
+
+/* --- cours d'exemple : la mention passe en haut à droite, loin du titre --- */
+.bd .bd-demo {
+  left: auto;
+  right: 0;
+}
+
+/* gros chiffres : taille qui tient dans la colonne (« $21–$57 »), jamais coupés ; chiffre, libellé, puis la note */
+.bd .viz-stat b {
+  font-size: 1.6em;
+  line-height: 1.15;
+  overflow: visible;
+  white-space: normal;
+  word-break: keep-all;
+  text-overflow: clip;
+}
+
+.bd .viz-stat {
+  min-width: 0;
+  overflow: visible;
+}
+
+.bd .viz-stat span {
+  order: 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+.bd .viz-stat small {
+  order: 1;
+}
+
+/* profils : le nom complet sur deux lignes au plus, le premier marqué d'un trait bleu net en haut */
+.bd .viz-persona-top b {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+}
+
+.bd .viz-persona:first-child {
+  border-top: 0.3em solid var(--b-blue);
+  box-shadow: 0 1em 2em -1.2em rgba(31, 79, 209, 0.45);
+}
+
+/* listes longues : plus serrées pour tenir dans le tableau */
+.bd .viz-list li {
+  padding: 0.6em 0.6em;
+}
+
+.bd .viz-list span {
+  margin-top: 0.2em;
+  line-height: 1.5;
+}
+
+.bd .viz-list:has(li:nth-child(3)) .viz-title {
+  margin-bottom: 0.7em;
+}
+
+/* =====================================================================
+   Rien n'est coupé : les libellés longs (« The North Face », « 亚马逊买家评价 · Reddit »)
+   passent à la ligne au lieu de finir en « … » ; board.ts rapetisse le texte si ça ne tient pas.
+   ===================================================================== */
+.bd .viz-row span,
+.bd .viz-stat small,
+.bd .viz-stat span {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  line-height: 1.3;
+}

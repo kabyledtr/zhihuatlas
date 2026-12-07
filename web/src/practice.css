@@ -1,0 +1,1423 @@
+/* « 实战演练 » : le visual novel de vente */
+
+html.vn-open {
+  overflow: hidden;
+}
+
+.vn {
+  /* le cadre de l'image du décor (3:2) : largeur --sw, haut --sy ; sur ordinateur il couvre l'écran */
+  --sw: max(100vw, 150vh);
+  --sy: calc(50% - var(--sw) / 3);
+  --vn-ink: #18223d;
+  --vn-soft: #5b6684;
+  --vn-blue: #1f4fd1;
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  color: var(--vn-ink);
+  background: #dfe6f5;
+  opacity: 0;
+  transition: opacity 0.35s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vn.is-on {
+  opacity: 1;
+}
+
+/* le décor : l'illustration du pays (plein écran), sinon le monument sur un ciel doux */
+.vn-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #cfe0ff 0%, #f6efe4 70%, #ead9c2 100%);
+}
+
+.vn-bg img {
+  position: absolute;
+  right: -4%;
+  bottom: 22%;
+  width: min(70vw, 900px);
+  opacity: 0.55;
+  filter: blur(2px) saturate(0.9);
+  pointer-events: none;
+}
+
+.vn-bg.has-art img {
+  inset: auto;
+  top: var(--sy);
+  left: calc(50% - var(--sw) / 2);
+  width: var(--sw);
+  height: calc(var(--sw) * 2 / 3);
+  opacity: 1;
+  /* le fond est flouté comme une photo : les personnages et la table restent nets devant */
+  filter: blur(4px) saturate(1.08);
+  transform: scale(1.04);
+  animation: vn-bg-in 1.2s ease both;
+}
+
+@keyframes vn-bg-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.vn-bg.has-art img.vn-bg-sharp {
+  filter: blur(0.6px) saturate(1.08);
+  -webkit-mask-image: radial-gradient(34% 40% at 50% 40%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(34% 40% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* un léger voile en bas pour la boîte de dialogue, et les bords un peu assombris */
+.vn-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.22)),
+    radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(18, 10, 40, 0.32));
+  pointer-events: none;
+}
+
+/* la table et la tasse, nettes, devant les personnages (même cadrage que le décor) */
+.vn-fg {
+  display: none;
+}
+
+/* --- en haut --- */
+.vn-top {
+  grid-row: 1;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 28px) 10px;
+}
+
+.vn {
+  /* le trait de surligneur commun (sous le bas des lettres) */
+  --vn-mark: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--vn-blue) 80%, transparent) 55%, color-mix(in srgb, var(--vn-blue) 80%, transparent) 92%, transparent 92%);
+}
+
+/* en haut à gauche : juste le mot, en blanc, passé au surligneur (pas de pastille) */
+.vn-title {
+  display: grid;
+  align-content: center;
+  height: 40px;
+}
+
+.vn-title small {
+  padding: 0 5px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  background: var(--vn-mark);
+}
+
+.vn-title b {
+  display: none;
+}
+
+.vn-pips {
+  display: flex;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-pips li {
+  width: 26px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(24, 34, 61, 0.15);
+  transition: background 0.3s;
+}
+
+.vn-pips li.is-now {
+  background: var(--vn-blue);
+}
+
+.vn-pips li.is-good {
+  background: #16a34a;
+}
+
+.vn-pips li.is-ok {
+  background: #f59e0b;
+}
+
+.vn-pips li.is-bad {
+  background: #dc2626;
+}
+
+.vn-score {
+  display: flex;
+  gap: 3px;
+  align-items: baseline;
+  padding: 0 6px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  background: var(--vn-mark);
+}
+
+.vn-score b {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.vn-score small {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vn-score.is-bump {
+  animation: vn-bump 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vn-bump {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+.vn-menu {
+  display: none;
+}
+
+.vn-x {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--vn-ink);
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+/* --- la scène : Liu à gauche, le client à droite (le bas des personnages passe derrière la boîte) --- */
+.vn-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.vn-liu,
+.vn-cust {
+  position: absolute;
+  bottom: var(--vn-seat, 24vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: min(60vh, 640px);
+  transition: filter 0.35s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vn-liu {
+  left: clamp(0px, 8vw, 160px);
+  width: clamp(150px, 26vw, 380px);
+  height: auto;
+}
+
+.vn-cust {
+  right: clamp(0px, 7vw, 150px);
+  width: clamp(170px, 32vw, 460px);
+}
+
+.vn-cust[hidden] {
+  display: none;
+}
+
+/* celui qui ne parle pas s'efface un peu */
+.vn-liu:not(.is-talking),
+.vn-cust:not(.is-talking) {
+  filter: var(--vn-shade) saturate(0.82) brightness(0.9);
+}
+
+.vn-liu.is-talking,
+.vn-cust.is-talking {
+  transform: translateY(-8px) scale(1.01);
+}
+
+/* Liu, toujours sans costume, tourné vers le client ; il cligne des yeux de temps en temps */
+.vn-liu-pet {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1620 / 2354;
+}
+
+.vn-liu-pet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+}
+
+.vn-liu-pet .vn-eye {
+  animation: vn-blink 4.6s infinite;
+}
+
+/* l'œil fermé (petite image placée sur l'œil), visible seulement pendant le clignement */
+.vn-liu-pet .vn-eye-shut {
+  inset: auto;
+  left: 45.6%;
+  top: 27.6%;
+  width: 8.9%;
+  height: auto;
+  opacity: 0;
+  animation: vn-blink-shut 4.6s infinite;
+}
+
+@keyframes vn-blink-shut {
+  0%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+
+  96.5%,
+  98% {
+    opacity: 1;
+  }
+}
+
+@keyframes vn-blink {
+  0%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+
+  96.5%,
+  98% {
+    opacity: 0;
+  }
+}
+
+/* une ombre douce : les personnages se posent dans la lumière du décor */
+.vn-liu,
+.vn-cust {
+  --vn-shade: drop-shadow(0 14px 22px rgba(24, 12, 48, 0.28)) drop-shadow(0 2px 3px rgba(24, 12, 48, 0.18));
+  filter: var(--vn-shade);
+}
+
+.vn-cust-art {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.vn-cust-img {
+  display: block;
+}
+
+.vn-cust.has-art .vn-cust-img {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+}
+
+/* une vraie illustration : elle remplit la hauteur de la scène, posée en bas */
+.vn-cust.has-art {
+  width: clamp(220px, 38vw, 620px);
+}
+
+.vn-cust.has-art .vn-cust-art {
+  height: 100%;
+}
+
+.vn-cust-art img {
+  display: block;
+  /* un peu moins lumineuse : elle se fond dans la lumière du décor */
+  filter: brightness(0.9) saturate(0.94);
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.vn-person {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vn-cust.is-in {
+  animation: vn-walk-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vn-walk-in {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+}
+
+.vn-cust[data-mood='angry'] .vn-cust-art {
+  animation: vn-shake 0.45s;
+}
+
+@keyframes vn-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* le signe au-dessus de la tête : « ? » méfiant, « ! » fâché, « ♪ » content */
+.vn-emote {
+  position: absolute;
+  top: 0;
+  right: 14%;
+  z-index: 2;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--vn-cust, #8a63c9);
+  text-shadow: 0 3px 0 #fff, 0 0 14px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vn-emote.is-in {
+  animation: vn-emote 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes vn-emote {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.4) rotate(-12deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vn-cust[data-mood='angry'] .vn-emote {
+  color: #e0453a;
+}
+
+/* Liu qui parle : trois petits traits jaunes en éventail, bien au-dessus de la tête (sans la toucher) */
+.vn-spark {
+  top: -9%;
+  right: auto;
+  left: 40%;
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.vn-spark i {
+  display: block;
+  width: 6px;
+  height: 16px;
+  border-radius: 3px;
+  background: #ffc53d;
+  box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.vn-spark i:nth-child(1) {
+  transform: translateY(6px) rotate(-35deg);
+}
+
+.vn-spark i:nth-child(2) {
+  height: 20px;
+}
+
+.vn-spark i:nth-child(3) {
+  transform: translateY(6px) rotate(35deg);
+}
+
+.vn-liu.is-talking .vn-spark {
+  animation: vn-emote 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* --- en bas : la boîte de dialogue et, quand il faut choisir, les réponses --- */
+.vn-ui {
+  grid-row: 3;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 0 12px max(18px, env(safe-area-inset-bottom));
+}
+
+.vn-box {
+  --c: var(--vn-who, #1772f6);
+  position: relative;
+  width: min(1060px, 100%);
+  min-height: 128px;
+  padding: 34px 48px 28px clamp(28px, 5vw, 76px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 50px -26px rgba(40, 24, 80, 0.5);
+  cursor: pointer;
+}
+
+.vn-box.is-pop {
+  animation: vn-box-pop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes vn-box-pop {
+  from {
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+/* l'étiquette du nom : une pilule dégradée à la couleur de celui qui parle, posée sur le bord */
+.vn-name {
+  position: absolute;
+  top: -23px;
+  left: clamp(18px, 3vw, 38px);
+  padding: 8px 30px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px 18px 18px 18px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c));
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c) 80%, transparent);
+  transition: background 0.35s;
+}
+
+.vn-box.is-pop .vn-name {
+  animation: vn-name-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes vn-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+}
+
+.vn-name[hidden] {
+  display: none;
+}
+
+.vn-text {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 500;
+  line-height: 1.65;
+  color: #241f3a;
+  white-space: pre-wrap;
+}
+
+/* les mots importants, comme passés au surligneur (dans la couleur de celui qui parle) */
+.vn-hl {
+  padding: 0 0.12em;
+  margin: 0 0.04em;
+  border-radius: 0.2em;
+  color: inherit;
+  font-weight: 650;
+  background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--vn-who, #8a63c9) 26%, transparent) 52%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.vn-box[data-who='narrator'] .vn-text {
+  font-style: italic;
+  color: var(--vn-soft);
+}
+
+.vn-go {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--c);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.vn-box.is-ready .vn-go {
+  opacity: 1;
+  animation: vn-nudge 1.2s ease-in-out infinite;
+}
+
+.vn.is-asking .vn-go {
+  display: none;
+}
+
+@keyframes vn-nudge {
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+/* les réponses : une par ligne, des pilules claires qui s'illuminent à la couleur du client */
+.vn-choices {
+  --c: var(--vn-cust, #8a63c9);
+  display: grid;
+  gap: 14px;
+  width: min(880px, 82%);
+}
+
+.vn-choices[hidden] {
+  display: none;
+}
+
+.vn-choices button {
+  position: relative;
+  overflow: hidden;
+  min-height: 58px;
+  padding: 14px 36px 14px clamp(28px, 5vw, 76px);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  font: inherit;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  color: #241f3a;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 26px -18px rgba(40, 24, 80, 0.55);
+  cursor: pointer;
+  animation: vn-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.3s, transform 0.3s;
+}
+
+.vn-choices button span {
+  position: relative;
+  z-index: 1;
+}
+
+.vn-choices button:hover,
+.vn-choices button:focus-visible,
+.vn-choices button.is-picked {
+  outline: none;
+  border-color: color-mix(in srgb, var(--c) 75%, #fff);
+  background: color-mix(in srgb, var(--c) 16%, #fff);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent),
+    0 0 22px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.vn-choices.is-done button:not(.is-picked) {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* l'onde du clic */
+.vn-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 45%, transparent);
+  pointer-events: none;
+  animation: vn-ripple 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes vn-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(90);
+  }
+}
+
+@keyframes vn-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* --- la note au centre de l'écran : étoiles, mot, points, feux d'artifice --- */
+.vn-ui {
+  transition: opacity 0.25s;
+}
+
+.vn.is-burst .vn-ui {
+  opacity: 0;
+}
+
+.vn-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(closest-side at 50% 45%, rgba(20, 14, 40, 0.55), rgba(20, 14, 40, 0.15) 100%);
+  cursor: pointer;
+  animation: vn-fade 0.25s both;
+  transition: opacity 0.3s;
+}
+
+.vn-burst.is-out {
+  opacity: 0;
+}
+
+.vn-burst-c {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin-top: -6vh;
+  color: #fff;
+  text-align: center;
+}
+
+.vn-burst-c b {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(0, 0, 0, 0.15);
+  animation: vn-pop 0.55s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* les points : juste le texte en blanc, surligné de la couleur du personnage de la conversation */
+.vn-burst-c em {
+  padding: 0 8px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-style: normal;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    color-mix(in srgb, var(--vn-who, #8a63c9) 85%, transparent) 52%,
+    color-mix(in srgb, var(--vn-who, #8a63c9) 85%, transparent) 92%,
+    transparent 92%
+  );
+  animation: vn-coin 0.6s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.vn-stars {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.vn-stars i {
+  width: clamp(40px, 5vw, 58px);
+  height: clamp(40px, 5vw, 58px);
+}
+
+.vn-stars i:nth-child(2) {
+  width: clamp(54px, 6.6vw, 78px);
+  height: clamp(54px, 6.6vw, 78px);
+  margin-bottom: 12px;
+}
+
+.vn-stars svg {
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.22);
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1;
+}
+
+.vn-stars i.is-on svg {
+  fill: #ffd23f;
+  stroke: #fff;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 4px 10px rgba(255, 190, 40, 0.6));
+}
+
+.vn-stars i.is-on {
+  animation: vn-star 0.5s calc(0.2s + var(--d) * 0.15s) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes vn-star {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+
+@keyframes vn-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes vn-coin {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.5);
+  }
+}
+
+/* un feu d'artifice : des étincelles qui filent en étoile et retombent en s'éteignant */
+.vn-fw {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.vn-fw i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 6px 1px var(--c);
+  opacity: 0;
+  animation: vn-spark 1.1s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+
+@keyframes vn-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(0) scale(1.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--r)) translateY(18px) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-fw {
+    display: none;
+  }
+}
+
+/* le lien vers la preuve complète, sous la phrase de Liu */
+.vn-proof-go {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vn-blue);
+  background: none;
+  cursor: pointer;
+}
+
+/* --- fin --- */
+.vn.is-end .vn-ui {
+  visibility: hidden;
+}
+
+.vn-end {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(223, 230, 245, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: vn-fade 0.4s both;
+}
+
+@keyframes vn-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.vn-end-card {
+  display: grid;
+  gap: 8px;
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 24px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 30px 70px -24px rgba(16, 24, 48, 0.6);
+  animation: vn-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vn-end-card > small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vn-blue);
+}
+
+.vn-end-score {
+  margin: 0;
+}
+
+.vn-end-score b {
+  font-size: 54px;
+  line-height: 1;
+}
+
+.vn-end-score span {
+  font-size: 18px;
+  color: var(--vn-soft);
+}
+
+.vn-end-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.vn-end-card > p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--vn-soft);
+}
+
+.vn-take {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 14px 16px 14px 34px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  text-align: left;
+  background: #f5f7fc;
+}
+
+.vn-end-go {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.vn-end-go button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vn-again {
+  color: var(--vn-ink);
+  background: #eef1f8;
+}
+
+.vn-leave {
+  color: #fff;
+  background: var(--vn-blue);
+}
+
+/* --- chargement --- */
+.vn-load {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--vn-soft);
+  background: #e6ecf8;
+  transition: opacity 0.4s;
+}
+
+.vn-load.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* l'histoire n'a pas pu être préparée */
+.vn-load.is-fail {
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: var(--vn-ink, #1d2433);
+}
+
+.vn-load.is-fail b {
+  font-size: 20px;
+}
+
+.vn-load.is-fail p {
+  max-width: 26em;
+  margin: 0;
+  line-height: 1.7;
+  color: var(--vn-soft);
+}
+
+.vn-load-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.vn-load-btns button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--vn-blue);
+  background: #fff;
+}
+
+.vn-load-btns .vn-retry {
+  color: #fff;
+  background: var(--vn-blue);
+}
+
+.vn-load span {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(31, 79, 209, 0.18);
+  border-top-color: var(--vn-blue);
+  border-radius: 50%;
+  animation: vn-spin 0.8s linear infinite;
+}
+
+@keyframes vn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- avec le décor dessiné : tout est placé dans l'image (3:2), au même cadre que le décor ---
+   les fauteuils sont vers 26 % et 74 % de la largeur ; --vn-t = le bord arrière de la table (hauteur, par pays),
+   le bord avant est environ 14 % plus bas, puis le devant de la table descend jusqu'en bas */
+.vn.has-scene .vn-stage,
+.vn.has-scene .vn-fg {
+  position: absolute;
+  inset: auto;
+  top: var(--sy);
+  left: calc(50% - var(--sw) / 2);
+  width: var(--sw);
+  height: calc(var(--sw) * 2 / 3);
+  transform: scale(1.04);
+}
+
+/* les personnages n'arrivent qu'une fois la table bien posée (sinon on les voit à travers pendant le fondu) */
+.vn.has-scene .vn-stage {
+  animation: vn-stage-in 0.5s ease 1.1s both;
+}
+
+@keyframes vn-stage-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.vn.has-scene .vn-fg {
+  --vn-cy: calc(var(--vn-t, 56%) + 11.7%);
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  animation: vn-fg-in 1.2s ease both;
+  /* le plateau (un ovale très large) et tout ce qui est en dessous */
+  -webkit-mask-image:
+    radial-gradient(71.6% 11.7% at 50% var(--vn-cy), #000 99%, transparent 100%),
+    linear-gradient(180deg, transparent var(--vn-cy), #000 var(--vn-cy));
+  mask-image:
+    radial-gradient(71.6% 11.7% at 50% var(--vn-cy), #000 99%, transparent 100%),
+    linear-gradient(180deg, transparent var(--vn-cy), #000 var(--vn-cy));
+}
+
+@keyframes vn-fg-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.vn.has-scene .vn-fg img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.08);
+}
+
+/* le devant de la table (sous le bord avant) est flouté et un peu assombri : le texte s'y pose */
+.vn.has-scene .vn-fg img.vn-fg-blur {
+  filter: blur(7px) saturate(1.05) brightness(0.92);
+  transform: scale(1.02);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--vn-t, 56%) + 13%), #000 calc(var(--vn-t, 56%) + 19%));
+  mask-image: linear-gradient(180deg, transparent calc(var(--vn-t, 56%) + 13%), #000 calc(var(--vn-t, 56%) + 19%));
+}
+
+/* une ombre douce sur le plateau, juste devant chaque personnage */
+.vn.has-scene .vn-fg::before,
+.vn.has-scene .vn-fg::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--vn-t, 56%) - 0.5%);
+  width: 22%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgba(24, 12, 48, 0.3), rgba(24, 12, 48, 0));
+}
+
+.vn.has-scene .vn-fg::before {
+  left: 17%;
+}
+
+.vn.has-scene .vn-fg::after {
+  right: 13%;
+}
+
+.vn.has-scene .vn-fg:not(.has-cust)::after {
+  opacity: 0;
+}
+
+/* assis dans les fauteuils : la table les coupe à la taille */
+.vn.has-scene .vn-liu,
+.vn.has-scene .vn-cust {
+  bottom: calc(100% - var(--vn-t, 56%) - 21%);
+  height: 52%;
+}
+
+.vn.has-scene .vn-liu {
+  left: 16%;
+  width: 23.9%;
+  height: auto;
+}
+
+.vn.has-scene .vn-cust {
+  right: 10.5%;
+  width: 27%;
+}
+
+/* une vraie illustration (en buste, jusqu'à la taille) : le bas de l'image passe juste sous la table */
+.vn.has-scene .vn-cust.has-art {
+  right: 15.8%;
+  bottom: calc(100% - var(--vn-t, 56%) - 9%);
+  width: 20.4%;
+  height: 46%;
+}
+
+/* un flou clair derrière la bulle et les réponses, qui s'étend jusqu'aux bords de l'image
+   et s'efface en douceur vers le haut (sur ordinateur ; sur téléphone elles sont sur un fond uni) */
+.vn-haze {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  .vn.has-scene .vn-haze {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    background: linear-gradient(180deg, rgba(250, 247, 255, 0) 55%, rgba(250, 247, 255, 0.1) 75%, rgba(250, 247, 255, 0.2) 100%);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.12) 60%, rgba(0, 0, 0, 0.4) 68%, rgba(0, 0, 0, 0.75) 77%, #000 86%);
+    mask-image: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.12) 60%, rgba(0, 0, 0, 0.4) 68%, rgba(0, 0, 0, 0.75) 77%, #000 86%);
+    pointer-events: none;
+  }
+}
+
+/* téléphone : la couleur du sol prolonge le bas de l'image sous la scène */
+.vn-floor {
+  display: none;
+}
+
+/* --- téléphone --- */
+@media (max-width: 640px) {
+  /* comme la vidéo : la scène en bande horizontale en haut, le texte et les réponses dessous.
+     Image un peu dézoomée (les deux fauteuils entiers) et coupée juste sous le bord avant de la table :
+     --vn-cut = hauteur de ce bord à l'écran (--vn-tn = bord arrière, de 0 à 1, par pays) */
+  .vn.has-scene {
+    --sw: 150vw;
+    --sy: 120px;
+    --vn-cut: calc(var(--sy) + var(--sw) * 2 / 3 * (var(--vn-tn, 0.56) + 0.12));
+    background: var(--vn-floor, #2c2430);
+  }
+
+  /* au-dessus de l'image (derrière l'en-tête) : le haut du décor continue en reflet, un peu flou,
+     pour que la scène remplisse l'écran jusqu'en haut */
+  .vn.has-scene .vn-bg {
+    background: var(--vn-floor, #2c2430);
+  }
+
+  .vn.has-scene .vn-bg.has-art img.vn-bg-sharp {
+    display: block;
+    top: calc(var(--sy) - var(--sw) * 2 / 3 * 1.04);
+    filter: saturate(1.05) brightness(0.9);
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform: scale(1.04, -1.04);
+    animation: vn-fade 1.2s ease both;
+  }
+
+  /* un voile flou posé sur le raccord : il couvre le reflet et descend un peu sur l'image,
+     puis s'efface en douceur, pour qu'on ne voie aucune ligne (une seule bande fixe, peu coûteuse) */
+  .vn.has-scene .vn-bg.has-art::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: calc(var(--sy) + 90px);
+    background: linear-gradient(
+      180deg,
+      transparent calc(var(--sy) - 60px),
+      color-mix(in srgb, var(--vn-sky, #6a5a8a) 55%, transparent) var(--sy),
+      transparent calc(var(--sy) + 60px)
+    );
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 120px), rgba(0, 0, 0, 0.6) calc(100% - 70px), transparent);
+    mask-image: linear-gradient(180deg, #000 calc(100% - 120px), rgba(0, 0, 0, 0.6) calc(100% - 70px), transparent);
+    pointer-events: none;
+  }
+
+  /* l'image est cadrée sur les personnages : ils se rapprochent un peu du centre pour rester entiers */
+  .vn.has-scene .vn-liu {
+    left: 18%;
+  }
+
+  .vn.has-scene .vn-cust {
+    right: 16.5%;
+  }
+
+  .vn.has-scene .vn-cust.has-art {
+    right: 19.8%;
+  }
+
+  .vn.has-scene .vn-fg::before {
+    left: 19%;
+  }
+
+  .vn.has-scene .vn-fg::after {
+    right: 19%;
+  }
+
+  /* sur téléphone, pas de flou (il coûte en batterie) : l'image reste nette partout */
+  .vn.has-scene .vn-bg.has-art img {
+    filter: saturate(1.08);
+  }
+
+  .vn.has-scene .vn-fg img.vn-fg-blur {
+    display: none;
+  }
+
+  .vn.has-scene .vn-floor {
+    position: absolute;
+    inset: calc(var(--vn-cut) - 36px) 0 0;
+    z-index: 1;
+    display: block;
+    background: linear-gradient(180deg, transparent, var(--vn-floor, #2c2430) 46px);
+    pointer-events: none;
+  }
+
+  /* le texte se pose juste sous la table */
+  .vn.has-scene .vn-ui {
+    grid-row: auto;
+    position: absolute;
+    inset: calc(var(--vn-cut) - 6px) 0 0;
+    align-content: start;
+    padding-top: 18px;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* en haut : une petite étiquette « 实战演练 » à gauche et le bouton menu à droite (pas de score ni de croix) */
+  .vn-top {
+    justify-content: space-between;
+  }
+
+  .vn-score,
+  .vn-x {
+    display: none;
+  }
+
+  .vn-menu {
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+
+  .vn-menu i {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--vn-ink);
+  }
+
+  /* les traits de progression (un par client) descendent tout en bas de l'écran */
+  .vn-pips {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 4;
+    gap: 8px;
+    transform: translateX(-50%);
+  }
+
+  .vn-pips li {
+    width: 30px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .vn {
+    --vn-seat: 30vh;
+  }
+
+  .vn-liu,
+  .vn-cust {
+    height: 46vh;
+  }
+
+  .vn-liu {
+    left: 0;
+    width: 42vw;
+  }
+
+  .vn-cust {
+    right: 0;
+    width: 54vw;
+  }
+
+  .vn-box {
+    min-height: 96px;
+    padding: 24px 40px 16px 22px;
+    border-radius: 20px;
+  }
+
+  .vn-text {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .vn-name {
+    top: -17px;
+    left: 16px;
+    padding: 5px 18px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .vn-choices {
+    width: 94%;
+    gap: 9px;
+  }
+
+  .vn-choices button {
+    min-height: 48px;
+    padding: 11px 20px;
+    border-radius: 22px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-cust.is-in,
+  .vn-choices button,
+  .vn-box.is-ready .vn-go,
+  .vn-box.is-pop,
+  .vn-emote.is-in,
+  .vn-score.is-bump {
+    animation: none;
+  }
+}
+
+/* fenêtre basse (téléphone couché, petit écran d'ordinateur) : tout reste dans l'écran ; la boîte et les
+   réponses se resserrent, et si ça ne tient toujours pas, la zone du bas défile */
+@media (max-height: 560px) {
+  .vn-ui {
+    gap: 8px;
+    max-height: calc(100svh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 22px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .vn-box {
+    min-height: 0;
+    padding: 24px 28px 14px;
+    border-radius: 18px;
+  }
+
+  .vn-text {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .vn-choices {
+    gap: 8px;
+  }
+
+  .vn-choices button {
+    min-height: 0;
+    padding: 9px 24px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+
+/* choix de langue de l'équipe (dev) : à côté du score */
+.vn-lang {
+  display: flex;
+  margin-left: auto;
+}
+
+.vn-lang:empty {
+  display: none;
+}
+
+.vn-lang + .vn-score {
+  margin-left: 0;
+}

@@ -1,0 +1,846 @@
+/* Le petit monde de la marge (harbor.ts) : toute la rubrique est la scène ; une caméra survole le monde
+   et plonge vers le stand cliqué ; les bulles sont celles du jeu des portes (找准卖点) */
+
+.hb {
+  --hb-ink: #18213f;
+  --hb-blue: #1f56d0;
+  --hb-muted: #5d6a82;
+  color: var(--hb-ink);
+}
+
+.hb-view {
+  position: relative;
+  height: max(560px, calc(100svh - 84px));
+  overflow: hidden;
+  /* « clip » : même un focus ou un scrollIntoView ne peut pas faire glisser la scène de travers */
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hb-view.is-grab {
+  cursor: grabbing;
+}
+
+/* le monde : ses bords (et ceux de l'écran) se fondent dans le blanc de la page */
+.hb-world {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.hb-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hb-stage canvas {
+  display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+.hb-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hb-labels > * {
+  pointer-events: auto;
+}
+
+/* --- les stands : des bulles blanches, comme les phrases des portes (la pointe : deux petits ronds) --- */
+.hb-stand {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 9px 15px 10px;
+  border: 0;
+  border-radius: 18px;
+  font: inherit;
+  color: var(--hb-ink);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.08),
+    0 10px 24px -12px rgba(28, 42, 74, 0.45);
+  translate: -50% calc(-100% - 22px);
+  transform-origin: 50% 130%;
+  cursor: pointer;
+  animation: hb-bubble 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: calc(var(--d) * 110ms + 300ms);
+  transition:
+    transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1.4),
+    box-shadow 0.25s,
+    opacity 0.2s;
+}
+
+.hb-stand::after,
+.hb-stand::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+}
+
+.hb-stand::after {
+  top: calc(100% - 5px);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  box-shadow: 0 3px 4px -2px rgba(28, 42, 74, 0.22);
+}
+
+.hb-stand::before {
+  top: calc(100% + 12px);
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.07),
+    0 3px 5px -2px rgba(28, 42, 74, 0.3);
+}
+
+@keyframes hb-bubble {
+  0% {
+    opacity: 0;
+    scale: 0.1;
+  }
+  45% {
+    opacity: 1;
+    scale: 1.08 0.94;
+  }
+  70% {
+    scale: 0.97 1.03;
+  }
+}
+
+.hb-stand:hover {
+  transform: translateY(-4px);
+}
+
+.hb-stand.is-on {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow:
+    0 0 0 2.5px var(--hb-blue),
+    0 14px 28px -12px rgba(31, 86, 208, 0.6);
+}
+
+.hb-stand:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--hb-blue),
+    0 10px 24px -12px rgba(28, 42, 74, 0.45);
+}
+
+.hb-stand.is-hit {
+  animation: hb-hit 0.6s;
+}
+
+@keyframes hb-hit {
+  40% {
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+.hb-stand b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hb-stand b i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--hb-blue);
+  opacity: 0.7;
+}
+
+.hb-stand span {
+  font-size: 12px;
+  color: var(--hb-muted);
+  white-space: nowrap;
+}
+
+.hb-amt {
+  margin-top: 1px;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hb-blue);
+  white-space: nowrap;
+}
+
+.hb-amt:empty {
+  display: none;
+}
+
+.hb-float {
+  position: absolute;
+  z-index: 3;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--hb-blue);
+  text-shadow: 0 2px 0 #fff, 0 0 10px #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: hb-float 1.8s ease-out forwards;
+}
+
+.hb-float.is-cost {
+  color: #c23b3b;
+}
+
+@keyframes hb-float {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+.hb-profit {
+  position: absolute;
+  z-index: 3;
+  padding: 12px 20px;
+  border-radius: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.08),
+    0 18px 34px -14px rgba(24, 33, 63, 0.55);
+  translate: -50% -100%;
+  animation: hb-bubble 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+/* téléphone : « 每件赚 » au milieu de la scène */
+.hb-profit.is-mid {
+  left: 50%;
+  top: 58%;
+}
+
+/* --- le texte de la rubrique : une carte légère en haut à droite, sur la mer --- */
+.hb-hud {
+  position: absolute;
+  right: clamp(22px, 3.4vw, 56px);
+  top: 22px;
+  z-index: 4;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 330px;
+  padding: 20px 20px 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.06),
+    0 24px 48px -28px rgba(28, 42, 74, 0.45);
+  cursor: auto;
+  animation: hb-hud 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) 0.15s backwards;
+}
+
+@keyframes hb-hud {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+.hb-h,
+.hb-p,
+.hb-steps {
+  transition:
+    opacity 0.35s,
+    max-height 0.45s,
+    margin 0.45s;
+  max-height: 240px;
+}
+
+/* la caméra a plongé : la carte se replie, il reste le résumé et le bouton */
+.hb.is-zoom .hb-hud {
+  gap: 0;
+}
+
+.hb.is-zoom .hb-sum {
+  margin-bottom: 10px;
+}
+
+.hb.is-zoom .hb-h,
+.hb.is-zoom .hb-p,
+.hb.is-zoom .hb-steps {
+  opacity: 0;
+  max-height: 0;
+  margin-block: -6px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hb-h {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a3a8f;
+}
+
+.hb-p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #4a5670;
+}
+
+.hb-steps {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5d6a82;
+  transition: color 0.3s;
+}
+
+.hb-steps i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hb-blue);
+  background: #e8efff;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.hb-steps li.is-now {
+  color: var(--hb-ink);
+  font-weight: 600;
+}
+
+.hb-steps li.is-now i {
+  color: #fff;
+  background: var(--hb-blue);
+  box-shadow: 0 0 0 4px rgba(31, 86, 208, 0.15);
+}
+
+.hb-steps li.is-done {
+  color: #8a94a8;
+}
+
+.hb-steps li.is-done i {
+  font-size: 0;
+  color: #fff;
+  background: #3cae7e;
+}
+
+.hb-steps li.is-done i::after {
+  content: '✓';
+  font-size: 11px;
+}
+
+.hb-sum {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+
+.hb-sum:empty {
+  display: none;
+}
+
+.hb-sum b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hb-sum-l {
+  color: var(--hb-muted);
+}
+
+.hb mark {
+  padding: 0 0.1em;
+  font-weight: 700;
+  color: #1d7a45;
+  background: linear-gradient(176deg, transparent 58%, rgba(60, 174, 126, 0.25) 58%, rgba(60, 174, 126, 0.25) 92%, transparent 92%);
+}
+
+.hb mark.is-bad,
+.hb-profit.is-bad mark {
+  color: #c23b3b;
+  background: linear-gradient(176deg, transparent 58%, rgba(228, 111, 111, 0.25) 58%, rgba(228, 111, 111, 0.25) 92%, transparent 92%);
+}
+
+
+.hb-go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 16px 9px 9px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  text-align: left;
+  color: #fff;
+  background: var(--hb-ink);
+  box-shadow: 0 14px 28px -14px rgba(24, 33, 63, 0.8);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+.hb-go:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.hb-go:disabled {
+  color: var(--hb-muted);
+  background: #eef2f9;
+  box-shadow: none;
+  cursor: default;
+}
+
+.hb-go:disabled .hb-go-i {
+  color: #fff;
+  background: #c3cbdb;
+}
+
+.hb-go-i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 13px;
+  color: var(--hb-ink);
+  background: #fff;
+}
+
+.hb-go b {
+  display: block;
+  font-size: 14.5px;
+}
+
+.hb-go small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.hb-home {
+  position: absolute;
+  left: clamp(22px, 4.2vw, 72px);
+  top: 22px;
+  z-index: 4;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--hb-ink);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.08),
+    0 10px 22px -12px rgba(28, 42, 74, 0.5);
+  cursor: pointer;
+  animation: hb-bubble 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+/* --- la fiche : une grande bulle à côté du stand ; elle éclot depuis lui --- */
+.hb-card {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  width: 340px;
+  max-height: min(78%, 560px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.08),
+    0 26px 50px -22px rgba(28, 42, 74, 0.5);
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  transform-origin: 0 var(--ty, 50%);
+}
+
+.hb-card.is-left {
+  transform-origin: 100% var(--ty, 50%);
+}
+
+/* la pointe de la grande bulle : deux petits ronds vers le stand (comme les portes) */
+.hb-tail,
+.hb-tail::after {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.07),
+    0 4px 8px -3px rgba(28, 42, 74, 0.3);
+}
+
+.hb-tail {
+  z-index: 5;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  pointer-events: none;
+}
+
+.hb-tail::after {
+  content: '';
+  left: -22px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+}
+
+.hb-tail.is-left::after {
+  left: 29px;
+}
+
+.hb-card.is-pop {
+  animation: hb-card 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+.hb-card.is-pop > * {
+  animation: hb-card-t 0.35s ease backwards;
+  animation-delay: 0.18s;
+}
+
+@keyframes hb-card {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  55% {
+    opacity: 1;
+    scale: 1.03 0.98;
+  }
+}
+
+@keyframes hb-card-t {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.hb-x {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--hb-muted);
+  background: #f1f4fa;
+  cursor: pointer;
+}
+
+.hb-card p {
+  margin: 0;
+}
+
+.hb-card-k {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hb-muted);
+}
+
+.hb-card h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 19px;
+}
+
+.hb-card h4 small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hb-blue);
+}
+
+.hb-big {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hb-src {
+  font-size: 12.5px;
+  color: var(--hb-muted);
+}
+
+.hb-card a {
+  color: var(--hb-blue);
+}
+
+.hb-hs b {
+  color: var(--hb-blue);
+}
+
+.hb-why {
+  font-size: 12.5px;
+  color: #3b4760;
+}
+
+.hb-why.is-check {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff7e8;
+}
+
+.hb-why mark {
+  margin-right: 6px;
+  color: #b25e00;
+  background: linear-gradient(176deg, transparent 58%, rgba(255, 166, 0, 0.3) 58%, rgba(255, 166, 0, 0.3) 92%, transparent 92%);
+}
+
+.hb-warn {
+  font-size: 12.5px;
+  color: #b25e00;
+}
+
+.hb-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hb-field em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--hb-muted);
+}
+
+.hb-in {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #dfe5f1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hb-in:focus-within {
+  border-color: var(--hb-blue);
+  box-shadow: 0 0 0 3px rgba(31, 86, 208, 0.15);
+}
+
+.hb-in i {
+  padding: 0 4px 0 12px;
+  font-style: normal;
+  color: var(--hb-muted);
+}
+
+.hb-in input,
+.hb-fba-q input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px 0 4px;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--hb-ink);
+}
+
+.hb-fba-q {
+  display: grid;
+  gap: 6px;
+}
+
+.hb-fba-q input {
+  border: 1.5px solid #dfe5f1;
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+.hb-fba-go {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--hb-ink);
+  cursor: pointer;
+}
+
+.hb-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.hb-t th,
+.hb-t td {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(24, 33, 63, 0.08);
+  font-weight: 400;
+  text-align: left;
+}
+
+.hb-t td {
+  text-align: right;
+}
+
+.hb-t .is-m th,
+.hb-t .is-m td {
+  font-weight: 700;
+}
+
+.hb-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hb-nav button {
+  padding: 8px 12px;
+  border: 1px solid #dfe5f1;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hb-blue);
+  background: #fff;
+  cursor: pointer;
+}
+
+.hb-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+
+/* téléphone : le texte en haut de la scène, la fiche en bas comme une feuille */
+@media (max-width: 719px) {
+  .hb-view {
+    height: max(600px, calc(100svh - 64px));
+  }
+
+  .hb-hud {
+    left: 10px;
+    right: 10px;
+    top: 8px;
+    width: auto;
+    gap: 9px;
+    padding: 14px 14px 12px;
+  }
+
+  .hb-p {
+    font-size: 12.5px;
+  }
+
+  .hb-steps li {
+    font-size: 12px;
+  }
+
+  .hb-home {
+    top: auto;
+    left: auto;
+    bottom: 14px;
+    right: 14px;
+  }
+
+  .hb-card {
+    left: 8px !important;
+    right: 8px;
+    top: auto !important;
+    bottom: 8px;
+    width: auto;
+    max-height: 50%;
+    transform-origin: 50% 100%;
+  }
+
+  .hb-stand {
+    padding: 7px 11px 8px;
+  }
+
+  .hb-stand b {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-stand,
+  .hb-stand.is-hit,
+  .hb-float,
+  .hb-profit,
+  .hb-home,
+  .hb-card.is-pop,
+  .hb-card.is-pop > * {
+    animation: none;
+  }
+}
+
+.hb-card[hidden],
+.hb-home[hidden],
+.hb-profit[hidden] {
+  display: none;
+}
+
+.hb-tail[hidden] {
+  display: none;
+}

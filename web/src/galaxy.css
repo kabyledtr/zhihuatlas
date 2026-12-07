@@ -1,0 +1,357 @@
+/* « 值得关注的答主 » : une galaxie en 3D posée sur le blanc de la page (pas de cadre, les bords se fondent) */
+
+.st-sec-galaxy {
+  /* la scène prend toute la largeur de la zone principale, et remonte sous la barre du haut */
+  margin-inline: calc(-1 * clamp(22px, 4.2vw, 72px));
+  margin-top: -30px;
+}
+
+/* plus de marge blanche sous la galaxie : la scène va jusqu'en bas */
+.st-main:has(.st-sec-galaxy.is-on) {
+  padding-bottom: 0;
+}
+
+.gx-world {
+  position: relative;
+  /* la hauteur exacte (jusqu'en bas de l'écran) est posée par le script */
+  height: calc(100vh - 100px);
+  height: calc(100svh - 100px);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse 55% 45% at 50% 52%, rgba(225, 236, 255, 0.85), rgba(255, 255, 255, 0) 70%);
+}
+
+.gx-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* on tourne la galaxie dans tous les sens, au doigt aussi */
+  touch-action: none;
+  /* les bords se fondent toujours dans le blanc, sur les 4 côtés, même quand on zoome sur une planète */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 calc(100% - 14%), transparent), linear-gradient(to bottom, transparent, #000 12%, #000 calc(100% - 12%), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 calc(100% - 14%), transparent), linear-gradient(to bottom, transparent, #000 12%, #000 calc(100% - 12%), transparent);
+  mask-composite: intersect;
+}
+
+.gx-cv:active {
+  cursor: grabbing;
+}
+
+/* ---------- le titre : petit, en haut, s'efface quand on zoome ---------- */
+
+.gx-title {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.5s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gx-title h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 900;
+  color: var(--ink-blue, #1f3f8f);
+  letter-spacing: 0.02em;
+}
+
+.gx-title p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--soft, #5f6b84);
+}
+
+.gx-world.is-in .gx-title h1 {
+  animation: gx-rise 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gx-world.is-in .gx-title p {
+  animation: gx-rise 0.9s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+
+.gx-world.is-focus .gx-title {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* ---------- la fiche, à côté de la planète regardée ---------- */
+
+.gx-card {
+  position: absolute;
+  left: var(--x, 60%);
+  top: var(--y, 50%);
+  z-index: 3;
+  width: 270px;
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 20px 50px -22px rgba(20, 40, 110, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(20, 40, 110, 0.06);
+  color: var(--text, #1c2a4a);
+  opacity: 0;
+  transform: translate(-14px, -50%) scale(0.96);
+  filter: blur(4px);
+  transition:
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s;
+  pointer-events: none;
+}
+
+.gx-card.is-in {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+  filter: none;
+  pointer-events: auto;
+}
+
+/* chaque ligne arrive à son tour */
+.gx-card > * {
+  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gx-card:not(.is-in) > * {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.gx-card.is-in > :nth-child(2) {
+  transition-delay: 0.05s;
+}
+.gx-card.is-in > :nth-child(3) {
+  transition-delay: 0.1s;
+}
+.gx-card.is-in > :nth-child(4) {
+  transition-delay: 0.15s;
+}
+.gx-card.is-in > :nth-child(5) {
+  transition-delay: 0.2s;
+}
+.gx-card.is-in > :nth-child(6) {
+  transition-delay: 0.25s;
+}
+
+.gx-card h2 {
+  margin: 0 26px 6px 0;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.gx-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 40, 110, 0.06);
+  color: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gx-x:hover {
+  background: rgba(20, 40, 110, 0.12);
+}
+
+/* le genre de compte : texte surligné à sa couleur (pas de pastille) */
+.gx-kind {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--soft, #5f6b84);
+}
+
+.gx-kind mark {
+  padding: 0 2px;
+  background: linear-gradient(transparent 55%, color-mix(in srgb, var(--k) 38%, transparent) 55%);
+  color: var(--text, #1c2a4a);
+  font-weight: 800;
+}
+
+.gx-quote {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.gx-peers {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--soft, #5f6b84);
+}
+
+.gx-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gx-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #1f5cff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.gx-go:hover {
+  transform: translateY(-1px);
+  background: #0a49ea;
+}
+
+.gx-go.is-soft {
+  background: rgba(31, 92, 255, 0.09);
+  color: #1f5cff;
+}
+
+.gx-go.is-soft:hover {
+  background: rgba(31, 92, 255, 0.16);
+}
+
+/* ---------- pour le clavier et les lecteurs d'écran : la liste des答主, invisible ---------- */
+
+.gx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.gx-pick:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+
+.gx-empty {
+  padding: 28px;
+  margin-inline: clamp(22px, 4.2vw, 72px);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(15, 27, 51, 0.08);
+}
+
+.gx-empty p {
+  margin: 8px 0 0;
+  color: var(--soft, #5f6b84);
+}
+
+/* ---------- téléphone : la fiche monte du bas ---------- */
+
+@media (max-width: 699px) {
+  /* la scène remonte sous la fine ligne du haut : à droite de la mention démo, le nombre de答主, à la même hauteur */
+  .st-sec-galaxy {
+    margin-top: calc(-1 * var(--gx-bar, 40px));
+  }
+  .st-main:has(.st-sec-galaxy.is-on) > .st-top {
+    position: relative;
+    z-index: 4;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    pointer-events: none;
+  }
+  .st-main:has(.st-sec-galaxy.is-on) > .st-top * {
+    pointer-events: auto;
+  }
+  /* le fil d'Ariane redit le titre : on le retire */
+  .st-main:has(.st-sec-galaxy.is-on) > .st-top .st-crumb > :not(.st-demo-note) {
+    display: none;
+  }
+  .st-main:has(.st-sec-galaxy.is-on) > .st-top .st-demo-note {
+    margin: 0;
+    font-size: 11px;
+  }
+  /* le choix de langue sert seulement à l'équipe : pas sur téléphone ici */
+  .st-main:has(.st-sec-galaxy.is-on) > .st-top .fr-switch {
+    display: none;
+  }
+  .gx-title {
+    top: var(--gx-tt, 42px);
+  }
+  .gx-title h1 {
+    font-size: 30px;
+  }
+  /* « 10 位知乎答主 · 点一颗星球 » en haut à droite, aligné sur la mention démo */
+  .gx-title p {
+    position: absolute;
+    right: 14px;
+    top: calc(var(--gx-mid, 20px) - var(--gx-tt, 42px));
+    margin: 0;
+    transform: translateY(-50%);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .gx-title p b {
+    font-weight: 800;
+    color: var(--ink-blue, #1f3f8f);
+  }
+  .gx-cv {
+    /* les bords se fondent toujours dans le blanc, sur les 4 côtés, même quand on zoome sur une planète */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 calc(100% - 9%), transparent), linear-gradient(to bottom, transparent, #000 8%, #000 calc(100% - 8%), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 calc(100% - 9%), transparent), linear-gradient(to bottom, transparent, #000 8%, #000 calc(100% - 8%), transparent);
+    mask-composite: intersect;
+  }
+  .gx-card {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 14px;
+    width: auto;
+    transform: translateY(24px) scale(0.98);
+  }
+  .gx-card.is-in {
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .st-sec-galaxy {
+    margin-inline: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-world.is-in .gx-title h1,
+  .gx-world.is-in .gx-title p {
+    animation: none;
+  }
+  .gx-card,
+  .gx-card > * {
+    transition: none;
+  }
+}

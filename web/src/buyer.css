@@ -1,0 +1,803 @@
+/* « 理想买家 » : les cartes des clients du 实战演练 à gratter, côte à côte sur un plateau éclairé ; chacune se
+   retourne une fois grattée en entier */
+.by {
+  --by-c: #e2735a;
+  --by-ink: #111318;
+}
+
+/* le titre et la phrase, centrés au-dessus de la carte, serrés pour que tout tienne sans défiler */
+.by .st-head {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.by .st-head h1 {
+  justify-content: center;
+}
+
+.by .st-head p {
+  margin: 8px auto 0;
+  text-wrap: balance;
+}
+
+/* l'entrée : le titre, la phrase, la carte, puis ce qu'il y a dessous, l'un après l'autre */
+.by .st-head h1,
+.by .st-head p,
+.by-tk-say,
+.by-acts {
+  animation: by-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.by .st-head p {
+  animation-delay: 0.08s;
+}
+
+.by-tk-say {
+  animation-delay: 0.45s;
+}
+
+.by-acts {
+  animation-delay: 0.55s;
+}
+
+@keyframes by-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* --- la scène : un plateau sur toute la largeur, où la carte flotte au centre --- */
+.by-side {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* de la place au-dessus : quand la carte penche ou tourne, son bord vient vers nous et monte un peu ;
+     rien n'est coupé (pas d'overflow caché), le décor s'efface de lui-même vers les bords */
+  padding: 44px clamp(20px, 3vw, 48px) 8px;
+}
+
+/* le fond : un gris très clair qui s'efface vers le blanc, sans bord ni coin */
+.by-side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(180deg, #f4f4f2 0%, #eceef2 100%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+
+/* le sol : une trame de points couchée en perspective sous la carte, qui file vers le fond — la scène devient
+   un espace, pas un aplat ; elle s'efface vers le haut et sur les côtés */
+.by-side::after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  z-index: -2;
+  height: 62%;
+  background: radial-gradient(rgba(17, 19, 24, 0.16) 1.2px, transparent 1.7px) 50% 100% / 26px 26px;
+  transform: perspective(620px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 50% 90% at 50% 100%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 90% at 50% 100%, #000 25%, transparent 100%);
+  pointer-events: none;
+}
+
+/* la lumière derrière la carte : argentée tant qu'on gratte, à la couleur du client une fois la carte gagnée.
+   Un dégradé qui s'éteint avant ses propres bords (closest-side), donc jamais coupé par la scène : il glisse vers
+   le curseur en translation seulement (pas de flou à recalculer, rien de lourd sur téléphone). */
+.by-glow {
+  position: absolute;
+  inset: 6% 16%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  translate: calc((var(--gx) - 50%) * 0.3) calc((var(--gy) - 50%) * 0.2);
+  pointer-events: none;
+}
+
+/* les cartes : côte à côte sur ordi, l'une sous l'autre sur téléphone ; chacune a sa lumière et son ombre */
+.by-deck {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(28px, 4vw, 64px);
+  width: 100%;
+}
+
+.by-slot {
+  --gx: 50%;
+  --gy: 50%;
+  --sx: 0px;
+  --sk: 1;
+  --glow: rgba(150, 162, 186, 0.5);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+}
+
+.by-slot:has(.is-whole) {
+  --glow: color-mix(in srgb, var(--by-c) 40%, transparent);
+}
+
+.by-stage3d {
+  position: relative;
+  /* une perspective longue : la carte reste lisible en penchant, et en plein tour son bord ne déborde pas */
+  perspective: 2600px;
+  /* toute la carte tient dans l'écran */
+  width: min(100%, max(320px, calc((100vh - 360px) * 0.8)));
+}
+
+/* l'ombre au sol : elle glisse à l'opposé de la pente et se resserre quand la carte se redresse ou tourne */
+.by-floor {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -28px;
+  z-index: -1;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(17, 19, 24, 0.3), transparent);
+  filter: blur(6px);
+  transform: translateX(var(--sx)) scaleX(var(--sk));
+  opacity: calc(1 - var(--lift, 0) * 0.35);
+  pointer-events: none;
+}
+
+/* --- la carte : deux faces, qui penchent vers le curseur et tournent ensemble ---
+   La face cachée l'est par `visibility` (classe .is-back, posée au passage du profil), pas par
+   backface-visibility : dans Chrome, avec des canvas dedans, le dos disparaissait et le devant se voyait en miroir. */
+.by-tk {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --on: 0;
+  position: relative;
+  /* --lift : pendant le tour, la carte se soulève un peu et grandit, puis se repose */
+  transform: translateY(calc(var(--lift, 0) * -22px)) scale(calc(1 + var(--lift, 0) * 0.035)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: by-enter 0.9s calc(0.12s + var(--d, 0s)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* la carte arrive d'un peu plus bas, légèrement penchée, et se redresse */
+@keyframes by-enter {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+    rotate: x 14deg;
+  }
+}
+
+.by-tk.is-whole {
+  cursor: pointer;
+}
+
+.by-face {
+  border-radius: 22px;
+  background: var(--by-ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 40px 70px -36px rgba(10, 14, 30, 0.6),
+    0 12px 24px -16px rgba(10, 14, 30, 0.4);
+}
+
+.by-tk.is-back .by-front,
+.by-tk:not(.is-back) .by-back {
+  visibility: hidden;
+}
+
+/* le devant n'a pas de cadre : juste les cases, posées sur la page, qui se fondent dans le plateau */
+.by-front {
+  position: relative;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.by-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px clamp(16px, 5%, 26px) 18px;
+  overflow: hidden;
+  transform: rotateY(180deg);
+  /* le dos est clair : un carton blanc cassé, comme le verso d'une vraie carte */
+  background: #fbfaf7;
+  box-shadow:
+    inset 0 0 0 1px rgba(17, 19, 24, 0.06),
+    0 40px 70px -36px rgba(10, 14, 30, 0.45),
+    0 12px 24px -16px rgba(10, 14, 30, 0.3);
+}
+
+/* un liseré à la couleur du client, en haut du dos */
+.by-back::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--by-c);
+}
+
+.by-tk-h {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 6px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.by-back .by-tk-h {
+  margin: 4px 0 0;
+  color: rgba(17, 19, 24, 0.45);
+}
+
+.by-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e4e6eb;
+  /* les 4 cases collées en un seul bloc arrondi, posé sur la page avec une ombre douce */
+  box-shadow: 0 30px 60px -30px rgba(10, 14, 30, 0.45);
+}
+
+.by-full {
+  border-radius: 18px;
+}
+
+.by-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.by-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  transition: opacity 0.8s ease;
+}
+
+/* 3 cases : la dernière prend toute la largeur */
+.by-tiles[style*='--n:3'] .by-tile:last-child {
+  grid-column: span 2;
+}
+
+.by-tile {
+  position: relative;
+  overflow: hidden;
+  background: #1b1e25;
+}
+
+.by-gen,
+.by-foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.by-foil {
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.4s;
+}
+
+.by-foil:active {
+  cursor: grabbing;
+}
+
+.by-foil.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* le mot appris, sur un verre sombre */
+.by-tag {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 7px 10px 8px;
+  border-radius: 10px;
+  background: rgba(14, 16, 22, 0.62);
+  backdrop-filter: blur(8px);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.by-tile.is-tag .by-tag {
+  opacity: 1;
+  transform: none;
+}
+
+.by-tag small {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.by-tag b {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+/* toutes grattées : les cases s'effacent, la photo entière apparaît */
+.by-tk.is-whole .by-tiles {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.by-tk.is-whole .by-full {
+  opacity: 1;
+}
+
+.by-tk-f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 6px 16px;
+}
+
+.by-tk-f p,
+.by-who p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+
+.by-tk-f b,
+.by-who b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.by-tk-f small,
+.by-who small {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.by-coin {
+  flex: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* le reflet, sur la photo seulement : une lueur blanche sous le curseur, et l'irisé une fois la photo entière
+   (sur les joints sombres entre les cases, il virait au violet) */
+.by-holo,
+.by-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.by-holo {
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(255, 92, 205, 0.5) 36%,
+    rgba(90, 225, 255, 0.5) 46%,
+    rgba(255, 236, 120, 0.45) 56%,
+    transparent 70%
+  );
+  background-size: 260% 260%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.by-tk.is-whole .by-holo {
+  opacity: calc(0.12 + var(--on) * 0.5);
+}
+
+.by-glare {
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 55%);
+  mix-blend-mode: screen;
+  opacity: var(--on);
+}
+
+/* --- le dos (clair) : qui est ce client, et ce qui compte pour lui --- */
+.by-who b {
+  color: var(--by-ink);
+}
+
+.by-who small {
+  color: #5d6578;
+}
+
+.by-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(17, 19, 24, 0.08);
+}
+
+.by-avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ecebe6;
+  box-shadow: 0 0 0 2px var(--by-c);
+}
+
+.by-back-k {
+  margin: 16px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(17, 19, 24, 0.45);
+}
+
+.by-learn {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: by;
+}
+
+.by-learn li {
+  position: relative;
+  padding: 15px 0 15px 34px;
+  border-bottom: 1px solid rgba(17, 19, 24, 0.07);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #161a22;
+  counter-increment: by;
+}
+
+.by-learn li:last-child {
+  border-bottom: 0;
+}
+
+.by-learn li::before {
+  content: counter(by, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(17, 19, 24, 0.32);
+}
+
+.by-learn li .by-hl {
+  align-self: flex-start;
+}
+
+.by-learn li span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: #5d6578;
+}
+
+/* le dos qui arrive : le portrait, puis les 4 lignes, l'une après l'autre */
+.by-tk.is-back .by-who,
+.by-tk.is-back .by-back-k,
+.by-tk.is-back .by-learn li {
+  animation: by-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.by-tk.is-back .by-back-k {
+  animation-delay: 0.12s;
+}
+
+.by-tk.is-back .by-learn li:nth-child(1) { animation-delay: 0.2s; }
+.by-tk.is-back .by-learn li:nth-child(2) { animation-delay: 0.28s; }
+.by-tk.is-back .by-learn li:nth-child(3) { animation-delay: 0.36s; }
+.by-tk.is-back .by-learn li:nth-child(4) { animation-delay: 0.44s; }
+
+/* surligneur à la couleur du personnage, pas de pastille */
+.by-hl {
+  padding: 0 2px;
+  font-weight: 700;
+  color: inherit;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--by-c) 38%, transparent) 58%);
+}
+
+.by-back-f {
+  margin: auto 0 0;
+  padding-top: 10px;
+  font-size: 11.5px;
+  color: rgba(17, 19, 24, 0.4);
+}
+
+/* --- sous la carte : où on en est, et la suite --- */
+.by-tk-say {
+  min-height: 1.5em;
+  margin: 38px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+  text-align: center;
+}
+
+.by-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.by-cta {
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--by-ink);
+  cursor: pointer;
+  animation: st-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.by-cta:hover {
+  background: #2a2d35;
+}
+
+.by-skip,
+.by-again {
+  padding: 4px 2px;
+  border: 0;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--soft);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.by-skip:hover,
+.by-again:hover {
+  color: var(--ink-blue);
+}
+
+.by-acts button[hidden] {
+  display: none;
+}
+
+/* le dos, pour les lecteurs d'écran (la carte, elle, tourne) */
+.by-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.by-none {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+/* sur ordi : la carte en paysage, bien plus large, la photo au même format (buyer.ts, WIDE) */
+@media (min-width: 981px) {
+  .by-deck:not(.is-duo) .by-stage3d {
+    /* la carte fait ≈ 0,8 × sa largeur + 90 px de haut : elle prend tout ce que laissent le titre et les boutons */
+  width: min(100%, 780px, max(440px, calc((100vh - 440px) * 1.25)));
+  }
+
+  .by-deck:not(.is-duo) .by-photo {
+    aspect-ratio: 5 / 4;
+  }
+
+  .by-deck:not(.is-duo) .by-tag b {
+    font-size: 17px;
+  }
+
+  /* le dos en deux colonnes : le portrait en grand à gauche, ses 4 contraintes à droite */
+  .by-deck:not(.is-duo) .by-back {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    column-gap: 36px;
+    padding: 14px 34px 22px;
+  }
+
+  .by-deck:not(.is-duo) .by-back .by-tk-h {
+    grid-column: 1 / -1;
+  }
+
+  .by-deck:not(.is-duo) .by-who {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin: 22px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .by-deck:not(.is-duo) .by-avatar {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px rgba(17, 19, 24, 0.08);
+  }
+
+  .by-deck:not(.is-duo) .by-who b {
+    font-size: 28px;
+  }
+
+  .by-deck:not(.is-duo) .by-who small {
+    white-space: normal;
+  }
+
+  .by-deck:not(.is-duo) .by-back-k {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 24px 0 2px;
+  }
+
+  .by-deck:not(.is-duo) .by-learn {
+    grid-column: 2;
+    grid-row: 3;
+    grid-auto-rows: 1fr;
+  }
+
+  .by-deck:not(.is-duo) .by-learn li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 0 12px 38px;
+    font-size: 17px;
+  }
+
+  .by-deck:not(.is-duo) .by-learn li::before {
+    top: 50%;
+    margin-top: -21px;
+    font-size: 13px;
+  }
+
+  .by-deck:not(.is-duo) .by-learn li span {
+    font-size: 14px;
+  }
+
+  .by-deck:not(.is-duo) .by-back-f {
+    grid-column: 1 / -1;
+  }
+}
+
+/* deux clients sur ordi : deux cartes en portrait, côte à côte, aussi grandes que l'écran le permet
+   (une carte fait ≈ 1,25 × sa largeur + 90 px de haut) */
+@media (min-width: 981px) {
+  .by-deck.is-duo .by-stage3d {
+    width: min(44vw, 420px, max(300px, calc((100vh - 450px) * 0.8)));
+  }
+
+  /* au dos, les constats se partagent la hauteur de la carte, chacun centré dans sa ligne */
+  .by-deck.is-duo .by-learn {
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+
+  .by-deck.is-duo .by-learn li {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .by-deck.is-duo .by-learn li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .by-deck.is-duo .by-learn li::before {
+    top: 50%;
+    margin-top: -21px;
+  }
+}
+
+@media (max-width: 980px) {
+  .by-side {
+    margin-top: 18px;
+    padding: 30px 16px 22px;
+  }
+
+  .by-stage3d {
+    width: min(100%, 340px);
+  }
+
+  .by-deck {
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .by-slot {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .by-look {
+    display: none;
+  }
+
+  .by-learn li {
+    padding: 9px 0 9px 30px;
+    font-size: 13.5px;
+  }
+
+  .by-learn li::before {
+    top: 11px;
+  }
+
+  .by-who {
+    margin-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .by-avatar {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* deux clients : la carte n'a plus de cadre devant, donc le dos (même taille) est plus court ; on y garde
+   l'essentiel — le portrait et les 4 constats */
+.by-deck.is-duo .by-back-f {
+  display: none;
+}
+
+.by-deck.is-duo .by-who {
+  margin-top: 10px;
+  padding-bottom: 10px;
+}
+
+.by-deck.is-duo .by-back-k {
+  margin-top: 8px;
+}

@@ -1,0 +1,1841 @@
+{
+  "market": "in",
+  "place": "印度",
+  "company": "九阳",
+  "title": "九阳豆浆机·印度",
+  "landmark": "in",
+  "chapters": [
+    {
+      "id": "zhihu",
+      "title": "知乎上怎么说",
+      "sub": "九阳豆浆机，先听知乎怎么说印度",
+      "scenes": [
+        {
+          "title": "知乎上的看法",
+          "lines": [
+            "大家好，我是刘看山。出发去印度之前，我们先回知乎看看。",
+            "今天的主角是九阳的「九阳豆浆机」。",
+            "我读了知乎上 665 条关于「厨房小家电 / 豆浆机」出海印度的讨论，大家最常说的有 5 点。",
+            "比如答主「小鲨鱼打酱油」说：「印度人即使素食多数也还是喝奶的。」",
+            "这些看法在印度到底对不对？接下来我们去听听当地网友的真实讨论。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎上大家常说",
+            "items": [
+              {
+                "title": "小鲨鱼打酱油 · 10 赞同",
+                "text": "印度饮食以乳制品为主，用豆浆做豆腐的需求弱，豆浆机的饮食基础不如中国"
+              },
+              {
+                "title": "中国家电网 · 4 赞同",
+                "text": "印度家电市场中低端产品占七成以上，消费者价格敏感，收入差距大"
+              },
+              {
+                "title": "中国家电网 · 4 赞同",
+                "text": "线下渠道仍是主流，传统代理分销占线下约六成，电商增长快但份额较小"
+              },
+              {
+                "title": "上海西茵国际认证中心 · 1 赞同",
+                "text": "印度BIS强制认证扩容到90多类电器，不合规会被扣港、停售，是进入门槛"
+              }
+            ]
+          },
+          "note": "5 个看法，接下来一个个拿到印度去验证。",
+          "points": [
+            "印度饮食以乳制品为主，用豆浆做豆腐的需求弱，豆浆机的饮食基础不如中国（原话：「印度人即使素食多数也还是喝奶的。」——小鲨鱼打酱油，10 赞同）",
+            "印度家电市场中低端产品占七成以上，消费者价格敏感，收入差距大（原话：「以中低端产品占据70%以上份额」——中国家电网，4 赞同）",
+            "线下渠道仍是主流，传统代理分销占线下约六成，电商增长快但份额较小（原话：「传统代理分销渠道占据约线下渠道的60%」——中国家电网，4 赞同）",
+            "印度BIS强制认证扩容到90多类电器，不合规会被扣港、停售，是进入门槛（原话：「导致货物扣港、订单延误、市场停售」——上海西茵国际认证中心，1 赞同）",
+            "印度要求本土化和本地公司注册，境外企业不能直接做B2C，且缺印地语标签会被扣（原话：「产品缺少印地语标签、BIS 标识，货物会被海关直接扣留销毁。」——小荟说展，1 赞同）"
+          ]
+        },
+        {
+          "title": "拿到当地验证",
+          "lines": [
+            "知乎七个看法，说对了4个，盲点3个。",
+            "像九阳豆浆机这样的产品，要看哪些成立。",
+            "数据不足的那条，先别照搬。"
+          ],
+          "visual": {
+            "kind": "stats",
+            "items": [
+              {
+                "label": "说对了",
+                "value": "4",
+                "note": "当地讨论证实"
+              },
+              {
+                "label": "只对一半",
+                "value": "2",
+                "note": "有人提，但不是重点"
+              },
+              {
+                "label": "说反了 / 看不出",
+                "value": "1",
+                "note": "要小心照搬"
+              }
+            ]
+          },
+          "note": "7个看法，4个得到验证。",
+          "points": [
+            "印度消费者会因中国货便宜、有新奇感而购买，小商品在印度因此热销。 → ≈ 部分成立：评价褒贬不一：负面占比75%（区间25%–100%，8条有态度的评价）",
+            "印度消费者烹饪多油、做菜重香料，对产品要有针对性：灶具和抽油烟机易沾油垢，中国产品需按本地烹饪习惯做适配。 → ≈ 部分成立：有人提到但不是重点：15%的作者提到（区间6%–23%，第6/12位）",
+            "印度消费者价格敏感度高，购买时要求产品“实用+低价”，被称为“价格战之王”。 → ✓ 得到验证：市场确实关注：24%的作者提到（区间13%–31%，第3/12位）",
+            "印度家电市场以中低端产品为主，占份额70%以上；约80%的家庭年收入不到4000美元，小城镇和农村尤其受价格驱动。 → ✓ 得到验证：市场确实关注：24%的作者提到（区间13%–31%，第3/12位）",
+            "印度电压不稳、电网负荷有限、停电频繁，消费者需要适配本地电力条件的产品（过压保护、低功耗）。 → ✓ 得到验证：市场确实关注：42%的作者提到（区间13%–69%，第2/12位）",
+            "中国人认为，印度消费者看重本地化服务与售后网络，在售后、渠道上存在壁垒。 → ✓ 得到验证：市场确实关注：45%的作者提到（区间19%–63%，第1/12位）",
+            "中国人认为，印度人对价格以外的因素如品牌信任和本地设计也有要求，成功案例靠的是针对本地需求的产品。 → ? 数据不足：市场样本中只有2位作者提到，不足以判断"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "知乎讨论",
+          "value": "665 条"
+        },
+        {
+          "label": "常见看法",
+          "value": "7 个"
+        },
+        {
+          "label": "说对了",
+          "value": "4 个"
+        },
+        {
+          "label": "知乎没人提的盲点",
+          "value": "3 个"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "金鲷出海（知乎）",
+          "text": "加上价格相对欧美的“高端货”，可谓便宜的不是一星半点，所以能够快速占据市场。",
+          "votes": 0,
+          "url": "https://zhuanlan.zhihu.com/p/1913625816685842712"
+        },
+        {
+          "user": "出海e家（知乎）",
+          "text": "印度人烹饪习惯特殊，放油多，灶具和抽油烟机容易沾满油垢",
+          "votes": 2,
+          "url": "https://zhuanlan.zhihu.com/p/1937209994643763544"
+        },
+        {
+          "user": "出海派对（知乎）",
+          "text": "印度人消费非常理性，价格敏感度高，产品必须“实用 + 低价”。",
+          "votes": 0,
+          "url": "https://zhuanlan.zhihu.com/p/1922653271044121380"
+        },
+        {
+          "user": "中国家电网（知乎）",
+          "text": "以中低端产品占据70%以上份额",
+          "votes": 4,
+          "url": "https://zhuanlan.zhihu.com/p/92418328"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "市场概况",
+      "sub": "九阳豆浆机进印度，数据还很薄",
+      "scenes": [
+        {
+          "title": "我们读了什么",
+          "lines": [
+            "我们读了33条亚马逊印度评价，来自5个商品页。",
+            "没有一条提到九阳，样本很薄。",
+            "对九阳豆浆机，结论只能当方向。"
+          ],
+          "visual": {
+            "kind": "stats",
+            "items": [
+              {
+                "label": "读过的发言",
+                "value": "33",
+                "note": "亚马逊买家评价"
+              },
+              {
+                "label": "讨论串",
+                "value": "5",
+                "note": "独立的讨论"
+              },
+              {
+                "label": "网友",
+                "value": "33",
+                "note": "其中 33 位真正用过"
+              }
+            ]
+          },
+          "note": "样本薄，结论当方向看。",
+          "points": [
+            "数据来源：亚马逊买家评价，以及知乎 665 条。",
+            "33 位网友明确说自己用过这类产品。",
+            "局限：印度样本只有33条亚马逊印度评价、来自5个商品页，各指标均为“脆弱”，区间很宽；没有一条印度评价提到九阳，Joyoung的口碑只来自非当地的Reddit，也缺少印度当地售价数据。"
+          ]
+        },
+        {
+          "title": "今天的主角",
+          "lines": [
+            "今天的主角，是九阳豆浆机。",
+            "九阳1994年发明了世界第一台豆浆机。",
+            "看它在印度能不能站稳。"
+          ],
+          "visual": {
+            "kind": "product",
+            "name": "九阳豆浆机",
+            "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp",
+            "price": null,
+            "category": "厨房小家电 / 豆浆机",
+            "specs": []
+          },
+          "note": "研究对象：「九阳豆浆机」",
+          "points": [
+            "产品：九阳豆浆机（厨房小家电 / 豆浆机）"
+          ]
+        },
+        {
+          "title": "九阳豆浆机在这里",
+          "lines": [
+            "九阳豆浆机是中端产品，主打免手洗和轻音。",
+            "印度这边样本很薄，只有33条评价，没人提到九阳。",
+            "印度买家最在意售后45%和耐用42%。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "九阳豆浆机在这里",
+            "items": [
+              {
+                "title": "机会",
+                "text": "免手洗正对清洁痛点，多功能全正面"
+              },
+              {
+                "title": "风险",
+                "text": "耐用性100%负面，售后87%负面"
+              },
+              {
+                "title": "先做什么",
+                "text": "先建本地售后，再做寿命测试"
+              }
+            ]
+          },
+          "note": "先把售后和耐用做扎实，再谈卖点。",
+          "points": [
+            "机会：免手洗正对清洁痛点，多功能全正面",
+            "风险：耐用性100%负面，售后87%负面",
+            "先做什么：先建本地售后，再做寿命测试"
+          ]
+        },
+        {
+          "title": "最常聊的话题",
+          "lines": [
+            "售后服务与保修，45%的网友提到，87%是负面。",
+            "可靠性与耐用性42%，100%是负面。",
+            "九阳豆浆机要先过这两关。"
+          ],
+          "visual": {
+            "kind": "hbars",
+            "title": "话题提及率（% 网友）",
+            "unit": "%",
+            "items": [
+              {
+                "label": "售后服务与保修",
+                "value": 45
+              },
+              {
+                "label": "可靠性与耐用性",
+                "value": 42
+              },
+              {
+                "label": "价格与性价比",
+                "value": 24
+              },
+              {
+                "label": "加热与烹饪效果",
+                "value": 15
+              },
+              {
+                "label": "多功能用途",
+                "value": 18
+              },
+              {
+                "label": "清洁与维护",
+                "value": 15
+              }
+            ]
+          },
+          "note": "售后和耐用最让人在意。",
+          "points": [
+            "售后服务与保修：45% 的网友提到，87% 的意见是负面的。",
+            "可靠性与耐用性：42% 的网友提到，100% 的意见是负面的。",
+            "价格与性价比：24% 的网友提到，75% 的意见是负面的。",
+            "加热与烹饪效果：15% 的网友提到，70% 的意见是负面的。",
+            "多功能用途：18% 的网友提到，0% 的意见是负面的。",
+            "清洁与维护：15% 的网友提到，80% 的意见是负面的。"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "读过的发言",
+          "value": "33"
+        },
+        {
+          "label": "讨论串",
+          "value": "5"
+        },
+        {
+          "label": "最热话题",
+          "value": "售后服务与保修"
+        },
+        {
+          "label": "提炼结论",
+          "value": "9 条"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "一个月了，他们一直说3到5个工作日就能换新。还在等。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IK484H4DL60N"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "机器昨天坏了，才用了6个月，显示E1或E3错误。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ"
+        }
+      ]
+    },
+    {
+      "id": "consumers",
+      "title": "消费者洞察",
+      "sub": "九阳豆浆机要懂印度人怎么用",
+      "scenes": [
+        {
+          "title": "他们想要什么",
+          "lines": [
+            "印度买家把这类小家电当多功能煮锅用。",
+            "烧水、煮茶、做辅食，全是正面。",
+            "九阳豆浆机的免手洗要真能防糊。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "买家的期待",
+            "items": [
+              {
+                "title": "宣传与实物相符",
+                "text": "产品要按印度用途改菜单：有买家抱怨“叫汤机，菜单上却写Corn Juice”，有人觉得“不适合印度人，只能烧热水”，还有坚果奶机煮完不打碎。正面评价集中在做汤、杏仁/核桃奶、豆奶和冰沙，用于减少乳制品和控饮食。豆浆本身在印度需求无法从样本判断（b6 无法衡量）。"
+              },
+              {
+                "title": "多功能用途",
+                "text": "中国侧没人提的盲区：印度买家把这类小家电当作便携多功能煮锅用——烧水、煮茶、煮饭、蒸菜、做sabzi、给宝宝冲奶和做辅食、出差旅行随身带。多功能6位作者、便携4位作者，全部正面（但只来自2个帖，需谨慎）。"
+              },
+              {
+                "title": "清洁与维护",
+                "text": "清洁是痛点：5位作者提到，负面80%——自清洁功能靠不住、做牛奶或含淀粉的粥（kanji）会糊底难洗、盖子积水需要密封圈、清洗时水会进电源插口。九阳“免手洗”卖点正好回应这一投诉，但前提是真能做到防糊。"
+              }
+            ]
+          },
+          "note": "清洁是痛点，防糊是关键。",
+          "points": [
+            "产品要按印度用途改菜单：有买家抱怨“叫汤机，菜单上却写Corn Juice”，有人觉得“不适合印度人，只能烧热水”，还有坚果奶机煮完不打碎。正面评价集中在做汤、杏仁/核桃奶、豆奶和冰沙，用于减少乳制品和控饮食。豆浆本身在印度需求无法从样本判断（b6 无法衡量）。（7 条发言支持）",
+            "中国侧没人提的盲区：印度买家把这类小家电当作便携多功能煮锅用——烧水、煮茶、煮饭、蒸菜、做sabzi、给宝宝冲奶和做辅食、出差旅行随身带。多功能6位作者、便携4位作者，全部正面（但只来自2个帖，需谨慎）。（5 条发言支持）",
+            "清洁是痛点：5位作者提到，负面80%——自清洁功能靠不住、做牛奶或含淀粉的粥（kanji）会糊底难洗、盖子积水需要密封圈、清洗时水会进电源插口。九阳“免手洗”卖点正好回应这一投诉，但前提是真能做到防糊。（4 条发言支持）"
+          ]
+        },
+        {
+          "title": "知乎说 vs 当地实际",
+          "lines": [
+            "知乎上答主「出海e家」说：「印度人烹饪习惯特殊，放油多，灶具和抽油烟机容易沾满油垢」",
+            "当地网友说：「Worked fine，till it didn’t.」",
+            "15%的当地网友提到，只算部分成立。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎说 vs 当地实际",
+            "items": [
+              {
+                "title": "知乎上的看法",
+                "text": "印度消费者烹饪多油、做菜重香料，对产品要有针对性：灶具和抽油烟机易沾油垢，中国产品需按本地烹饪习惯做适配。"
+              },
+              {
+                "title": "印度的实际情况",
+                "text": "≈ 部分成立。有人提到但不是重点：15%的作者提到（区间6%–23%，第6/12位）"
+              },
+              {
+                "title": "知乎原话",
+                "text": "印度人烹饪习惯特殊，放油多，灶具和抽油烟机容易沾满油垢"
+              },
+              {
+                "title": "当地网友原话·亚马逊买家评价",
+                "text": "运转得好好的，直到它不转了。如果你不看评价，就不会知道怎么用这个产品。"
+              },
+              {
+                "title": "当地网友原文",
+                "text": "Worked fine, till it didn’t. If you don’t read the reviews you won’t know how t…"
+              },
+              {
+                "title": "当地提到比例",
+                "text": "15% 的当地网友提到（5/33 位）"
+              }
+            ]
+          },
+          "note": "≈ 说对一半",
+          "points": [
+            "知乎：印度消费者烹饪多油、做菜重香料，对产品要有针对性：灶具和抽油烟机易沾油垢，中国产品需按本地烹饪习惯做适配。（「印度人烹饪习惯特殊，放油多，灶具和抽油烟机容易沾满油垢」——出海e家）",
+            "印度：≈ 部分成立，有人提到但不是重点：15%的作者提到（区间6%–23%，第6/12位）",
+            "当地网友原话：「Worked fine, till it didn’t. If you don’t read the reviews you won’t know how to use this product. While it’s called a …」（亚马逊买家评价）"
+          ]
+        },
+        {
+          "title": "最常见的抱怨",
+          "lines": [
+            "可靠性与耐用性，14条意见100%负面。",
+            "到货状况与配件完整，3条100%负面。",
+            "九阳豆浆机出货前，要逐台通电检测。"
+          ],
+          "visual": {
+            "kind": "hbars",
+            "title": "负面意见占比（%）",
+            "unit": "%",
+            "items": [
+              {
+                "label": "可靠性与耐用性",
+                "value": 100
+              },
+              {
+                "label": "到货状况与配件完整",
+                "value": 100
+              },
+              {
+                "label": "售后服务与保修",
+                "value": 87
+              },
+              {
+                "label": "清洁与维护",
+                "value": 80
+              },
+              {
+                "label": "价格与性价比",
+                "value": 75
+              }
+            ]
+          },
+          "note": "开箱就坏，最伤口碑。",
+          "points": [
+            "可靠性与耐用性：14 条有态度的意见中 100% 负面，常见问题是「unit does not power on out of box」。",
+            "到货状况与配件完整：3 条有态度的意见中 100% 负面，常见问题是「dead on arrival no power at all」。",
+            "售后服务与保修：15 条有态度的意见中 87% 负面，常见问题是「return requested immediately after purchase」。",
+            "清洁与维护：5 条有态度的意见中 80% 负面，常见问题是「clean function unreliable must clean manually」。",
+            "价格与性价比：8 条有态度的意见中 75% 负面，常见问题是「advises not to waste money on brand」。"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "最大痛点",
+          "value": "可靠性与耐用性"
+        },
+        {
+          "label": "负面占比",
+          "value": "100%"
+        },
+        {
+          "label": "真实用户",
+          "value": "33"
+        },
+        {
+          "label": "主要期待",
+          "value": "宣传与实物相符"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "虽然叫汤机，但设置里没有“汤”，写的是“玉米汁”之类的。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "用来烧水、泡茶/咖啡、煮饭、蒸蔬菜，还能做菜。体积小，旅行时很有用。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R2GWO5WB2M8USM"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "做kanji（米粥）时底部会糊，清洗很麻烦。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/RGDHI444YG5JH"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "产品与包装",
+      "sub": "九阳豆浆机的三处先改",
+      "scenes": [
+        {
+          "title": "三条产品建议",
+          "lines": [
+            "九阳进印度前，先建本地售后。",
+            "客服24小时内响应，故障机7天内取件或换新。",
+            "九阳豆浆机整机出厂前做≥1000次寿命测试。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "产品建议",
+            "items": [
+              {
+                "title": "本地售后",
+                "text": "九阳豆浆机24小时内响应，7天内换新"
+              },
+              {
+                "title": "寿命测试",
+                "text": "出厂前做≥1000次加热加研磨循环"
+              },
+              {
+                "title": "印地语菜单",
+                "text": "预设改成Soup、Soy Milk、Kanji等"
+              }
+            ]
+          },
+          "note": "先售后，再耐用，再质检。",
+          "points": [
+            "售后是印度买家最常提的话题：15位作者（45%，4个帖）提到，负面87%。典型情况是客服电话打不通、技师10–15天不上门、换货等一个多月。这印证了中国侧“印度看重本地售后”的判断（b10 证实）。这些都是同类产品的评价，不是对九阳的评价。 → 九阳进印度前先建本地售后：客服电话/WhatsApp 24小时内响应，故障机7天内上门取件或直接换新；在亚马逊印度页面写明“退货期外仍可保修换新”；与本地服务商签约覆盖前20个城市。九阳在国内的“线下服务网点多”在印度要重新搭建，不能照搬。",
+            "印度亚马逊上同类汤机/豆浆机的最大问题是用几周到几个月就坏：14位作者（4个帖）提到耐用性，负面100%，常见E1/E3报错、过热、电机嗡嗡响后跳闸。这正是中国侧没人提的盲区，但样本仅4个帖，区间宽（13%–69%），结论需谨慎。 → 九阳出口印度的豆浆机/破壁机：整机出厂前做≥1000次加热+研磨循环寿命测试；电机和发热盘按180–260V宽电压设计并加过压/过流保护，避免跳闸；E1/E3类故障码在说明书中写清自查步骤；质保标注2年，高于同类产品让买家担心的“3–6个月就坏”。",
+            "开箱即坏、到货破损、缺盖子缺降噪塞：3位作者提到，全部负面；还有人退货期一过才发现机器打不开，亚马逊也不管。 → 九阳出口印度每台100%通电检测并贴QC标签；包装做1.2米跌落测试；箱内附配件清单与图示；说明书提醒“收货7天内通电试机”。"
+          ]
+        },
+        {
+          "title": "国内盲点",
+          "lines": [
+            "使用数月后故障，知乎没人提，印度10位作者提到。",
+            "便携适合旅行，也有5位作者提到。",
+            "九阳豆浆机可以考虑便携多功能款。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "出海盲点",
+            "items": [
+              {
+                "title": "使用数月后故障（可靠性与耐用性）",
+                "text": "中国侧没人提，但市场有10位作者（4个讨论帖）提到，其中10条负面或褒贬不一"
+              },
+              {
+                "title": "便携适合旅行（便携性与尺寸重量）",
+                "text": "中国侧没人提，但市场有5位作者（2个讨论帖）提到"
+              },
+              {
+                "title": "多功能烹饪（多功能用途）",
+                "text": "中国侧没人提，但市场有4位作者（2个讨论帖）提到"
+              }
+            ]
+          },
+          "note": "盲点里藏着新机会。",
+          "points": [
+            "使用数月后故障（可靠性与耐用性）：中国侧没人提，但市场有10位作者（4个讨论帖）提到，其中10条负面或褒贬不一",
+            "便携适合旅行（便携性与尺寸重量）：中国侧没人提，但市场有5位作者（2个讨论帖）提到",
+            "多功能烹饪（多功能用途）：中国侧没人提，但市场有4位作者（2个讨论帖）提到"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "建议优先级",
+          "value": "售后服务与保修"
+        },
+        {
+          "label": "反对意见",
+          "value": "3 条"
+        },
+        {
+          "label": "出海盲点",
+          "value": "3 个"
+        },
+        {
+          "label": "结论可信度",
+          "value": "中"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "一个月了，他们一直说3到5个工作日就能换新。还在等。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IK484H4DL60N"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "机器昨天坏了，才用了6个月，显示E1或E3错误。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "感觉完全没有质检。产品发货前就应该检查。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R13DVJU0P2BREQ"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "定价策略",
+      "sub": "九阳豆浆机别只打低价",
+      "scenes": [
+        {
+          "title": "网友提到的价格",
+          "lines": [
+            "价格数据不足，样本里没有印度当地售价。",
+            "差评多是机器坏了钱白花，不是嫌标价高。",
+            "九阳豆浆机上市前，先做价格测试。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "价格",
+            "items": [
+              {
+                "title": "数据不足",
+                "text": "提到具体价格的发言太少，建议上线后做价格测试。"
+              }
+            ]
+          },
+          "note": "价格先测试，别急着定。",
+          "points": [
+            "性价比讨论8位作者（24%），负面75%，印证“印度价格敏感”（b1证实）。但差评多是“机器坏了钱白花”，而不是嫌标价高；也有人认为不如家里的研磨机（grinder），费时又费电。样本里没有印度当地具体售价。 → 九阳在印度不要只打低价：把“2年质保+坏了换新”写进价格卖点；标注单次耗电（如做一壶汤≤0.15度）和用时（≤25分钟），回应“费时费电不如grinder”；上市前先在亚马逊印度调研同类售价再定价。"
+          ]
+        },
+        {
+          "title": "知乎说 vs 当地实际",
+          "lines": [
+            "知乎上答主「金鲷出海」说：「加上价格相对欧美的“高端货”，可谓便宜的不是一星半点，所以能够快速占据市场。」",
+            "当地网友说：「DON'T BUY. PLEASE SAVE YOUR MONEY.」",
+            "24%的当地网友提到，只算部分成立。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎说 vs 当地实际",
+            "items": [
+              {
+                "title": "知乎上的看法",
+                "text": "印度消费者会因中国货便宜、有新奇感而购买，小商品在印度因此热销。"
+              },
+              {
+                "title": "印度的实际情况",
+                "text": "≈ 部分成立。评价褒贬不一：负面占比75%（区间25%–100%，8条有态度的评价）"
+              },
+              {
+                "title": "知乎原话",
+                "text": "加上价格相对欧美的“高端货”，可谓便宜的不是一星半点，所以能够快速占据市场。"
+              },
+              {
+                "title": "当地网友原话·亚马逊买家评价",
+                "text": "别买。请省下你的钱。千万别犯买INALSA产品的错误。"
+              },
+              {
+                "title": "当地网友原文",
+                "text": "DON'T BUY. PLEASE SAVE YOUR MONEY. Do not make the mistake of buying INALSA pro…"
+              },
+              {
+                "title": "当地提到比例",
+                "text": "24% 的当地网友提到（8/33 位）"
+              }
+            ]
+          },
+          "note": "≈ 说对一半",
+          "points": [
+            "知乎：印度消费者会因中国货便宜、有新奇感而购买，小商品在印度因此热销。（「加上价格相对欧美的“高端货”，可谓便宜的不是一星半点，所以能够快速占据市场。」——金鲷出海）",
+            "印度：≈ 部分成立，评价褒贬不一：负面占比75%（区间25%–100%，8条有态度的评价）",
+            "当地网友原话：「DON'T BUY. PLEASE SAVE YOUR MONEY. Do not make the mistake of buying INALSA products ever. I bought 3 different product…」（亚马逊买家评价）"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "主流价格",
+          "value": "—"
+        },
+        {
+          "label": "建议价格",
+          "value": "待测试"
+        },
+        {
+          "label": "价格样本",
+          "value": "0"
+        },
+        {
+          "label": "价格相关结论",
+          "value": "1 条"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "太费时间也费电，还不如用家里已有的研磨机。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/RY5L49VY91B52"
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "title": "竞争与落地",
+      "sub": "九阳豆浆机进印度的落地路径",
+      "scenes": [
+        {
+          "title": "品牌比较",
+          "lines": [
+            "印度买家最常提到INALSA，7次提及。",
+            "Agaro有3次，没有负面。",
+            "九阳豆浆机可以学Agaro的配件服务。"
+          ],
+          "visual": {
+            "kind": "hbars",
+            "title": "品牌被提及次数（次）",
+            "unit": "",
+            "items": [
+              {
+                "label": "INALSA",
+                "value": 7,
+                "mine": false
+              },
+              {
+                "label": "Agaro",
+                "value": 3
+              },
+              {
+                "label": "Fumato",
+                "value": 1
+              },
+              {
+                "label": "Sumati",
+                "value": 1
+              }
+            ]
+          },
+          "note": "服务做得好，才有口碑。",
+          "points": [
+            "INALSA：7 次提及，3 次负面（Taurus Group (Spain), via Inalsa Appliances, India）。",
+            "Agaro：3 次提及，0 次负面。",
+            "Fumato：1 次提及，1 次负面。",
+            "Sumati：1 次提及，0 次负面。",
+            "国内的看法「印度消费者价格敏感度高，购买时要求产品“实用+低价”，被称为“价格战之王”。」：✓ 得到验证。市场确实关注：24%的作者提到（区间13%–31%，第3/12位）",
+            "国内的看法「印度家电市场以中低端产品为主，占份额70%以上；约80%的家庭年收入不到4000美元，小城镇和农村尤其受价格驱动。」：✓ 得到验证。市场确实关注：24%的作者提到（区间13%–31%，第3/12位）",
+            "国内的看法「印度消费者会因中国货便宜、有新奇感而购买，小商品在印度因此热销。」：≈ 部分成立。评价褒贬不一：负面占比75%（区间25%–100%，8条有态度的评价）",
+            "国内的看法「印度电压不稳、电网负荷有限、停电频繁，消费者需要适配本地电力条件的产品（过压保护、低功耗）。」：✓ 得到验证。市场确实关注：42%的作者提到（区间13%–69%，第2/12位）"
+          ]
+        },
+        {
+          "title": "出海须知",
+          "lines": [
+            "进印度要先查BIS认证，核对九阳豆浆机是否在目录内。",
+            "还要办IEC、GST，并登记电子废弃物。",
+            "标签要标MRP、原产国和进口商。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "出海须知（公开资料）",
+            "items": [
+              {
+                "title": "化学品与环保",
+                "text": "让印度进口商或品牌方先在该委员会网站登记，再上架销售。"
+              },
+              {
+                "title": "上市前义务",
+                "text": "由印度进口商或本地公司申领 IEC。"
+              },
+              {
+                "title": "关税与清关",
+                "text": "按 HS 编码查清税率，计入到岸成本。"
+              },
+              {
+                "title": "税务与经营",
+                "text": "由本地公司或代理办理 GST 登记。"
+              }
+            ]
+          },
+          "note": "先把合规清单理清楚。",
+          "points": [
+            "产品标准与认证：据2023年9月BIS行业通告，家用电动食品搅拌机（榨汁研磨类）须符合IS 4250，并依据2018年厨房电器质量控制令取得BIS标准标志。 → 先确认豆浆机是否落入该令范围，再送检申请ISI标志。（来源：https://www.bis.gov.in/wp-content/uploads/2023/09/Industry-information-guideline-for-IS-4250.pdf、https://www.tuv.com/market-access-services/en/certification-filter/bureau-of-indian-standards-kitchen-appliances-(quality-control)-order-2018.%E2%80%8B.html）",
+            "上市前义务：据认证机构2026年资料，家用电器质量控制令（IS 302）要求中国工厂走外国制造商认证计划，由BIS审核工厂并向外国实体颁发ISI许可证。 → 按IS 302核对豆浆机适用部分，申请工厂审核和许可证。（来源：https://pcnindiaglobal.com/2026/10/29/electrical-appliances-qco-2026-is-302-bis-certification/、https://evtlindia.com/home-appliance-certification）",
+            "上市前义务：外国制造商申请BIS认证，必须在印度指定授权印度代表，由其代表境外工厂办理BIS事务。 → 提前选定可靠的印度代表，并签署授权文件。（来源：https://evtlindia.com/home-appliance-certification、https://pcnindiaglobal.com/2026/10/29/electrical-appliances-qco-2026-is-302-bis-certification/）",
+            "标签与说明：依据《法定计量（预包装商品）规则2011》，进口商品包装上必须标明原产国或制造、组装国。 → 在外包装印制原产国，保证清晰可见。（来源：https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/Book_on_Legal_Metrology_Packaged_Commodities_Rules,2011_with_all_amendments_whatsnews.pdf、https://indiankanoon.org/doc/100694501/）",
+            "标签与说明：依据上述规则第6条，包装须标明制造商、包装商或进口商的名称和地址、商品通用名、净含量等法定信息。 → 按规则逐项核对中文版包装，加贴印度进口商标签。（来源：https://www.incorpx.io/blog/legal-metrology-packaging-label-declarations）",
+            "税务与经营：据2026年办理指南，DGFT要求IEC与进口商的商品服务税号（GSTIN）关联。 → 让进口商把IEC与GSTIN绑定，再安排发货。（来源：https://verslasguru.com/learning/import-export-code-registration-in-india-step-by-step-guide/）",
+            "关税与清关：进口要缴基本关税、社会福利附加税和综合商品服务税（IGST），税率按商品编码而定。 → 按 HS 编码查清税率，计入到岸成本。（来源：https://www.cbic.gov.in/）",
+            "税务与经营：在印度销售须办理商品及服务税（GST）登记，通过电商平台销售的卖家必须登记。 → 由本地公司或代理办理 GST 登记。（来源：https://www.gst.gov.in/）",
+            "标签与说明：预包装商品须按《计量法（包装商品）规则》标注进口商名称地址、原产国、最高零售价（MRP）、净含量、生产日期和客服联系方式。 → 按规则准备印度标签，进口前贴好。（来源：https://www.thc.nic.in/Central%20Governmental%20Rules/Legal%20Metrology%20(Packaged%20Commodities)%20Rules,2011.pdf）",
+            "退换货与平台：《消费者保护（电子商务）规则2020》：商品页要显示原产国、卖家信息和退货退款政策，并设申诉负责人处理投诉。 → 商品页补齐原产国和退货政策，指定申诉负责人。（来源：https://www.wipo.int/wipolex/en/legislation/details/23198）",
+            "数据隐私：《数字个人数据保护法》（2023）及2025年11月发布的细则分阶段生效，主要义务自2027年5月13日起适用：收集个人数据要告知用途并取得同意。 → 提前准备隐私告知和同意流程。（来源：https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf）"
+          ]
+        },
+        {
+          "title": "一年落地计划",
+          "lines": [
+            "前3个月建售后，再做寿命测试。",
+            "之后做英文加印地语面板，再测价格。",
+            "九阳加油，祝九阳豆浆机在印度站稳！"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "一年落地计划",
+            "items": [
+              {
+                "title": "第1–3个月",
+                "text": "建本地售后，查BIS和IEC"
+              },
+              {
+                "title": "第4–6个月",
+                "text": "做寿命测试，改英语印地语面板"
+              },
+              {
+                "title": "第7–12个月",
+                "text": "上亚马逊印度，先测价格再推广"
+              }
+            ]
+          },
+          "note": "先小规模验证，再扩大投入。",
+          "points": [
+            "九阳进印度前先建本地售后：客服电话/WhatsApp 24小时内响应，故障机7天内上门取件或直接换新；在亚马逊印度页面写明“退货期外仍可保修换新”；与本地服务商签约覆盖前20个城市。九阳在国内的“线下服务网点多”在印度要重新搭建，不能照搬。（可信度：中）",
+            "九阳出口印度的豆浆机/破壁机：整机出厂前做≥1000次加热+研磨循环寿命测试；电机和发热盘按180–260V宽电压设计并加过压/过流保护，避免跳闸；E1/E3类故障码在说明书中写清自查步骤；质保标注2年，高于同类产品让买家担心的“3–6个月就坏”。（可信度：中）",
+            "九阳印度版面板和说明书改用英文+印地语，预设改为Soup、Almond/Nut Milk、Soy Milk、Dal、Kanji、Baby Food，不出现Corn Juice之类中式菜名；坚果奶程序保证煮后研磨≥3轮，出厂抽检研磨颗粒度。（可信度：中）",
+            "九阳在印度不要只打低价：把“2年质保+坏了换新”写进价格卖点；标注单次耗电（如做一壶汤≤0.15度）和用时（≤25分钟），回应“费时费电不如grinder”；上市前先在亚马逊印度调研同类售价再定价。（可信度：中）",
+            "九阳对标Agaro的打法：配件（电源线、盖子、密封圈）48小时内免费寄到家；用“豆浆机发明者”+“2年质保+上门服务”与INALSA的售后差评形成对比，在亚马逊印度详情页首屏展示。（可信度：中）",
+            "九阳可为印度开发0.6–1L便携多功能煮杯/小型豆浆机：内置烧水、煮茶、米饭、蒸菜、辅食5个以上预设，防漏盖，重量控制在1.2kg以内，主打“旅行+母婴”；正好对接九阳母婴喂养和便携榨汁杯产品线。（可信度：中）",
+            "九阳免手洗豆浆机出口印度版：针对牛奶、kanji加防糊温控曲线（底部温度不超过105°C），做50次牛奶/米粥连续防糊测试；采用分体式电源底座（像电水壶）防止进水；上盖加硅胶密封圈。（可信度：中）",
+            "九阳出口印度每台100%通电检测并贴QC标签；包装做1.2米跌落测试；箱内附配件清单与图示；说明书提醒“收货7天内通电试机”。（可信度：中）",
+            "九阳在印度从零建立认知：亚马逊印度页面主推“免过滤、干豆直打、20分钟内出奶”演示视频；把“1994年发明豆浆机、专利1000+”作为信任背书，但优先讲售后保障，因为当地买家最关心的是坏了有没有人修。（可信度：低）"
+          ]
+        },
+        {
+          "title": "回到知乎继续聊",
+          "lines": [
+            "关注中国家电网、出海e家和冲鸭冲鸭这几位答主。",
+            "去回答豆浆机推荐的问题，也可以发问。",
+            "把九阳进印度的问题发到知乎，九阳加油！"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "回到知乎",
+            "items": [
+              {
+                "title": "关注 中国家电网",
+                "text": "印度家电市场的投资机遇与挑战"
+              },
+              {
+                "title": "关注 出海e家",
+                "text": "中国企业印度淘金记:有人满载而归,有人铩羽而归"
+              },
+              {
+                "title": "关注 冲鸭冲鸭",
+                "text": "都市家庭快速烹饪需求持续释放,2026 年全球家用台式微波…"
+              },
+              {
+                "title": "去回答",
+                "text": "有哪些好用的豆浆机或者破壁机推荐？"
+              },
+              {
+                "title": "去回答",
+                "text": "有没有好用的破壁机或是豆浆机给推荐一下？"
+              },
+              {
+                "title": "发个问题",
+                "text": "我们是做豆浆机的九阳，准备进入印度市场。当地消费者很在意「使用数月后故障（可靠性与耐用性）」，知乎上却很少有人聊，有做…"
+              }
+            ]
+          },
+          "note": "知乎上的经验 + 当地的声音 = 更稳的出海。",
+          "points": [
+            "中国家电网：印度家电市场的投资机遇与挑战（https://zhuanlan.zhihu.com/p/92418328",
+            "出海e家：中国企业印度淘金记:有人满载而归,有人铩羽而归（https://zhuanlan.zhihu.com/p/1937209994643763544",
+            "冲鸭冲鸭：都市家庭快速烹饪需求持续释放,2026 年全球家用台式微波…（https://zhuanlan.zhihu.com/p/2063921962397725199",
+            "可以去回答的知乎问题：有哪些好用的豆浆机或者破壁机推荐？（https://www.zhihu.com/question/13396626850）",
+            "可以去回答的知乎问题：有没有好用的破壁机或是豆浆机给推荐一下？（https://www.zhihu.com/question/1930404949050758946）",
+            "可以去回答的知乎问题：曾经火爆一时的豆浆机，为什么感觉很少人在用了？（https://www.zhihu.com/question/1946542102885406453）",
+            "可以去回答的知乎问题：咖啡豆也是豆，黄豆绿豆也是豆，那是不是可以用豆浆机制作咖啡?（https://www.zhihu.com/question/333256704）",
+            "可以发到知乎的问题：我们是做豆浆机的九阳，准备进入印度市场。当地消费者很在意「使用数月后故障（可靠性与耐用性）」，知乎上却很少有人聊，有做过印度市场的朋友能分享一下经验吗？"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "最常提到",
+          "value": "INALSA"
+        },
+        {
+          "label": "与中国有关的品牌",
+          "value": "0 个"
+        },
+        {
+          "label": "国内看法被验证",
+          "value": "3/4"
+        },
+        {
+          "label": "本次分析成本",
+          "value": "$1.49"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.in",
+          "text": "Agaro公司很快给我的坚果奶机配了电源线并送到家里，沟通和配送都很顺畅。",
+          "votes": 0,
+          "url": "https://www.amazon.in/gp/customer-reviews/R3MV6G7I3V01DZ"
+        },
+        {
+          "user": "Reddit · r/veganrecipes",
+          "text": "我也推荐九阳豆浆机。直接放未泡的干豆，按一下按钮，15分钟就能煮好并细细磨碎。",
+          "votes": 0,
+          "url": "https://www.reddit.com/r/veganrecipes/comments/12655d6/"
+        }
+      ]
+    }
+  ],
+  "zhihu": {
+    "experts": [
+      {
+        "name": "中国家电网",
+        "votes": 4,
+        "title": "印度家电市场的投资机遇与挑战",
+        "url": "https://zhuanlan.zhihu.com/p/92418328"
+      },
+      {
+        "name": "出海e家",
+        "votes": 2,
+        "title": "中国企业印度淘金记:有人满载而归,有人铩羽而归",
+        "url": "https://zhuanlan.zhihu.com/p/1937209994643763544"
+      },
+      {
+        "name": "冲鸭冲鸭",
+        "votes": 0,
+        "title": "都市家庭快速烹饪需求持续释放,2026 年全球家用台式微波…",
+        "url": "https://zhuanlan.zhihu.com/p/2063921962397725199"
+      }
+    ],
+    "question": "我们是做豆浆机的九阳，准备进入印度市场。当地消费者很在意「使用数月后故障（可靠性与耐用性）」，知乎上却很少有人聊，有做过印度市场的朋友能分享一下经验吗？",
+    "openQuestions": [
+      {
+        "title": "有哪些好用的豆浆机或者破壁机推荐？",
+        "url": "https://www.zhihu.com/question/13396626850"
+      },
+      {
+        "title": "有没有好用的破壁机或是豆浆机给推荐一下？",
+        "url": "https://www.zhihu.com/question/1930404949050758946"
+      },
+      {
+        "title": "曾经火爆一时的豆浆机，为什么感觉很少人在用了？",
+        "url": "https://www.zhihu.com/question/1946542102885406453"
+      },
+      {
+        "title": "咖啡豆也是豆，黄豆绿豆也是豆，那是不是可以用豆浆机制作咖啡?",
+        "url": "https://www.zhihu.com/question/333256704"
+      }
+    ],
+    "beliefs": [
+      {
+        "claim": "印度消费者会因中国货便宜、有新奇感而购买，小商品在印度因此热销。",
+        "verdict": "≈ 部分成立",
+        "reason": "评价褒贬不一：负面占比75%（区间25%–100%，8条有态度的评价）",
+        "quote": "加上价格相对欧美的“高端货”，可谓便宜的不是一星半点，所以能够快速占据市场。",
+        "author": "金鲷出海",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/1913625816685842712"
+      },
+      {
+        "claim": "印度消费者烹饪多油、做菜重香料，对产品要有针对性：灶具和抽油烟机易沾油垢，中国产品需按本地烹饪习惯做适配。",
+        "verdict": "≈ 部分成立",
+        "reason": "有人提到但不是重点：15%的作者提到（区间6%–23%，第6/12位）",
+        "quote": "印度人烹饪习惯特殊，放油多，灶具和抽油烟机容易沾满油垢",
+        "author": "出海e家",
+        "votes": 2,
+        "url": "https://zhuanlan.zhihu.com/p/1937209994643763544"
+      },
+      {
+        "claim": "印度消费者价格敏感度高，购买时要求产品“实用+低价”，被称为“价格战之王”。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：24%的作者提到（区间13%–31%，第3/12位）",
+        "quote": "印度人消费非常理性，价格敏感度高，产品必须“实用 + 低价”。",
+        "author": "出海派对",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/1922653271044121380"
+      },
+      {
+        "claim": "印度家电市场以中低端产品为主，占份额70%以上；约80%的家庭年收入不到4000美元，小城镇和农村尤其受价格驱动。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：24%的作者提到（区间13%–31%，第3/12位）",
+        "quote": "以中低端产品占据70%以上份额",
+        "author": "中国家电网",
+        "votes": 4,
+        "url": "https://zhuanlan.zhihu.com/p/92418328"
+      },
+      {
+        "claim": "印度电压不稳、电网负荷有限、停电频繁，消费者需要适配本地电力条件的产品（过压保护、低功耗）。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：42%的作者提到（区间13%–69%，第2/12位）",
+        "quote": "针对当地电压不稳定问题，优化电路设计并增加“过压保护”功能",
+        "author": "sailing出海企服",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/1931019215520904453"
+      },
+      {
+        "claim": "中国人认为，印度消费者看重本地化服务与售后网络，在售后、渠道上存在壁垒。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：45%的作者提到（区间19%–63%，第1/12位）",
+        "quote": "与本地经销商合作，培训维修团队用“印地语+英语”双语服务。",
+        "author": "sailing出海企服",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/1931019215520904453"
+      },
+      {
+        "claim": "中国人认为，印度人对价格以外的因素如品牌信任和本地设计也有要求，成功案例靠的是针对本地需求的产品。",
+        "verdict": "? 数据不足",
+        "reason": "市场样本中只有2位作者提到，不足以判断",
+        "quote": "想要让本地消费者买单，关键在于销售符合当地需求的产品。",
+        "author": "QEdge资讯",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/1960354657684690115"
+      }
+    ]
+  },
+  "proofs": {
+    "售后服务与保修": {
+      "label": "售后服务与保修",
+      "authors": 15,
+      "of": 33,
+      "percent": 45,
+      "negative": 87,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R13DVJU0P2BREQ",
+          "sentiment": "negative",
+          "detail": "Return requested immediately after purchase",
+          "text": "Disappointed – Dead on Arrival. received the Inalsa Blendora and right out of the box it simply does not work. I connected it to the power supply, but there is no response at all – no display, no power, nothing. It feels like there is absolutely no quality control in place. The …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R35ORJA6H5XA37",
+          "sentiment": "negative",
+          "detail": "Technician promised, no response for 10 days",
+          "text": "Bad after after sales service. My INALSA soup maker was working fine until last month. Suddenly, it started overheating and displayed an E3 error. I contacted customer care, and they said a technician would attend to the issue. It’s been 10 days since I raised the complaint, but…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2PO0OYQV7AFN7",
+          "sentiment": "negative",
+          "detail": "Customer service described as pathetic",
+          "text": "Pathetic. Waste product, stopped working in just 3 months and pathetic customer service [Rated 1/5 · verified purchase · Reviewed in India on 19 October 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IHKVMAWF7UYY",
+          "sentiment": "negative",
+          "detail": "Technician took 15 days to collect unit",
+          "text": "DON'T BUY. PLEASE SAVE YOUR MONEY. Do not make the mistake of buying INALSA products ever. I bought 3 different products, all the best models for that particular product range. Each product has some problem or another. This particular unit was bought some time in may this year a…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2D0V73LCKAV2J",
+          "sentiment": "negative",
+          "detail": "brand customer care unresponsive, return window closed",
+          "text": "Scam. I have ordered this soup maker to my mother in law after it got delivered she didn't open that for few days like a week while she tried to which it on the machine it's not working it's not even turning on while checking the return date the return date was closed. So I cont…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RP0JCCK4SAN7T",
+          "sentiment": "negative",
+          "detail": "customer care number and messages unanswered",
+          "text": "Fumato soup. இந்த சூப் மேக்கர் யாரும் வாங்கதீங்க சர்வீஸ் இல்லை நான் வாங்கி ஒரு வாரத்தில் வேலை செய்ய வில்லை கஸ்டமர் care நம்பர் வேலை செய்ய வில்லை msg பண்ணினலால் ரெஸ்பான்ஸ் இல்லை 😭😭😭 [Rated 1/5 · verified purchase · Reviewed in India on 10 March 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R21RPUCUX2Y4T2",
+          "sentiment": "positive",
+          "detail": "quick, hassle-free replacement and prompt support",
+          "text": "Very good product. I am extremely happy with the product and its excellent performance. The replacement process was incredibly quick, smooth, and hassle-free. A special appreciation to the customer support team for their prompt response and outstanding service. Truly impressed w…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RV1FXYTZ49LV6",
+          "sentiment": "negative",
+          "detail": "worst service reported by buyer",
+          "text": "Worst service and I received damaged product. Worst service and I received damaged product. [Rated 1/5 · verified purchase · Reviewed in India on 30 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3GKSC8MQJNAL8",
+          "sentiment": "negative",
+          "detail": "repair needed after purchase",
+          "text": "Repair after aa. It has a leakage issue in few months of purchase and searching [Rated 2/5 · verified purchase · Reviewed in India on 14 May 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IK484H4DL60N",
+          "sentiment": "negative",
+          "detail": "replacement promised for a month, still waiting",
+          "text": "Worst product and the worst people. Worst product and the worst people to deal with. The soup maker stopped working within two months. After another 15-20 days followup with them, they took the product back. Now, for a month now they say that I would get the replacement in 3 to …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1SV1MD74CIO87",
+          "sentiment": "negative",
+          "detail": "customer care unreachable, no repair response",
+          "text": "fruit juice option is not working. I have purchased recently after 5 to 6 times of usage fruit juice option is not working... Customer care number is not working... Unable to repair... No response from company... Waste of money [Rated 1/5 · verified purchase · Reviewed in India …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1RZYFQP6VEXZ0",
+          "sentiment": "negative",
+          "detail": "warranty repair took over a month",
+          "text": "Worst quality and worst service within months..... Worst service both heating coil and blender motor spoiled less than 5 months. Even after registering a complaint warranty repair taken more than a month stillI am waiting. Strongly recommend neverbuy this brand any product bcos …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3MV6G7I3V01DZ",
+          "sentiment": "positive",
+          "detail": "quick arrangement and home delivery of replacement wire",
+          "text": "Good service by AGARO. Agaro company ASAP arranged for my Agaro nut milk maker wire n delivered it at home.communication and delivery all smooth. Good service. Happy with AGARO [Rated 5/5 · verified purchase · Reviewed in India on 8 October 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1M3CC54XT00M1",
+          "sentiment": "negative",
+          "detail": "customer care unreachable",
+          "text": "Utterly disappointed. Stopped working in 3weeks... Utterly disappointed... Trying to get customer care...but in vain... [Rated 1/5 · verified purchase · Reviewed in India on 19 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3OB4KESTK4VDI",
+          "sentiment": "negative",
+          "detail": "no service center available anywhere",
+          "text": "It has noservice. Very very worst product till one months it is working after it is not working there is no service in anywhere [Rated 1/5 · Reviewed in India on 28 September 2026]"
+        }
+      ]
+    },
+    "可靠性与耐用性": {
+      "label": "可靠性与耐用性",
+      "authors": 14,
+      "of": 33,
+      "percent": 42,
+      "negative": 100,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R13DVJU0P2BREQ",
+          "sentiment": "negative",
+          "detail": "Unit does not power on out of box",
+          "text": "Disappointed – Dead on Arrival. received the Inalsa Blendora and right out of the box it simply does not work. I connected it to the power supply, but there is no response at all – no display, no power, nothing. It feels like there is absolutely no quality control in place. The …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R35ORJA6H5XA37",
+          "sentiment": "negative",
+          "detail": "Overheating and E3 error after a year",
+          "text": "Bad after after sales service. My INALSA soup maker was working fine until last month. Suddenly, it started overheating and displayed an E3 error. I contacted customer care, and they said a technician would attend to the issue. It’s been 10 days since I raised the complaint, but…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2PO0OYQV7AFN7",
+          "sentiment": "negative",
+          "detail": "Stopped working within three months",
+          "text": "Pathetic. Waste product, stopped working in just 3 months and pathetic customer service [Rated 1/5 · verified purchase · Reviewed in India on 19 October 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IHKVMAWF7UYY",
+          "sentiment": "negative",
+          "detail": "Motor hum then tripped house main board",
+          "text": "DON'T BUY. PLEASE SAVE YOUR MONEY. Do not make the mistake of buying INALSA products ever. I bought 3 different products, all the best models for that particular product range. Each product has some problem or another. This particular unit was bought some time in may this year a…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ",
+          "sentiment": "negative",
+          "detail": "stopped after 6 months with E1/E3 error",
+          "text": "Worked fine, till it didn’t. If you don’t read the reviews you won’t know how to use this product. While it’s called a soup maker, the settings don’t mention soup, they say things like Corn Juice. I’ve used the soup maker for 6 months. You should fill it even lower than the maxi…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2D0V73LCKAV2J",
+          "sentiment": "negative",
+          "detail": "not turning on after delivery",
+          "text": "Scam. I have ordered this soup maker to my mother in law after it got delivered she didn't open that for few days like a week while she tried to which it on the machine it's not working it's not even turning on while checking the return date the return date was closed. So I cont…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RP0JCCK4SAN7T",
+          "sentiment": "negative",
+          "detail": "stopped working within one week",
+          "text": "Fumato soup. இந்த சூப் மேக்கர் யாரும் வாங்கதீங்க சர்வீஸ் இல்லை நான் வாங்கி ஒரு வாரத்தில் வேலை செய்ய வில்லை கஸ்டமர் care நம்பர் வேலை செய்ய வில்லை msg பண்ணினலால் ரெஸ்பான்ஸ் இல்லை 😭😭😭 [Rated 1/5 · verified purchase · Reviewed in India on 10 March 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2J8F3LTTKCQPY",
+          "sentiment": "negative",
+          "detail": "described as failure-prone model",
+          "text": "Failure model. Not user friendly model Not easy to clean [Rated 1/5 · verified purchase · Reviewed in India on 24 January 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3GKSC8MQJNAL8",
+          "sentiment": "negative",
+          "detail": "leakage within few months of purchase",
+          "text": "Repair after aa. It has a leakage issue in few months of purchase and searching [Rated 2/5 · verified purchase · Reviewed in India on 14 May 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IK484H4DL60N",
+          "sentiment": "negative",
+          "detail": "soup maker stopped working within two months",
+          "text": "Worst product and the worst people. Worst product and the worst people to deal with. The soup maker stopped working within two months. After another 15-20 days followup with them, they took the product back. Now, for a month now they say that I would get the replacement in 3 to …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1RZYFQP6VEXZ0",
+          "sentiment": "negative",
+          "detail": "heating coil and blender motor failed under 5 months",
+          "text": "Worst quality and worst service within months..... Worst service both heating coil and blender motor spoiled less than 5 months. Even after registering a complaint warranty repair taken more than a month stillI am waiting. Strongly recommend neverbuy this brand any product bcos …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2DAAWWVUS7SLW",
+          "sentiment": "negative",
+          "detail": "mixing part stopped working",
+          "text": "Mixing is not working. This nut milk maker is not crushing the nut after boiling. It becomes hot , but in the end, it not crushing. It's mixer or crushing part is not working. [Rated 1/5 · Reviewed in India on 17 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1M3CC54XT00M1",
+          "sentiment": "negative",
+          "detail": "stopped working within 3 weeks",
+          "text": "Utterly disappointed. Stopped working in 3weeks... Utterly disappointed... Trying to get customer care...but in vain... [Rated 1/5 · verified purchase · Reviewed in India on 19 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3OB4KESTK4VDI",
+          "sentiment": "negative",
+          "detail": "stopped working after about one month",
+          "text": "It has noservice. Very very worst product till one months it is working after it is not working there is no service in anywhere [Rated 1/5 · Reviewed in India on 28 September 2026]"
+        }
+      ]
+    },
+    "价格与性价比": {
+      "label": "价格与性价比",
+      "authors": 8,
+      "of": 33,
+      "percent": 24,
+      "negative": 75,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3IHKVMAWF7UYY",
+          "sentiment": "negative",
+          "detail": "Advises not to waste money on brand",
+          "text": "DON'T BUY. PLEASE SAVE YOUR MONEY. Do not make the mistake of buying INALSA products ever. I bought 3 different products, all the best models for that particular product range. Each product has some problem or another. This particular unit was bought some time in may this year a…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2D0V73LCKAV2J",
+          "sentiment": "negative",
+          "detail": "money wasted on non-working unit",
+          "text": "Scam. I have ordered this soup maker to my mother in law after it got delivered she didn't open that for few days like a week while she tried to which it on the machine it's not working it's not even turning on while checking the return date the return date was closed. So I cont…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3771YGOXLH1DA",
+          "sentiment": "positive",
+          "detail": "worth the money",
+          "text": "Worth for money. Just awesome product...perfect product for the coffee lovers and persons in diet trying to avoid diary milk which could be replaced with nuts/almond milk, soya milk and even for Smoothies... [Rated 5/5 · verified purchase · Reviewed in India on 16 October 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R298TJZAIVUOOM",
+          "sentiment": "positive",
+          "detail": "useful and worth the money",
+          "text": "Agaro nut milk maker. Good. Useful and worth the money [Rated 5/5 · verified purchase · Reviewed in India on 28 October 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R10OGJ9NA559OE",
+          "sentiment": "negative",
+          "detail": "not worth the money paid",
+          "text": "Not worth of this money. I think it's not select to the Indian it will be late hot water only [Rated 1/5 · verified purchase · Reviewed in India on 10 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RY5L49VY91B52",
+          "sentiment": "negative",
+          "detail": "hard earned money wasted, not worth buying",
+          "text": "Waistage of hard earned money.. Not worth buying. It take lots of time and electricity. It’s better to use grinder instead that is already available in our houses. [Rated 1/5 · verified purchase · Reviewed in India on 24 June 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1SV1MD74CIO87",
+          "sentiment": "negative",
+          "detail": "called a waste of money",
+          "text": "fruit juice option is not working. I have purchased recently after 5 to 6 times of usage fruit juice option is not working... Customer care number is not working... Unable to repair... No response from company... Waste of money [Rated 1/5 · verified purchase · Reviewed in India …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1RZYFQP6VEXZ0",
+          "sentiment": "negative",
+          "detail": "money wasted, lesson learnt the hard way",
+          "text": "Worst quality and worst service within months..... Worst service both heating coil and blender motor spoiled less than 5 months. Even after registering a complaint warranty repair taken more than a month stillI am waiting. Strongly recommend neverbuy this brand any product bcos …"
+        }
+      ]
+    },
+    "加热与烹饪效果": {
+      "label": "加热与烹饪效果",
+      "authors": 5,
+      "of": 33,
+      "percent": 15,
+      "negative": 70,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1Q2I4G2IWH06",
+          "sentiment": "negative",
+          "detail": "cannot steam",
+          "text": "Can’t steam. Can’t steam. Better product is agaro [Rated 1/5 · verified purchase · Reviewed in India on 3 December 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ",
+          "sentiment": "negative",
+          "detail": "spills over unless filled lower than maximum",
+          "text": "Worked fine, till it didn’t. If you don’t read the reviews you won’t know how to use this product. While it’s called a soup maker, the settings don’t mention soup, they say things like Corn Juice. I’ve used the soup maker for 6 months. You should fill it even lower than the maxi…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1GH6RY0TX0I1W",
+          "sentiment": "positive",
+          "detail": "good for making soups",
+          "text": "Sumati soup maker. It is a good item so far. Hope it remains like that for a long time. Very God for making soups. [Rated 5/5 · verified purchase · Reviewed in India on 26 November 2025]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1SV1MD74CIO87",
+          "sentiment": "negative",
+          "detail": "fruit juice option stopped working after 5-6 uses",
+          "text": "fruit juice option is not working. I have purchased recently after 5 to 6 times of usage fruit juice option is not working... Customer care number is not working... Unable to repair... No response from company... Waste of money [Rated 1/5 · verified purchase · Reviewed in India …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RGDHI444YG5JH",
+          "sentiment": "negative",
+          "detail": "bottom burns with milk or starch",
+          "text": "This is a good item but the bottom burns if it has milk or starch. This is a good item. However when making kanji (congee) the bottom burns and it is a pain to clean. Other than that it works as described and is very useful. [Rated 5/5 · verified purchase · Reviewed in India on …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RGDHI444YG5JH",
+          "sentiment": "negative",
+          "detail": "bottom burns with milk or starch",
+          "text": "This is a good item but the bottom burns if it has milk or starch. This is a good item. However when making kanji (congee) the bottom burns and it is a pain to clean. Other than that it works as described and is very useful. [Rated 5/5 · verified purchase · Reviewed in India on …"
+        }
+      ]
+    },
+    "多功能用途": {
+      "label": "多功能用途",
+      "authors": 6,
+      "of": 33,
+      "percent": 18,
+      "negative": 0,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R36WCVLMPBLOAI",
+          "sentiment": "positive",
+          "detail": "multipurpose, can make baby food",
+          "text": "Very useful and multipurpose kettle. This kettle is really useful and it’s multipurpose kettle. the best part is we can take it with us when travelling. I can make baby food as well. It’s a must have product . [Rated 5/5 · verified purchase · Reviewed in India on 1 December 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2GWO5WB2M8USM",
+          "sentiment": "positive",
+          "detail": "boils water, makes tea, rice, steams vegetables",
+          "text": "Really Multi Purpose Kettle.. Used for Boiling water, making tea / coffee, making rice, steaming vegetables & making subzi as well. Compact so will be very useful while traveling. [Rated 5/5 · verified purchase · Reviewed in India on 1 December 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3771YGOXLH1DA",
+          "sentiment": "positive",
+          "detail": "makes nut, soya milk and smoothies",
+          "text": "Worth for money. Just awesome product...perfect product for the coffee lovers and persons in diet trying to avoid diary milk which could be replaced with nuts/almond milk, soya milk and even for Smoothies... [Rated 5/5 · verified purchase · Reviewed in India on 16 October 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1SKKPU20ML5F4",
+          "sentiment": "positive",
+          "detail": "useful for frequent travellers",
+          "text": "Very good product for frequent travellers. Nice product and must have product for frequent travellers. [Rated 5/5 · verified purchase · Reviewed in India on 1 December 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3MLGAIN9027VJ",
+          "sentiment": "positive",
+          "detail": "makes gravy, soup, milk and oats",
+          "text": "Usefull and easy to handle must buy. Very useful and easy to handle. it can work for multiple food functions. It can make gravy ,soup, milk ,oats and many more. I loved the product. Must buy for healthy family. Easy to cean also [Rated 5/5 · verified purchase · Reviewed in India…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1JHXFFVA7WHJO",
+          "sentiment": "positive",
+          "detail": "warms water for baby milk",
+          "text": "Very helpful product.. Very helpful product for formula feeding mom, carried it everywhere and used to warm water for my baby's milk. Anti leak,easy to use [Rated 5/5 · verified purchase · Reviewed in India on 2 December 2026]"
+        }
+      ]
+    },
+    "清洁与维护": {
+      "label": "清洁与维护",
+      "authors": 5,
+      "of": 33,
+      "percent": 15,
+      "negative": 80,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ",
+          "sentiment": "negative",
+          "detail": "clean function unreliable, must clean manually",
+          "text": "Worked fine, till it didn’t. If you don’t read the reviews you won’t know how to use this product. While it’s called a soup maker, the settings don’t mention soup, they say things like Corn Juice. I’ve used the soup maker for 6 months. You should fill it even lower than the maxi…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2J8F3LTTKCQPY",
+          "sentiment": "negative",
+          "detail": "not easy to clean",
+          "text": "Failure model. Not user friendly model Not easy to clean [Rated 1/5 · verified purchase · Reviewed in India on 24 January 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R21JYAJ5WLIDEL",
+          "sentiment": "negative",
+          "detail": "water gets lodged in lid, needs rubber gasket",
+          "text": "Portable.. Goodvid a few loopholes Hassle free and time saving as it cooks on its own pre programmed options. 1.I think it shud begiven an option of placing on a tray for electricity supply for its operations as it is found on electric kettles ,so that it could be removed from c…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3MLGAIN9027VJ",
+          "sentiment": "positive",
+          "detail": "easy to clean",
+          "text": "Usefull and easy to handle must buy. Very useful and easy to handle. it can work for multiple food functions. It can make gravy ,soup, milk ,oats and many more. I loved the product. Must buy for healthy family. Easy to cean also [Rated 5/5 · verified purchase · Reviewed in India…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RGDHI444YG5JH",
+          "sentiment": "negative",
+          "detail": "burnt bottom is hard to clean",
+          "text": "This is a good item but the bottom burns if it has milk or starch. This is a good item. However when making kanji (congee) the bottom burns and it is a pain to clean. Other than that it works as described and is very useful. [Rated 5/5 · verified purchase · Reviewed in India on …"
+        }
+      ]
+    },
+    "便携性与尺寸重量": {
+      "label": "便携性与尺寸重量",
+      "authors": 4,
+      "of": 33,
+      "percent": 12,
+      "negative": 0,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R36WCVLMPBLOAI",
+          "sentiment": "positive",
+          "detail": "easy to take when travelling",
+          "text": "Very useful and multipurpose kettle. This kettle is really useful and it’s multipurpose kettle. the best part is we can take it with us when travelling. I can make baby food as well. It’s a must have product . [Rated 5/5 · verified purchase · Reviewed in India on 1 December 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2GWO5WB2M8USM",
+          "sentiment": "positive",
+          "detail": "compact, useful while traveling",
+          "text": "Really Multi Purpose Kettle.. Used for Boiling water, making tea / coffee, making rice, steaming vegetables & making subzi as well. Compact so will be very useful while traveling. [Rated 5/5 · verified purchase · Reviewed in India on 1 December 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R21JYAJ5WLIDEL",
+          "sentiment": "positive",
+          "detail": "portable",
+          "text": "Portable.. Goodvid a few loopholes Hassle free and time saving as it cooks on its own pre programmed options. 1.I think it shud begiven an option of placing on a tray for electricity supply for its operations as it is found on electric kettles ,so that it could be removed from c…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1JHXFFVA7WHJO",
+          "sentiment": "positive",
+          "detail": "carried everywhere easily",
+          "text": "Very helpful product.. Very helpful product for formula feeding mom, carried it everywhere and used to warm water for my baby's milk. Anti leak,easy to use [Rated 5/5 · verified purchase · Reviewed in India on 2 December 2026]"
+        }
+      ]
+    },
+    "操作便捷性": {
+      "label": "操作便捷性",
+      "authors": 4,
+      "of": 33,
+      "percent": 12,
+      "negative": 25,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2J8F3LTTKCQPY",
+          "sentiment": "negative",
+          "detail": "not user friendly",
+          "text": "Failure model. Not user friendly model Not easy to clean [Rated 1/5 · verified purchase · Reviewed in India on 24 January 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R21JYAJ5WLIDEL",
+          "sentiment": "positive",
+          "detail": "hassle free, cooks on its own with presets",
+          "text": "Portable.. Goodvid a few loopholes Hassle free and time saving as it cooks on its own pre programmed options. 1.I think it shud begiven an option of placing on a tray for electricity supply for its operations as it is found on electric kettles ,so that it could be removed from c…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R3MLGAIN9027VJ",
+          "sentiment": "positive",
+          "detail": "easy to handle and operate",
+          "text": "Usefull and easy to handle must buy. Very useful and easy to handle. it can work for multiple food functions. It can make gravy ,soup, milk ,oats and many more. I loved the product. Must buy for healthy family. Easy to cean also [Rated 5/5 · verified purchase · Reviewed in India…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1JHXFFVA7WHJO",
+          "sentiment": "positive",
+          "detail": "easy to use, anti-leak",
+          "text": "Very helpful product.. Very helpful product for formula feeding mom, carried it everywhere and used to warm water for my baby's milk. Anti leak,easy to use [Rated 5/5 · verified purchase · Reviewed in India on 2 December 2026]"
+        }
+      ]
+    },
+    "到货状况与配件完整": {
+      "label": "到货状况与配件完整",
+      "authors": 3,
+      "of": 33,
+      "percent": 9,
+      "negative": 100,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R13DVJU0P2BREQ",
+          "sentiment": "negative",
+          "detail": "Dead on arrival, no power at all",
+          "text": "Disappointed – Dead on Arrival. received the Inalsa Blendora and right out of the box it simply does not work. I connected it to the power supply, but there is no response at all – no display, no power, nothing. It feels like there is absolutely no quality control in place. The …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RV1FXYTZ49LV6",
+          "sentiment": "negative",
+          "detail": "product received damaged",
+          "text": "Worst service and I received damaged product. Worst service and I received damaged product. [Rated 1/5 · verified purchase · Reviewed in India on 30 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R1PZHE4LKA8URE",
+          "sentiment": "negative",
+          "detail": "missing lid and noise reduction stopper",
+          "text": "How can I use it without these parts. No lid , no stopper for noise reduction cover. [Rated 3/5 · verified purchase · Reviewed in India on 30 August 2026]"
+        }
+      ]
+    },
+    "宣传与实物相符": {
+      "label": "宣传与实物相符",
+      "authors": 2,
+      "of": 33,
+      "percent": 6,
+      "negative": null,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2WFJLNYN5G6HQ",
+          "sentiment": "negative",
+          "detail": "called soup maker but settings say corn juice",
+          "text": "Worked fine, till it didn’t. If you don’t read the reviews you won’t know how to use this product. While it’s called a soup maker, the settings don’t mention soup, they say things like Corn Juice. I’ve used the soup maker for 6 months. You should fill it even lower than the maxi…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R10OGJ9NA559OE",
+          "sentiment": "negative",
+          "detail": "not suited to Indian needs, only late hot water",
+          "text": "Not worth of this money. I think it's not select to the Indian it will be late hot water only [Rated 1/5 · verified purchase · Reviewed in India on 10 November 2026]"
+        }
+      ]
+    },
+    "搅拌研磨效果": {
+      "label": "搅拌研磨效果",
+      "authors": 2,
+      "of": 33,
+      "percent": 6,
+      "negative": null,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2UHY7EVVA0ORY",
+          "sentiment": "positive",
+          "detail": "good for making almond walnut milk",
+          "text": "Very good I used it. Highly recommended to everyone making my almond walnut milk. Very good I used it. Highly recommended to everyone making my almond walnut milk [Rated 5/5 · verified purchase · Reviewed in India on 13 November 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R2DAAWWVUS7SLW",
+          "sentiment": "negative",
+          "detail": "does not crush nuts after boiling",
+          "text": "Mixing is not working. This nut milk maker is not crushing the nut after boiling. It becomes hot , but in the end, it not crushing. It's mixer or crushing part is not working. [Rated 1/5 · Reviewed in India on 17 November 2026]"
+        }
+      ]
+    },
+    "耗时与耗电": {
+      "label": "耗时与耗电",
+      "authors": 2,
+      "of": 33,
+      "percent": 6,
+      "negative": null,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/RY5L49VY91B52",
+          "sentiment": "negative",
+          "detail": "takes lots of time and electricity",
+          "text": "Waistage of hard earned money.. Not worth buying. It take lots of time and electricity. It’s better to use grinder instead that is already available in our houses. [Rated 1/5 · verified purchase · Reviewed in India on 24 June 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R21JYAJ5WLIDEL",
+          "sentiment": "positive",
+          "detail": "time saving with preset programs",
+          "text": "Portable.. Goodvid a few loopholes Hassle free and time saving as it cooks on its own pre programmed options. 1.I think it shud begiven an option of placing on a tray for electricity supply for its operations as it is found on electric kettles ,so that it could be removed from c…"
+        }
+      ]
+    },
+    "其他": {
+      "label": "其他",
+      "authors": 1,
+      "of": 33,
+      "percent": 3,
+      "negative": null,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.in",
+          "url": "https://www.amazon.in/gp/customer-reviews/R21RPUCUX2Y4T2",
+          "sentiment": "positive",
+          "detail": "excellent performance, very happy",
+          "text": "Very good product. I am extremely happy with the product and its excellent performance. The replacement process was incredibly quick, smooth, and hassle-free. A special appreciation to the customer support team for their prompt response and outstanding service. Truly impressed w…"
+        }
+      ]
+    }
+  },
+  "item": {
+    "name": "九阳豆浆机",
+    "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp",
+    "price": null
+  },
+  "rules": [
+    {
+      "topic": "产品标准与认证",
+      "text": "据2023年9月BIS行业通告，家用电动食品搅拌机（榨汁研磨类）须符合IS 4250，并依据2018年厨房电器质量控制令取得BIS标准标志。",
+      "action": "先确认豆浆机是否落入该令范围，再送检申请ISI标志。",
+      "sources": [
+        {
+          "title": "BIS：IS 4250 行业信息通告（2023年9月26日）",
+          "url": "https://www.bis.gov.in/wp-content/uploads/2023/09/Industry-information-guideline-for-IS-4250.pdf"
+        },
+        {
+          "title": "TÜV：BIS 厨房电器质量控制令2018",
+          "url": "https://www.tuv.com/market-access-services/en/certification-filter/bureau-of-indian-standards-kitchen-appliances-(quality-control)-order-2018.%E2%80%8B.html"
+        }
+      ]
+    },
+    {
+      "topic": "上市前义务",
+      "text": "据认证机构2026年资料，家用电器质量控制令（IS 302）要求中国工厂走外国制造商认证计划，由BIS审核工厂并向外国实体颁发ISI许可证。",
+      "action": "按IS 302核对豆浆机适用部分，申请工厂审核和许可证。",
+      "sources": [
+        {
+          "title": "电器质量控制令2026（IS 302）与BIS认证",
+          "url": "https://pcnindiaglobal.com/2026/10/29/electrical-appliances-qco-2026-is-302-bis-certification/"
+        },
+        {
+          "title": "家用电器BIS认证要求",
+          "url": "https://evtlindia.com/home-appliance-certification"
+        }
+      ]
+    },
+    {
+      "topic": "上市前义务",
+      "text": "外国制造商申请BIS认证，必须在印度指定授权印度代表，由其代表境外工厂办理BIS事务。",
+      "action": "提前选定可靠的印度代表，并签署授权文件。",
+      "sources": [
+        {
+          "title": "家用电器BIS认证要求",
+          "url": "https://evtlindia.com/home-appliance-certification"
+        },
+        {
+          "title": "电器质量控制令2026（IS 302）与BIS认证",
+          "url": "https://pcnindiaglobal.com/2026/10/29/electrical-appliances-qco-2026-is-302-bis-certification/"
+        }
+      ]
+    },
+    {
+      "topic": "标签与说明",
+      "text": "依据《法定计量（预包装商品）规则2011》，进口商品包装上必须标明原产国或制造、组装国。",
+      "action": "在外包装印制原产国，保证清晰可见。",
+      "sources": [
+        {
+          "title": "消费者事务部：预包装商品规则2011（含历次修订）",
+          "url": "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/Book_on_Legal_Metrology_Packaged_Commodities_Rules,2011_with_all_amendments_whatsnews.pdf"
+        },
+        {
+          "title": "印度法典库：预包装商品规则2011",
+          "url": "https://indiankanoon.org/doc/100694501/"
+        }
+      ]
+    },
+    {
+      "topic": "标签与说明",
+      "text": "依据上述规则第6条，包装须标明制造商、包装商或进口商的名称和地址、商品通用名、净含量等法定信息。",
+      "action": "按规则逐项核对中文版包装，加贴印度进口商标签。",
+      "sources": [
+        {
+          "title": "法定计量标签声明说明",
+          "url": "https://www.incorpx.io/blog/legal-metrology-packaging-label-declarations"
+        }
+      ]
+    },
+    {
+      "topic": "税务与经营",
+      "text": "据2026年办理指南，DGFT要求IEC与进口商的商品服务税号（GSTIN）关联。",
+      "action": "让进口商把IEC与GSTIN绑定，再安排发货。",
+      "sources": [
+        {
+          "title": "Verslas Guru：IEC办理步骤",
+          "url": "https://verslasguru.com/learning/import-export-code-registration-in-india-step-by-step-guide/"
+        }
+      ]
+    },
+    {
+      "topic": "关税与清关",
+      "text": "进口要缴基本关税、社会福利附加税和综合商品服务税（IGST），税率按商品编码而定。",
+      "action": "按 HS 编码查清税率，计入到岸成本。",
+      "sources": [
+        {
+          "title": "CBIC – Customs tariff",
+          "url": "https://www.cbic.gov.in/"
+        }
+      ]
+    },
+    {
+      "topic": "税务与经营",
+      "text": "在印度销售须办理商品及服务税（GST）登记，通过电商平台销售的卖家必须登记。",
+      "action": "由本地公司或代理办理 GST 登记。",
+      "sources": [
+        {
+          "title": "Goods and Services Tax Network",
+          "url": "https://www.gst.gov.in/"
+        }
+      ]
+    },
+    {
+      "topic": "标签与说明",
+      "text": "预包装商品须按《计量法（包装商品）规则》标注进口商名称地址、原产国、最高零售价（MRP）、净含量、生产日期和客服联系方式。",
+      "action": "按规则准备印度标签，进口前贴好。",
+      "sources": [
+        {
+          "title": "Legal Metrology (Packaged Commodities) Rules, 2011",
+          "url": "https://www.thc.nic.in/Central%20Governmental%20Rules/Legal%20Metrology%20(Packaged%20Commodities)%20Rules,2011.pdf"
+        }
+      ]
+    },
+    {
+      "topic": "退换货与平台",
+      "text": "《消费者保护（电子商务）规则2020》：商品页要显示原产国、卖家信息和退货退款政策，并设申诉负责人处理投诉。",
+      "action": "商品页补齐原产国和退货政策，指定申诉负责人。",
+      "sources": [
+        {
+          "title": "WIPO Lex – Consumer Protection (E-Commerce) Rules, 2020",
+          "url": "https://www.wipo.int/wipolex/en/legislation/details/23198"
+        }
+      ]
+    },
+    {
+      "topic": "数据隐私",
+      "text": "《数字个人数据保护法》（2023）及2025年11月发布的细则分阶段生效，主要义务自2027年5月13日起适用：收集个人数据要告知用途并取得同意。",
+      "action": "提前准备隐私告知和同意流程。",
+      "sources": [
+        {
+          "title": "PIB – Digital Personal Data Protection Rules, 2025",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf"
+        }
+      ]
+    }
+  ]
+}

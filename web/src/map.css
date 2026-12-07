@@ -1,0 +1,2568 @@
+/* Page « 选择您的目标市场 » : toute la page est un papier ancien avec un décor peint à l'encre bleue
+   (montagnes, brume, pin, pagode) ; au centre, un parchemin se déroule de droite à gauche et dévoile
+   la carte du monde, puis les rouleaux s'effacent et la carte reste posée sur le papier. */
+
+/* avancement du déroulé : 0 = roulé à droite, 1 = ouvert */
+@property --open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* --- le papier de la page --- */
+
+.mapping {
+  --paper: #f4ead6;
+  --ink-blue: #1f3f8f;
+  min-height: 100svh;
+  overflow: clip;
+  color: #24324f;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(70% 60% at 50% 45%, #fbf4e6, transparent 75%),
+    radial-gradient(120% 100% at 50% 50%, var(--paper) 60%, #e8d9bb 100%);
+  background-color: var(--paper);
+}
+
+html:has(.mapping),
+html:has(.mapping) body {
+  background: #f4ead6;
+}
+
+/* --- décor peint --- */
+
+.m-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.m-layer {
+  position: absolute;
+  height: auto;
+  user-select: none;
+}
+
+.d-far-l {
+  top: 6vh;
+  left: -6vw;
+  width: 42vw;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 95%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 95%);
+}
+
+.d-far-r {
+  top: 30vh;
+  right: -8vw;
+  width: 36vw;
+  opacity: 0.4;
+  scale: -1 1;
+}
+
+.d-mist-l {
+  left: -10vw;
+  bottom: 18vh;
+  width: 50vw;
+  opacity: 0.35;
+}
+
+.d-mist-r {
+  right: -12vw;
+  bottom: -2vh;
+  width: 55vw;
+  opacity: 0.45;
+}
+
+.d-hills {
+  left: -3vw;
+  bottom: -2vh;
+  width: min(34vw, 520px);
+  opacity: 0.9;
+}
+
+/* le rocher et le personnage : même calcul que sur la page profil, pour qu'il soit bien posé dessus */
+.mapping {
+  --sw: min(26vw, 390px);
+  --sl: 2vw;
+  --sb: -3vh;
+}
+
+.d-summit {
+  left: var(--sl);
+  bottom: var(--sb);
+  z-index: 11;
+  width: var(--sw);
+}
+
+.d-pine {
+  top: -2vh;
+  right: -2vw;
+  width: min(24vw, 360px);
+}
+
+/* le personnage curieux, sur son rocher en bas à gauche */
+.mapping .m-mascot {
+  position: absolute;
+  /* au premier plan, devant le parchemin, les pieds sur le plateau du rocher */
+  z-index: 12;
+  right: auto;
+  left: calc(var(--sl) + 0.4 * var(--sw));
+  bottom: calc(var(--sb) + 0.312 * var(--sw));
+  width: calc(0.55 * var(--sw));
+  translate: none;
+}
+
+.mapping .question {
+  position: absolute;
+  z-index: 2;
+  right: -10%;
+  top: -6%;
+  width: 24%;
+  rotate: 12deg;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(10, 92, 255, 0.25));
+  animation: question-float 3.2s ease-in-out infinite;
+}
+
+/* --- en-tête et titre --- */
+
+.m-head {
+  position: relative;
+  z-index: 3;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px clamp(16px, 4vw, 56px) 0;
+}
+
+.m-main {
+  position: relative;
+  /* le titre et la carte passent devant les coins de papier et le décor */
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px) 32px;
+}
+
+.m-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--ink-blue);
+}
+
+.m-sub {
+  margin: 10px 0 0;
+  font-size: clamp(15px, 1.35vw, 19px);
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: #4a5670;
+}
+
+/* --- la scène 3D : le parchemin arrive incliné et se redresse en se déroulant --- */
+
+.stage {
+  width: min(100%, 1260px);
+  margin-top: 18px;
+  perspective: 1600px;
+  perspective-origin: 50% 30%;
+}
+
+.scroll {
+  --rod: clamp(14px, 1.6vw, 24px);
+  --open: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+.scroll.is-open {
+  animation: unroll 2.1s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+}
+
+@keyframes unroll {
+  to {
+    --open: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll.is-open {
+    animation: none;
+    --open: 1;
+  }
+}
+
+/* la feuille : papier vieilli, bords déchirés (masque dessiné dans map.ts), taches et bords brunis ;
+   seule la partie déroulée se voit (elle sort du rouleau à droite) */
+.parch {
+  position: relative;
+  aspect-ratio: 2.05 / 1;
+  clip-path: inset(-60px 0 -60px calc((1 - var(--open)) * 100%));
+  background:
+    radial-gradient(55% 45% at 35% 42%, rgba(255, 246, 222, 0.65), transparent 70%),
+    radial-gradient(16% 20% at 80% 70%, rgba(140, 90, 35, 0.16), transparent 70%),
+    radial-gradient(12% 16% at 14% 78%, rgba(140, 90, 35, 0.14), transparent 70%),
+    radial-gradient(9% 12% at 60% 18%, rgba(140, 90, 35, 0.1), transparent 70%),
+    radial-gradient(120% 110% at 50% 50%, transparent 50%, rgba(130, 80, 30, 0.42) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .15 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #eedcb2, #e5cd9c);
+  -webkit-mask-image: var(--torn);
+  -webkit-mask-size: 100% 100%;
+  mask-image: var(--torn);
+  mask-size: 100% 100%;
+}
+
+/* ombre portée de la feuille (elle suit les bords déchirés) */
+/* ombre de la feuille : une copie floue de sa forme, posée dessous (calculée une fois, pas à chaque image) */
+.scroll::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  translate: 0 16px;
+  background: rgba(90, 60, 25, 0.32);
+  -webkit-mask-image: var(--torn);
+  -webkit-mask-size: 100% 100%;
+  mask-image: var(--torn);
+  mask-size: 100% 100%;
+  clip-path: inset(-60px 0 -60px calc((1 - var(--open)) * 100%));
+  filter: blur(14px);
+}
+
+.m-viewport {
+  position: absolute;
+  /* la carte va jusqu'aux bords déchirés ; les bords brûlés passent par-dessus (pas de dégradé baveux) */
+  inset: 0;
+  overflow: hidden;
+}
+
+/* le bloc de la carte couvre aussi la place de sa copie, à gauche et à droite (3 × 2400 px) : la photo
+   de la page prise par le sweep (liquid-glass) ignore ce qui dépasse d'un bloc ; la carte est au milieu,
+   et le point d'ancrage du zoom reste son coin haut gauche */
+.m-world {
+  position: absolute;
+  top: 0;
+  left: -2400px;
+  width: 7200px;
+  height: 1202px;
+  transform-origin: 2400px 0;
+}
+
+.m-world svg {
+  display: block;
+  width: 2400px;
+  height: 1202px;
+  margin-left: 2400px;
+  overflow: visible;
+}
+
+/* les terres : lavis d'encre bleue, frontières très fines et claires */
+.m-world .land path {
+  fill: #6a8fdb;
+  fill-opacity: 0.68;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.7px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+/* la Chine (avec Taïwan, Hong Kong et Macao) : bleu profond, comme sur la maquette */
+.m-world .land .cn {
+  fill: #1f4fd1;
+  fill-opacity: 0.9;
+  stroke: rgba(255, 255, 255, 0.7);
+}
+
+.m-world .dash9 {
+  fill: none;
+  stroke: #1f4fd1;
+  stroke-width: 1.3px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+/* grain de papier et taches d'aquarelle par-dessus la carte */
+.m-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    radial-gradient(30% 40% at 25% 35%, rgba(255, 255, 255, 0.28), transparent 70%),
+    radial-gradient(25% 35% at 70% 60%, rgba(255, 255, 255, 0.22), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .3 0 0 0 0 .6 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.m-routes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.m-pins {
+  position: absolute;
+  inset: 0;
+}
+
+/* --- bords brûlés, quadrillage, boussole : la carte d'un explorateur --- */
+
+.m-burn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.m-world .grid {
+  fill: none;
+  stroke: rgba(120, 80, 35, 0.22);
+  stroke-width: 0.8px;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.m-compass {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  width: clamp(54px, 8%, 96px);
+  color: rgba(110, 70, 30, 0.6);
+  pointer-events: none;
+}
+
+/* --- points lumineux (marchés) --- */
+
+.m-pin,
+.m-origin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  translate: -50% -7px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--ink-blue);
+  background: none;
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    opacity 0.4s var(--ease),
+    scale 0.55s var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * 80ms);
+  pointer-events: none;
+}
+
+.m-pin {
+  cursor: pointer;
+}
+
+.m-pin i,
+.m-origin i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 35%, #cfe0ff 60%, #3d7bff 100%);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 12px 4px rgba(70, 130, 255, 0.65);
+}
+
+.m-pin:not(.is-high) i {
+  width: 11px;
+  height: 11px;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 0 8px 2px rgba(70, 130, 255, 0.5);
+}
+
+/* halo qui respire autour des marchés à fort potentiel */
+.m-pin.is-high i::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(90, 150, 255, 0.5);
+  animation: m-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes m-breathe {
+  50% {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+
+/* le point de départ (l'entreprise) : le plus lumineux */
+.m-origin i {
+  width: 18px;
+  height: 18px;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 18px 8px rgba(60, 120, 255, 0.75);
+}
+
+/* les noms n'apparaissent qu'au survol, sur le marché ouvert ou choisi (carte épurée) */
+.m-pin span,
+.m-origin b {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink-blue);
+  background: rgba(255, 252, 244, 0.95);
+  box-shadow: 0 6px 16px -8px rgba(31, 63, 143, 0.5);
+  opacity: 0;
+  translate: 0 -4px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+  pointer-events: none;
+}
+
+.m-pin:hover span,
+.m-pin:focus-visible span,
+.m-pin.is-open span,
+.m-pin.is-picked span,
+.m-origin b {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.m-pin.is-picked span {
+  color: #fff;
+  background: #1f4fd1;
+}
+
+.m-origin.is-shown,
+.m-pin.is-shown {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+
+.m-pin.is-off,
+.m-origin.is-off {
+  visibility: hidden;
+}
+
+/* vue du monde : les villes chinoises, très proches, restent de simples points */
+.m-pins.view-world .m-pin.is-home i {
+  width: 7px;
+  height: 7px;
+}
+
+.m-pins.view-world .m-pin.is-home.is-high i::after {
+  display: none;
+}
+
+.m-pins.view-world .m-origin b {
+  opacity: 0;
+}
+
+/* --- fiche d'un marché : sobre, comme une fiche papier posée sur la carte --- */
+
+
+/* --- aura au clic sur les boutons bleus : une onde qui part du doigt, et un halo qui s'élargit --- */
+.m-pick-btn,
+.m-next {
+  position: relative;
+}
+
+.m-ripple {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.m-ripple i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%);
+  animation: m-ripple 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes m-ripple {
+  from {
+    scale: 0.4;
+    opacity: 1;
+  }
+  to {
+    scale: 22;
+    opacity: 0;
+  }
+}
+
+.m-aura {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: m-aura 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes m-aura {
+  from {
+    box-shadow: 0 0 0 0 rgba(42, 91, 224, 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 18px rgba(42, 91, 224, 0);
+  }
+}
+
+/* un clic sur un point ne laisse pas de cadre de couleur autour */
+.m-pin:focus {
+  outline: none;
+}
+
+.m-pin:focus-visible i {
+  box-shadow:
+    0 0 0 3px #1f4fd1,
+    0 0 0 7px rgba(31, 79, 209, 0.3);
+}
+
+/* pas encore d’image choisie : rien (sinon une icône d’image cassée) */
+.m-landmark:not([src]) {
+  display: none;
+}
+
+/* monument du marché ouvert, dans le coin bas droit de la page */
+.m-landmark {
+  position: fixed;
+  right: clamp(16px, 3vw, 48px);
+  bottom: clamp(16px, 4vh, 48px);
+  z-index: 11;
+  width: min(18vw, 260px);
+  height: auto;
+  /* les vues larges (Hong Kong, Londres) et hautes (tour Eiffel) gardent la même place */
+  max-height: min(34vh, 300px);
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0;
+  translate: 0 20px;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 20px rgba(31, 63, 143, 0.25));
+  transition:
+    opacity 0.5s,
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-landmark.is-on {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* coins de papier, comme sur l'accueil */
+.m-corner {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.m-corner-tl {
+  top: 0;
+  left: 0;
+  width: min(20vw, 300px);
+}
+
+.m-corner-br {
+  right: 0;
+  bottom: 0;
+  width: min(24vw, 360px);
+}
+
+/* --- bas de page : « 选择一个目的地 » --- */
+
+.m-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+
+.m-pick {
+  position: relative;
+}
+
+.m-pick-btn,
+.m-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+  box-shadow: 0 16px 30px -12px rgba(24, 64, 184, 0.65);
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.m-pick-btn:hover,
+.m-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 36px -14px rgba(24, 64, 184, 0.7);
+}
+
+.m-next {
+  color: #1840b8;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1.5px #1840b8;
+}
+
+.m-next[hidden] {
+  display: none;
+}
+
+/* la liste des destinations, au-dessus du bouton */
+.m-picker {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 10;
+  width: min(340px, 88vw);
+  max-height: min(420px, 60vh);
+  overflow: auto;
+  translate: -50% 0;
+  padding: 12px;
+  border: 1px solid rgba(31, 63, 143, 0.12);
+  border-radius: 18px;
+  background: #fffcf4;
+  box-shadow: 0 30px 60px -24px rgba(31, 63, 143, 0.5);
+  animation: m-tip-in 0.25s var(--ease);
+}
+
+.m-picker[hidden] {
+  display: none;
+}
+
+.m-search {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 63, 143, 0.18);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  color: #24324f;
+  background: #fff;
+}
+
+.m-search:focus {
+  outline: none;
+  border-color: #1f4fd1;
+}
+
+.m-group p {
+  margin: 12px 4px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6b7790;
+}
+
+.m-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: #24324f;
+  background: none;
+  cursor: pointer;
+}
+
+.m-option:hover {
+  background: #eef3ff;
+}
+
+.m-option-name {
+  font-weight: 600;
+}
+
+.m-option-km {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: #8a93a6;
+}
+
+.m-option > i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9db4ee;
+}
+
+.m-option > i.is-high {
+  background: #1f4fd1;
+}
+
+.m-option.is-on .m-option-name::after {
+  content: ' ✓';
+  color: #1f4fd1;
+}
+
+.m-empty {
+  margin: 14px 4px 6px;
+  font-size: 14px;
+  color: #6b7790;
+}
+
+.m-picked {
+  flex-basis: 100%;
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+  color: #4a5670;
+  order: 3;
+}
+
+.m-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: #8a8f9c;
+}
+
+/* --- ordinateur : tout tient dans l'écran --- */
+
+@media (min-width: 761px) {
+  .stage {
+    /* place à gauche pour la fiole, à droite pour le pin */
+    width: min(100%, 1120px, 100vw - 300px, (100svh - 340px) * 2.05);
+  }
+}
+
+/* --- téléphone --- */
+
+@media (max-width: 760px) {
+  .d-far-l,
+  .d-far-r,
+  .d-mist-l {
+    width: 70vw;
+  }
+
+  .d-pine {
+    width: 34vw;
+    opacity: 0.8;
+  }
+
+  .m-head {
+    padding-top: 14px;
+  }
+
+  .d-hills {
+    width: 58vw;
+  }
+
+  /* sur téléphone : pas de rocher ; le personnage, en petit, dépasse du haut de la carte */
+  .d-summit {
+    display: none;
+  }
+
+  .mapping .m-mascot.is-peek {
+    left: auto;
+    right: 9%;
+    bottom: auto;
+    top: 0;
+    z-index: 0;
+    width: 26vw;
+    translate: 0 -62%;
+  }
+
+  .m-mascot.is-peek .feet-shadow,
+  .m-mascot.is-peek .question {
+    display: none;
+  }
+
+  /* téléphone : le contenu est centré dans la hauteur de l'écran (pas de grand vide en bas) */
+  .m-main {
+    min-height: calc(100svh - 60px);
+    align-content: center;
+    padding-bottom: 18vw;
+  }
+
+  /* le papier passe devant le personnage : seule sa tête dépasse */
+  .stage {
+    position: relative;
+    margin-top: 58px;
+  }
+
+  .scroll {
+    z-index: 1;
+  }
+
+
+  .m-landmark {
+    width: 30vw;
+  }
+
+  .m-compass {
+    width: 44px;
+  }
+
+  .m-pick-btn,
+  .m-next {
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+}
+
+/* le rouleau de papier (image) : il part de la droite et roule vers la gauche ; la feuille se pose
+   derrière lui. Plus il avance, plus il s'amincit (il reste moins de papier enroulé). */
+.m-roll {
+  /* largeur fidèle à l'image (1 pour 10,5 de haut), un peu plus épais au départ */
+  --rw: calc(5.2% * (1.2 - 0.2 * var(--open)));
+  position: absolute;
+  top: -6%;
+  left: calc((1 - var(--open)) * 100% - var(--rw) * 0.55);
+  z-index: 3;
+  width: var(--rw);
+  height: 112%;
+  object-fit: fill;
+  /* son ombre tombe sur la feuille déjà déroulée, à sa droite */
+  /* au début il est flou (il arrive), puis net : le rouleau de la fin ne ressemble pas à celui du début */
+  filter: blur(calc((1 - var(--open)) * 3px)) drop-shadow(10px 12px 12px rgba(70, 40, 10, 0.35));
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+@media (max-width: 760px) {
+  .m-roll {
+    --rw: calc(7.9% * (1.2 - 0.2 * var(--open)));
+  }
+}
+
+/* le décor bouge un peu avec la souris (profondeur) ; la carte, elle, ne bouge pas */
+.m-layer,
+.m-corner,
+.mapping .m-mascot:not(.is-peek) {
+  translate: calc(var(--mx, 0) * var(--depth, 0) * 1px) calc(var(--my, 0) * var(--depth, 0) * 0.5px);
+  transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.d-far-r { --depth: 10; }
+.d-mist-l { --depth: 24; }
+.d-mist-r { --depth: 30; }
+.d-hills { --depth: 26; }
+.d-pine { --depth: -20; }
+.d-summit,
+.mapping .m-mascot:not(.is-peek) { --depth: 0; }
+.m-corner { --depth: 6; }
+
+/* repères plus visibles : cœur blanc, anneau bleu franc, halo */
+.m-pin i,
+.m-origin i {
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #1f4fd1,
+    0 0 0 5px rgba(255, 255, 255, 0.85),
+    0 0 16px 5px rgba(60, 120, 255, 0.55);
+}
+
+.m-pin:not(.is-high) i {
+  width: 11px;
+  height: 11px;
+  box-shadow:
+    0 0 0 2.5px #4f7be0,
+    0 0 0 4.5px rgba(255, 255, 255, 0.8),
+    0 0 10px 3px rgba(60, 120, 255, 0.4);
+}
+
+.m-origin i {
+  width: 18px;
+  height: 18px;
+  background: #1f4fd1;
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 6px #1f4fd1,
+    0 0 22px 8px rgba(60, 120, 255, 0.6);
+}
+
+/* téléphone : carte moins haute, personnage qui surgit à la fin du déroulé */
+@media (max-width: 760px) {
+  .parch {
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .mapping .m-mascot.is-peek {
+    opacity: 0;
+    translate: 0 -20%;
+    transition:
+      opacity 0.5s,
+      translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mapping .m-mascot.is-peek.is-up {
+    opacity: 1;
+    translate: 0 -62%;
+  }
+}
+
+/* pendant les mouvements de caméra, la carte est déplacée comme une image (fluide) ; nette à l'arrêt */
+.m-world {
+  contain: layout style;
+}
+
+/* le personnage ne se penche pas ; ses yeux suivent la souris plus franchement */
+.m-mascot .rig {
+  rotate: none;
+}
+
+.m-mascot .part-eye-open {
+  translate: calc(var(--look-x, 0) * 3.8%) calc(var(--look-y, 0) * 3%);
+  transition: translate 0.15s linear;
+}
+
+.m-mascot .part-eye-closed {
+  translate: calc(var(--look-x, 0) * 40.8%) calc(var(--look-y, 0) * 44%);
+}
+
+/* le logo, en haut à gauche, passe devant le coin de papier */
+.m-head {
+  z-index: 14;
+}
+
+/* --- entrée de la page : chaque élément arrive à son tour --- */
+@media (prefers-reduced-motion: no-preference) {
+  .m-head {
+    animation: m-from-top 0.8s cubic-bezier(0.22, 1, 0.36, 1) both 0.05s;
+  }
+
+  .m-corner-tl {
+    animation: m-corner-tl 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .m-corner-br {
+    animation: m-corner-br 1s cubic-bezier(0.22, 1, 0.36, 1) both 0.1s;
+  }
+
+  .d-pine {
+    animation: m-pine 1.2s cubic-bezier(0.22, 1, 0.36, 1) both 0.15s;
+  }
+
+  .d-mist-l,
+  .d-mist-r,
+  .d-far-r {
+    animation: m-mist 1.6s ease-out both 0.1s;
+  }
+
+  .d-hills,
+  .d-summit {
+    animation: m-from-bottom 1.1s cubic-bezier(0.22, 1, 0.36, 1) both 0.2s;
+  }
+
+  .mapping .m-mascot:not(.is-peek) {
+    animation: m-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.55s;
+  }
+}
+
+@keyframes m-from-top {
+  from { opacity: 0; transform: translateY(-16px); }
+}
+
+@keyframes m-from-bottom {
+  from { opacity: 0; transform: translateY(40px); filter: blur(4px); }
+}
+
+@keyframes m-from-left {
+  from { opacity: 0; transform: translateX(-30px); }
+}
+
+@keyframes m-corner-tl {
+  from { opacity: 0; transform: translate(-30px, -30px); }
+}
+
+@keyframes m-corner-br {
+  from { opacity: 0; transform: translate(30px, 30px); }
+}
+
+@keyframes m-pine {
+  from { opacity: 0; transform: translate(40px, -20px) rotate(4deg); }
+}
+
+@keyframes m-mist {
+  from { opacity: 0; }
+}
+
+@keyframes m-pop {
+  from { opacity: 0; transform: translateY(30px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- repère choisi : il grossit, son nom s'affiche, et une onde part au moment du clic --- */
+.m-pin.is-open {
+  z-index: 3;
+}
+
+.m-pin.is-open i {
+  scale: 1.45;
+  background: #1f4fd1;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #1f4fd1,
+    0 0 22px 8px rgba(60, 120, 255, 0.6);
+  transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.m-pin.is-open i::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid rgba(31, 79, 209, 0.6);
+  border-radius: 50%;
+  animation: m-target 1.6s ease-out infinite;
+}
+
+@keyframes m-target {
+  from {
+    scale: 0.8;
+    opacity: 1;
+  }
+  to {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+
+.m-pin.is-open span {
+  color: #fff;
+  background: #1f4fd1;
+  font-size: 14px;
+}
+
+/* onde au clic, à l'endroit du repère */
+.m-burst {
+  position: absolute;
+  z-index: 4;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(31, 79, 209, 0.7);
+  animation: m-burst 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes m-burst {
+  to {
+    scale: 7;
+    opacity: 0;
+    box-shadow: 0 0 0 1px rgba(31, 79, 209, 0);
+  }
+}
+
+/* --- marché ouvert : drapeau planté sur le point, texte posé sur la carte, bouton en bas à droite --- */
+
+/* le drapeau tombe (de plus en plus vite), se fiche dans le point, oscille un peu sur son mât
+   puis se calme ; l'étoffe se déroule ensuite depuis le mât et flotte */
+.m-plant {
+  position: absolute;
+  z-index: 6;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.m-plant-stick {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  animation:
+    m-plant-drop 0.38s cubic-bezier(0.55, 0, 0.9, 0.4) both,
+    m-plant-wobble 1s 0.38s cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+
+.m-plant-pole {
+  position: absolute;
+  bottom: -4px;
+  left: -6px;
+  width: 12px;
+  height: 84px;
+  overflow: visible;
+  filter: drop-shadow(1px 1px 1px rgba(30, 20, 10, 0.3));
+}
+
+.m-plant-flag {
+  position: absolute;
+  bottom: 32px;
+  left: 1.4px;
+  width: 54px;
+  height: 36px;
+  transform-origin: 0 50%;
+  animation: m-plant-unfurl 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ombre sous le drapeau : elle grandit pendant qu'il tombe */
+.m-plant-shadow {
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 30px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 30, 60, 0.32), transparent);
+  transform-origin: 4px 50%;
+  animation: m-plant-shadow 0.38s cubic-bezier(0.55, 0, 0.9, 0.4) both;
+}
+
+/* petite onde d'encre au moment du choc */
+.m-plant-ring {
+  position: absolute;
+  left: -16px;
+  top: -5px;
+  width: 32px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(31, 79, 209, 0.5);
+  opacity: 0;
+  animation: m-plant-ring 0.7s 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes m-plant-drop {
+  from {
+    translate: 0 -70px;
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* le mât encaisse le choc puis se stabilise */
+@keyframes m-plant-wobble {
+  from {
+    rotate: 0deg;
+  }
+  18% {
+    rotate: -6deg;
+  }
+  40% {
+    rotate: 3.5deg;
+  }
+  62% {
+    rotate: -1.5deg;
+  }
+  82% {
+    rotate: 0.6deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+
+@keyframes m-plant-unfurl {
+  from {
+    scale: 0.08 0.7;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+
+@keyframes m-plant-shadow {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+@keyframes m-plant-ring {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+  to {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+
+@keyframes m-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.m-plant.is-out {
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 0.45s ease,
+    translate 0.45s ease;
+}
+
+/* la boussole s'efface pour laisser la place au bouton */
+.m-compass {
+  transition: opacity 0.3s;
+}
+
+.parch:has(.m-tip:not([hidden])) .m-compass {
+  opacity: 0;
+}
+
+/* sous le drapeau, le nom du point s'efface : il est écrit en grand en haut à droite */
+.m-pins:has(.m-plant) .m-pin.is-open span {
+  opacity: 0;
+}
+
+/* calque du texte : il couvre la carte mais laisse passer les clics (sauf sur les boutons) */
+.m-tip {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.m-tip[hidden] {
+  display: none;
+}
+
+.m-tip.is-out {
+  opacity: 0;
+}
+
+/* un voile de papier dans les coins droits, pour que le texte se lise sur la mer comme sur la terre */
+.m-tip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 44% at 100% 0%, rgba(246, 238, 220, 0.62), rgba(246, 238, 220, 0.32) 50%, transparent 100%),
+    radial-gradient(34% 28% at 100% 100%, rgba(246, 238, 220, 0.5), transparent 100%);
+  animation: m-fade-in 1s ease both;
+}
+
+.m-info {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  color: var(--ink-blue);
+  text-shadow:
+    0 0 14px rgba(246, 238, 220, 0.9),
+    0 0 3px rgba(246, 238, 220, 0.8);
+}
+
+/* chaque ligne glisse depuis la droite et sort du flou, l'une après l'autre */
+.m-line {
+  animation: m-line-in 0.7s calc(0.15s + var(--i) * 0.09s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes m-line-in {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+    filter: blur(6px);
+  }
+}
+
+.m-info-kind {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #46526d;
+}
+
+.m-info-name {
+  position: relative;
+  margin-top: 4px;
+  padding-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+/* trait d'encre sous le nom, qui se trace de droite à gauche */
+.m-info-name::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 64px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(270deg, #1f4fd1, rgba(31, 79, 209, 0));
+  transform-origin: 100% 50%;
+  animation: m-stroke 0.7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes m-stroke {
+  from {
+    scale: 0 1;
+  }
+}
+
+.m-info-place {
+  margin-top: 10px;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: #26345a;
+}
+
+.m-info-km {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #46526d;
+}
+
+.m-info-km em {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-blue);
+}
+
+.m-act {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.m-add {
+  position: relative;
+  overflow: hidden;
+  padding: 13px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: #1f4fd1;
+  box-shadow: 0 12px 26px -12px rgba(31, 79, 209, 0.75);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    translate 0.2s;
+  animation: m-add-in 0.6s 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.m-add:hover {
+  translate: 0 -1px;
+  background: #1840b8;
+}
+
+.m-add.is-on {
+  color: #1f4fd1;
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 1.5px rgba(31, 79, 209, 0.55);
+}
+
+@keyframes m-add-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    translate: 0 12px;
+  }
+}
+
+.m-close {
+  padding: 4px 2px;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: #4a5670;
+  background: none;
+  cursor: pointer;
+  animation: m-fade-in 0.5s 0.75s both;
+}
+
+.m-close:hover {
+  color: var(--ink-blue);
+}
+
+@media (max-width: 760px) {
+  .m-tip::before {
+    background:
+      radial-gradient(70% 42% at 100% 0%, rgba(246, 238, 220, 0.66), rgba(246, 238, 220, 0.34) 50%, transparent 100%),
+      radial-gradient(70% 22% at 100% 100%, rgba(246, 238, 220, 0.5), transparent 100%);
+  }
+
+  .m-info {
+    top: 6%;
+  }
+
+  .m-info-name {
+    font-size: 30px;
+    padding-bottom: 8px;
+  }
+
+  .m-info-place {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+
+  .m-info-km {
+    font-size: 12.5px;
+  }
+
+  .m-act {
+    bottom: 6%;
+    gap: 10px;
+  }
+
+  .m-add {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .m-close {
+    font-size: 12px;
+  }
+
+  .m-plant-pole {
+    left: -4.6px;
+    width: 9.2px;
+    height: 64px;
+  }
+
+  .m-plant-flag {
+    left: 1px;
+    bottom: 26px;
+    width: 34px;
+    height: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-plant *,
+  .m-line,
+  .m-add,
+  .m-close,
+  .m-info-name::after {
+    animation: none;
+  }
+}
+
+/* --- bouton « 上一步 » : un rond à gauche du bouton principal (qui reste bien centré) --- */
+.m-back {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 14px);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #1840b8;
+  background: #fffaf0;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(24, 64, 184, 0.55),
+    0 10px 22px -14px rgba(24, 64, 184, 0.6);
+  translate: 0 -50%;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    background 0.2s;
+}
+
+.m-back:hover {
+  transform: translateX(-3px);
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px #1840b8,
+    0 14px 26px -14px rgba(24, 64, 184, 0.7);
+}
+
+@media (max-width: 760px) {
+  .m-back {
+    right: calc(100% + 10px);
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* --- bulle du personnage : elle se pose au-dessus de sa tête, la pointe tournée vers sa bouche --- */
+.m-bubble {
+  position: absolute;
+  left: 30%;
+  bottom: 97%;
+  z-index: 2;
+  width: 330px;
+  padding: 14px 34px 14px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: left;
+  color: #26345a;
+  background: #fffdf6;
+  /* contour et ombre dessinés par un filtre : la pointe en profite aussi, sans couture */
+  filter: drop-shadow(0 0 0.6px rgba(31, 63, 143, 0.55)) drop-shadow(0 14px 18px rgba(31, 63, 143, 0.22));
+  transform-origin: 32px 100%;
+  pointer-events: auto;
+  animation:
+    m-bubble-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    m-bubble-float 4.5s 1s ease-in-out infinite;
+}
+
+.m-bubble[hidden] {
+  display: none;
+}
+
+/* la pointe : elle descend vers la bouche (sous le bord gauche de la bulle) */
+.m-bubble::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  bottom: -17px;
+  width: 22px;
+  height: 18px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 55% 100%);
+}
+
+.m-bubble p {
+  margin: 0;
+}
+
+.m-bubble p + p {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(31, 63, 143, 0.15);
+}
+
+.m-bubble b {
+  font-weight: 600;
+  color: #1f4fd1;
+}
+
+.m-bubble-x {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  color: #8a93a6;
+  background: none;
+  cursor: pointer;
+}
+
+.m-bubble-x:hover {
+  color: var(--ink-blue);
+  background: rgba(31, 63, 143, 0.07);
+}
+
+.m-bubble.is-out {
+  animation: m-bubble-out 0.35s ease forwards;
+}
+
+@keyframes m-bubble-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes m-bubble-out {
+  to {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes m-bubble-float {
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+/* téléphone : la bulle se pose sur le haut de la carte, à gauche de la tête qui dépasse,
+   la pointe tournée vers sa bouche */
+@media (max-width: 760px) {
+  .m-bubble {
+    left: auto;
+    bottom: auto;
+    right: calc(9% + 24vw + 4px);
+    top: -36px;
+    z-index: 20;
+    width: min(240px, 58vw);
+    padding: 10px 28px 10px 13px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    transform-origin: 100% 14px;
+  }
+
+  .m-bubble::after {
+    left: auto;
+    right: -15px;
+    bottom: auto;
+    top: 6px;
+    width: 17px;
+    height: 18px;
+    clip-path: polygon(0 0, 100% 62%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-bubble {
+    animation: none;
+  }
+
+}
+
+/* --- transformation : les pièces de la tenue apparaissent autour du personnage, filent vers lui ; il se
+   défait en grains et ressort en grains, habillé aux couleurs du pays (voir morph() dans map.ts) --- */
+.m-morph {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 45%, #fdf9f0, #f1e6cf);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.m-morph.is-on {
+  opacity: 1;
+}
+
+/* derrière lui, une lumière douce aux couleurs du drapeau, quand il apparaît habillé */
+.mm-rays {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(900px, 120vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(closest-side, color-mix(in srgb, var(--c1) 10%, transparent), transparent 75%);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.8s,
+    scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.m-morph.is-new .mm-rays {
+  opacity: 1;
+  scale: 1;
+}
+
+.mm-title {
+  position: relative;
+  min-height: 1.3em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  color: #1f3f8f;
+}
+
+.mm-title span {
+  display: inline-block;
+}
+
+.m-morph:is(.is-hat, .is-extra, .is-flag, .is-merge, .is-new) .mm-title span {
+  animation: mm-title 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes mm-title {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+.mm-stage {
+  --s: clamp(88px, 9vw, 124px);
+  --gap: clamp(28px, 4vw, 56px);
+  position: relative;
+  width: min(220px, 40vw, 26svh);
+  aspect-ratio: 810 / 1177;
+}
+
+/* ombre douce sous les pieds */
+.mm-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 62%;
+  height: 6%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 40, 80, 0.2), transparent);
+}
+
+.mm-base,
+.mm-new {
+  position: absolute;
+  inset: 0;
+}
+
+/* les pièces : autour de lui, dans la scène ; elles arrivent avec un petit rebond et flottent */
+.mm-item {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  scale: 0.3;
+  pointer-events: none;
+  transition:
+    left 0.6s cubic-bezier(0.55, 0, 0.35, 1),
+    top 0.6s cubic-bezier(0.55, 0, 0.35, 1),
+    scale 0.6s cubic-bezier(0.55, 0, 0.35, 1),
+    opacity 0.3s;
+}
+
+/* à gauche du personnage, à mi-hauteur */
+.mm-hat {
+  --x: calc(0% - var(--gap) - var(--s) * 0.5);
+  --y: 46%;
+}
+
+/* à droite, l'une au-dessus de l'autre, rapprochées */
+.mm-extra {
+  --x: calc(100% + var(--gap) + var(--s) * 0.5);
+  --y: 26%;
+}
+
+.mm-flag {
+  --x: calc(100% + var(--gap) + var(--s) * 0.5);
+  --y: 68%;
+}
+
+.mm-orb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: mm-float 2.4s ease-in-out infinite;
+}
+
+.mm-orb svg,
+.mm-orb .flag-wave {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(30, 30, 60, 0.18));
+}
+
+.mm-orb .flag-wave {
+  width: 80%;
+  aspect-ratio: 3 / 2;
+}
+
+.mm-orb .mm-piece {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(30, 30, 60, 0.18));
+}
+
+.mm-extra .mm-orb {
+  animation-delay: -0.8s;
+}
+
+.mm-flag .mm-orb {
+  animation-delay: -1.6s;
+}
+
+@keyframes mm-float {
+  50% {
+    translate: 0 -6px;
+    rotate: 3deg;
+  }
+}
+
+.m-morph.is-hat .mm-hat,
+.m-morph.is-extra .mm-extra,
+.m-morph.is-flag .mm-flag {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.2s,
+    scale 0.45s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+/* elles filent vers lui et s'y fondent */
+.m-morph.is-merge .mm-item {
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  scale: 0.2;
+  transition:
+    left 0.55s cubic-bezier(0.55, 0, 0.35, 1),
+    top 0.55s cubic-bezier(0.55, 0, 0.35, 1),
+    scale 0.55s cubic-bezier(0.55, 0, 0.35, 1),
+    opacity 0.2s 0.38s;
+}
+
+.m-morph.is-merge .mm-extra {
+  transition-delay: 0.06s;
+}
+
+.m-morph.is-merge .mm-flag {
+  transition-delay: 0.12s;
+}
+
+/* le nouveau personnage : caché jusqu'à ce qu'il apparaisse en grains, puis un petit rebond */
+.mm-new {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+}
+
+.mm-new.is-layered {
+  translate: 9% 0;
+}
+
+.mm-new .costume-img {
+  display: block;
+  width: 130%;
+  max-width: none;
+  height: auto;
+}
+
+.mm-new.is-fallback > :not(.feet-shadow) {
+  width: 100%;
+}
+
+.mm-new.is-layered > .bob {
+  width: 100%;
+}
+
+/* le Liu habillé prend exactement la taille et la place du Liu d'avant (demande d'Amir) : les images des tenues
+   le montrent un peu plus petit, on le grandit depuis ses pieds, l'œil au même endroit. Pas de rebond : il ne
+   change pas de taille en apparaissant */
+.mm-new {
+  scale: 1.15;
+  transform-origin: 56% 100%;
+}
+
+.m-morph.is-new .mm-new {
+  opacity: 1;
+}
+
+/* quelques petits points ronds aux couleurs du drapeau qui s'éloignent et s'éteignent */
+.mm-dots {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.mm-dots i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c1);
+  opacity: 0;
+}
+
+.mm-dots i:nth-child(3n + 1) {
+  background: var(--c2);
+}
+
+.mm-dots i:nth-child(3n + 2) {
+  width: 6px;
+  height: 6px;
+  background: color-mix(in srgb, var(--c1) 45%, #fff);
+}
+
+.m-morph.is-new .mm-dots i {
+  animation: mm-dot 1.3s var(--t) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes mm-dot {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(30px) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(calc(var(--r) * min(150px, 34vw))) scale(1);
+  }
+}
+
+/* la bulle : une carte claire et nette, la pointe vers le personnage ; elle partira en grains */
+.mm-say {
+  position: relative;
+  max-width: min(440px, 88vw);
+  margin-top: 10px;
+  padding: 16px 26px 18px;
+  border-radius: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(31, 63, 143, 0.07),
+    0 18px 40px -22px rgba(31, 63, 143, 0.45);
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.35s,
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mm-say::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  translate: -50% 0;
+  rotate: 45deg;
+  border-radius: 3px 0 0 0;
+  background: #fff;
+  box-shadow: -1px -1px 0 0 rgba(31, 63, 143, 0.07);
+}
+
+.mm-hello {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #1f3f8f;
+}
+
+.mm-say p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4a5670;
+}
+
+.mm-say p b {
+  font-weight: 700;
+  color: #1f3f8f;
+}
+
+.m-morph.is-say .mm-say {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.mm-go {
+  position: relative;
+  overflow: hidden;
+  padding: 13px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+  box-shadow: 0 16px 30px -12px rgba(24, 64, 184, 0.65);
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+  transition:
+    opacity 0.4s,
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-morph.is-go .mm-go {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+/* pendant la transformation, il regarde franchement autour de lui (yeux et tête) */
+.mm-base .rig {
+  rotate: calc(var(--look-x, 0) * 5deg);
+  transition: rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mm-base .part-eye-open {
+  translate: calc(var(--look-x, 0) * 4.5%) calc(var(--look-y, 0) * 3.5%);
+}
+
+.mm-base .part-eye-closed {
+  translate: calc(var(--look-x, 0) * 63%) calc(var(--look-y, 0) * 120%);
+}
+
+/* téléphone : Liu plus petit, pièces plus petites et un vrai espace entre elles et lui */
+@media (max-width: 760px) {
+  .mm-stage {
+    --s: 66px;
+    --gap: 22px;
+    width: min(132px, 34vw, 22svh);
+  }
+
+  /* la tenue et le drapeau bien séparés l'un de l'autre */
+  .mm-extra {
+    --y: 14%;
+  }
+
+  .mm-flag {
+    --y: 82%;
+  }
+
+  .mm-say {
+    padding: 14px 18px 16px;
+  }
+}
+
+/* --- départ vers le studio : l’onde reste dans le bouton (m-ripple), puis il s’enfonce et la bulle part en grains --- */
+.mm-title,
+.mm-say,
+.mm-go,
+.mm-stage {
+  z-index: 1;
+}
+
+.mm-title,
+.mm-go {
+  position: relative;
+}
+
+/* le bouton s'enfonce, puis tombe un peu en devenant flou ; le titre s'efface */
+.m-morph.is-leave .mm-go {
+  pointer-events: none;
+  animation: mm-press 0.6s cubic-bezier(0.3, 0, 0.3, 1) forwards;
+}
+
+@keyframes mm-press {
+  0% {
+    scale: 1;
+  }
+
+  25% {
+    scale: 0.93;
+  }
+
+  100% {
+    scale: 0.9;
+    opacity: 0;
+    translate: 0 22px;
+    filter: blur(8px);
+  }
+}
+
+.m-morph.is-leave .mm-title,
+.m-morph.is-leave .mm-rays,
+.m-morph.is-leave .mm-ring {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* la scène de l'habillage, posée pendant le sweep (voir morph dans map.ts) : visible tout de suite, la vague
+   la découvre */
+.m-morph.is-turned {
+  opacity: 1;
+  transition: none;
+}
+
+/* l'entrée du petit Liu blanc : il monte de la lumière, flou et petit, se pose avec un rebond ;
+   un halo aux couleurs du drapeau s'allume derrière lui puis s'efface */
+.m-morph .mm-base {
+  opacity: 0;
+}
+
+.m-morph.is-enter .mm-base {
+  opacity: 1;
+  transform-origin: 50% 100%;
+  animation: mm-enter 0.8s cubic-bezier(0.22, 1.3, 0.36, 1) backwards;
+}
+
+@keyframes mm-enter {
+  0% {
+    opacity: 0;
+    translate: 0 22%;
+    scale: 0.55 0.7;
+    filter: blur(10px) brightness(1.6);
+  }
+
+  55% {
+    opacity: 1;
+    translate: 0 -5%;
+    scale: 1.04 0.98;
+    filter: blur(0) brightness(1.1);
+  }
+
+  75% {
+    translate: 0 0;
+    scale: 1.05 0.93;
+  }
+
+  100% {
+    translate: 0 0;
+    scale: 1;
+    filter: none;
+  }
+}
+
+.mm-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 26%, transparent), color-mix(in srgb, var(--c2) 12%, transparent) 55%, transparent);
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+}
+
+.m-morph.is-enter .mm-stage::before {
+  animation: mm-halo 1.6s ease-out both;
+}
+
+@keyframes mm-halo {
+  25% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-morph *,
+  .m-morph *::before {
+    animation-duration: 0.01s !important;
+  }
+}
+
+/* --- téléphone : on voit le monde entier (Amériques comprises), boutons centrés et plus bas --- */
+@media (max-width: 760px) {
+  /* la feuille a la forme de la carte du monde : rien n'est rogné à gauche ni à droite */
+  .parch {
+    aspect-ratio: 1.95 / 1;
+  }
+
+  /* le tout reste centré dans l'écran ; les textes remontent un peu, les boutons descendent */
+  .m-main {
+    padding-bottom: 6vw;
+  }
+
+  .m-title {
+    margin-top: -14px;
+  }
+
+  .m-bottom {
+    margin-top: 56px;
+  }
+
+  /* le bouton retour et le bouton principal forment un groupe centré */
+  .m-pick {
+    margin-left: 56px; /* la place du bouton retour (46 px + l'écart) : le groupe entier est centré */
+  }
+
+  .m-back {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* --- téléphone (suite) --- */
+@media (max-width: 760px) {
+  /* une feuille plus haute : on voit plus de papier autour du monde, la carte n'est pas étirée */
+  .parch {
+    aspect-ratio: 1.55 / 1;
+  }
+
+  /* les textes remontent */
+  .m-title {
+    margin-top: -34px;
+  }
+
+  /* la liste de recherche, centrée sur l'écran (et pas sur le bouton décalé) */
+  .m-picker {
+    translate: calc(-50% - 28px) 0;
+    animation: m-pick-in 0.22s ease-out both;
+  }
+}
+
+/* la liste de recherche : petite entrée légère (fondu et glissement) */
+@keyframes m-pick-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* plus de petit point bleu au bout de chaque ligne */
+.m-option > i {
+  display: none;
+}
+
+/* --- marchés pas encore ouverts : grisés, « 即将开放 » --- */
+.m-pin.is-soon {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.m-option.is-soon {
+  opacity: 0.6;
+}
+
+.m-soon {
+  justify-self: end;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  color: #6b7790;
+  background: #eef1f7;
+}
+
+.m-add.is-soon,
+.m-add:disabled {
+  color: #6b7790;
+  background: #eef1f7;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* le coin de papier en haut à gauche : même taille et même entrée que sur l'accueil */
+.m-corner-tl {
+  width: 27vw;
+}
+
+@media (min-width: 1101px) {
+  .m-corner-tl {
+    width: min(27vw, 43vh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-corner-tl {
+    animation: f-paper-in 0.9s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+}
+
+@keyframes f-paper-in {
+  from {
+    opacity: 0;
+    transform: translate(-40%, -40%) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* téléphone : le personnage reste totalement invisible tant que la carte n'est pas entièrement
+   déroulée (aucune animation d'entrée ne doit le montrer avant) */
+@media (max-width: 760px) {
+  .mapping .m-mascot.is-peek:not(.is-up) {
+    visibility: hidden;
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .mapping .m-mascot.is-peek:not(.is-up) * {
+    animation: none !important;
+  }
+
+  .mapping .m-mascot.is-peek.is-up {
+    visibility: visible;
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .m-corner-tl {
+    width: 42vw;
+  }
+}
+
+/* téléphone : la bulle ne dépasse jamais à gauche (largeur limitée à la place à gauche de la tête) */
+@media (max-width: 760px) {
+  .m-bubble {
+    width: min(240px, calc(100% - 9% - 24vw - 14px));
+  }
+}
+
+/* --- tablettes (portrait, ou paysage étroit) : la carte prend presque toute la largeur et le contenu
+   est centré dans la hauteur de l'écran (plus de petite carte en haut avec un grand vide dessous) --- */
+@media (min-width: 761px) and (max-width: 1100px), (min-width: 761px) and (orientation: portrait) {
+  .m-main {
+    min-height: calc(100svh - 70px);
+    align-content: center;
+  }
+
+  .stage {
+    width: min(100%, 100vw - 72px, (100svh - 300px) * 2.05);
+  }
+
+  .m-title {
+    font-size: clamp(30px, 4.6vw, 44px);
+  }
+}
+
+/* --- recherche discrète + bouton suivant bien visible --- */
+
+/* la recherche n'est plus le bouton principal : une petite loupe ronde, à côté du retour */
+.m-pick-btn {
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  gap: 0;
+  color: rgba(24, 64, 184, 0.7);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(24, 64, 184, 0.2);
+}
+
+.m-pick-btn:hover,
+.m-pick-btn[aria-expanded='true'] {
+  transform: none;
+  color: #1840b8;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1.5px rgba(24, 64, 184, 0.5);
+}
+
+.m-pick-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.m-back {
+  width: 46px;
+  height: 46px;
+  right: calc(100% + 10px);
+}
+
+/* la liste s'ouvre au-dessus de la loupe, calée à gauche */
+.m-picker {
+  left: -56px;
+  translate: none;
+}
+
+/* « 生成我的市场课程 » : le vrai bouton principal, bleu */
+.m-next {
+  padding: 16px 34px;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+  box-shadow: 0 16px 30px -12px rgba(24, 64, 184, 0.65);
+}
+
+/* une fois apparu, il appelle le clic : deux ondes douces qui partent du bouton, en boucle */
+.m-next.is-solved::before,
+.m-next.is-solved::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(42, 91, 224, 0.45);
+  animation: m-next-wave 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.m-next.is-solved::after {
+  animation-delay: 1.2s;
+}
+
+.m-next.is-solved {
+  isolation: isolate;
+}
+
+@keyframes m-next-wave {
+  0% {
+    box-shadow: 0 0 0 0 rgba(42, 91, 224, 0.42);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgba(42, 91, 224, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-next.is-solved::before,
+  .m-next.is-solved::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .m-next {
+    padding: 14px 26px;
+    font-size: 16px;
+  }
+
+  .m-pick {
+    margin-left: 56px;
+  }
+
+  .m-picker {
+    left: -56px;
+    translate: none;
+  }
+}
+
+/* la rangée a dès le départ la hauteur du bouton bleu : quand il apparaît, rien ne descend
+   (les deux petits ronds sont centrés dans cette hauteur, donc un peu plus bas qu'avant) */
+.m-pick {
+  display: flex;
+  align-items: center;
+  height: 57px;
+}
+
+@media (max-width: 760px) {
+  .m-pick {
+    height: 50px;
+  }
+}
+
+/* les 11 px gagnés par la rangée sont repris sur la marge du bas : la page ne dépasse pas l'écran (sinon elle défile d'un cran) */
+.m-main {
+  padding-bottom: 20px;
+}
+
+/* les deux petits ronds forment UNE paire centrée sous la carte (la place du retour, 46 px + 10 px, est réservée
+   à gauche de la loupe), et ils ont exactement le même style */
+.m-pick {
+  margin-left: 56px;
+}
+
+.m-back,
+.m-pick-btn {
+  width: 46px;
+  height: 46px;
+  color: #1840b8;
+  background: #fffaf0;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(24, 64, 184, 0.28),
+    0 8px 18px -12px rgba(24, 64, 184, 0.45);
+}
+
+.m-back:hover,
+.m-pick-btn:hover,
+.m-pick-btn[aria-expanded='true'] {
+  color: #1840b8;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(24, 64, 184, 0.6),
+    0 10px 22px -12px rgba(24, 64, 184, 0.55);
+}
+
+.m-back svg,
+.m-pick-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* téléphone : la bulle (une seule phrase courte) prend juste la place de son texte */
+@media (max-width: 760px) {
+  .m-bubble {
+    width: auto;
+    max-width: min(190px, calc(100% - 9% - 24vw - 14px));
+  }
+}
+
+/* la carte fait le tour du monde : une copie collée à gauche ou à droite (déplacée par map.ts) */
+.m-world .m-twin {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* on attrape la carte pour la faire glisser (doigt : glisser et pincer, la page ne défile pas) */
+.parch {
+  cursor: grab;
+  touch-action: none;
+}
+
+.parch.is-grabbing {
+  cursor: grabbing;
+}
+
+.parch.is-grabbing .m-pin {
+  pointer-events: none;
+}
+
+/* carte : le coin de papier doré d'origine en haut à gauche, et pas de logo */
+.m-corner-tl {
+  content: url('/scenery/paper-tl-gold.webp');
+}
+
+.m-head .brand {
+  visibility: hidden;
+}

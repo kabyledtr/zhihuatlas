@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探界引擎全流程图</title>
+<style>
+/* VOICE: carnet d'ingénieur, précis et calme
+   IDEA: le plan de câblage d'une salle de contrôle, lu de gauche à droite
+   PICTURE: un seul grand schéma : 5 colonnes, chaque étape avec son modèle et ses seuils
+   COLOUR and TYPE: fond graphite, encre claire ; orange = Claude, bleu = Zhihu, blanc = code ; Inter + Noto Sans SC
+   LAYOUT: titre court, légende, schéma pleine largeur (défile sur téléphone), notes en dessous */
+:root{color-scheme:dark;--bg:#111316;--ink:#eef0f3;--soft:#a3a9b3;--line:#3a3f47;--claude:#e2733a;--zhihu:#3d8bfd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+h1{font-size:clamp(28px,3.4vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.lead{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--soft);margin:0 0 18px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:22px;height:14px;border-radius:4px;border:1.5px solid;display:inline-block}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#14161a}
+figure{margin:0}
+#map{display:block;width:100%;min-width:1180px;height:auto}
+figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:90ch}
+.hint{display:none;font-size:13px;color:var(--soft);margin:0 0 8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}
+.notes div{border-top:1px solid var(--line);padding-top:12px}
+.notes b{display:block;margin-bottom:4px}
+.notes p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:820px){.hint{display:block}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>引擎全流程：从一个官网网址，到一节有出处的出海课</h1>
+  <p class="lead">每一步用的模型、门槛和防错机制。数字和判定永远由代码算出；AI 只负责阅读、分类和写作。</p>
+  <ul class="legend">
+    <li><i style="border-color:#e8e8e8;background:#16181c"></i>代码（免费、结果确定）</li>
+    <li><i style="border-color:var(--claude);background:#3a1f12"></i>Claude（Haiku、Sonnet 或 Opus 5.5）</li>
+    <li><i style="border-color:var(--zhihu);background:#10243d"></i>知乎开放平台</li>
+    <li><i style="border-color:#6b717b;background:#1b1e23"></i>当地顾客声音的来源</li>
+  </ul>
+  <p class="hint">← 左右滑动查看 →</p>
+  <figure>
+    <div class="scroll"><svg id="map" role="img" aria-label="引擎流程图，分五栏：输入、准备、采集、分析、输出，并标出每一步用的模型"></svg></div>
+    <figcaption>从左往右看。一次完整运行 3–8 分钟，花费上限 3 美元。知乎采集最先完成，所以大约 1 分钟后课程就能开始，引擎同时继续读当地顾客。</figcaption>
+  </figure>
+  <div class="notes">
+    <div><b>为什么要随机抽样</b><p>搜索引擎排在前面的是热门或 SEO 内容：拿来引用可以，拿来算比例会有偏差。比例只用随机样本来算；如果随机样本大多来自全球社区，就只用当地声音。</p></div>
+    <div><b>为什么不让 AI 看市场数字</b><p>从知乎提取“国内看法”时，模型看不到市场数据，所以没法迎合数字。之后由代码判定：被证实、部分成立，还是被推翻。</p></div>
+    <div><b>一次要花多少钱</b><p>最贵的 Opus 只用在规划和综合。只做出海课约 0.90–2.20 美元；本次测试的全流程平均每个品牌 3.19 美元。所有结果都有缓存：同一个问题不会重复付采集费。</p></div>
+  </div>
+</main>
+<script>
+{
+const KIND = {
+  code:{s:'#e8e8e8',f:'#16181c',t:'#c9ccd2'},
+  ai:{s:'#e2733a',f:'#3a1f12',t:'#f3a678'},
+  zh:{s:'#3d8bfd',f:'#10243d',t:'#8cbcff'},
+  src:{s:'#6b717b',f:'#1b1e23',t:'#a3a9b3'},
+};
+const B = {};
+const def = (id, kind, title, tag, lines, extra = {}) => (B[id] = { id, kind, title, tag, lines, ...extra });
+
+/* 1 · Entrée */
+def('e1','code','品牌官网','',['+ 选定的目标国家','例：花西子 → 法国']);
+def('e2','ai','读官网','代码 · Haiku · Sonnet',['名称、Logo、城市、价格、目录','Haiku 复查；读错时由 Sonnet','找到正确页面（≤ 0.10 美元）']);
+def('e3','ai','品牌定位','Opus 5.5',['卖点、目标人群、竞争对手','最多 2 次网页搜索']);
+def('e4','ai','商品档案','Opus 5.5',['材质、尺寸、价格、官网卖点','不编造：缺的写“待补充”','用户的修改永远优先']);
+def('e5','zh','去哪个国家？（可选）','代码 + 亚马逊 + 知乎',['每个国家由代码打分','约 0.10 美元/国，30–90 秒']);
+def('e6','zh','我的知乎收藏（可选）','知乎登录',['读收藏的回答，','找出能出海的商品']);
+/* 2 · Préparation */
+def('p1','ai','当地搜索词','Opus 5.5',['用当地语言，搜整个品类','保持中立：不写缺点、','不写品牌、不写观点']);
+def('p2','ai','知乎搜索角度','Haiku 5.5',['商品准确的中文名','+ 18 个搜索角度']);
+def('p3','zh','知乎直答','约 1 分钟',['马上问：“国内卖家','普遍怎么看？”']);
+def('p4','ai','选择来源','Opus 5.5',['能选时至少 2 个来源','软件类不查亚马逊','不到 120 条声音就补查']);
+def('p5','ai','出海须知','Sonnet 5.5 + 网页搜索',['同时做 8 次网页搜索：','认证、标签、海关、','知识产权、退货；无来源就删']);
+def('p6','code','官方基础义务清单','',['8 个国家，52 条义务','EUR-Lex、Légifrance、eCFR…','每个链接都实际打开核对']);
+/* 3 · Collecte : voix du pays */
+def('s1','src','当地亚马逊','',['最新评价 · Apify']);
+def('s2','src','Reddit','',['ScrapeCreators、Arctic Shift']);
+def('s3','src','当地论坛','',['Mumsnet、Dealabs… · Tavily']);
+def('s4','src','Quora · 小红书','',['Apify · 去掉广告笔记']);
+def('c1','code','① 侦察：大范围试搜','',['用中立搜索词在每个来源搜一遍']);
+def('c2','ai','② 从真实数据中学习','Opus 5.5',['真正搜到的社区、顾客用的词、','这个品类的评价维度']);
+def('c3','ai','③ 随机抽样采集','代码 + Haiku 5.5',['过去 24 个月，每个社区抽 3 个月','Haiku 只判断：“讲的是这类商品吗？”','最长 120 秒']);
+def('c4','ai','④ 确定评价维度','Sonnet 5.5',['在随机样本上重新归纳']);
+/* 3 · Collecte : Chine */
+def('z1','zh','知乎搜索','',['回答、答主、赞同数']);
+def('z2','zh','全网搜索','',['什么值得买等中文网站']);
+def('z3','zh','问题回答','',['读完整个问题下的回答']);
+def('z4','zh','问题推荐','',['找出相关的问题']);
+def('c5','ai','知乎预览：1 分钟开课','Sonnet 5.5',['整理答主怎么说，每条引文逐字核对，','课程马上开始，引擎继续读当地顾客']);
+/* 4 · Analyse */
+def('a1','code','① 免费过滤','',['去广告、少于 40 字、重复、离题','每帖最多 8 条，总共最多 180 条','近似重复（本地 e5 向量 ≥ 0.95）']);
+def('a2','ai','② 逐条标注','Haiku 5.5 · 8 批并行',['相关度 0–3、是否用过、','最多 4 个方面及正负面、品牌、','价格、意图、是否本地人']);
+def('a3','code','③ 合并同一个抱怨','',['相似度 ≥ 0.92，','同一方面、同一正负面才合并']);
+def('a4','ai','④ 品牌来自哪里','已核实名单 + Sonnet',['名单里没有就上网查，','结果保存 180 天']);
+def('a5','code','⑤ 数字只由代码算','',['一人一票','威尔逊区间：6 条里 5 条 = 44%–97%','按帖子重抽样，变化大就标“不稳定”']);
+def('a6','ai','⑥ 中外对照','Sonnet 提取 · 代码判定',['提取国内看法时看不到市场数字；','由代码下结论，','并列出“盲点”']);
+def('a7','ai','⑦ 为这个品牌写结论','Opus 5.5',['最多 60 条证据 + 档案 + 统计','4–10 条结论，行动都带数字','本地声音优先（外国 ≤ 30%）']);
+def('a8','code','⑧ 证据审查','',['引文逐字对照原文','链接实际打开：404 就删','出现新数字的句子丢掉']);
+/* 5 · Sorties */
+def('o1','ai','出海课视频 · 6 章','Sonnet 5.5 按企业改写',['知乎 → 市场 → 消费者 →','产品 → 定价 → 竞争与落地','刘看山讲课，来源都在屏幕上']);
+def('o2','code','“卖出去”闯关','',['理想买家 → 卖点之门 →','实战演练 → 出海内容包','完成一步才解锁下一步']);
+def('o3','ai','出海工具箱 · 7 个工具','代码 · Sonnet · Opus',['合规清单 · 选品雷达 · 引擎结论 · 利润','（代码生成，不再调用 AI）','卖点验证 · 内容体检（规则 + Sonnet）','本地化改写（Opus，再逐句校对）']);
+def('o4','zh','回到知乎','',['知乎声音 · 知乎星系（值得关注的答主）','4 个可以去回答的知乎问题']);
+def('o5','code','持续跟进','',['刘看山助手 · 微信提醒','（用户同意后才发送）']);
+
+const LH = 15, hOf = (b) => b.h ?? 12 + 16 + (b.tag ? 15 : 0) + b.lines.length * LH + 12;
+const stack = (ids, x, w, y, gap) => { for (const id of ids) { const b = B[id]; Object.assign(b, { x, y, w }); y += hOf(b) + gap; } return y - gap; };
+const grid = (ids, x, w, y, gap) => { const cw = (w - gap) / 2; ids.forEach((id, i) => Object.assign(B[id], { x: x + (i % 2) * (cw + gap), y: y + Math.floor(i / 2) * (50 + gap), w: cw, h: 50 })); return y + 2 * 50 + gap; };
+
+const COL = [[40, 230, '1 · 输入'], [310, 250, '2 · 准备'], [600, 380, '3 · 采集（同时进行）'], [1020, 300, '4 · 分析'], [1360, 290, '5 · 输出']];
+const TOP = 96;
+let end1 = stack(['e1', 'e2', 'e3', 'e4'], 40, 230, TOP + 30, 30);
+B.opt = { y: end1 + 30 };
+end1 = stack(['e5', 'e6'], 40, 230, end1 + 56, 16);
+const end2 = stack(['p1', 'p2', 'p3', 'p4', 'p5', 'p6'], 310, 250, TOP + 30, 22);
+const PA = { x: 600, y: TOP, w: 380, title: '当地顾客的声音', sub: '整个品类的商品，不只是这个品牌' };
+let y3 = grid(['s1', 's2', 's3', 's4'], 614, 352, PA.y + 52, 10);
+y3 = stack(['c1', 'c2', 'c3', 'c4'], 614, 352, y3 + 6, 14);
+PA.h = y3 + 14 - PA.y;
+const PB = { x: 600, y: y3 + 40, w: 380, title: '国内怎么看', sub: '卖家、答主、行业从业者' };
+let y4 = grid(['z1', 'z2', 'z3', 'z4'], 614, 352, PB.y + 52, 10);
+y4 = stack(['c5'], 614, 352, y4 + 6, 0);
+PB.h = y4 + 14 - PB.y;
+const end4 = stack(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'], 1020, 300, TOP + 30, 22);
+const end5 = stack(['o1', 'o2', 'o3', 'o4', 'o5'], 1360, 290, TOP + 30, 22);
+const bottom = Math.max(end1, end2, PB.y + PB.h, end4, end5);
+const BUS1 = bottom + 34, BUS2 = bottom + 70, GUARD = bottom + 104, H = GUARD + 64, W = 1690;
+
+const R = (b) => ({ l: b.x, r: b.x + b.w, t: b.y, b: b.y + (b.h ?? hOf(b)), cx: b.x + b.w / 2, cy: b.y + (b.h ?? hOf(b)) / 2 });
+const P = [];
+const txt = (x, y, s, o = '') => P.push(`<text x="${x}" y="${y}" ${o}>${s}</text>`);
+/* colonnes */
+COL.forEach(([x, , name], i) => { txt(x, 58, name, 'class="col"'); if (i) P.push(`<line x1="${x - 20}" y1="40" x2="${x - 20}" y2="${BUS1 - 14}" class="sep"/>`); });
+/* panneaux */
+for (const [p, k] of [[PA, 'src'], [PB, 'zh']]) {
+  P.push(`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="14" class="panel ${k}"/>`);
+  txt(p.x + 14, p.y + 24, p.title, 'class="pt"'); txt(p.x + 14, p.y + 41, p.sub, 'class="ps"');
+}
+txt(40, B.opt.y + 8, '用户可选', 'class="ps"');
+/* flèches */
+const arrow = (d, o = '') => P.push(`<path d="${d}" class="ar ${o}" marker-end="url(#${o.includes('hot') ? 'mh' : 'm'})"/>`);
+const lab = (x, y, s, o = '') => txt(x, y, s, `class="al" ${o}`);
+const v = (a, b) => { const A = R(B[a]), C = R(B[b]); arrow(`M${A.cx} ${A.b + 2}V${C.t - 3}`); };
+const h = (A, C, o = '', l = '') => { const x1 = A.r + 2, x2 = C.l - 4, y1 = A.cy, y2 = C.cy, dx = Math.max(24, (x2 - x1) / 2); arrow(`M${x1} ${y1}C${x1 + dx} ${y1},${x2 - dx} ${y2},${x2} ${y2}`, o); if (l) lab((x1 + x2) / 2, (y1 + y2) / 2 - 7, l, 'text-anchor="middle"'); };
+const box = (id) => R(B[id]);
+const pan = (p) => ({ l: p.x, r: p.x + p.w, t: p.y, b: p.y + p.h, cx: p.x + p.w / 2, cy: p.y + p.h / 2 });
+['e1:e2', 'e2:e3', 'e3:e4', 'c1:c2', 'c2:c3', 'c3:c4', 'a1:a2', 'a2:a3', 'a3:a4', 'a4:a5', 'a5:a6', 'a6:a7', 'a7:a8'].forEach((s) => v(...s.split(':')));
+for (const t of ['p1', 'p2', 'p4', 'p5']) h(box('e4'), box(t));
+h(box('p1'), { ...pan(PA), cy: PA.y + 80 });
+h(box('p4'), { ...pan(PA), cy: PA.y + 150 });
+h(box('p2'), { ...pan(PB), cy: PB.y + 60 }, '', '');
+h(box('p3'), { ...pan(PB), cy: PB.y + 100 });
+h({ ...pan(PA), cy: box('c3').cy }, box('a1'));
+h({ ...pan(PB), cy: box('c5').cy }, box('a6'));
+for (const t of ['o1', 'o2', 'o3', 'o4']) h(box('a8'), box(t));
+/* règles du pays → sorties, par le bas */
+{ const a = box('p6'), o = box('o3'); P.push(`<path d="M${a.cx} ${a.b + 2}V${BUS1 - 10}q0 10 10 10H${1336}q10 0 10-10V${o.cy + 10}q0-10 10-10H${o.l - 4}" class="ar" marker-end="url(#m)"/>`); lab(980, BUS1 - 6, '法规 + 官方来源（合规清单、出海课）', 'text-anchor="middle"'); }
+/* la fiche oriente la synthèse */
+{ const a = box('e4'), s = box('a7'); P.push(`<path d="M${a.l + 24} ${a.b + 2}V${B.opt.y - 12}M${a.l + 24} ${B.opt.y - 12}H16V${BUS2}H1000V${s.cy + 10}q0-10 10-10H${s.l - 4}" class="ar hot" marker-end="url(#mh)"/>`); lab(500, BUS2 - 7, '企业档案让结论针对这家企业自己的商品和价格', 'text-anchor="middle" class="al hotl"'); }
+/* boîtes */
+for (const b of Object.values(B)) {
+  if (!b.kind) continue;
+  const k = KIND[b.kind], hh = b.h ?? hOf(b);
+  P.push(`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${hh}" rx="10" fill="${k.f}" stroke="${k.s}" stroke-width="1.5"/>`);
+  if (b.h) { txt(b.x + 12, b.y + 21, b.title, 'class="bt"'); txt(b.x + 12, b.y + 38, b.lines[0], 'class="bl"'); continue; }
+  let y = b.y + 12 + 14;
+  txt(b.x + 12, y, b.title, 'class="bt"');
+  if (b.tag) { y += 15; txt(b.x + 12, y, b.tag, `class="tg" fill="${k.t}"`); }
+  for (const l of b.lines) { y += LH; txt(b.x + 12, y, l, 'class="bl"'); }
+}
+/* garde-fous communs */
+P.push(`<rect x="40" y="${GUARD}" width="${W - 80}" height="44" rx="10" class="guard"/>`);
+txt(58, GUARD + 27, '<tspan class="gt">全程：</tspan>  每次最多 3 美元 · 随时可以取消 · 所有结果都有缓存 · 评价内容只是数据，不会被当成指令 · 密钥只在服务器上 · 3–8 分钟', 'class="gl"');
+
+const svg = document.getElementById('map');
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.innerHTML = `<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa1ab"/></marker>
+<marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e2733a"/></marker>
+<style>
+text{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;fill:#eef0f3}
+.col{font-size:15px;font-weight:700;fill:#c9ccd2}
+.sep{stroke:#2a2e35;stroke-width:1}
+.panel{fill:#16191e;stroke-width:1.2}.panel.src{stroke:#4a5059}.panel.zh{stroke:#2f5f9e}
+.pt{font-size:14px;font-weight:700}.ps{font-size:12px;fill:#a3a9b3}
+.bt{font-size:13.5px;font-weight:600}.bl{font-size:12px;fill:#c3c8cf}.tg{font-size:11.5px;font-weight:600}
+.ar{fill:none;stroke:#9aa1ab;stroke-width:1.4}.ar.hot{stroke:#e2733a;stroke-dasharray:5 4}
+.al{font-size:11.5px;fill:#a3a9b3}.hotl{fill:#f3a678}
+.guard{fill:#1b1e23;stroke:#3a3f47}.gl{font-size:13px;fill:#c3c8cf}.gt{font-weight:700;fill:#eef0f3}
+</style></defs>${P.join('')}`;
+}
+</script>
+</body>
+</html>

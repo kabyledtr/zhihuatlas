@@ -1,0 +1,460 @@
+{
+ "kit": {
+  "id": "demo-joyoung",
+  "status": "ready",
+  "progress": 1,
+  "error": null,
+  "market": "in",
+  "product": {
+   "name": "九阳豆浆机",
+   "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp",
+   "price": null
+  },
+  "drafts": [
+   {
+    "platform": "amazon",
+    "language": "en",
+    "title": {
+     "text": "Joyoung Soymilk Maker - Kitchen Appliance for Homemade Soy Milk and Drinks, from the Brand That Invented the Soymilk Maker in 1994",
+     "textZh": "九阳豆浆机——厨房小家电，用于在家自制豆浆和饮品，来自1994年发明豆浆机的品牌",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "九阳豆浆机"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "BRAND HERITAGE: Joyoung says it invented the world's first soymilk maker in 1994 and has spent 30 years on health-focused small kitchen appliances.",
+      "textZh": "品牌传承：九阳称于1994年发明世界第一台豆浆机，30年专注健康小家电。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "九阳豆浆机是九阳股份旗下的厨房小家电，九阳于1994年发明了世界第一台豆浆机，并以航天“太空做饭”作为品牌背书。当前页面只是官网首页，没有该产品的型号、材质、容量、功率等具体参数，需要另行获取产品详情页才能完善档案。"
+      },
+      "risk": {
+       "level": "warn",
+       "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+      }
+     },
+     {
+      "text": "HOME USE: Made for the home kitchen to prepare homemade soy milk and similar drinks, suited to health-conscious families.",
+      "textZh": "家用：适用于家庭厨房自制豆浆等饮品，适合注重健康饮食的家庭。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "家庭厨房自制豆浆等饮品"
+      },
+      "risk": null
+     },
+     {
+      "text": "HANDS-FREE CLEANING FOCUS: Joyoung's main range is built around hand-wash-free kitchen appliances, and the soymilk maker is one of its core categories. Cleaning is a common concern among Indian buyers.",
+      "textZh": "免手洗理念：九阳主营免手洗厨房小家电，豆浆机是核心品类之一；清洁是印度买家常见顾虑。",
+      "source": {
+       "kind": "product",
+       "ref": "features[3]",
+       "quote": "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一"
+      },
+      "risk": null
+     },
+     {
+      "text": "SPACE TECH RANGE: Listed in Joyoung's Space Technology Zone, a brand that calls itself a pioneer of cooking in space.",
+      "textZh": "太空科技专区：列入九阳官网太空科技专区，品牌自称太空做饭的开创者。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "航天科技背书：九阳自称“第一次太空做饭的开创者”，豆浆机属于官网“太空科技专区”产品"
+      },
+      "risk": null
+     },
+     {
+      "text": "BRAND SCALE: Joyoung holds over 1000 patents and sells in more than 60 countries and regions.",
+      "textZh": "品牌实力：累计专利超过1000项，远销60多个国家和地区。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "品牌实力：累计专利超过1000项，产品远销全球60多个国家和地区，2026年获德国IFA相关奖项"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Joyoung Soymilk Maker is a small kitchen appliance from Joyoung, the brand that says it invented the world's first soymilk maker in 1994.",
+      "textZh": "九阳豆浆机是九阳旗下的厨房小家电，品牌称1994年发明了世界第一台豆浆机。",
+      "source": {
+       "kind": "product",
+       "ref": "name",
+       "quote": "九阳豆浆机"
+      },
+      "risk": {
+       "level": "warn",
+       "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+      }
+     },
+     {
+      "text": "It is designed for making soy milk and other drinks in the home kitchen, for families who care about healthy eating.",
+      "textZh": "适用于家庭厨房制作豆浆等饮品，面向注重健康饮食的家庭。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "家庭厨房自制豆浆等饮品"
+      },
+      "risk": null
+     },
+     {
+      "text": "Joyoung holds over 1000 patents and sells in more than 60 countries and regions.",
+      "textZh": "九阳累计专利超过1000项，远销60多个国家和地区。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "品牌实力：累计专利超过1000项，产品远销全球60多个国家和地区，2026年获德国IFA相关奖项"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "Joyoung",
+     "soymilk maker",
+     "soy milk machine",
+     "kitchen appliance",
+     "homemade soy milk",
+     "healthy drinks"
+    ]
+   },
+   {
+    "platform": "tiktok",
+    "language": "en",
+    "title": {
+     "text": "Joyoung Soymilk Maker for Home Kitchens",
+     "textZh": "九阳豆浆机，家庭厨房用",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "九阳豆浆机"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "From the brand that says it invented the first soymilk maker in 1994.",
+      "textZh": "来自称1994年发明第一台豆浆机的品牌。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[0]",
+       "quote": "品牌起源背书：九阳于1994年发明世界第一台豆浆机，30年专注健康小家电研发与制造"
+      },
+      "risk": {
+       "level": "warn",
+       "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+      }
+     },
+     {
+      "text": "Made for homemade soy milk and drinks.",
+      "textZh": "用于自制豆浆和饮品。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "家庭厨房自制豆浆等饮品"
+      },
+      "risk": null
+     },
+     {
+      "text": "Joyoung focuses on hand-wash-free kitchen appliances.",
+      "textZh": "九阳主打免手洗厨房小家电。",
+      "source": {
+       "kind": "product",
+       "ref": "features[3]",
+       "quote": "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Homemade soy milk, made simple. Joyoung says it invented the soymilk maker in 1994.",
+      "textZh": "自制豆浆更简单。九阳称1994年发明了豆浆机。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "家庭厨房自制豆浆等饮品"
+      },
+      "risk": null
+     }
+    ],
+    "script": [
+     {
+      "shot": "厨房台面上摆放九阳豆浆机，特写产品外观",
+      "line": {
+       "text": "Want homemade soy milk at home?",
+       "textZh": "想在家自制豆浆吗？",
+       "source": {
+        "kind": "product",
+        "ref": "useCases[0]",
+        "quote": "家庭厨房自制豆浆等饮品"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "展示品牌标志和产品，字幕显示1994",
+      "line": {
+       "text": "Joyoung says it invented the first soymilk maker in 1994.",
+       "textZh": "九阳称1994年发明了第一台豆浆机。",
+       "source": {
+        "kind": "product",
+        "ref": "sellingPoints[0]",
+        "quote": "品牌起源背书：九阳于1994年发明世界第一台豆浆机，30年专注健康小家电研发与制造"
+       },
+       "risk": {
+        "level": "warn",
+        "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+       }
+      }
+     },
+     {
+      "shot": "家人在厨房准备饮品",
+      "line": {
+       "text": "Great for health-conscious families.",
+       "textZh": "适合注重健康饮食的家庭。",
+       "source": {
+        "kind": "product",
+        "ref": "useCases[1]",
+        "quote": "注重健康饮食的家庭用户"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "展示清洗相关画面，手持产品",
+      "line": {
+       "text": "Joyoung is known for hand-wash-free kitchen appliances.",
+       "textZh": "九阳主打免手洗厨房小家电。",
+       "source": {
+        "kind": "product",
+        "ref": "features[3]",
+        "quote": "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "产品特写加品牌标志，结尾呼吁",
+      "line": {
+       "text": "Check out Joyoung for your kitchen today.",
+       "textZh": "今天来看看适合你厨房的九阳。",
+       "source": {
+        "kind": "product",
+        "ref": "name",
+        "quote": "九阳豆浆机"
+       },
+       "risk": null
+      }
+     }
+    ],
+    "keywords": [
+     "Joyoung",
+     "soymilk maker",
+     "homemade soy milk",
+     "kitchen gadget"
+    ]
+   },
+   {
+    "platform": "site",
+    "language": "en",
+    "title": {
+     "text": "Joyoung Soymilk Maker: Homemade Soy Milk, Made Simple",
+     "textZh": "九阳豆浆机：自制豆浆，简单上手",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "九阳豆浆机"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "A brand story that began in 1994, when Joyoung says it invented the world's first soymilk maker.",
+      "textZh": "品牌故事始于1994年，九阳称当年发明了世界第一台豆浆机。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[0]",
+       "quote": "品牌起源背书：九阳于1994年发明世界第一台豆浆机，30年专注健康小家电研发与制造"
+      },
+      "risk": {
+       "level": "warn",
+       "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+      }
+     },
+     {
+      "text": "Made for the home kitchen and for families who care about healthy eating.",
+      "textZh": "为家庭厨房和注重健康饮食的家庭而生。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "家庭厨房自制豆浆等饮品"
+      },
+      "risk": null
+     },
+     {
+      "text": "Part of Joyoung's hand-wash-free kitchen appliance focus.",
+      "textZh": "属于九阳免手洗厨房小家电的主营方向。",
+      "source": {
+       "kind": "product",
+       "ref": "features[3]",
+       "quote": "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一"
+      },
+      "risk": null
+     },
+     {
+      "text": "Listed in Joyoung's Space Technology Zone.",
+      "textZh": "列入九阳太空科技专区。",
+      "source": {
+       "kind": "product",
+       "ref": "features[4]",
+       "quote": "豆浆机被列入官网“太空科技专区”"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Joyoung Soymilk Maker brings homemade soy milk and other drinks to your kitchen. Joyoung says it invented the first soymilk maker in 1994 and has focused on healthy small appliances for 30 years.",
+      "textZh": "九阳豆浆机让你在家厨房制作豆浆等饮品。九阳称1994年发明第一台豆浆机，30年专注健康小家电。",
+      "source": {
+       "kind": "product",
+       "ref": "name",
+       "quote": "九阳豆浆机"
+      },
+      "risk": {
+       "level": "warn",
+       "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+      }
+     },
+     {
+      "text": "Indian buyers often tell us that cleaning and after-sales support matter most. Joyoung's hand-wash-free focus speaks to the cleaning concern.",
+      "textZh": "印度买家常说清洁和售后最重要。九阳的免手洗方向呼应了清洁方面的顾虑。",
+      "source": {
+       "kind": "product",
+       "ref": "features[3]",
+       "quote": "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一"
+      },
+      "risk": null
+     },
+     {
+      "text": "Joyoung holds over 1000 patents and sells in more than 60 countries and regions.",
+      "textZh": "九阳累计专利超过1000项，远销60多个国家和地区。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "品牌实力：累计专利超过1000项，产品远销全球60多个国家和地区，2026年获德国IFA相关奖项"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "Joyoung",
+     "soymilk maker",
+     "homemade soy milk",
+     "healthy family kitchen"
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "field": "材质",
+    "ask": "请补充材质",
+    "why": "Amazon 详情页必填，买家也最常问"
+   },
+   {
+    "field": "尺寸",
+    "ask": "请补充尺寸",
+    "why": "Amazon 详情页必填"
+   },
+   {
+    "field": "重量",
+    "ask": "请补充重量",
+    "why": "影响运费，也是买家比较的依据"
+   },
+   {
+    "field": "尺码表",
+    "ask": "请补充尺码表",
+    "why": "当地买家最常聊尺码与大小"
+   },
+   {
+    "field": "保修政策",
+    "ask": "请补充保修政策",
+    "why": "当地买家关心坏了怎么办"
+   },
+   {
+    "field": "认证证书",
+    "ask": "请补充认证证书",
+    "why": "当地规定：印度已对769种产品发布强制认证令（QCO），包括很多电器、玩具、纺织品，目录…"
+   }
+  ],
+  "images": [
+   {
+    "kind": "original",
+    "url": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp"
+   },
+   {
+    "kind": "white",
+    "url": "/api/listings/demo-joyoung/images/white.png"
+   }
+  ],
+  "engine": "claude"
+ },
+ "product": {
+  "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E8%B1%86%E6%B5%86%E6%9C%BA",
+  "name": "九阳豆浆机",
+  "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp",
+  "price": null,
+  "currency": null,
+  "status": "done",
+  "engine": "claude",
+  "detail": {
+   "name": "九阳豆浆机",
+   "category": "厨房小家电 / 豆浆机",
+   "materials": [],
+   "manufacturing": null,
+   "origin": null,
+   "dimensions": null,
+   "weight": null,
+   "capacity": null,
+   "colors": [],
+   "sizes": [],
+   "specs": [],
+   "features": [
+    "品牌级核心技术（页面未说明是否用于该豆浆机）：变频轻音无刷电机",
+    "品牌级核心技术（页面未说明是否用于该豆浆机）：智能温控",
+    "品牌级核心技术（页面未说明是否用于该豆浆机）：0涂层内胆",
+    "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一",
+    "豆浆机被列入官网“太空科技专区”"
+   ],
+   "care": null,
+   "certifications": [],
+   "useCases": [
+    "家庭厨房自制豆浆等饮品",
+    "注重健康饮食的家庭用户"
+   ],
+   "sellingPoints": [
+    "品牌起源背书：九阳于1994年发明世界第一台豆浆机，30年专注健康小家电研发与制造",
+    "航天科技背书：九阳自称“第一次太空做饭的开创者”，豆浆机属于官网“太空科技专区”产品",
+    "品牌实力：累计专利超过1000项，产品远销全球60多个国家和地区，2026年获德国IFA相关奖项"
+   ],
+   "exportNotes": [
+    "当前页面是九阳官网首页，没有该豆浆机的具体型号和参数。出海前需取得具体型号的规格书，核实额定电压/频率、功率、容量和插头制式。国内机型通常按220V/50Hz设计，此项需以规格书为准；目标市场电压不同时需另行确认适配。",
+    "确认目标市场的电气安全与电磁兼容认证，例如欧盟 CE（LVD/EMC）、北美 UL/ETL 与 FCC、CB 体系。页面未提及任何认证。",
+    "内胆、刀头等接触食品的部件需符合目标市场的食品接触材料法规，例如美国 FDA、欧盟 EU 1935/2004、德国 LFGB。",
+    "核查电子电气废弃物及有害物质要求（欧盟 WEEE、RoHS），以及多语种说明书和铭牌标签要求。品牌宣传语（如“太空科技”“0涂层”）在海外使用时需有据可证，避免广告合规风险。"
+   ],
+   "summary": "九阳豆浆机是九阳股份旗下的厨房小家电，九阳于1994年发明了世界第一台豆浆机，并以航天“太空做饭”作为品牌背书。当前页面只是官网首页，没有该产品的型号、材质、容量、功率等具体参数，需要另行获取产品详情页才能完善档案。"
+  },
+  "error": null,
+  "addedAt": "2026-12-06T18:31:47.371Z",
+  "analyzedAt": "2026-12-06T18:32:02.749Z"
+ }
+}

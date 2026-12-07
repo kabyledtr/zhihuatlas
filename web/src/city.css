@@ -1,0 +1,155 @@
+/* Sélecteur de ville (Grande Baie) : un champ qui ouvre une petite carte de choix. */
+
+.city-picker {
+  position: relative;
+}
+
+.city-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(15, 27, 51, 0.12);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.city-trigger svg {
+  flex: none;
+  color: var(--blue);
+}
+
+.city-trigger svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  transition: rotate 0.25s var(--ease);
+}
+
+.city-picker.is-open .city-trigger {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(10, 92, 255, 0.12);
+}
+
+.city-picker.is-open .city-trigger svg:last-child {
+  rotate: 180deg;
+}
+
+.city-picker.is-empty .city-value {
+  color: var(--muted);
+}
+
+.city-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-width: 260px;
+  padding: 14px;
+  border: 1px solid rgba(15, 27, 51, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 48px -20px rgba(15, 27, 51, 0.35);
+  animation: city-in 0.25s var(--ease);
+}
+
+@keyframes city-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.city-pop-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.city-chip {
+  padding: 8px 0;
+  border: 1px solid rgba(15, 27, 51, 0.1);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #f8faff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.city-chip:hover {
+  border-color: var(--blue);
+}
+
+.city-chip[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: #fff;
+  background: var(--blue);
+}
+
+.city-other {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 27, 51, 0.07);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.city-other span {
+  flex: none;
+}
+
+.city-other input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(15, 27, 51, 0.12);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.city-other input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+/* région à côté du nom (« 台北 中国台湾 ») */
+.city-chip small {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.city-none {
+  margin: 6px 2px 0;
+  font-size: 12.5px;
+  color: #b45309;
+}

@@ -1,0 +1,342 @@
+/* Le tableau blanc « comme en vrai » (demande d'Amir) : tout ce qui est écrit dessus l'est au feutre, à la main,
+   avec la police manuscrite LXGW WenKai (霞鹜文楷, licence OFL, réduite aux caractères courants :
+   web/public/fonts/wenkai.woff2, licence à côté), et un feutre qui sèche par endroits (filtre bd-rough).
+   Le tableau lui-même est une photo (web/public/scenery/whiteboard.webp) : cadre bois, coins alu, reflets, feutres. Encre bleu marine et bleu feutre, lignes pas tout à fait droites,
+   traits et cadres tracés à la main, reflet de lumière en haut à droite, rebord avec deux feutres.
+   L'écriture en direct (lettre par lettre, la main de Liu qui suit) est dans board-write.ts. */
+
+@font-face {
+  font-family: 'WenKai Board';
+  src: url('/fonts/wenkai.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* encre de feutre bleu partout (comme sur un vrai tableau), plus foncée pour le texte courant */
+.bd {
+  /* encre presque noire (bleu nuit) pour le texte, bleu vif pour les chiffres, les titres soulignés et les traits */
+  --ink: #141c3f;
+  --ink-blue: #1a4fd0;
+  --ink-soft: #1d2852;
+  --b-ink: var(--ink);
+  --b-muted: var(--ink-soft);
+  --b-faint: #5b74bf;
+  --b-blue: var(--ink-blue);
+  --b-blue-2: var(--ink-blue);
+}
+
+.bd .bd-in,
+.bd .bd-in * {
+  font-family: 'WenKai Board', 'Kaiti SC', 'STKaiti', 'KaiTi', var(--font-text, system-ui), sans-serif;
+  font-weight: 400 !important;
+}
+
+.bd .bd-in {
+  color: var(--ink);
+  /* le feutre : un trait un peu plus épais que la police, et légèrement baveux */
+  text-shadow: 0 0 0.03em rgba(27, 53, 144, 0.25);
+}
+
+/* titres : bleu feutre, souligné d'un trait à la main */
+.bd .viz-title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.18em;
+  font-size: 1.62em;
+  color: var(--ink) !important;
+  color: var(--ink);
+  rotate: -0.6deg;
+}
+
+.bd .viz-title::after {
+  content: '';
+  position: absolute;
+  left: -0.2em;
+  right: -0.3em;
+  width: auto !important;
+  scale: 1 1 !important;
+  bottom: -0.12em;
+  height: 0.34em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 60 8, 120 10, 190 9 S 330 6, 397 10' fill='none' stroke='%231f5fd6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  opacity: 0.9;
+  transform-origin: 0 50%;
+}
+
+.bd .viz-badge {
+  color: var(--ink-soft) !important;
+  rotate: 0.3deg;
+}
+
+/* la note de droite : un trait vertical tracé à la main, puis « 关键洞察 » souligné */
+.bd .bd-note {
+  position: relative;
+  padding-left: 1.6cqw;
+}
+
+.bd .bd-note::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4%;
+  bottom: 4%;
+  width: 0.45cqw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 400' preserveAspectRatio='none'%3E%3Cpath d='M5 3 C 6 100, 4 220, 5.5 397' fill='none' stroke='%231f5fd6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+.bd .bd-note p {
+  color: var(--ink);
+  line-height: 1.75;
+  rotate: 0.4deg;
+}
+
+/* les chiffres et mots-clés : au feutre bleu */
+.bd .kw,
+.bd .viz-stat b,
+.bd .viz-col.is-hi b,
+.bd mark {
+  color: var(--ink-blue) !important;
+  background: none !important;
+}
+
+/* barres : remplies au feutre (hachures légères), bord tracé à la main */
+.bd .viz-col i,
+.bd .viz-hbar i,
+.bd .viz-row i {
+  border-radius: 0.6cqw 0.9cqw 0.3cqw 0.5cqw !important;
+}
+
+.bd .viz-col.is-hi i {
+  background: repeating-linear-gradient(-58deg, rgba(31, 95, 214, 0.92) 0 0.35cqw, rgba(31, 95, 214, 0.75) 0.35cqw 0.6cqw) !important;
+}
+
+/* le grain du feutre : le contenu passe par un léger « tremblement » (ordinateur seulement, c'est coûteux) */
+@media (min-width: 761px) {
+  .bd .bd-in {
+    filter: url(#bd-rough);
+  }
+}
+
+/* le tableau : la photo d'un vrai tableau blanc (cadre bois clair, coins alu, reflets, deux feutres posés),
+   détourée (mur transparent), recadrée au cadre et découpée en 9 morceaux pour garder ses coins : 60 px d'image = 3,54 % de la largeur */
+.bd::before {
+  border: 3.54cqw solid transparent !important;
+  border-image: url('/scenery/whiteboard.webp') 60 fill / 3.54cqw stretch !important;
+}
+
+/* la surface : celle de la photo (avec ses reflets) */
+.bd .bd-panel {
+  inset: 1.65cqw 1.55cqw 1.6cqw 1.6cqw !important;
+  border-radius: 0.5cqw !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* un tableau au mur : pas d'attache ni de ficelle */
+.bd .bd-hanger {
+  display: none;
+}
+
+/* ---------- l'écriture en direct (board-write.ts) ---------- */
+
+/* une lettre : écrite à la main (penchée, taille et encre inégales, ligne qui ondule : board-write.ts),
+   invisible tant que le feutre n'est pas passé, puis l'encre « prend » */
+.bd bw-c {
+  display: inline-block;
+  translate: 0 var(--y, 0);
+  rotate: var(--r, 0deg);
+  scale: var(--s, 1);
+  margin-inline: var(--x, 0) 0;
+  opacity: 0;
+}
+
+.bd bw-c.is-on,
+.bd.is-written bw-c {
+  opacity: var(--a, 1);
+}
+
+/* la lettre se dessine de gauche à droite, au rythme de la pointe du feutre qui passe dessus (--d) */
+.bd.is-writing bw-c {
+  clip-path: inset(-30% 100% -30% -10%);
+}
+
+.bd.is-writing bw-c.is-on {
+  clip-path: inset(-30% -10% -30% -10%);
+  transition: clip-path var(--d, 60ms) linear;
+}
+
+.bd bw-w {
+  white-space: nowrap;
+}
+
+/* chaque bloc écrit est un peu de travers, comme au tableau */
+.bd .bd-in [style*='--br'] {
+  rotate: var(--br);
+}
+
+/* ce qui n'est pas du texte (barres, cadres, photos) apparaît quand le feutre arrive dessus */
+.bd .bw-shape {
+  opacity: 0;
+  transition:
+    opacity 0.35s ease-out,
+    clip-path 0.6s ease-out;
+}
+
+.bd .bw-shape.is-on,
+.bd.is-written .bw-shape {
+  opacity: 1;
+}
+
+/* les traits décoratifs (soulignés, trait vertical) se tracent quand leur bloc commence */
+.bd.is-writing .viz-title::after {
+  transform: scaleX(0);
+}
+
+.bd.is-writing .viz-title.bw-done::after {
+  transform: scaleX(1);
+  transition: transform 0.45s ease-out;
+}
+
+.bd.is-writing .bd-note::before {
+  clip-path: inset(0 0 100% 0);
+}
+
+.bd.is-writing .bd-note.bw-started::before {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd bw-c,
+  .bd .bw-shape {
+    opacity: 1 !important;
+  }
+}
+
+
+/* une ligne de liste (ou une carte) pas encore commencée reste invisible : elle apparaît quand le feutre y arrive */
+.bd.is-writing .bd-in [style*='--i']:not(.bw-started) {
+  opacity: 0;
+}
+
+/* ---------- tout ce qui était « numérique » devient tracé au feutre ---------- */
+
+/* les filets entre les lignes : un trait à main levée, pas une bordure droite */
+.bd .viz-list li {
+  border-top: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 70 3, 140 7, 210 5 S 340 3, 398 6' fill='none' stroke='%231f56d0' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 0.45em;
+}
+
+.bd .viz-list li:first-child {
+  background: none;
+}
+
+/* les numéros « 01 » : au feutre, sans pastille */
+.bd .viz-list em {
+  background: none !important;
+  color: var(--ink-blue) !important;
+}
+
+/* la note de droite : pas de fond « verre », juste le trait vertical tracé à la main */
+.bd .bd-note {
+  border-left: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* sur un vrai tableau, pas d'image de monument derrière */
+.bd .bd-landmark,
+.bd .bd-cloud {
+  display: none !important;
+}
+
+/* les cartes et cadres : bords tracés à la main (un peu irréguliers), sans ombre ni fond */
+.bd .viz-stat,
+.bd .viz-card,
+.bd .viz-seg,
+.bd .vs-side,
+.bd .zh-card {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 1.4cqw 2.2cqw 1.2cqw 2cqw / 2cqw 1.3cqw 2.3cqw 1.5cqw !important;
+}
+
+/* l'ombre : le tableau est accroché au mur, la lumière vient d'en haut. Une ombre serrée qui suit le cadre,
+   et dessous une ombre large qui s'estompe vers le bas */
+.bd::before {
+  filter: drop-shadow(0 0.25cqw 0.3cqw rgba(20, 25, 45, 0.28)) drop-shadow(0 0.9cqw 1.4cqw rgba(20, 25, 45, 0.22));
+}
+
+.bd .bd-shade {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 96%;
+  z-index: -1;
+  height: 9cqw;
+  pointer-events: none;
+  background: radial-gradient(50% 60% at 50% 0%, rgba(20, 25, 50, 0.45), rgba(20, 25, 50, 0.18) 45%, transparent 100%);
+}
+
+/* sous le rebord des feutres, qui dépasse du cadre : une ombre plus marquée, serrée, qui s'efface vite */
+.bd .bd-shade::after {
+  content: '';
+  position: absolute;
+  left: 66.5%;
+  width: 29.5%;
+  top: 1.9cqw;
+  height: 3.6cqw;
+  background: radial-gradient(50% 80% at 50% 0%, rgba(10, 14, 30, 0.9), rgba(10, 14, 30, 0.42) 38%, rgba(10, 14, 30, 0.12) 70%, transparent 100%);
+  filter: blur(0.25cqw);
+}
+
+@media (max-width: 760px) {
+  .bd::before {
+    filter: none;
+  }
+}
+
+
+/* l'écriture remplit un peu plus le tableau (demande d'Amir) : base plus grande ; board.ts la réduit (--fit) si ça ne tient pas */
+.bd .bd-viz {
+  font-size: calc(2.55cqw * var(--fit, 1)) !important;
+}
+
+.bd .bd-note p {
+  font-size: 2.75cqw !important;
+}
+
+/* colonnes : la hauteur d'une barre ne dépend que de sa valeur. Avant, l'étiquette plus grosse de la barre mise en
+   avant l'écrasait (37 paraissait plus petit que 35) : la place des étiquettes est réservée, la barre ne rétrécit pas */
+.bd .viz-col i {
+  flex-shrink: 0;
+}
+
+.bd .viz.is-in .viz-col i,
+.bd .viz-col i {
+  height: calc((100% - 3.1em) * var(--hf, 0.5)) !important;
+}
+
+/* plus de place pour les colonnes (moins de vide au-dessus) */
+.bd .viz-cols {
+  padding-top: 1.2em !important;
+}
+
+/* la photo de l'article, posée telle quelle au tableau : pas de cadre blanc ni d'ombre autour (demande d'Amir) */
+.bd .pd-photo,
+.bd .bd-item img {
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.bd .pd-photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.bd .pd-photo img,
+.bd .bd-item img {
+  border-radius: 0.8cqw;
+}

@@ -1,0 +1,290 @@
+/* 我的空间 (/me) et /login : pages blanches, centrées, sobres */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: #121a2c;
+  background: #fff;
+}
+
+.me { min-height: 100svh; }
+
+/* le logo au milieu, le compte à droite */
+.me-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px clamp(16px, 4vw, 40px);
+}
+
+.me-logo { display: flex; width: max-content; text-decoration: none; }
+.me-logo .zl { --zl-h: 36px; }
+
+.me-who {
+  position: absolute;
+  right: clamp(16px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.me-ava,
+.lg-liu { flex: none; }
+
+.me-ava {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #056de8;
+}
+
+.me-ava img { width: 100%; height: 100%; object-fit: cover; }
+.me-name { font-size: 14px; font-weight: 600; }
+
+.me-out {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: #8d96a8;
+  background: none;
+  cursor: pointer;
+}
+
+.me-out:hover { color: #121a2c; }
+
+.me-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(28px, 8vh, 80px) clamp(16px, 4vw, 40px) 60px;
+  text-align: center;
+}
+
+.me-main h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 700;
+  color: #121a2c;
+}
+
+.me-sub {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: #6b7486;
+}
+
+.me-sub mark {
+  padding: 0 2px;
+  font-weight: 700;
+  color: #0a4fbf;
+  background: linear-gradient(transparent 55%, rgba(5, 109, 232, 0.2) 55%);
+}
+
+.me-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 440px);
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.me-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* une carte : fine bordure, tout au centre */
+.me-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 28px 28px;
+  border: 1px solid #e6eaf1;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.me-k {
+  margin: 0;
+  font-size: 13px;
+  color: #8d96a8;
+}
+
+.me-card h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.me-t {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #6b7486;
+}
+
+.me-t b { color: #121a2c; font-weight: 600; }
+
+.me-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: #056de8;
+}
+
+.me-go:hover { background: #0459c0; }
+
+/* les entreprises : une liste simple, alignée à gauche dans la carte */
+.me-firms { display: grid; gap: 4px; align-self: stretch; margin-top: 10px; }
+
+.me-firm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.me-firm:hover { background: #f3f6fb; }
+
+.me-firm > img,
+.me-firm > i {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e6eaf1;
+}
+
+.me-firm > i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+  color: #056de8;
+}
+
+.me-firm > span:first-of-type { display: grid; flex: 1; min-width: 0; }
+.me-firm b { overflow: hidden; font-size: 15px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.me-firm small { font-size: 12.5px; color: #8d96a8; }
+.me-firm > svg { flex: none; color: #b3bac7; }
+
+.me-flags { display: flex; gap: 4px; }
+.me-flags .flag { width: 20px; height: 14px; border-radius: 3px; overflow: hidden; }
+
+.me-more {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #056de8;
+  text-decoration: none;
+}
+
+/* deux chiffres, séparés d'un trait */
+.me-stats {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.me-stats a {
+  display: grid;
+  gap: 2px;
+  min-width: 120px;
+  padding: 2px 22px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.me-stats a + a { border-left: 1px solid #e6eaf1; }
+.me-stats a:hover b { color: #056de8; }
+.me-stats b { font-size: 28px; font-weight: 700; color: #121a2c; font-variant-numeric: tabular-nums; transition: color 0.2s; }
+.me-stats small { font-size: 12.5px; color: #8d96a8; }
+
+.me-other { margin: 26px 0 0; font-size: 14px; }
+.me-other a { color: #6b7486; text-decoration: none; border-bottom: 1px solid #d5dbe6; }
+.me-other a:hover { color: #056de8; border-color: currentColor; }
+
+@media (max-width: 760px) {
+  .me-grid.is-two { grid-template-columns: minmax(0, 1fr); }
+  .me-name { display: none; }
+  .me-top { justify-content: flex-start; }
+  .me-logo .zl { --zl-h: 30px; }
+  .me-card { padding: 26px 20px 22px; }
+}
+
+/* ---------- /login ---------- */
+.lg {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 420px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  align-content: center;
+  text-align: center;
+}
+
+.lg-logo { display: flex; width: max-content; height: 40px; margin-bottom: 10px; }
+
+.lg-liu { position: relative; width: 110px; aspect-ratio: 850 / 1110; }
+.lg-liu img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.lg h1 { margin: 6px 0 0; font-size: 26px; font-weight: 800; color: #17327a; }
+.lg p { margin: 0; font-size: 14.5px; line-height: 1.7; color: #5b6475; }
+
+.lg-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: #056de8;
+  box-shadow: 0 12px 26px -14px rgba(5, 109, 232, 0.8);
+  cursor: pointer;
+}
+
+.lg-go b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 15px;
+  color: #056de8;
+  background: #fff;
+}
+
+.lg-go:hover { background: #0459c0; }
+.lg small { font-size: 12px; color: #a3abbd; }

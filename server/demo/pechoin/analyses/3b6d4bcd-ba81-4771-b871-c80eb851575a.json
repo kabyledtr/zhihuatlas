@@ -1,0 +1,239 @@
+{
+  "id": "3b6d4bcd-ba81-4771-b871-c80eb851575a",
+  "createdAt": "2026-12-06T18:30:28.466Z",
+  "quick": {
+    "url": "https://www.pechoin.com/",
+    "name": "Pechoin 百雀羚",
+    "description": "百雀羚，创立于1931年，专注科技草本护肤，以东方植物精萃结合现代科研，为全球消费者献上代表中国美的经典护肤之礼。探索高端品质，焕启肌肤韧性光采。",
+    "hasLogo": true,
+    "language": "zh-CN",
+    "products": {
+      "count": 34,
+      "source": "sitemap",
+      "approx": false
+    },
+    "prices": {
+      "min": 105,
+      "max": 517,
+      "currency": "CNY"
+    },
+    "categories": [
+      "百雀羚"
+    ],
+    "location": {
+      "city": "上海",
+      "country": "中国",
+      "source": "page"
+    },
+    "productList": [
+      {
+        "name": "探索更多",
+        "price": 358,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e5%b8%a7%e9%a2%9c%e6%b7%a1%e7%ba%b9%e4%bf%ae%e6%8a%a4%e7%b2%be%e5%8d%8e%e9%9c%9c/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item3.png"
+      },
+      {
+        "name": "¥360 / 50g",
+        "price": 360,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e7%8e%89%e9%be%84%e7%90%ae%e5%85%89%e7%b2%be%e5%8d%8e%e9%9c%9c/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item10.png"
+      },
+      {
+        "name": "¥360 / 45ml",
+        "price": 360,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e7%8e%89%e9%be%84%e7%90%ae%e5%85%89%e7%b2%be%e8%90%83%e6%b6%b2/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item11.png"
+      },
+      {
+        "name": "¥360 / 45g",
+        "price": 360,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e7%8e%89%e9%be%84%e7%90%ae%e5%85%89%e7%b2%be%e5%8d%8e%e6%b6%b2/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item12.png"
+      },
+      {
+        "name": "¥369 / 100ml",
+        "price": 369,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e5%b8%a7%e9%a2%9c%e6%b7%a1%e7%ba%b9%e4%bf%ae%e6%8a%a4%e7%b2%be%e5%8d%8e%e6%b0%b4/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item1.png"
+      },
+      {
+        "name": "¥485 / 30ml",
+        "price": 485,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e5%b8%a7%e9%a2%9c%e6%b7%a1%e7%ba%b9%e4%bf%ae%e6%8a%a4%e7%b2%be%e5%8d%8e%e6%b6%b2/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item2.png"
+      },
+      {
+        "name": "¥517 / 30ml",
+        "price": 517,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e8%82%8c%e5%88%9d%e8%b5%8b%e8%83%bd%e6%8a%97%e7%9a%b1%e7%b2%be%e5%8d%8e%e6%b6%b2/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item4.png"
+      },
+      {
+        "name": "¥169 / 100ml",
+        "price": 169,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e8%82%8c%e5%88%9d%e8%b5%8b%e8%83%bd%e7%b4%a7%e8%82%a4%e7%b2%be%e5%8d%8e%e6%b0%b4/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item5.png"
+      },
+      {
+        "name": "¥328 / 50g",
+        "price": 328,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e8%82%8c%e5%88%9d%e8%b5%8b%e8%83%bd%e6%8a%97%e7%9a%b1%e8%8f%81%e5%8d%8e%e9%9c%9c/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item6.png"
+      },
+      {
+        "name": "¥259 / 50g",
+        "price": 259,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e5%a4%9a%e6%95%88%e8%9b%8b%e7%99%bd%e4%bf%ae%e6%8a%a4%e9%9c%9c/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item7.png"
+      },
+      {
+        "name": "¥105 / 255g",
+        "price": 105,
+        "currency": "CNY",
+        "url": "https://www.pechoin.com/products/prod-newclassics-005/",
+        "image": "https://www.pechoin.com/wp-content/themes/pechoinTheme/upload/home/item/new-home-item9.png"
+      }
+    ]
+  },
+  "deep": {
+    "status": "done",
+    "engine": "claude",
+    "startedAt": "2026-12-06T18:30:28.497Z",
+    "finishedAt": "2026-12-06T18:31:37.810Z",
+    "pagesRead": 9,
+    "result": {
+      "summary": "百雀羚是创立于1931年的上海国货护肤品牌，主推抗皱紧致和屏障修护精华霜、精华液、精华水，单品主要在¥160–520。目标客户是30–55岁、重视抗老、皮肤偏敏感的中国女性。它靠90多年老字号的认知度、“东方草本＋自研成分”（原初因 ProVTA®、NAD+、超蛋白）和第三方功效测试，切入国货中高端抗老市场。",
+      "category": "美妆个护：功效型护肤品（抗老、修护），国货草本护肤",
+      "priceTier": "中端",
+      "targetCustomers": [
+        "30–55岁、关注细纹和松弛的轻熟龄女性，官网功效测试的受试者多为31–59岁",
+        "敏感肌和屏障受损人群，包括医美、光电术后需要修护的人",
+        "认同国潮和东方美学、用护肤品送长辈或做节日礼物的买家",
+        "认得这个老牌子、注重性价比的下沉市场和大众家庭用户"
+      ],
+      "valueProps": [
+        "抗皱紧致：帧颜系列用原初因 ProVTA® 加人参积雪草，宣称28天后皱纹不明显、肌肤更紧致",
+        "源头抗老：玉龄琮光系列含NAD+、依克多因PRO、首发金槐异槲皮素，并加入软玉粉和珍珠粉",
+        "屏障修护：蛋白系列含三重“超蛋白”、HMO和仿生皮脂膜，适合敏感肌和光电术后",
+        "东方美学：玉琮造型瓶身和东方香调，适合送礼"
+      ],
+      "tone": "有历史感的东方雅致国货，正在从“国民平价”转向“科技草本＋东方臻礼”。",
+      "strengths": [
+        "1931年创立的老字号，国内认知度很高，有冷霜第一品牌、早年出口民主德国和东南亚等历史可讲",
+        "产品线分层完整：¥105的大众润肤霜、¥169–369的精华水和精华霜、¥485–517的精华液，能覆盖不同客群",
+        "自研成分有命名、有专利标识，功效声明附带第三方测试，适合做成分和功效营销",
+        "代言人阵容强（王一博、赵露思等），官网有中、英、法三种语言，已开始为海外市场准备"
+      ],
+      "risks": [
+        "“平价老国货”的印象很深，冲中高端时溢价难被接受，同价位要直接和珀莱雅、薇诺娜及国际大牌竞争",
+        "功效宣称依赖受试者自评和原料体外数据，进入欧美或东南亚需要按当地法规重新做测试和备案",
+        "官网内容主要面向国内，没有海外渠道、跨境电商或线下门店信息，出海基础待核实",
+        "名人代言主要在华语圈有号召力，在非华人市场的认知几乎从零开始"
+      ],
+      "competitors": [
+        "珀莱雅",
+        "自然堂",
+        "薇诺娜",
+        "佰草集",
+        "欧莱雅（复颜系列）"
+      ],
+      "keywords": [
+        "百雀羚",
+        "国货护肤",
+        "科技草本",
+        "抗皱紧致",
+        "帧颜霜",
+        "原初因ProVTA",
+        "玉龄琮光",
+        "屏障修护",
+        "东方美学",
+        "老字号"
+      ],
+      "homeMarkets": [
+        {
+          "name": "上海及长三角（杭州、苏州、南京）",
+          "why": "总部所在地，老字号情怀最浓，轻熟龄女性抗老消费力强，线下门店和渠道最成熟。"
+        },
+        {
+          "name": "广州、深圳（大湾区）",
+          "why": "医美、光电项目多，带动术后修护和抗老需求；跨境电商、直播供应链完善，适合做帧颜和蛋白系列。"
+        },
+        {
+          "name": "成都、重庆、武汉等新一线城市",
+          "why": "30–45岁女性购买力上升，对“大牌平替”价位（¥300左右）的国货抗老产品接受度高。"
+        },
+        {
+          "name": "北方三四线城市及县域（如河北、河南、山东）",
+          "why": "百雀羚在这里认知度高，¥105–259的润肤霜、修护霜可作为入门款，再引导升级到中端系列。"
+        }
+      ],
+      "abroadMarkets": [
+        {
+          "name": "马来西亚",
+          "why": "华人比例高，认得这个品牌；历史上曾进入该市场，东方草本概念容易被接受。"
+        },
+        {
+          "name": "新加坡",
+          "why": "华人主导、购买力强，适合打“东方臻礼”的高端定位，也可作为进入东南亚的品牌展示窗口。"
+        },
+        {
+          "name": "印度尼西亚",
+          "why": "人口多、电商（Shopee、TikTok Shop）增长快，历史上曾进入；但需做清真认证和适合湿热气候的配方。"
+        },
+        {
+          "name": "泰国",
+          "why": "医美和光电项目普及，修护类需求大，对中国美妆的接受度在上升。"
+        },
+        {
+          "name": "法国",
+          "why": "官网已有法语版，可借东方美学做品牌形象和巴黎专柜展示，但近期销量贡献有限。"
+        }
+      ],
+      "location": {
+        "city": "上海",
+        "country": "中国",
+        "source": "ai"
+      },
+      "productLines": [
+        {
+          "name": "帧颜淡纹修护系列（抗皱紧致）",
+          "priceRange": "¥358–485",
+          "note": "主打款：精华霜¥358/50g（第二代、第三代页面价格相同）、精华水¥369/100ml、精华液¥485/30ml。"
+        },
+        {
+          "name": "玉龄琮光系列（东方高端抗老）",
+          "priceRange": "¥360",
+          "note": "形象款：精华霜¥360/50g、精华萃液¥360/45ml、精华液¥360/45g，玉琮造型瓶身，主打送礼。"
+        },
+        {
+          "name": "肌初赋能系列（抗皱）",
+          "priceRange": "¥169–517",
+          "note": "精华水¥169/100ml、精华霜¥328/50g、抗皱精华液¥517/30ml，是官网价格最高的单品。"
+        },
+        {
+          "name": "蛋白修护系列（屏障修护、敏感肌）",
+          "priceRange": "¥198–259",
+          "note": "多效蛋白修护霜¥259/50g、瓷肌恒韧蛋白修护面膜¥198/10片，适合光电术后护理。"
+        },
+        {
+          "name": "多效修护润肤霜（大众经典）",
+          "priceRange": "¥105",
+          "note": "入门款：¥105/255g，大容量，主打平价。"
+        }
+      ]
+    },
+    "error": null
+  },
+  "company": null,
+  "markets": []
+}

@@ -1,0 +1,1808 @@
+/* Page « Profil de l'entreprise ». Reprend les couleurs, le décor et le personnage de l'accueil
+   (home.css), et ajoute la mise en page de l'étape 4. */
+
+.profile {
+  /* sommet en bas à gauche : largeur, marge gauche, marge basse (le personnage est calculé dessus) */
+  --sw: 30vw;
+  --sl: -6vw;
+  --sb: 0vw;
+  padding-bottom: 40px;
+  /* « clip » au lieu de « hidden » : coupe le décor qui dépasse sans empêcher les boutons
+     de rester collés en bas de l'écran sur téléphone */
+  overflow: clip;
+}
+
+/* « hidden » sur html et body (accueil) empêcherait la barre de boutons de rester collée en bas */
+html:has(.profile),
+html:has(.profile) body {
+  overflow-x: clip;
+}
+
+/* ---------- décor ---------- */
+
+.profile .layer-far {
+  bottom: 7vw;
+}
+
+.profile .drift-back {
+  bottom: 0;
+}
+
+.profile .drift-front {
+  bottom: -4vw;
+}
+
+/* collines au pavillon, retournées : le pavillon se retrouve en bas à droite */
+.profile .p-hills {
+  left: auto;
+  right: -3vw;
+  width: min(40vw, 64vh);
+  scale: -1 1;
+}
+
+.profile .p-summit {
+  right: auto;
+  left: var(--sl);
+  bottom: var(--sb);
+  width: var(--sw);
+}
+
+/* le personnage curieux, debout au milieu du plateau du sommet
+   (ses pieds sont centrés à 49 % de son image) */
+.profile .mascot {
+  right: auto;
+  left: calc(var(--sl) + 0.39 * var(--sw));
+  bottom: calc(var(--sb) + 0.312 * var(--sw));
+  width: calc(0.45 * var(--sw));
+}
+
+/* le point d'interrogation flotte au-dessus de sa tête */
+.question {
+  position: absolute;
+  z-index: 2;
+  right: -6%;
+  top: -4%;
+  width: 20%;
+  height: auto;
+  rotate: 12deg;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(10, 92, 255, 0.25));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .question {
+    opacity: 0;
+  }
+
+  .is-ready .question {
+    animation:
+      question-in 0.6s var(--ease-pop) both 1.4s,
+      question-float 3.2s ease-in-out infinite 2s;
+  }
+
+  .mascot.is-hopping .question {
+    animation: question-pop 0.7s var(--ease-pop);
+  }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes question-float {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10%) rotate(-8deg);
+  }
+}
+
+@keyframes question-pop {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-30%) scale(1.25) rotate(-14deg);
+  }
+}
+
+/* la bulle, au-dessus de sa tête */
+.bubble {
+  position: absolute;
+  left: -14%;
+  bottom: 96%;
+  width: max-content;
+  max-width: 210px;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 16px 40px -22px rgba(28, 72, 160, 0.45);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  rotate: -4deg;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 46px;
+  bottom: -12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: #fff;
+  transform: rotate(45deg) skew(10deg, 10deg);
+}
+
+/* sur la page profil, l'erreur prend la place de la bulle habituelle, au-dessus de sa tête */
+.profile .pet-say {
+  right: auto;
+  top: auto;
+  left: -14%;
+  bottom: 96%;
+  transform-origin: 30% 100%;
+}
+
+.profile .pet-say::after {
+  right: auto;
+  top: auto;
+  left: 46px;
+  bottom: -9px;
+  border-top: 0;
+  border-left: 0;
+  border-bottom: 2px solid #ffd0c2;
+  border-right: 2px solid #ffd0c2;
+  border-radius: 0 0 4px 0;
+}
+
+.mascot.is-saying .bubble {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* grand écran : l'erreur est dite par le personnage, pas besoin de la répéter sous le champ */
+@media (min-width: 1181px) {
+  .field-error {
+    display: none !important;
+  }
+}
+
+.field.shake {
+  animation: shake 0.4s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .bubble {
+    animation: bubble-in 0.6s var(--ease-pop) both 1.2s;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+  }
+}
+
+/* ---------- en-tête : logo, langue ---------- */
+
+.p-head {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px clamp(16px, 4vw, 56px) 10px;
+}
+
+.p-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(15, 27, 51, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.p-lang select {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- titre ---------- */
+
+.p-main {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 56px) 0;
+}
+
+.p-intro {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.p-intro h1 {
+  position: relative;
+  font-family: var(--font-display);
+  display: inline-block;
+  letter-spacing: -0.015em;
+  margin: 4px 0 8px;
+  font-size: clamp(26px, 2.7vw, 40px);
+  font-weight: 900;
+}
+
+.p-intro p {
+  max-width: 62em;
+  margin: 14px auto 0;
+  font-weight: 600;
+  font-size: clamp(15px, 1.2vw, 18px);
+  color: var(--ink-2);
+}
+
+/* ---------- trois colonnes : personnage, formulaire, exemples ---------- */
+
+.p-grid {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 760px) minmax(240px, 290px);
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 18px 50px -30px rgba(28, 72, 160, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.p-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card-identity,
+.p-actions {
+  grid-column: 1 / -1;
+}
+
+/* parlez-nous de votre entreprise : texte libre */
+.card-about,
+.card-docs {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.card-about {
+  padding: 20px 22px;
+}
+
+.about-text {
+  flex: 1;
+  min-height: 130px;
+  height: auto;
+  padding: 12px 14px;
+  line-height: 1.6;
+  resize: none;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.about-chip {
+  padding: 5px 10px;
+  border: 1px solid #dfe6f2;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.about-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.country-other {
+  margin-top: 8px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.req {
+  color: #e11d48;
+  font-style: normal;
+}
+
+/* identité : logo à gauche, champs à droite */
+.card-identity {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 18px;
+  padding: 16px 20px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  align-content: center;
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d9e0ec;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.input::placeholder {
+  color: #8a95a8;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(10, 92, 255, 0.15);
+}
+
+.input-wrap {
+  position: relative;
+  display: block;
+}
+
+.input-wrap > svg:first-child {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  color: #7a869b;
+  pointer-events: none;
+}
+
+.input-wrap .input {
+  padding-left: 42px;
+}
+
+.select-wrap select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.select-wrap select.is-empty {
+  color: #8a95a8;
+}
+
+.select-wrap > svg:last-child {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  color: #7a869b;
+  pointer-events: none;
+}
+
+.field-error {
+  display: block;
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.field.is-invalid .input,
+.field.is-invalid .logo-drop {
+  border-color: #ea580c;
+}
+
+.card.shake {
+  animation: shake 0.4s var(--ease);
+}
+
+/* logo */
+.logo-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 104px;
+  border: 2px dashed #c4d3f0;
+  border-radius: 16px;
+  background: #f7faff;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.logo-drop:hover,
+.logo-drop.is-over,
+.logo-drop:focus-visible {
+  border-color: var(--blue);
+  background: #eef4ff;
+}
+
+.logo-empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.logo-icon {
+  color: #6b7a99;
+}
+
+.logo-empty b {
+  font-size: 14px;
+}
+
+.logo-empty small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.logo-drop.has-logo .logo-empty {
+  display: none;
+}
+
+.logo-preview {
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+}
+
+.logo-change {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(15, 27, 51, 0.75);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* documents */
+.card-docs,
+.card-goods {
+  padding: 20px 22px;
+}
+
+.docs-head {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.docs-icon {
+  display: grid;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.docs-head h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.docs-head p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.docs-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+  padding: 14px 12px 12px;
+  border: 2px dashed #c4d3f0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(247, 250, 255, 0.9), rgba(238, 244, 255, 0.9));
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.3s var(--ease);
+}
+
+.docs-drop:hover,
+.docs-drop:focus-visible {
+  border-color: var(--blue);
+}
+
+.docs-drop.is-over {
+  border-color: var(--blue);
+  background: #e6efff;
+  transform: scale(1.01);
+}
+
+.docs-cloud {
+  display: grid;
+  color: var(--blue);
+}
+
+.docs-drop b {
+  font-size: 17px;
+}
+
+.docs-browse {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.docs-drop small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid #dfe6f2;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.25s var(--ease);
+}
+
+.cat:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.cat-icon {
+  display: grid;
+}
+
+.cat-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cat-pdf .cat-icon { color: #dc2626; }
+.cat-doc .cat-icon { color: var(--blue); }
+.cat-slides .cat-icon { color: #9333ea; }
+.cat-sheet .cat-icon { color: #16a34a; }
+.cat-archive .cat-icon { color: #64748b; }
+
+.card-docs .file-head {
+  margin-top: 10px;
+}
+
+.card-docs .file-list {
+  max-height: 112px;
+}
+
+.card-docs .file-head:has(.file-count:empty) {
+  display: none;
+}
+
+/* boutons du bas */
+.p-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 0 4px;
+}
+
+.btn-outline {
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #d9e0ec;
+}
+
+.btn-outline:hover {
+  border-color: var(--ink-2);
+}
+
+.btn-go {
+  min-width: 300px;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 12px 10px 30px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 14px 30px -12px rgba(10, 92, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* la flèche dans une pastille blanche, qui avance au survol */
+.btn-go svg {
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue);
+}
+
+.btn-go:hover svg {
+  transform: translateX(4px);
+}
+
+/* exemples de documents */
+.p-examples {
+  padding: 22px 22px 0;
+  overflow: hidden;
+}
+
+.p-examples h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6ebf3;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.p-examples h2 svg {
+  color: var(--blue);
+}
+
+.p-examples ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p-examples li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.p-examples li svg {
+  flex: none;
+  color: var(--blue);
+}
+
+/* petite illustration : des documents empilés */
+.ex-art {
+  position: relative;
+  height: 130px;
+  margin-top: 18px;
+}
+
+.sheet {
+  position: absolute;
+  bottom: -18px;
+  width: 110px;
+  height: 120px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #b9cff9, #6f9df0);
+  box-shadow: 0 14px 30px -18px rgba(28, 72, 160, 0.6);
+}
+
+.s1 {
+  left: 18%;
+  rotate: -14deg;
+  opacity: 0.7;
+}
+
+.s2 {
+  left: 40%;
+  rotate: 6deg;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px 14px;
+  background: linear-gradient(160deg, #eef3ff, #c8d8f7);
+}
+
+.s2 i {
+  height: 6px;
+  border-radius: 6px;
+  background: #9fb8e8;
+}
+
+.s2 i:nth-child(2) {
+  width: 70%;
+}
+
+.s3 {
+  left: 56%;
+  bottom: -26px;
+  width: 80px;
+  height: 90px;
+  rotate: 14deg;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 14px;
+}
+
+.s3 b {
+  flex: 1;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.s3 b:nth-child(1) { height: 30%; }
+.s3 b:nth-child(2) { height: 55%; }
+.s3 b:nth-child(3) { height: 42%; }
+.s3 b:nth-child(4) { height: 75%; }
+
+/* ---------- ordinateur : la page tient dans l'écran, sans défilement ----------
+   Le contenu est dessiné pour 1440 × 900, puis mis à l'échelle de l'écran (--ui, calculé dans
+   profile.ts) : plus petit sur un portable, plus grand sur un grand écran. */
+
+@media (min-width: 761px) {
+  html:has(.profile),
+  html:has(.profile) body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .p-head,
+  .p-main,
+  .bubble,
+  .profile .pet-say {
+    zoom: var(--ui, 1);
+  }
+
+  .p-main {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 14px;
+  }
+
+  /* les colonnes prennent toute la hauteur restante */
+  .p-grid {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    /* une seule rangée, de la hauteur disponible : le formulaire s'y adapte au lieu de déborder */
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .p-examples {
+    align-self: start;
+  }
+
+  /* identité, puis la ligne « texte libre | documents » qui s'adapte, puis les boutons */
+  .p-form {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  .card-about,
+  .card-docs {
+    overflow: hidden;
+  }
+
+  .about-text {
+    min-height: 60px;
+  }
+
+  .docs-drop {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .card-about .docs-head p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* documents : le titre suffit, la zone de dépôt garde toute la place */
+  .card-docs .docs-head {
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .card-docs .docs-head p,
+  .docs-drop small {
+    display: none;
+  }
+
+  .docs-cloud svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .docs-drop b {
+    font-size: 16px;
+  }
+
+  .cats {
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .cat {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .cat-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .about-chips {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .about-chip {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .field-logo .label {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+}
+
+/* ---------- écrans moyens : le personnage passe derrière, les exemples sous le formulaire ---------- */
+
+@media (max-width: 1180px) {
+  .p-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .p-guide {
+    display: none;
+  }
+
+  .p-examples {
+    padding-bottom: 18px;
+  }
+
+  .p-examples ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ex-art {
+    display: none;
+  }
+
+  .profile {
+    --sw: 26vw;
+    --sl: -6vw;
+  }
+
+  .profile .mascot {
+    z-index: 1;
+  }
+
+  .bubble {
+    display: none;
+  }
+
+}
+
+/* ---------- téléphone ---------- */
+
+@media (max-width: 1100px) {
+  .p-head {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-top: 12px;
+  }
+
+  .brand-en {
+    display: inline;
+    font-size: 18px;
+  }
+
+  .brand-zh {
+    font-size: 24px;
+  }
+
+  .p-intro {
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  .p-intro h1 {
+    margin-top: 4px;
+    font-size: 26px;
+  }
+
+  .p-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* les textes passent à la ligne au lieu de sortir des boutons et des champs */
+  .btn,
+  .cat,
+  .about-chip {
+    white-space: normal;
+  }
+
+  .btn-go {
+    font-size: 16px;
+    padding-left: 18px;
+  }
+
+  .input {
+    text-overflow: ellipsis;
+  }
+
+  .card-about {
+    padding: 18px;
+  }
+
+  .about-text {
+    min-height: 150px;
+  }
+
+  .card-identity {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .logo-drop {
+    height: 104px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .card-docs {
+    padding: 18px;
+  }
+
+  .cats {
+    gap: 6px;
+  }
+
+  .cat {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .p-examples ul {
+    grid-template-columns: 1fr;
+  }
+
+  /* boutons toujours accessibles, collés en bas de l'écran */
+  .p-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    margin: 0 -16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(243, 247, 255, 0), rgba(243, 247, 255, 0.95) 30%);
+  }
+
+  .btn-outline {
+    padding: 14px 18px;
+  }
+
+  .btn-go {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .profile .mascot,
+  .profile .p-summit {
+    display: none;
+  }
+
+  .profile .p-hills {
+    width: 70vw;
+  }
+}
+
+/* la liste des villes passe au-dessus des cartes suivantes */
+.card-identity {
+  position: relative;
+  z-index: 3;
+}
+
+/* =====================================================================
+   Téléphone : une page plus légère — textes fins, cartes compactes, moins de gras,
+   le coin de papier et les branches de pin de l'accueil, entrée douce l'une après l'autre
+   ===================================================================== */
+@media (max-width: 1100px) {
+  .profile {
+    font-weight: 400;
+  }
+
+  .profile .p-head {
+    position: relative;
+    z-index: 5;
+    padding-top: 10px;
+  }
+
+  .profile .p-main {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* coin de papier et pin, comme sur l'accueil (tailles de l'accueil sur téléphone) */
+  .profile .layer-paper-tl {
+    width: 27vw;
+  }
+
+  .profile .sway {
+    width: 30vw;
+  }
+
+  .p-intro {
+    margin: 26px 0 16px;
+  }
+
+  .p-intro h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .p-intro p {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .p-form {
+    gap: 12px;
+  }
+
+  .card,
+  .card-identity,
+  .card-about,
+  .card-docs,
+  .card-goods {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .card-identity {
+    gap: 12px;
+  }
+
+  /* titres et étiquettes : plus petits, demi-gras au plus */
+  .profile .label,
+  .profile .field > .label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .profile .card h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .profile .docs-head p {
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .profile .docs-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* champs : texte normal, hauteur raisonnable (16 px évite le zoom de l'iPhone) */
+  .profile .input,
+  .profile .city-trigger {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .about-text {
+    min-height: 112px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* le logo : une ligne compacte au lieu d'un grand cadre */
+  .logo-drop {
+    height: 68px;
+  }
+
+  .logo-empty {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 10px;
+  }
+
+  .logo-empty b {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .logo-empty small {
+    grid-column: 2;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .logo-empty .logo-icon {
+    grid-row: span 2;
+  }
+
+  .about-chip,
+  .cat {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* zone de dépôt plus courte */
+  .profile .docs-drop {
+    padding: 14px;
+    gap: 6px;
+  }
+
+  .profile .docs-drop b {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .profile .docs-drop small,
+  .profile .docs-drop span {
+    font-size: 12.5px;
+    font-weight: 400;
+  }
+
+  /* la liste « 资料示例 » prend trop de place sur téléphone */
+  .p-examples {
+    display: none;
+  }
+
+  .btn-outline,
+  .btn-go {
+    font-weight: 500;
+  }
+
+  .btn-go {
+    font-size: 15.5px;
+  }
+
+  /* entrée : chaque carte arrive en douceur, l'une après l'autre (sans flou lourd) */
+  .reveal {
+    filter: none;
+  }
+
+  .is-ready .profile .reveal,
+  .is-ready .reveal {
+    animation: p-in 0.7s var(--ease) both;
+    animation-delay: calc(var(--d, 0) * 70ms + 120ms);
+  }
+}
+
+@keyframes p-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- 你的商品 : une ligne par produit (photo, nom, prix) --- */
+.goods {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.good {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 104px 28px;
+  align-items: center;
+  gap: 10px;
+  animation: p-in 0.4s var(--ease) both;
+}
+
+.good-photo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1.5px dashed rgba(10, 92, 255, 0.35);
+  border-radius: 12px;
+  color: var(--blue);
+  background: #f6f9ff;
+  cursor: pointer;
+}
+
+.good-photo.has-photo {
+  border-style: solid;
+  border-color: rgba(15, 27, 51, 0.08);
+  background: #fff;
+}
+
+.good-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.good .input {
+  height: 48px;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.good-x {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  background: #f1f4fa;
+  cursor: pointer;
+}
+
+.goods-add {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 1px dashed rgba(10, 92, 255, 0.4);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--blue);
+  background: none;
+  cursor: pointer;
+}
+
+.goods-add[hidden] {
+  display: none;
+}
+
+/* --- téléphone : page centrée, moins à faire défiler --- */
+@media (max-width: 1100px) {
+  .profile .layer-paper-tl {
+    width: 42vw;
+  }
+
+  .p-intro {
+    text-align: center;
+  }
+
+  .p-intro p {
+    max-width: 30em;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* en-têtes des cartes centrés, icône au-dessus */
+  .profile .docs-head {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .profile .docs-head p {
+    margin: 0;
+  }
+
+  .profile .field > .label,
+  .profile .field-logo > .label {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .goods-add {
+    justify-self: center;
+  }
+
+  .about-chips {
+    justify-content: center;
+  }
+
+  .about-text {
+    min-height: 92px;
+  }
+
+  /* dépôt des documents : une seule ligne utile */
+  .profile .docs-drop small,
+  .profile .docs-drop .cats {
+    display: none;
+  }
+
+  .profile .docs-drop {
+    padding: 12px;
+  }
+
+  .good {
+    grid-template-columns: 48px minmax(0, 1fr) 72px 28px;
+    gap: 6px;
+  }
+
+  .good-photo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .good .input {
+    font-size: 16px;
+    padding: 9px 10px;
+  }
+
+  .p-actions {
+    justify-content: center;
+  }
+}
+
+/* pointe de la bulle tournée vers le bas : seule la moitié extérieure est dessinée */
+.profile .pet-say::after {
+  bottom: -7px;
+  clip-path: polygon(100% -6px, 100% 100%, -6px 100%);
+}
+
+@media (max-width: 1100px) {
+  .goods-add {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* --- étapes numérotées : 1 基本信息, 2 商品, 3 介绍 (可选), 4 资料 (可选) --- */
+.p-steps-hint {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: center;
+}
+
+.p-steps-hint b {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 2px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--blue);
+  vertical-align: 1px;
+}
+
+.p-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.p-step i,
+.p-num {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: #fff;
+  background: var(--blue);
+  vertical-align: 2px;
+}
+
+.p-step i {
+  margin-right: 0;
+}
+
+/* « 可选 », « 或在 3 里写介绍 » : un simple mot en gris à côté du titre, pas de pastille */
+.card h2 small {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* le bouton qui déplie le dépôt des documents n'existe que sur téléphone */
+.docs-open {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  /* coin de papier en haut à gauche, bien plus grand sur cette page */
+  .profile .layer-paper-tl {
+    width: 62vw;
+  }
+
+  .profile .p-head {
+    padding-bottom: 6px;
+  }
+
+  .p-step {
+    justify-content: center;
+  }
+
+  /* les icônes au-dessus des titres laissent la place aux numéros */
+  .profile .docs-head .docs-icon {
+    display: none;
+  }
+
+  .profile .card h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    row-gap: 4px;
+  }
+
+  /* 4 资料 : replié derrière un bouton tant qu'on ne l'ouvre pas */
+  .docs-open {
+    display: block;
+    margin: 10px auto 0;
+    padding: 10px 16px;
+    border: 1px dashed rgba(10, 92, 255, 0.4);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--blue);
+    background: none;
+    cursor: pointer;
+  }
+
+  .card-docs:not(.is-open) .docs-drop,
+  .card-docs:not(.is-open) .file-head,
+  .card-docs:not(.is-open) .docs-head p {
+    display: none;
+  }
+
+  .card-docs.is-open .docs-open {
+    display: none;
+  }
+
+  /* 3 介绍 : plus courte, la consigne en une ligne */
+  .card-about .docs-head p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* la page s'arrête aux boutons : pas de marge ni de décor à faire défiler en dessous */
+  .page.profile {
+    padding-bottom: 0;
+    overflow: clip;
+  }
+
+  .profile .p-main,
+  .profile .p-grid,
+  .profile .p-form {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .profile .p-actions {
+    margin-bottom: 0;
+  }
+
+  /* entre deux blocs, un petit trait de liaison, comme les étapes d'un parcours */
+  .p-form > .card + .card {
+    position: relative;
+    margin-top: 10px;
+  }
+
+  .p-form > .card + .card::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -18px;
+    width: 2px;
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(10, 92, 255, 0), rgba(10, 92, 255, 0.35));
+    translate: -50% 0;
+  }
+}
+
+/* le titre « 1 基本信息 » prend toute la largeur de la carte (pas une case de la grille) */
+.card-identity .p-step {
+  grid-column: 1 / -1;
+}
+
+/* tablettes : la mise en page du téléphone, en une colonne centrée pas trop large */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .profile .p-main {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .profile .layer-paper-tl {
+    width: 34vw;
+  }
+
+  .profile .sway {
+    width: 24vw;
+  }
+
+  .p-intro h1 {
+    font-size: 30px;
+  }
+
+  .p-intro p {
+    font-size: 15px;
+  }
+
+  .profile .p-actions {
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* téléphone et tablette : chaque bloc garde sa hauteur naturelle (pas de bloc étiré à vide) */
+@media (max-width: 1100px) {
+  .p-form {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+
+  .p-form > .card,
+  .p-form > section {
+    align-self: start;
+    height: auto;
+    min-height: 0;
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .profile .p-main {
+    flex: none;
+    min-height: 0;
+  }
+}
+
+/* ordinateur : identité en haut ; à gauche les produits puis les documents, à droite la présentation ;
+   les boutons en bas (le bloc « 2 你的商品 » a sa place, rien ne se chevauche) */
+@media (min-width: 1101px) {
+  .p-form {
+    grid-template-areas:
+      'id id'
+      'goods about'
+      'docs about'
+      'act act';
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+
+  .card-identity {
+    grid-area: id;
+  }
+
+  .card-goods {
+    grid-area: goods;
+  }
+
+  .card-about {
+    grid-area: about;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-docs {
+    grid-area: docs;
+  }
+
+  .p-actions {
+    grid-area: act;
+  }
+
+  .card-goods .goods {
+    max-height: 140px;
+    overflow-y: auto;
+    margin-top: 16px;
+    padding: 2px;
+  }
+}
+
+/* le coin bleu doit passer sous tout le logo */
+@media (min-width: 1101px) {
+  .profile .layer-paper-tl {
+    width: 34vw;
+  }
+}
+
+@media (max-width: 760px) {
+  .profile .layer-paper-tl {
+    width: 300px;
+    max-width: 80vw;
+  }
+}
+
+/* ---------- logo + coin bleu : exactement comme sur l'accueil (voir ideas.css) ----------
+   ici l'en-tête est déjà mis à l'échelle (zoom --ui, comme l'accueil) : on donne les valeurs à 1440 × 900 ;
+   il est centré (1440 px max) : on retire son décalage pour se caler sur le bord de la page */
+@media (min-width: 1101px) {
+  .p-head {
+    min-height: 64px;
+  }
+
+  .p-head .brand {
+    position: absolute;
+    left: calc(72px - max(0px, (100vw / var(--ui, 1) - 1440px) / 2));
+    top: 25px;
+  }
+
+  .p-head .brand .zl {
+    --zl-h: 40px;
+  }
+
+  .profile .layer-paper-tl {
+    width: min(34vw, 54vh);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .profile .layer-paper-tl {
+    width: 34vw;
+  }
+}
+
+/* tablette (l'en-tête est déjà mis à l'échelle par --ui : on divise pour retrouver les valeurs de l'accueil)
+   et téléphone : mêmes valeurs que l'accueil */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .p-head {
+    min-height: 64px;
+  }
+
+  .p-head .brand {
+    position: absolute;
+    left: calc(clamp(16px, 5vw, 72px) / var(--ui, 1));
+    top: calc(25px / var(--ui, 1));
+  }
+
+  .p-head .brand .zl {
+    --zl-h: calc(40px / var(--ui, 1));
+  }
+}
+
+@media (max-width: 760px) {
+  .p-head .brand {
+    position: relative;
+    left: 4px;
+    top: 5px;
+  }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1342 566">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#fbfdff"/>
+      <stop offset="1" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8db5f5" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#8db5f5" stop-opacity="0.32"/>
+      <stop offset="0.75" stop-color="#6b9bef" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#6b9bef" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9d2fa" stop-opacity="0.1"/>
+      <stop offset="0.45" stop-color="#a7c5f7" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a7c5f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="r3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d6e4fc" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#cfe0fb" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#cfe0fb" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft2" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <g transform="scale(0.76 1)">
+  <!-- ombre bleue douce sous la feuille -->
+  <path filter="url(#soft)" fill="#5f8fe8" fill-opacity="0.22"
+        d="M0 0 H1342 C1290 70 1210 150 1110 214 C960 308 790 346 620 352 C430 360 250 420 0 520 Z"/>
+
+  <!-- rubans bleus, du plus lointain au plus proche -->
+  <path filter="url(#soft2)" fill="url(#r3)"
+        d="M0 470 C230 382 420 334 620 326 C800 318 960 262 1100 166 C1200 98 1280 38 1342 0 V40 C1290 90 1220 160 1120 222 C970 316 800 362 620 370 C420 380 240 430 0 530 Z"/>
+  <path filter="url(#soft2)" fill="url(#r2)"
+        d="M60 450 C260 378 430 340 620 332 C800 324 950 270 1090 176 C1180 114 1260 52 1342 0 V18 C1270 76 1200 138 1104 200 C962 292 800 342 620 350 C440 358 270 400 60 476 Z"/>
+  <path filter="url(#soft2)" fill="url(#r1)"
+        d="M0 462 C230 376 420 330 620 322 C800 314 960 258 1100 162 C1200 94 1280 36 1330 0 H1342 C1290 50 1214 118 1112 186 C966 284 804 334 620 342 C424 350 240 404 0 494 Z"/>
+
+  <!-- la feuille claire (le logo est posé dessus) -->
+  <path fill="url(#paper)"
+        d="M0 0 H1330 C1280 36 1200 94 1100 162 C960 258 800 314 620 322 C420 330 230 376 0 462 Z"/>
+  <!-- liseré lumineux le long du bord -->
+  <path fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="3"
+        d="M0 462 C230 376 420 330 620 322 C800 314 960 258 1100 162 C1200 94 1280 36 1330 0"/>
+  </g>
+</svg>

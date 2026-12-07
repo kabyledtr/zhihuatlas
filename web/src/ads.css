@@ -1,0 +1,1560 @@
+/* 出海工具箱 · 检查我的广告 (ads.ts) */
+
+.ad-drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 26px 16px;
+  border: 1.5px dashed #c5cbd6;
+  border-radius: 16px;
+  text-align: center;
+  color: #3b4760;
+  background: #fafbfc;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ad-drop svg {
+  color: #0a5cff;
+}
+
+.ad-drop b {
+  font-size: 15px;
+}
+
+.ad-drop span {
+  font-size: 12.5px;
+  color: #6b7790;
+}
+
+.ad-drop:hover,
+.ad-drop:focus-visible,
+.ad-drop.is-over {
+  outline: none;
+  border-color: #0a5cff;
+  background: rgba(10, 92, 255, 0.05);
+}
+
+.ad-drop.is-full {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ad-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-thumbs:empty {
+  display: none;
+}
+
+.ad-thumbs li {
+  position: relative;
+}
+
+.ad-thumbs img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 14px -8px rgba(12, 18, 32, 0.4);
+}
+
+.ad-thumbs button {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff;
+  background: #0f1b33;
+  cursor: pointer;
+}
+
+.ad-err {
+  min-height: 1em;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #c2410c;
+}
+
+.ad-wait {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 26px 10px;
+  text-align: center;
+}
+
+.ad-wait ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ad;
+}
+
+.ad-wait li {
+  font-size: 14px;
+  color: #9aa3b5;
+  counter-increment: ad;
+  transition: color 0.3s;
+}
+
+.ad-wait li::before {
+  content: counter(ad) ' · ';
+}
+
+.ad-wait li.is-now {
+  font-weight: 600;
+  color: #0a5cff;
+}
+
+.ad-wait li.is-done {
+  color: #1f9d55;
+}
+
+.ad-wait li.is-done::before {
+  content: '✓ ';
+}
+
+.ad-wait p {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7790;
+}
+
+.ad-img,
+.ad-txt,
+.ad-loc {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px -22px rgba(12, 18, 32, 0.5);
+}
+
+.ad-img {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.ad-img h3,
+.ad-txt h3,
+.ad-loc h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #0f1b33;
+}
+
+.ad-img-side {
+  display: grid;
+  gap: 10px;
+  position: sticky;
+  top: 16px;
+}
+
+.ad-img-pic {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px -10px rgba(12, 18, 32, 0.45);
+}
+
+.ad-fix-btn {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  background: #0a5cff;
+  cursor: pointer;
+}
+
+.ad-fix-btn:disabled {
+  color: #6b7790;
+  background: #eef0f4;
+  cursor: default;
+}
+
+.ad-desc {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #3b4760;
+}
+
+.ad-read {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #5d6a82;
+}
+
+.ad-read summary {
+  cursor: pointer;
+}
+
+.ad-read p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.ad-where {
+  font-size: 12.5px;
+  color: #6b7790;
+}
+
+.ad-none {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #1f9d55;
+}
+
+.ad-rep {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ad-rep th {
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: #5d6a82;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.ad-rep td {
+  padding: 7px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.ad-rep td:first-child {
+  color: #b42318;
+  text-decoration: line-through;
+  text-decoration-color: rgba(180, 35, 24, 0.4);
+}
+
+.ad-rep td:last-child {
+  color: #0f7a3d;
+  font-weight: 600;
+}
+
+.ad-after {
+  margin-top: 14px;
+}
+
+.ad-ba {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ad-ba figure {
+  margin: 0;
+}
+
+.ad-ba img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.ad-ba figcaption {
+  margin-top: 4px;
+  font-size: 12.5px;
+  text-align: center;
+  color: #6b7790;
+}
+
+.ad-dl {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #0a5cff;
+}
+
+.ad-locked {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 10px;
+  text-align: center;
+  color: #3b4760;
+}
+
+.ad-locked p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .ad-img {
+    grid-template-columns: 1fr;
+  }
+
+  .ad-img-side {
+    position: static;
+  }
+}
+
+/* « 复制 » reste dans le cadre du texte traduit */
+.ad-loc .tl-better {
+  position: relative;
+  padding-right: 80px;
+}
+
+/* ================= 广告熬制锅 : une pièce en 3D (même famille que le jeu des portes, pitch.css), la marmite en
+   porcelaine au milieu, sous une lumière ; les ingrédients flottent autour. Rien à taper. ================= */
+
+@property --mx {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --my {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* la scène prend toute la largeur et la hauteur de l'écran ; le titre est posé dessus */
+.st-sec.cd-sec {
+  position: relative;
+  margin-inline: calc(-1 * clamp(22px, 4.2vw, 72px));
+  margin-top: -30px;
+}
+
+.st-sec.cd-sec > .st-head {
+  position: absolute;
+  top: clamp(18px, 4vh, 44px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0 auto;
+  max-width: 620px;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.st-sec.cd-sec > .st-head h1 {
+  justify-content: center;
+  margin: 0;
+}
+
+.st-sec.cd-sec > .st-head p {
+  margin: 8px auto 0;
+}
+
+.cd-room {
+  --hz: 64%;
+  --D: 24px;
+  --L: 1100px;
+  --W: min(max(520px, 34vw), 48%);
+  --H: 900px;
+  position: relative;
+  overflow: clip;
+  height: max(640px, calc(100svh - 70px));
+  background: #fff;
+  isolation: isolate;
+  user-select: none;
+  transition:
+    --mx 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    --my 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* la caméra : perspective, elle pivote un peu avec le curseur ; les bords se fondent dans le blanc */
+.cd-cam {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 36%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent 4%, #000 26%, #000 82%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent 4%, #000 26%, #000 82%, transparent 99%);
+  mask-composite: intersect;
+  /* le mur du fond : un simple dégradé (une plinthe à l'horizon, une lumière douce derrière la marmite) */
+  background:
+    radial-gradient(26% 40% at 50% calc(var(--hz) - 16%), rgba(255, 255, 255, 0.95), transparent 72%),
+    linear-gradient(180deg, #dfe4ef, #eef1f7 calc(var(--hz) - 14px), #d9dfeb calc(var(--hz) - 14px) calc(var(--hz) - 1px), rgba(40, 56, 96, 0.2) calc(var(--hz) - 1px) var(--hz), transparent var(--hz));
+}
+
+.cd-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * 4deg)) rotateX(calc(var(--my) * -2deg)) translateX(calc(var(--mx) * -22px));
+}
+
+.cd-floor {
+  position: absolute;
+  left: 50%;
+  top: var(--hz);
+  width: calc(var(--W) * 2);
+  height: calc(var(--D) + var(--L));
+  margin-left: calc(var(--W) * -1);
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--D) * -1)) rotateX(90deg);
+  background:
+    radial-gradient(28% 16% at 50% 12%, rgba(26, 92, 255, 0.16), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(40, 56, 96, 0.12) 0 1px, transparent 1px 160px),
+    repeating-linear-gradient(180deg, rgba(40, 56, 96, 0.12) 0 1px, transparent 1px 160px),
+    linear-gradient(180deg, #eceff6, #f5f7fb 40%, #e4e8f1);
+  background-position: 0 0, 0 0, 0 calc(var(--D) - 160px * 3), 0 0;
+}
+
+.cd-wall-side {
+  position: absolute;
+  top: calc(var(--hz) - var(--H));
+  width: calc(var(--D) + var(--L));
+  height: var(--H);
+  background:
+    linear-gradient(0deg, #d6dbe7 0 14px, rgba(40, 56, 96, 0.18) 14px 15px, transparent 15px),
+    linear-gradient(90deg, #dde2ed, #cad1df);
+}
+
+.cd-wall-side.is-l {
+  left: calc(50% - var(--W));
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--D) * -1)) rotateY(-90deg);
+}
+
+.cd-wall-side.is-r {
+  right: calc(50% - var(--W));
+  transform-origin: 100% 50%;
+  transform: translateZ(calc(var(--D) * -1)) rotateY(90deg);
+  background:
+    linear-gradient(0deg, #d6dbe7 0 14px, rgba(40, 56, 96, 0.18) 14px 15px, transparent 15px),
+    linear-gradient(270deg, #dde2ed, #cad1df);
+}
+
+/* un rond de lumière tombe du plafond sur la marmite */
+.cd-spot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  width: min(760px, 70vw);
+  height: calc(var(--hz) + 8%);
+  translate: calc(-50% + var(--mx) * -10px) 0;
+  background: radial-gradient(50% 100% at 50% 0%, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 30%, rgba(214, 228, 255, 0.55) 92%, transparent 100%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.cd-room.is-cooking .cd-spot {
+  opacity: 1;
+}
+
+/* la marmite, posée sur le sol (le canvas de cauldron.ts déborde pour la lueur et la vapeur) */
+.cd-pot {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--hz) - 12%);
+  z-index: 2;
+  width: min(400px, 31vw);
+  height: calc(min(400px, 31vw) * 0.9);
+  translate: calc(-50% + var(--mx) * -12px) 0;
+}
+
+.cd-cv {
+  position: absolute;
+  inset: -50px -90px;
+  width: calc(100% + 180px);
+  height: calc(100% + 100px);
+  pointer-events: none;
+}
+
+/* les ingrédients : des petites cartes qui flottent autour, à des profondeurs différentes (parallaxe au curseur) */
+.cd-ings {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.cd-ing {
+  --x: 20%;
+  --y: 40%;
+  --z: 1;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 210px;
+  padding: 11px 14px;
+  border: 2px solid #0f1b33;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 4px 4px 0 #1a5cff;
+  scale: var(--z);
+  translate: calc(-50% + var(--mx) * -26px * var(--z)) calc(-50% + var(--my) * -12px * var(--z));
+  animation:
+    cd-in 0.7s calc(var(--i) * 0.1s + 0.2s) cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards,
+    cd-float 5s calc(var(--i) * -0.8s) ease-in-out infinite;
+  transition: opacity 0.4s;
+}
+
+.cd-ing:nth-child(1) {
+  --x: 17%;
+  --y: 38%;
+  --z: 1.05;
+}
+.cd-ing:nth-child(2) {
+  --x: 83%;
+  --y: 36%;
+  --z: 1;
+}
+.cd-ing:nth-child(3) {
+  --x: 12%;
+  --y: 60%;
+  --z: 1.1;
+}
+.cd-ing:nth-child(4) {
+  --x: 88%;
+  --y: 58%;
+  --z: 1.08;
+}
+.cd-ing:nth-child(5) {
+  --x: 22%;
+  --y: 80%;
+  --z: 0.95;
+}
+.cd-ing:nth-child(6) {
+  --x: 78%;
+  --y: 80%;
+  --z: 0.95;
+}
+
+@keyframes cd-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+}
+
+@keyframes cd-float {
+  50% {
+    transform: translateY(-8px) rotate(0.6deg);
+  }
+}
+
+.cd-ing small {
+  font-size: 11.5px;
+  color: #6b7790;
+}
+
+.cd-ing b {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f1b33;
+}
+
+/* les chiffres : surlignés (pas de pastille) */
+.cd-ing mark {
+  padding: 0 2px;
+  color: inherit;
+  background: linear-gradient(transparent 55%, rgba(26, 92, 255, 0.28) 55%);
+}
+
+.cd-ing.is-pic {
+  padding: 6px;
+}
+
+.cd-ing.is-pic small {
+  padding: 0 4px 2px;
+}
+
+.cd-ing.is-pic img {
+  display: block;
+  width: 108px;
+  height: 108px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: #f3f5fa;
+}
+
+.cd-ing.is-thrown {
+  opacity: 0;
+}
+
+.cd-ghost {
+  position: fixed;
+  z-index: 200;
+  margin: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  scale: none;
+  translate: none;
+  animation: none;
+  white-space: nowrap;
+}
+
+/* en bas : ce que fait 刘看山, et le gros bouton */
+.cd-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 4vh, 40px);
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  translate: -50% 0;
+}
+
+.cd-say {
+  text-shadow:
+    0 0 6px #fff,
+    0 0 14px #fff,
+    0 0 24px #fff;
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f3f8f;
+  text-align: center;
+}
+
+.cd-hud .ad-err {
+  margin: 0;
+  text-align: center;
+}
+
+.cd-hud .cd-go {
+  justify-self: center;
+  margin: 2px 0 0;
+  padding: 14px 34px;
+  border: 2px solid #0f3aa8;
+  border-radius: 999px;
+  font-size: 17px;
+  background: #1a5cff;
+  box-shadow: 4px 4px 0 #0f3aa8;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.cd-hud .cd-go:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #0f3aa8;
+}
+
+.cd-hud .cd-go:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #0f3aa8;
+}
+
+.cd-hud .cd-go:disabled {
+  opacity: 0.6;
+}
+
+.cd-sec > .ad-result {
+  margin-inline: clamp(22px, 4.2vw, 72px);
+}
+
+/* la pub qui sort de la marmite */
+.ad-new {
+  scroll-margin-top: 40px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 6px 0 22px;
+  animation: ad-rise 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes ad-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.3) rotate(-6deg);
+    filter: blur(6px);
+  }
+}
+
+.ad-new-h {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1f3f8f;
+}
+
+.ad-new-h::before {
+  content: '✦ ';
+  color: #1a5cff;
+}
+
+.ad-poster {
+  position: relative;
+  width: min(420px, 100%);
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #0f1b33;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 7px 7px 0 #1a5cff;
+}
+
+.ad-poster-pic {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+}
+
+.ad-poster figcaption {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-top: 2px solid #0f1b33;
+}
+
+.ad-poster.is-text figcaption {
+  border-top: 0;
+  padding: 28px 24px;
+}
+
+.ad-poster figcaption b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #0f1b33;
+}
+
+.ad-poster.is-text figcaption b {
+  font-size: 22px;
+}
+
+.ad-poster figcaption small {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5f6b84;
+}
+
+.ad-new-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: #5f6b84;
+}
+
+@media (max-width: 860px) {
+  .st-sec.cd-sec {
+    margin-inline: -14px;
+  }
+  .cd-room {
+    --hz: 76%;
+    height: max(640px, calc(100svh - 60px));
+  }
+  /* téléphone : le titre remonte tout en haut de la scène, un peu plus grand */
+  .st-sec.cd-sec > .st-head {
+    top: 0;
+  }
+  .st-sec.cd-sec > .st-head h1 {
+    font-size: 30px;
+  }
+  .st-sec.cd-sec > .st-head p {
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  /* téléphone : le texte et le bouton remontent juste sous la marmite */
+  .cd-hud {
+    bottom: 24%;
+  }
+  .cd-pot {
+    width: min(250px, 58vw);
+    height: calc(min(250px, 58vw) * 0.9);
+    bottom: calc(100% - var(--hz) - 3%);
+  }
+  /* téléphone : les ingrédients en petites cartes rangées au-dessus de la marmite */
+  .cd-ings {
+    inset: auto 12px auto;
+    top: 22%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .cd-ing,
+  .cd-ing:nth-child(n) {
+    position: static;
+    max-width: 46%;
+    padding: 6px 10px;
+    box-shadow: 3px 3px 0 #1a5cff;
+    scale: 1;
+    translate: none;
+  }
+  .cd-ing b {
+    font-size: 12px;
+  }
+  .cd-ing small {
+    font-size: 10px;
+  }
+  .cd-ing.is-pic {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
+  }
+  .cd-ing.is-pic img {
+    order: -1;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+  }
+  .ad-poster-pic {
+    max-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-new {
+    animation: none;
+  }
+}
+
+/* 三位当地评审 : trois cartes côte à côte, la note avant puis après (étoiles), la phrase, la preuve */
+.ad-panel {
+  margin: 0 0 22px;
+}
+
+.ad-panel h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.ad-panel h3 span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6b84;
+}
+
+.ad-panel h3 b {
+  padding: 0 2px;
+  color: #0f1b33;
+  background: linear-gradient(transparent 55%, rgba(26, 92, 255, 0.28) 55%);
+}
+
+.ad-panel ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-panel li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid #0f1b33;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 4px 4px 0 #1a5cff;
+  animation: ad-rise 0.8s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.ad-panel li:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.ad-panel li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.ad-pn-who {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.ad-pn-who b {
+  font-size: 15px;
+}
+
+.ad-pn-who span {
+  font-size: 12px;
+  color: #6b7790;
+}
+
+.ad-pn-take {
+  margin: 0;
+}
+
+.ad-pn-take q {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #0f1b33;
+}
+
+.ad-panel .tl-fix {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+/* ---- la vraie 3D (cauldron3d.ts) : le canvas WebGL remplit la pièce ; la marmite dessinée et les cartes HTML se cachent ---- */
+.cd-3d {
+  position: absolute;
+  inset: 0;
+  /* derrière la marmite, un halo bleu très pâle qui se fond dans le blanc */
+  background: radial-gradient(42% 46% at 50% 46%, #e8efff 0%, #f3f6ff 45%, rgba(255, 255, 255, 0) 100%);
+  z-index: 2;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.cd-3d:active {
+  cursor: grabbing;
+}
+.cd3-cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity 1.1s ease,
+    scale 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cd-room.is-3d .cd-pot,
+.cd-room.is-3d .cd-ings,
+.cd-room.is-3d .cd-cam,
+.cd-room.is-3d .cd-spot {
+  display: none;
+}
+
+/* « 发布前请补上 » et « 已从商品资料补充 » : sous l'affiche, en texte simple */
+.ad-blanks,
+.ad-added {
+  box-sizing: border-box;
+  justify-self: stretch;
+  width: min(720px, 100%);
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.ad-blanks {
+  border: 2px solid #0f1b33;
+  background: #fff;
+  box-shadow: 4px 4px 0 #f0a020;
+}
+.ad-added {
+  background: #f3f6fd;
+  color: #3b4760;
+}
+.ad-blanks ul,
+.ad-added ul {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+}
+.ad-added small {
+  display: block;
+  color: #6b7790;
+  font-size: 12px;
+}
+
+.cd3-cv.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.ad-pn-note {
+  margin: -4px 0 12px;
+  font-size: 12.5px;
+  color: #6b7790;
+}
+
+/* « 补充信息（选填）» : une petite case juste au-dessus du bouton, facultative */
+.cd-info {
+  display: grid;
+  gap: 4px;
+  width: min(440px, 86vw);
+  text-align: left;
+}
+.cd-info small {
+  font-size: 12px;
+  color: #6b7790;
+  text-shadow: 0 0 8px #fff;
+}
+.cd-info textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  max-height: 140px;
+  padding: 9px 12px;
+  border: 1.5px solid #c9d3e8;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #0f1b33;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  resize: vertical;
+  user-select: text;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.cd-info textarea:focus {
+  outline: none;
+  border-color: #1a5cff;
+  box-shadow: 0 0 0 3px rgba(26, 92, 255, 0.15);
+}
+.cd-info textarea::placeholder {
+  color: #9aa5bd;
+}
+.cd-room.is-cooking .cd-info {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---------- « 原版广告 » : la pub que l'entreprise utilise en Chine (images + texte), facultative ---------- */
+.cd-mine {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'drop copy'
+    'thumbs thumbs';
+  align-items: stretch;
+  gap: 8px 10px;
+  box-sizing: border-box;
+  width: min(440px, 86vw);
+  padding: 10px;
+  border: 1.5px solid #c9d3e8;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.cd-mine.is-over {
+  border-color: #1a5cff;
+  box-shadow: 0 0 0 4px rgba(26, 92, 255, 0.15);
+  transform: scale(1.015);
+}
+
+.cd-room.has-mine .cd-mine {
+  border-color: #0f1b33;
+  box-shadow: 4px 4px 0 #1a5cff;
+}
+
+.cd-drop {
+  grid-area: drop;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 78px;
+  min-height: 64px;
+  border: 1.5px dashed #9fb2dc;
+  border-radius: 12px;
+  background: #f5f8ff;
+  color: #1a5cff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.cd-drop:hover,
+.cd-drop:focus-visible {
+  border-color: #1a5cff;
+  background: #ebf1ff;
+  outline: none;
+}
+
+.cd-drop:active {
+  transform: scale(0.96);
+}
+
+.cd-drop[hidden] {
+  display: none;
+}
+
+.cd-drop small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1f3f8f;
+}
+
+.cd-drop-ic {
+  position: relative;
+  display: grid;
+}
+
+/* le petit « + » sur l'icône */
+.cd-drop-ic::after {
+  content: '+';
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a5cff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.cd-copy {
+  grid-area: copy;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cd-mine:has(.cd-drop[hidden]) {
+  grid-template-areas:
+    'copy copy'
+    'thumbs thumbs';
+}
+
+.cd-copy small {
+  font-size: 12px;
+  color: #6b7790;
+}
+
+.cd-copy textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 46px;
+  max-height: 120px;
+  padding: 7px 10px;
+  border: 1.5px solid #dfe5f2;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #0f1b33;
+  background: #fff;
+  resize: none;
+  user-select: text;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.cd-copy textarea:focus {
+  outline: none;
+  border-color: #1a5cff;
+  box-shadow: 0 0 0 3px rgba(26, 92, 255, 0.15);
+}
+
+.cd-copy textarea::placeholder {
+  color: #9aa5bd;
+}
+
+.cd-thumbs {
+  grid-area: thumbs;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cd-thumbs:empty {
+  display: none;
+}
+
+.cd-thumbs li {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border: 1.5px solid #0f1b33;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 2px 2px 0 #1a5cff;
+  rotate: calc((var(--i) - 1.5) * 3deg);
+  animation: cd-thumb-in 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.cd-thumbs li.is-thrown {
+  opacity: 0;
+}
+
+.cd-thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cd-thumbs button {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1.5px solid #0f1b33;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #0f1b33;
+  cursor: pointer;
+}
+
+.cd-thumbs button:hover {
+  background: #ffe9e9;
+}
+
+@keyframes cd-thumb-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+}
+
+.cd-ghost-pic {
+  border-radius: 10px;
+}
+
+.cd-room.is-cooking .cd-mine {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- le bouton : une petite flamme sous la marmite, qui s'anime au survol et pendant la cuisson ---------- */
+.cd-hud .cd-go {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'fire txt'
+    'fire sub';
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 30px 10px 20px;
+  text-align: left;
+}
+
+.cd-go > span {
+  grid-area: txt;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.cd-go-sub {
+  grid-area: sub;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cd-go-fire {
+  grid-area: fire;
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 30px;
+}
+
+.cd-go-fire b {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: linear-gradient(180deg, #ffd34d, #ff7a1a);
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+  animation: cd-flame 1.4s ease-in-out infinite;
+}
+
+.cd-go-fire b:nth-child(2) {
+  width: 11px;
+  height: 15px;
+  left: 28%;
+  background: linear-gradient(180deg, #fff2a8, #ffb22e);
+  animation-delay: -0.4s;
+  animation-duration: 1.1s;
+}
+
+.cd-go-fire b:nth-child(3) {
+  width: 9px;
+  height: 12px;
+  left: 74%;
+  background: linear-gradient(180deg, #fff2a8, #ff9b2e);
+  animation-delay: -0.8s;
+  animation-duration: 1.25s;
+}
+
+@keyframes cd-flame {
+  0%,
+  100% {
+    transform: scaleY(0.82) rotate(-4deg);
+  }
+  50% {
+    transform: scaleY(1.06) rotate(4deg);
+  }
+}
+
+/* au survol et pendant la cuisson, le feu monte */
+.cd-hud .cd-go:hover:not(:disabled) .cd-go-fire b,
+.cd-room.is-cooking .cd-go-fire b {
+  animation-duration: 0.45s;
+  height: 26px;
+}
+
+.cd-room.is-cooking .cd-go-fire b:nth-child(2),
+.cd-hud .cd-go:hover:not(:disabled) .cd-go-fire b:nth-child(2) {
+  height: 18px;
+}
+
+/* quand la pub d'origine est dans la boîte, le bouton passe à l'encre, prêt à « transformer » */
+.cd-room.has-mine .cd-hud .cd-go {
+  background: linear-gradient(180deg, #1d2a4d, #0f1b33);
+  border-color: #0f1b33;
+  box-shadow: 4px 4px 0 #1a5cff;
+}
+
+.cd-room.has-mine .cd-hud .cd-go:hover:not(:disabled) {
+  box-shadow: 2px 2px 0 #1a5cff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-go-fire b {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .cd-mine {
+    padding: 8px;
+  }
+
+  .cd-drop {
+    width: 66px;
+    min-height: 56px;
+  }
+
+  .cd-thumbs li {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ---------- le résultat : la pub d'origine → la version du pays ---------- */
+.ad-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.ad-vs.is-own .ad-poster {
+  width: min(400px, 100%);
+}
+
+.ad-orig {
+  position: relative;
+  display: grid;
+  gap: 0;
+  width: min(250px, 40%);
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #c9d3e8;
+  border-radius: 16px;
+  background: #f7f9fd;
+  rotate: -2deg;
+  opacity: 0.92;
+}
+
+.ad-orig img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+.ad-orig p {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #5f6b84;
+}
+
+.ad-orig figcaption,
+.ad-poster-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5f6b84;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px -2px rgba(15, 27, 51, 0.25);
+}
+
+.ad-orig figcaption {
+  border: 0;
+  display: block;
+}
+
+.ad-poster-tag {
+  color: #fff;
+  background: #1a5cff;
+}
+
+.ad-vs-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #0f1b33;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a5cff;
+  box-shadow: 3px 3px 0 #1a5cff;
+}
+
+@media (max-width: 720px) {
+  .ad-vs.is-own {
+    flex-direction: column;
+  }
+
+  .ad-orig {
+    width: min(300px, 80%);
+  }
+
+  .ad-vs-arrow {
+    rotate: 90deg;
+  }
+}
+
+.ad-orig p:first-child {
+  padding-top: 40px;
+}
+
+/* « 补充信息 » repliée en une petite ligne (la boîte « 原版广告 » prend la place) */
+details.cd-info {
+  width: min(440px, 86vw);
+}
+
+details.cd-info summary {
+  justify-self: center;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2px 4px;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5a80;
+  text-shadow: 0 0 8px #fff;
+  cursor: pointer;
+}
+
+details.cd-info summary::-webkit-details-marker {
+  display: none;
+}
+
+details.cd-info summary:hover {
+  color: #1a5cff;
+}
+
+details.cd-info[open] summary {
+  margin-bottom: 4px;
+}
+
+/* la boîte et le bouton descendent un peu : la marmite reste visible */
+.cd-room .cd-hud {
+  bottom: clamp(12px, 2.4vh, 26px);
+  gap: 8px;
+}
+
+/* fermée, la case « 补充信息 » ne montre que sa ligne */
+details.cd-info:not([open]) textarea {
+  display: none;
+}
+
+/* le titre de la boîte « 原版广告 » */
+.cd-mine {
+  grid-template-areas:
+    'head head'
+    'drop copy'
+    'thumbs thumbs';
+}
+
+.cd-mine:has(.cd-drop[hidden]) {
+  grid-template-areas:
+    'head head'
+    'copy copy'
+    'thumbs thumbs';
+}
+
+.cd-mine-h {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0 2px;
+  font-size: 13px;
+  color: #0f1b33;
+}
+
+.cd-mine-h span {
+  font-size: 11.5px;
+  color: #6b7790;
+}

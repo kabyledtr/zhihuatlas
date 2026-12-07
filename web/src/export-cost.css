@@ -1,0 +1,16 @@
+/* « 出口成本与税费 » : toute la rubrique est la scène du petit monde (harbor.css) ; le titre et le texte sont dedans */
+
+.st-sec[data-sec='export'] > .st-head {
+  display: none;
+}
+
+.xc-world {
+  margin-top: -12px;
+  margin-inline: calc(-1 * clamp(22px, 4.2vw, 72px));
+}
+
+@media (max-width: 860px) {
+  .xc-world {
+    margin-inline: -14px;
+  }
+}

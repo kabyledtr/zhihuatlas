@@ -1,0 +1,3492 @@
+/* Page d'accueil : maquette « 知乎 × 刘看山 ». Couleurs et courbes de mouvement en haut. */
+
+:root {
+  --blue: #0a5cff;
+  --blue-600: #084fe0;
+  --blue-50: #eef4ff;
+  --ink: #0f1b33;
+  --ink-2: #3b4760;
+  --muted: #5d6a82;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --shadow: 0 18px 40px -18px rgba(28, 72, 160, 0.35);
+  --bg: #f3f7ff;
+
+  /* départ rapide, arrivée très douce (même famille que le site de référence) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* léger rebond pour les cartes et le personnage */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --step: 55ms;
+
+  /* Deux polices, toutes déjà installées sur les appareils (rien à télécharger, rien de bloqué en Chine) :
+     - titres : Songti pour le chinois, police d’Apple (SF / Helvetica Neue) pour les lettres latines ;
+     - texte : sans empattements, simple et lisible. */
+  /* les lettres latines et les chiffres des titres : police d'Apple (fine, nette) ; ces polices n'ont pas
+     de caractères chinois, donc le chinois passe au Songti juste après */
+  /* une seule famille pour toute l'appli : les titres prennent la même police que le texte, juste en gras */
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI',
+    Roboto, system-ui, sans-serif;
+  font-family: var(--font-text);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  overflow-x: hidden;
+  /* « clip » coupe ce qui dépasse sans créer de zone de défilement : les barres « collées en haut »
+     (studio, boutons du profil) restent collées */
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* aucune image du site ne se sélectionne, ne se glisse ni ne s'enregistre d'un appui long */
+img,
+canvas,
+svg {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  pointer-events: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- fond ---------- */
+
+.page {
+  /* sommet : largeur, marge droite, marge basse. Le personnage est calculé à partir de ces trois
+     valeurs, pour rester posé dessus à toutes les tailles d'écran. */
+  --sw: 48vw;
+  --sr: 6vw;
+  --sb: 1vw;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 55% at 78% 38%, rgba(120, 170, 255, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 10% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #f7faff 0%, #eef4ff 60%, #e6efff 100%);
+}
+
+/* ---------- barre du haut ---------- */
+
+.nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 20px clamp(16px, 5vw, 72px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.brand-zh {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--blue);
+  letter-spacing: 0.02em;
+}
+
+.brand-en {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.brand-x {
+  margin: 0 6px;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.brand-mascot {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(20px, 3vw, 52px);
+  margin: 0 auto;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.login {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* « 还没有生意？ » : le parcours pour ceux qui partent de zéro — bouton noir, onde au clic */
+/* lien vers « 我的知乎收藏 → 出海课 » (/zhihu.html) : texte surligné au survol, pas de pastille */
+.fav-link {
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(transparent 62%, rgba(10, 102, 194, 0.22) 62%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.3s var(--ease);
+}
+
+.fav-link:hover {
+  background-size: 100% 100%;
+}
+
+/* téléphone : pas la place à côté du bouton noir (seul 登录 / 我的空间 reste) */
+@media (max-width: 640px) {
+  .fav-link:not(.nav-login):not(.nav-me-link) {
+    display: none;
+  }
+}
+
+/* le logo GitHub (lien vers le dépôt : adresse à ajouter) */
+.gh-link {
+  /* l'aspect vient de github.css (.gh-btn) ; ici, la place pour sa bulle « 即将开源 » */
+  position: relative;
+}
+
+/* tout en bas du premier écran : « 滚动向下 » avec la souris (mêmes réglages que dans l'histoire) */
+.hero-scroll {
+  --s-blue: #1f56d0;
+  position: fixed;
+  left: 50%;
+  bottom: clamp(14px, 2.6vh, 24px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  translate: -50% 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: #18213f;
+  background: none;
+  cursor: pointer;
+}
+
+/* un seul « 滚动向下 » à l'écran : celui de la page (.is-page, main.ts), fixé en bas du premier écran jusqu'à la fin.
+   Ceux du premier écran, de l'histoire et du 核心引擎 restent là pour leur clic, mais invisibles. */
+.hero-scroll:not(.is-page),
+.story-next,
+.eg-next {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.hero-scroll.is-page {
+  z-index: 95;
+  transition:
+    opacity 0.35s,
+    translate 0.35s;
+}
+
+.hero-scroll.is-page.is-end {
+  opacity: 0;
+  translate: -50% 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .hero-scroll.is-page.is-end {
+    translate: 0 12px;
+  }
+}
+
+.hero-scroll b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hero-scroll small {
+  display: block;
+  font-size: 12px;
+  color: var(--s-blue);
+}
+
+@media (max-width: 640px) {
+  /* le personnage occupe le bas au centre : une petite pastille en bas à gauche */
+  .hero-scroll {
+    left: 14px;
+    bottom: 14px;
+    gap: 8px;
+    translate: none;
+    padding: 6px 14px 6px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 20px -14px rgba(15, 27, 51, 0.5);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-scroll small {
+    display: none;
+  }
+
+  .hero-scroll .story-mouse {
+    width: 20px;
+    height: 30px;
+  }
+
+  .hero-scroll b {
+    font-size: 13px;
+  }
+}
+
+/* sous le champ : « 还没有网站？ » et la vidéo de 60 s, côte à côte (l'un sous l'autre si pas la place) */
+.hero-alts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+
+.hero-alts .nosite {
+  margin-top: 0;
+}
+
+.idea-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 9px 14px 9px 20px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  background: #111;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.7);
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s;
+}
+
+.idea-cta:hover {
+  background: #000;
+  box-shadow: 0 18px 32px -16px rgba(0, 0, 0, 0.75);
+  transform: translateY(-2px);
+}
+
+.idea-cta:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.idea-cta-t {
+  display: grid;
+  line-height: 1.2;
+}
+
+.idea-cta-t small {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.idea-cta-t b {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.idea-cta > svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.idea-cta:hover > svg {
+  transform: translateX(3px);
+}
+
+/* l'onde qui part du doigt */
+.idea-cta-ripple {
+  position: absolute;
+  z-index: -1;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  animation: idea-ripple 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes idea-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(var(--s, 40));
+  }
+}
+
+@media (max-width: 760px) {
+  .idea-cta {
+    gap: 8px;
+    padding: 7px 14px;
+  }
+
+  .idea-cta-t small {
+    font-size: 10px;
+  }
+
+  .idea-cta-t b {
+    font-size: 13.5px;
+  }
+
+  .idea-cta > svg {
+    display: none;
+  }
+
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background 0.2s;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #1f6bff, var(--blue-600));
+  box-shadow: 0 10px 24px -10px rgba(10, 92, 255, 0.7);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(10, 92, 255, 0.75);
+}
+
+.btn-primary svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.trial {
+  padding: 13px 26px;
+  font-size: 17px;
+}
+
+/* sélecteur de langue */
+.lang {
+  position: relative;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(15, 27, 51, 0.1);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.lang-btn:hover {
+  background: #fff;
+}
+
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 140px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  animation: menu-in 0.25s var(--ease);
+}
+
+.lang-menu li {
+  padding: 8px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.lang-menu li:hover,
+.lang-menu li:focus {
+  background: var(--blue-50);
+  outline: none;
+}
+
+.lang-menu li[aria-selected='true'] {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+/* ---------- bloc principal ---------- */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vh, 64px) clamp(16px, 5vw, 72px) clamp(110px, 13vw, 240px);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  font-size: clamp(34px, 4.1vw, 68px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+
+.title-line {
+  display: block;
+}
+
+/* en chinois, chaque ligne du titre reste sur une seule ligne (comme sur la maquette) */
+html[data-lang='zh'] .title-line {
+  white-space: nowrap;
+}
+
+/* les lettres du titre de l'accueil (seulement là : le chat du studio utilise aussi « ch ») */
+.title .ch {
+  display: inline-block;
+  white-space: pre;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* sous les mots clés : un lavis d'encre bleue, comme un coup de pinceau large et transparent */
+.highlight {
+  isolation: isolate;
+}
+
+.highlight::before,
+.wash::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.14em;
+  right: -0.18em;
+  bottom: 0.02em;
+  height: 0.56em;
+  border-radius: 0.45em 0.2em 0.5em 0.25em / 0.5em 0.3em 0.45em 0.35em;
+  background:
+    radial-gradient(40% 90% at 10% 60%, rgba(10, 92, 255, 0.26), transparent 70%),
+    radial-gradient(45% 80% at 72% 45%, rgba(10, 92, 255, 0.2), transparent 75%),
+    linear-gradient(90deg, rgba(10, 92, 255, 0.06), rgba(10, 92, 255, 0.18) 15%, rgba(10, 92, 255, 0.15) 85%, rgba(10, 92, 255, 0));
+  filter: blur(2px);
+}
+
+.wash {
+  position: relative;
+  isolation: isolate;
+}
+
+/* version courte de l'explication : seulement sur téléphone */
+.sub-short {
+  display: none;
+}
+
+.subtitle {
+  max-width: 34em;
+  margin: 28px 0 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* champ « analyser » */
+.analyze {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 760px;
+  margin-top: 36px;
+  padding: 8px 8px 8px 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 40px -20px rgba(28, 72, 160, 0.45);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.35s var(--ease);
+}
+
+.analyze:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(10, 92, 255, 0.18),
+    0 14px 40px -20px rgba(28, 72, 160, 0.45);
+}
+
+.analyze-icon {
+  display: grid;
+  color: var(--blue);
+}
+
+.analyze-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+  outline: none;
+}
+
+.analyze-input::placeholder {
+  color: #7b869c;
+}
+
+.analyze-btn {
+  padding: 15px 28px;
+  font-size: 18px;
+  background: linear-gradient(180deg, #1d2333, #0b0f1a);
+  box-shadow: 0 10px 24px -10px rgba(11, 15, 26, 0.65);
+}
+
+.analyze-btn:hover {
+  box-shadow: 0 16px 30px -12px rgba(11, 15, 26, 0.7);
+}
+
+/* message sous le champ quand le lien manque ou n'est pas valable */
+.analyze-hint {
+  min-height: 0;
+  margin: 8px 0 0 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.analyze-hint:empty {
+  display: none;
+}
+
+.analyze.is-invalid {
+  box-shadow:
+    0 0 0 2px rgba(234, 88, 12, 0.35),
+    0 14px 40px -20px rgba(28, 72, 160, 0.45);
+}
+
+.analyze.shake,
+.is-ready .analyze.shake {
+  /* « rise » en 1 ms garde le bloc visible (sinon l'animation d'entrée serait annulée) */
+  animation:
+    rise 1ms both,
+    shake 0.4s ease-out;
+}
+
+/* petite secousse douce : gauche, droite, de moins en moins fort */
+@keyframes shake {
+  20% {
+    translate: -5px 0;
+  }
+  45% {
+    translate: 4px 0;
+  }
+  70% {
+    translate: -2px 0;
+  }
+}
+
+/* « Pas de site ? Importez vos documents » : une pastille de verre juste sous le champ, même famille que « 先看介绍 »
+   à côté (même hauteur, même verre, même ombre bleue) ; l'icône est une petite tuile bleue */
+.nosite {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  margin-top: 14px;
+  padding: 0 14px 0 5px;
+  border: 1px solid rgba(10, 92, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 28px -16px rgba(28, 72, 160, 0.55);
+  backdrop-filter: blur(10px);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+/* « 继续上次 » : les entreprises déjà travaillées */
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.resume,
+.resume[hidden] {
+  /* la liste « 继续上次 » des projets récents est retirée de l'accueil */
+  display: none !important;
+}
+
+.resume-h {
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.resume-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 300px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid rgba(10, 92, 255, 0.14);
+  border-radius: 14px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 20px -16px rgba(10, 40, 120, 0.5);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.3s var(--ease);
+}
+
+.resume-item:hover {
+  border-color: var(--blue);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.resume-item > img,
+.resume-item > i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.resume-item > i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue);
+}
+
+.resume-item > span:not(.resume-flags) {
+  display: grid;
+  min-width: 0;
+}
+
+.resume-item b {
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.resume-item small {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.resume-flags {
+  display: flex;
+  gap: 3px;
+}
+
+.resume-flags .flag {
+  display: block;
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  background-size: 100% 100%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.nosite:hover {
+  border-color: rgba(10, 92, 255, 0.4);
+  background: #fff;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 18px 34px -18px rgba(28, 72, 160, 0.65);
+  transform: translateY(-2px);
+}
+
+.nosite:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.nosite-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(160deg, #3d85ff, var(--blue-600));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 6px 14px -6px rgba(10, 92, 255, 0.8);
+  transition: transform 0.35s var(--ease);
+}
+
+.nosite-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* au survol, la flèche de l'icône « monte » comme un envoi */
+.nosite:hover .nosite-icon {
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+.nosite-q {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nosite-a {
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.nosite-arrow {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--blue);
+  background: var(--blue-50);
+  transition:
+    transform 0.35s var(--ease),
+    background 0.25s,
+    color 0.25s;
+}
+
+.nosite-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nosite:hover .nosite-arrow {
+  color: #fff;
+  background: var(--blue);
+  transform: translateX(3px);
+}
+
+/* ---------- liste de fichiers (utilisée par la page profil) ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.file-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 2px 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.file-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 12px;
+  background: #f5f7fb;
+  animation: file-in 0.3s var(--ease);
+}
+
+@keyframes file-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.file-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--blue);
+  background: #fff;
+}
+
+.file-image .file-icon { color: #0e9f6e; }
+.file-video .file-icon { color: #9333ea; }
+.file-audio .file-icon { color: #db2777; }
+.file-pdf .file-icon { color: #dc2626; }
+.file-sheet .file-icon { color: #16a34a; }
+.file-slides .file-icon { color: #ea580c; }
+.file-archive .file-icon { color: #a16207; }
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.file-size {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.file-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.file-remove:hover {
+  background: #fde8e8;
+  color: #dc2626;
+}
+
+.btn-dark {
+  padding: 13px 24px;
+  font-size: 16px;
+  background: linear-gradient(180deg, #1d2333, #0b0f1a);
+  box-shadow: 0 10px 24px -10px rgba(11, 15, 26, 0.65);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* message de confirmation en bas */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  border-radius: 16px;
+  color: #fff;
+  background: #0f1b33;
+  box-shadow: 0 20px 40px -20px rgba(15, 27, 51, 0.7);
+  opacity: 0;
+  translate: -50% 20px;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--ease);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.toast span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* les cinq atouts */
+.features {
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px clamp(10px, 1.5vw, 28px);
+  text-align: center;
+  font-size: clamp(13px, 1vw, 15px);
+  white-space: nowrap;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.feature:first-child {
+  padding-left: 0;
+}
+
+.feature + .feature {
+  border-left: 1px solid rgba(15, 27, 51, 0.1);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--blue);
+  transition: transform 0.45s var(--ease-pop);
+}
+
+.feature-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.feature:hover .feature-icon {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* ---------- côté droit : globe, cartes, personnage ---------- */
+
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 760px;
+  justify-self: end;
+  /* le globe va jusqu'au bord droit de la page */
+  margin-right: calc(-1 * clamp(0px, 4vw, 64px));
+}
+
+.globe {
+  position: absolute;
+  /* plus haut et un peu plus petit que la zone, collé à droite */
+  top: -9%;
+  right: 6%;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: grab;
+  /* le bas du globe se fond dans le décor */
+  /* deux fondus combinés : vers le bas, et plus fort vers le coin bas gauche */
+  -webkit-mask-image:
+    linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.6) 58%, rgba(0, 0, 0, 0.2) 72%, transparent 84%),
+    linear-gradient(40deg, transparent 18%, rgba(0, 0, 0, 0.45) 34%, #000 52%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.6) 58%, rgba(0, 0, 0, 0.2) 72%, transparent 84%),
+    linear-gradient(40deg, transparent 18%, rgba(0, 0, 0, 0.45) 34%, #000 52%);
+  mask-composite: intersect;
+  touch-action: none;
+  user-select: none;
+}
+
+.globe:active {
+  cursor: grabbing;
+}
+
+.globe canvas {
+  display: block;
+}
+
+/* l'orbite fine qui passe derrière le globe */
+.orbit {
+  display: none;
+  position: absolute;
+  inset: 8% -6% 18% -10%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transform: rotate(-16deg);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- personnage : debout sur le sommet du décor (tailles en vw, comme le décor) ---------- */
+
+.mascot {
+  position: absolute;
+  z-index: 3;
+  /* le centre de ses pieds tombe au milieu du plateau du sommet */
+  right: calc(var(--sr) + 0.128 * var(--sw));
+  bottom: calc(var(--sb) + 0.312 * var(--sw));
+  width: calc(0.452 * var(--sw));
+  transform-origin: 50% 100%;
+  translate: calc(var(--px, 0) * 4 * -1px) 0;
+  transition: translate 1.4s var(--ease);
+}
+
+/* le personnage qui salue (WAVE) : moins large que celui à l'ordinateur ; ses pieds tombent au même
+   endroit du plateau (centre des pieds à 49 % de son cadre, contre 42 % pour l'ancien) */
+.mascot.is-wave {
+  right: calc(var(--sr) + 0.19 * var(--sw));
+  width: calc(0.4 * var(--sw));
+}
+
+.mascot.is-wave .feet-shadow {
+  left: 20%;
+  width: 60%;
+}
+
+.mascot.is-wave .sparks {
+  left: 2%;
+  top: 1%;
+  transform: none;
+}
+
+/* ombres légères sous les pieds, sur la roche */
+.feet-shadow {
+  position: absolute;
+  left: 8%;
+  bottom: -2.5%;
+  width: 66%;
+  height: 7%;
+  background:
+    radial-gradient(closest-side, rgba(16, 36, 96, 0.34), rgba(16, 36, 96, 0) 100%) 18% 50% / 42% 70% no-repeat,
+    radial-gradient(closest-side, rgba(16, 36, 96, 0.34), rgba(16, 36, 96, 0) 100%) 78% 45% / 42% 70% no-repeat,
+    radial-gradient(closest-side, rgba(16, 36, 96, 0.16), rgba(16, 36, 96, 0) 100%) center / 100% 100% no-repeat;
+  filter: blur(2px);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.bob {
+  position: relative;
+  transform-origin: 50% 100%;
+}
+
+.mascot.is-missing {
+  display: none;
+}
+
+/* tant que ses images ne sont pas toutes prêtes, le personnage reste invisible */
+.mascot:not(.is-loaded) .bob {
+  visibility: hidden;
+}
+
+/* les couches sont empilées dans .rig (voir mascot.ts, qui donne aussi la proportion du cadre) */
+.rig {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  transform-origin: 50% 100%;
+  /* il se penche un peu vers la souris */
+  rotate: calc(var(--look-x, 0) * 0.6deg);
+  transition: rotate 0.6s var(--ease);
+}
+
+.part {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.part-full {
+  inset: 0;
+  width: 100%;
+}
+
+/* l'œil suit bien la souris ; les deux yeux (ouvert, fermé) bougent exactement pareil */
+.part-eye-open {
+  translate: calc(var(--look-x, 0) * 2.2%) calc(var(--look-y, 0) * 1.8%);
+}
+
+.part-eye-closed {
+  opacity: 0;
+  translate: calc(var(--look-x, 0) * var(--closed-x, 31%)) calc(var(--look-y, 0) * var(--closed-y, 62%));
+}
+
+.rig.blink .part-eye-open,
+.rig.hop .part-eye-open {
+  opacity: 0;
+}
+
+.rig.blink .part-eye-closed,
+.rig.hop .part-eye-closed {
+  opacity: 1;
+}
+
+.part-scarf {
+  transform-origin: 100% 60%;
+}
+
+/* la bulle « il te parle » (erreurs) : à gauche de sa tête, la pointe vers lui */
+.pet-say {
+  position: absolute;
+  z-index: 3;
+  right: 86%;
+  top: 4%;
+  width: max-content;
+  max-width: min(250px, 58vw);
+  margin: 0;
+  padding: 12px 16px 12px 40px;
+  border: 2px solid #ffd0c2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 36px -18px rgba(180, 50, 20, 0.45);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(12px) scale(0.6);
+  transform-origin: 100% 40%;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.45s var(--ease-pop);
+}
+
+/* le petit rond « ! » au début de la bulle */
+.pet-say::before {
+  content: '!';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f04a24;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* la pointe, vers sa tête */
+.pet-say::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid #ffd0c2;
+  border-right: 2px solid #ffd0c2;
+  border-radius: 0 4px 0 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.mascot.is-saying .pet-say {
+  opacity: 1;
+  transform: none;
+}
+
+/* il secoue un peu la tête quand il signale une erreur */
+.rig.nope {
+  animation: nope 0.6s var(--ease);
+}
+
+@keyframes nope {
+  20% {
+    transform: rotate(-4deg);
+  }
+  45% {
+    transform: rotate(3.5deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* les petits traits jaunes, au-dessus du museau ; ils sont dans .rig (voir mascot.ts),
+   donc ils suivent toujours la tête, à toutes les tailles */
+.sparks {
+  position: absolute;
+  left: 80%;
+  top: 9%;
+  width: 15%;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+/* ---------- décor : 7 calques peints (web/public/scenery/) ----------
+   Les tailles sont en vw : le décor suit la largeur de l'écran, comme sur la maquette. */
+
+.scenery {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  height: auto;
+  /* chaque calque reste sur sa propre couche d'affichage, avant, pendant et après son animation :
+     sinon le navigateur le redessine à la fin, et il change légèrement de place et de netteté */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.drift,
+.sway,
+.mascot,
+.bob,
+.rig {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* décor peint : les masques ne servent qu'à l'entrée */
+.scene-done .layer {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* chaque plan bouge un peu avec la souris : les plans proches bougent plus (voir main.ts) */
+.layer-far,
+.layer-hills,
+.layer-summit,
+.drift {
+  translate: calc(var(--px, 0) * var(--depth, 0) * -1px) 0;
+  transition: translate 1.4s var(--ease);
+}
+
+.layer-far {
+  left: 0;
+  bottom: 10vw;
+  width: 100vw;
+  --depth: 6;
+}
+
+.drift {
+  position: absolute;
+  left: -5vw;
+  width: 110vw;
+}
+
+.drift .layer {
+  position: relative;
+  width: 100%;
+}
+
+.drift-back {
+  bottom: 3vw;
+  --o: 0.9;
+  opacity: var(--o);
+  --depth: 10;
+}
+
+.drift-front {
+  bottom: -2vw;
+  --o: 0.55;
+  opacity: var(--o);
+  --depth: 30;
+}
+
+.layer-hills {
+  left: 0;
+  bottom: 0;
+  width: 48vw;
+  --depth: 18;
+}
+
+.layer-summit {
+  right: var(--sr);
+  bottom: var(--sb);
+  width: var(--sw);
+  /* le sommet bouge à peine avec la souris (et le personnage exactement pareil) */
+  --depth: 4;
+}
+
+.sway {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  width: 20vw;
+  transform-origin: 100% 0;
+  pointer-events: none;
+}
+
+.sway .layer {
+  position: relative;
+  width: 100%;
+}
+
+.layer-paper-tl {
+  top: 0;
+  left: 0;
+  width: 27vw;
+}
+
+.layer-paper-br {
+  right: 0;
+  bottom: 0;
+  width: 30vw;
+}
+
+/* ================================================================
+   Animations d'entrée
+   Ordre : barre du haut → titre (caractère par caractère) → trait bleu
+   → texte → champ → atouts ; en parallèle : montagnes, globe, cartes,
+   personnage. Tout est désactivé si l'utilisateur préfère moins de mouvement.
+   ================================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+
+  .is-ready .reveal {
+    animation: rise 0.65s var(--ease) both;
+    animation-delay: calc(var(--d, 0) * var(--step) + 60ms);
+  }
+
+  .nav.reveal {
+    transform: translateY(-14px);
+  }
+
+  /* titre : chaque caractère monte en se précisant */
+  .title .ch {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(8px);
+  }
+
+  .title.play .ch {
+    animation: rise 0.6s var(--ease) both;
+    animation-delay: calc(var(--i) * 26ms + 100ms);
+  }
+
+  
+
+  .highlight::before {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .title.play .highlight::before {
+    animation: wash 0.9s var(--ease) both;
+    animation-delay: calc(var(--n, 16) * 26ms + 250ms);
+  }
+
+  /* globe : grossit doucement et s'allume */
+  .globe {
+    opacity: 0;
+    transform: scale(0.86) rotate(-8deg);
+  }
+
+  .is-ready .globe {
+    animation: globe-in 1.1s var(--ease) both 0.1s;
+  }
+
+  .orbit {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .is-ready .orbit {
+    animation: orbit-in 1.6s var(--ease) both 0.9s;
+  }
+
+  /* personnage : il monte avec le sommet, en même temps et au même rythme, puis respire */
+  .mascot {
+    opacity: 0;
+  }
+
+  .is-ready .mascot {
+    animation: summit-in 1.2s var(--ease) both 0.5s;
+  }
+
+  .is-ready .bob {
+    animation: breathe 5s ease-in-out infinite 1.8s;
+  }
+
+  .is-ready .feet-shadow {
+    animation: shadow-breathe 5s ease-in-out infinite 1.8s;
+  }
+
+  .mascot.is-hopping .feet-shadow {
+    animation: shadow-hop 0.9s var(--ease-pop);
+  }
+
+  .sparks path {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 100% 100%;
+    transform: scale(0.2);
+  }
+
+  .is-ready .sparks path {
+    animation: spark 0.5s var(--ease-pop) both 1.6s;
+  }
+
+  /* le foulard flotte au vent */
+  .part-scarf {
+    animation: scarf 2.6s ease-in-out infinite;
+  }
+
+  /* au clic : il saute, le béret s'envole un peu et retombe */
+  .rig.hop {
+    animation: hop 0.9s var(--ease-pop);
+  }
+
+  .mascot:hover .sparks path {
+    animation: spark-flash 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes pet-in {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+    filter: blur(8px);
+  }
+  40% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes shadow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.94);
+    opacity: 0.85;
+  }
+}
+
+@keyframes shadow-hop {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+}
+
+@keyframes scarf {
+  0%,
+  100% {
+    transform: rotate(0deg) skewY(0deg);
+  }
+  50% {
+    transform: rotate(-9deg) skewY(-4deg);
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  45% {
+    transform: translateY(-6%) scale(0.98, 1.03);
+  }
+  75% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes spark-flash {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+/* ---------- entrée du décor ----------
+   1. les coins de papier glissent depuis les bords ;
+   2. les montagnes lointaines apparaissent depuis le centre, dans la brume ;
+   3. les collines et le pavillon se peignent de gauche à droite ;
+   4. le sommet monte du brouillard ;
+   5. la branche de pin pousse depuis le coin, puis se balance au vent ;
+   ensuite la brume dérive lentement. --paint fait avancer un masque de « peinture ». */
+
+@property --paint {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 150%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer-far,
+  .layer-hills,
+  .layer-summit,
+  .layer-pine,
+  .drift,
+  .layer-paper-tl,
+  .layer-paper-br {
+    opacity: 0;
+  }
+
+  .layer-far {
+    -webkit-mask-image: radial-gradient(ellipse 60% 160% at 50% 100%, #000 calc(var(--paint) - 30%), transparent var(--paint));
+    mask-image: radial-gradient(ellipse 60% 160% at 50% 100%, #000 calc(var(--paint) - 30%), transparent var(--paint));
+  }
+
+  .layer-hills {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--paint) - 25%), transparent var(--paint));
+    mask-image: linear-gradient(90deg, #000 calc(var(--paint) - 25%), transparent var(--paint));
+  }
+
+  .layer-summit {
+    -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--paint) - 25%), transparent var(--paint));
+    mask-image: linear-gradient(0deg, #000 calc(var(--paint) - 25%), transparent var(--paint));
+  }
+
+  .layer-pine {
+    -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 calc(var(--paint) - 30%), transparent var(--paint));
+    mask-image: radial-gradient(circle at 100% 0%, #000 calc(var(--paint) - 30%), transparent var(--paint));
+  }
+
+  .is-ready .layer-paper-tl {
+    animation: paper-tl-in 0.9s var(--ease) both 0s;
+  }
+
+  .is-ready .layer-paper-br {
+    animation: paper-br-in 0.9s var(--ease) both 0.1s;
+  }
+
+  .is-ready .layer-far {
+    animation: paint-in 1.4s var(--ease) both 0.1s;
+  }
+
+  .is-ready .drift-back {
+    animation:
+      mist-in 1.4s var(--ease) both 0.25s,
+      drift 38s ease-in-out infinite alternate 1.7s;
+  }
+
+  .is-ready .layer-hills {
+    animation: paint-in 1.2s var(--ease) both 0.3s;
+  }
+
+  .is-ready .layer-summit {
+    animation: summit-in 1.2s var(--ease) both 0.5s;
+  }
+
+  .is-ready .drift-front {
+    animation:
+      mist-in 1.4s var(--ease) both 0.6s,
+      drift-back 26s ease-in-out infinite alternate 2s;
+  }
+
+  .is-ready .layer-pine {
+    animation: paint-in 1.1s var(--ease) both 0.6s;
+  }
+
+  .is-ready .sway {
+    animation: sway 7s ease-in-out infinite 1.8s;
+  }
+}
+
+@keyframes paint-in {
+  from {
+    opacity: 0;
+    --paint: 0%;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    --paint: 150%;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes summit-in {
+  from {
+    opacity: 0;
+    --paint: 0%;
+    transform: translateY(36px);
+    filter: blur(4px);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    --paint: 150%;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes paper-tl-in {
+  from {
+    opacity: 0;
+    transform: translate(-40%, -40%) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* la vague du bas à droite ne glisse pas : elle se dévoile sur place, depuis le coin de l'écran (son coin
+   haut gauche à elle, puisqu'elle est retournée), en un fondu doux */
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .page .layer-wave-br,
+  .page.is-ready .layer-wave-br {
+    animation: wave-br-in 1.3s cubic-bezier(0.22, 0.7, 0.2, 1) both 0.2s;
+  }
+}
+
+@keyframes wave-br-in {
+  from {
+    opacity: 0;
+    clip-path: circle(0% at 0 0);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(150% at 0 0);
+  }
+}
+
+@keyframes paper-br-in {
+  from {
+    opacity: 0;
+    transform: translate(40%, 40%) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mist-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: var(--o, 1);
+    filter: none;
+  }
+}
+
+/* la brume dérive depuis sa position de départ (pas de saut quand la dérive commence) */
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-3vw);
+  }
+}
+
+@keyframes drift-back {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(3vw);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes rise-plain {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wash {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes globe-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes orbit-in {
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 0.985);
+  }
+}
+
+@keyframes spark {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- tablette et téléphone ---------- */
+
+/* ---------- ordinateur : l'accueil tient dans l'écran, sans défilement ----------
+   Le contenu est dessiné pour 1440 × 900 puis mis à l'échelle de l'écran (--ui, calculé dans
+   main.ts). Le sommet et le personnage suivent la même échelle, pour garder les proportions.
+   Le premier écran tient exactement dans la fenêtre ; les explications sont en dessous. */
+
+@media (min-width: 1101px) {
+  .page:not(.profile) {
+    --sw: calc(691px * var(--ui, 1));
+    --sr: calc(86px * var(--ui, 1));
+    --sb: calc(14px * var(--ui, 1));
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .page:not(.profile) .nav,
+  .page:not(.profile) .hero,
+  .page:not(.profile) .pet-say {
+    zoom: var(--ui, 1);
+  }
+
+  /* le décor suit la largeur, mais sans monter trop haut sur un écran très large */
+  .page .layer-hills {
+    width: min(48vw, 77vh);
+  }
+
+  .page .layer-far {
+    bottom: min(10vw, 16vh);
+  }
+
+  .page .sway {
+    width: min(20vw, 32vh);
+  }
+
+  .page .layer-paper-tl {
+    width: min(27vw, 43vh);
+  }
+
+  .page .layer-paper-br {
+    width: min(30vw, 48vh);
+  }
+
+  /* valeurs fixes (pour 1440 × 900) : c'est l'échelle qui les adapte à l'écran */
+  .page:not(.profile) .nav {
+    padding: 20px 72px;
+  }
+
+  .page:not(.profile) .hero {
+    padding: 44px 72px 190px;
+  }
+
+  .page:not(.profile) .title {
+    font-size: 54px;
+  }
+
+  /* en français et en anglais, le titre est plus long : un peu plus petit, pour tenir en 3 lignes */
+  
+
+  .page:not(.profile) .subtitle {
+    font-size: 19px;
+  }
+
+  .page:not(.profile) .feature {
+    font-size: 14px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .page:not(.profile) .feature:first-child {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 140px;
+  }
+
+  .hero-visual {
+    justify-self: center;
+    max-width: 560px;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* les textes passent à la ligne au lieu de sortir des boutons */
+  .btn,
+  .nosite,
+  .feature,
+  .feature-label {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn {
+    line-height: 1.25;
+  }
+
+  .analyze-input {
+    text-overflow: ellipsis;
+  }
+
+  .nosite {
+    height: auto;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 4px 10px 4px 4px;
+    font-size: 13.5px;
+  }
+
+  .nosite-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* sur téléphone : sommet plus grand et plus haut (le personnage suit tout seul, voir .mascot) */
+  .page {
+    --sw: 68vw;
+    --sr: -4vw;
+    --sb: 48vw;
+  }
+
+  /* ordre sur téléphone : texte, champ, globe, puis les catégories tout en bas */
+  .hero {
+    gap: 6px;
+    padding-top: 0;
+    padding-bottom: 5vw;
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-visual {
+    order: 1;
+    justify-self: start;
+    max-width: 200px;
+    margin: 0 0 0 -10px;
+  }
+
+  /* la page remplit l'écran ; les catégories sont toujours tout en bas, sous le sommet */
+  .page:not(.profile) .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 64px);
+  }
+
+  .features {
+    order: 2;
+    position: relative;
+    z-index: 4;
+    margin-top: auto;
+    padding: 10px 6px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .sub-long {
+    display: none;
+  }
+
+  .sub-short {
+    display: inline;
+  }
+
+  
+
+  /* en français et en anglais, le texte est plus long : globe un peu plus petit, blocs plus serrés */
+  
+
+  
+
+  .analyze {
+    margin-top: 14px;
+  }
+
+  /* 11 caractères doivent tenir sur la largeur de l'écran, marges comprises */
+  html[data-lang='zh'] .title {
+    font-size: min(6.6vw, 28px);
+  }
+
+  .nav {
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-zh {
+    font-size: 22px;
+  }
+
+  .brand-en,
+  .login {
+    display: none;
+  }
+
+  .brand-x {
+    margin: 0 2px;
+    font-size: 16px;
+  }
+
+  .brand-mascot {
+    font-size: 19px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .lang-btn {
+    padding: 7px 9px;
+  }
+
+  .lang-current {
+    display: none;
+  }
+
+  .trial {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .trial svg {
+    display: none;
+  }
+
+  /* champ et bouton sur une seule ligne : on gagne de la place */
+  .analyze {
+    gap: 6px;
+    border-radius: 999px;
+    padding: 6px 6px 6px 14px;
+  }
+
+  /* sur téléphone, on retire l'icône de lien pour laisser toute la place au texte d'exemple */
+  .analyze-icon {
+    display: none;
+  }
+
+  .analyze {
+    padding-left: 16px;
+  }
+
+  .analyze-input {
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .analyze-input {
+    font-size: 16px;
+  }
+
+  .analyze-btn {
+    flex: none;
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  .analyze-btn svg {
+    display: none;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 14px;
+  }
+
+  .feature {
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+
+  .feature-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .feature-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .feature + .feature {
+    border-left: 0;
+  }
+
+}
+
+/* ================================================================
+   Sous le premier écran : comment ça marche, exemple de rapport, veille, confiance.
+   Style sobre : peu de cadres, des filets fins, les titres dans la police « livre ».
+   ================================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.more {
+  --line: rgba(15, 27, 51, 0.1);
+  position: relative;
+  padding: 24px clamp(16px, 5vw, 72px) 0;
+  background: linear-gradient(180deg, #e9f1ff 0, #f6f9ff 220px, #fbfcff 100%);
+}
+
+.sec {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 88px 0;
+  scroll-margin-top: 16px;
+}
+
+.sec + .sec {
+  border-top: 1px solid var(--line);
+}
+
+.sec-head {
+  margin-bottom: 48px;
+}
+
+/* petit intitulé au-dessus du titre, précédé d'un trait */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+.kicker::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.sec-title,
+.cta-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.sec-lead {
+  max-width: 32em;
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+/* --- 1. les trois étapes : trois colonnes séparées par un filet --- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding: 0 36px;
+  border-left: 1px solid var(--line);
+}
+
+.step:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.step:last-child {
+  padding-right: 0;
+}
+
+.step-n {
+  display: block;
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.step h3 {
+  margin: 24px 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.step p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* petites illustrations : traits fins, pas d'ombres */
+.step-visual {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: 140px;
+}
+
+.demo-link,
+.quote,
+.check,
+.demo-files span {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.demo-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+}
+
+.demo-link-icon {
+  display: grid;
+  color: var(--muted);
+}
+
+.demo-link-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.demo-typed {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.demo-typed::after {
+  content: '';
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--blue);
+  animation: caret 1.1s steps(1) infinite;
+}
+
+.demo-go {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ink);
+}
+
+.demo-go svg {
+  width: 15px;
+  height: 15px;
+}
+
+.demo-files {
+  display: flex;
+  gap: 6px;
+}
+
+.demo-files span {
+  padding: 4px 10px;
+  border-style: dashed;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.quotes {
+  justify-items: start;
+}
+
+.quote {
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 3px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.quote:nth-child(2) {
+  margin-left: 20px;
+}
+
+.quote:nth-child(3) {
+  margin-left: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 14.5px;
+}
+
+.check-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--blue);
+  background: var(--blue-50);
+}
+
+/* --- 2, 3 et 4 : même présentation en trois colonnes que les étapes --- */
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: -32px 0 48px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.case-note {
+  font-style: italic;
+}
+
+.sec > .sec-lead {
+  margin: -28px 0 48px;
+}
+
+.check-box {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.notif {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.notif-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-50);
+}
+
+.notif b {
+  font-weight: 600;
+}
+
+.notif time {
+  color: var(--muted);
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.step-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* --- appel final, posé sur les montagnes lointaines --- */
+
+.cta {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 104px 0 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.cta-title {
+  font-size: clamp(32px, 3.8vw, 56px);
+}
+
+.cta-sub {
+  margin: 16px auto 0;
+  max-width: 30em;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 36px;
+}
+
+.cta-go {
+  padding: 16px 30px;
+  font-size: 17px;
+  color: #fff;
+}
+
+.cta-go svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.cta-go:hover {
+  transform: translateY(-2px);
+}
+
+.cta-go:hover svg {
+  transform: translateX(3px);
+}
+
+.cta-docs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.cta-docs:hover {
+  color: var(--blue);
+}
+
+.cta-far {
+  display: block;
+  width: min(1360px, 100%);
+  margin: -10px auto 0;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%);
+  mask-image: linear-gradient(180deg, transparent, #000 45%);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.foot .brand-zh {
+  font-size: 20px;
+}
+
+.foot-x {
+  color: #b9c8e6;
+}
+
+.foot-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.foot-tag {
+  margin-left: 6px;
+}
+
+/* lien discret vers la page « 技术报告 » (/bench.html), à droite avant le © */
+.foot-link {
+  margin-left: auto;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.foot-link:hover {
+  color: #1f4fd1;
+  border-bottom-color: currentColor;
+}
+
+/* 用户协议 · 隐私政策 (legal.ts) */
+.foot-legal {
+  margin-left: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.foot-legal:hover {
+  color: #1f4fd1;
+}
+
+.foot-copy {
+  margin-left: 14px;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* apparition au défilement (main.ts ajoute .in quand l'élément arrive à l'écran) */
+@media (prefers-reduced-motion: no-preference) {
+  .io {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 0.8s var(--ease),
+      translate 0.9s var(--ease);
+    transition-delay: calc(var(--d, 0) * 100ms);
+  }
+
+  .io.in {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .cta .wash::before {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s var(--ease) 0.4s;
+  }
+
+  .cta.in .wash::before {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-typed::after {
+    animation: none;
+  }
+}
+
+/* ordinateur : même échelle que le premier écran */
+@media (min-width: 1101px) {
+  .more {
+    zoom: var(--ui, 1);
+  }
+}
+
+@media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+
+  .step,
+  .step:first-child {
+    padding: 32px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .step:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .sec {
+    padding: 56px 0;
+  }
+
+  .sec-head {
+    margin-bottom: 32px;
+  }
+
+  .step-n {
+    font-size: 36px;
+  }
+
+  .cta {
+    padding-top: 64px;
+  }
+
+  .cta-go {
+    white-space: normal;
+  }
+
+  .foot-copy {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* la veille : une seule notification par colonne, illustration plus basse */
+#watch .step-visual {
+  min-height: 72px;
+}
+
+@media (max-width: 640px) {
+  .sec > .sec-lead {
+    margin: -12px 0 36px;
+  }
+
+  .case-meta {
+    margin: -20px 0 36px;
+  }
+}
+
+/* en-têtes de section centrés : petit intitulé gris entre deux traits qui s'effacent vers le texte */
+.sec-head {
+  text-align: center;
+}
+
+.kicker {
+  gap: 28px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #8a93a6;
+}
+
+.kicker::before,
+.kicker::after {
+  content: '';
+  flex: 1;
+  width: auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(15, 27, 51, 0.22), rgba(15, 27, 51, 0));
+}
+
+.kicker::after {
+  background: linear-gradient(270deg, rgba(15, 27, 51, 0.22), rgba(15, 27, 51, 0));
+}
+
+.sec > .sec-lead {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.case-meta {
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .kicker {
+    gap: 16px;
+  }
+}
+
+/* intitulé de section : traits courts, teintés du bleu du lavis, qui s'effacent aux deux bouts */
+.kicker {
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kicker::before {
+  background: linear-gradient(90deg, rgba(10, 92, 255, 0), rgba(10, 92, 255, 0.55) 72%, rgba(10, 92, 255, 0.1));
+}
+
+.kicker::after {
+  background: linear-gradient(270deg, rgba(10, 92, 255, 0), rgba(10, 92, 255, 0.55) 72%, rgba(10, 92, 255, 0.1));
+}
+
+/* titre principal : le texte posé, les mots clés en très gras */
+.title {
+  font-weight: 400;
+}
+
+.title .highlight {
+  font-weight: 900;
+}
+
+/* en chinois, le gras du Songti est plus beau en « Bold » qu'en « Black » (souvent absent) */
+html[data-lang='zh'] .title .highlight {
+  font-weight: 700;
+}
+
+/* raccord entre le premier écran et la suite : le bas du décor se fond dans la couleur de la suite */
+.scenery-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, rgba(238, 243, 255, 0), #eef3ff 92%);
+  pointer-events: none;
+}
+
+.more {
+  background: linear-gradient(180deg, #eef3ff 0, #f6f9ff 260px, #fbfcff 100%);
+}
+
+/* second coin de papier, en haut à droite de la suite, collé à celui du premier écran */
+.seam {
+  position: relative;
+  z-index: 3;
+  height: 0;
+}
+
+.seam-paper {
+  position: absolute;
+  /* 1 px de recouvrement : aucune ligne visible à la jointure */
+  top: -1px;
+  right: 0;
+  width: 30vw;
+}
+
+@media (min-width: 1101px) {
+  .seam-paper {
+    width: min(30vw, 48vh);
+  }
+}
+
+/* ================================================================
+   Français, anglais : style épuré « à l'européenne ». Une seule police sans empattements
+   (celle du système : SF Pro sur Apple, Segoe sur Windows), titres serrés, pas de lavis.
+   Le chinois garde le style « estampe » (Songti + lavis bleu).
+   ================================================================ */
+
+/* le mot clé : un dégradé bleu, du plus foncé au plus clair, au lieu du lavis */
+
+/* les traits de l'intitulé : un lavis brumeux, comme sous les mots clés du titre */
+.kicker::before,
+.kicker::after {
+  height: 9px;
+  border-radius: 999px;
+  background:
+    radial-gradient(35% 100% at 70% 50%, rgba(10, 92, 255, 0.22), transparent 75%),
+    radial-gradient(30% 90% at 35% 45%, rgba(10, 92, 255, 0.12), transparent 75%),
+    linear-gradient(90deg, rgba(10, 92, 255, 0), rgba(10, 92, 255, 0.12) 40%, rgba(10, 92, 255, 0.16) 80%, rgba(10, 92, 255, 0.04));
+  filter: blur(3px);
+}
+
+.kicker::after {
+  scale: -1 1;
+}
+
+/* montagnes lointaines : on n'en garde qu'un morceau, derrière la montagne du personnage ; le reste s'efface */
+.far-wrap {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 66%, #000 80%, transparent 94%);
+  mask-image: linear-gradient(90deg, transparent 50%, #000 66%, #000 80%, transparent 94%);
+}
+
+/* en français et en anglais, l'intitulé est plus long : un peu plus de place pour les traits */
+
+/* collines de gauche : on garde la pagode et ses collines, celles du milieu s'effacent */
+.hills-wrap {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 22%, transparent 38%);
+  mask-image: linear-gradient(90deg, #000 22%, transparent 38%);
+}
+
+@media (max-width: 1100px) {
+  .hills-wrap {
+    -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 55%);
+    mask-image: linear-gradient(90deg, #000 30%, transparent 55%);
+  }
+}
+
+/* la brume du fond contient elle aussi des sommets : plus légère, on ne voit plus que du brouillard */
+.drift-back {
+  --o: 0.18;
+}
+
+.drift-front {
+  --o: 0.42;
+}
+
+@media (max-width: 640px) {
+  /* téléphone : le titre et la phrase sous le titre sont centrés */
+  .page:not(.profile) .title,
+  .page:not(.profile) .subtitle {
+    align-self: stretch;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+/* la carte des atouts et (sur téléphone) le personnage accroché dessus */
+.features-wrap {
+  display: contents;
+}
+
+@media (max-width: 640px) {
+  /* plus de globe ni de sommet sur téléphone */
+  .page:not(.profile) .hero-visual,
+  .page:not(.profile) .layer-summit {
+    display: none;
+  }
+
+  .features-wrap {
+    display: block;
+    position: relative;
+    z-index: 4;
+    order: 2;
+    margin-top: auto;
+  }
+
+  .features-wrap .features {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  /* plus de carte des atouts : le personnage se tient en entier, centré, sous les boutons */
+  .features-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .mascot.is-peek {
+    position: relative;
+    z-index: 0;
+    inset: auto;
+    width: 42vw;
+    translate: 0 0;
+  }
+
+  .mascot.is-peek .feet-shadow {
+    display: none;
+  }
+}
+
+/* le personnage « écrit » ce qu'il dit : une case par caractère (voir typewriter.ts) */
+.tw-ch {
+  opacity: 0;
+  filter: blur(1.5px);
+  transition:
+    opacity 0.1s ease-out,
+    filter 0.16s ease-out;
+}
+
+.tw-ch.on {
+  opacity: 1;
+  filter: none;
+}
+
+/* téléphone : la carte des atouts (et le personnage accroché dessus) remonte sous les boutons,
+   ce qui dégage le coin de papier en bas à droite et son reflet juste en dessous, plus grands */
+@media (max-width: 640px) {
+  .features-wrap {
+    margin-top: 28vw;
+  }
+
+  /* le titre descend un peu sous la barre du haut, et respire davantage */
+  .page:not(.profile) .title {
+    margin-top: 9vw;
+    line-height: 1.32;
+  }
+
+  .page:not(.profile) .subtitle {
+    margin-top: 14px;
+  }
+
+  .page:not(.profile) .analyze {
+    margin-top: 22px;
+  }
+
+  .page .layer-paper-br,
+  .seam-paper {
+    width: 48vw;
+  }
+}
+
+/* clic sur le personnage : il tourne, disparaît dans des étincelles et revient dans une autre tenue */
+.mascot.is-morphing > .bob {
+  animation: pet-out 0.38s cubic-bezier(0.55, 0, 0.75, 0.3) forwards;
+}
+
+.mascot.is-morphed > .bob {
+  animation: pet-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mascot.is-morphing::after,
+.mascot.is-morphed::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 90%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 18%, transparent 40%),
+    conic-gradient(from 0deg, transparent 0 10deg, rgba(255, 205, 80, 0.8) 12deg 16deg, transparent 18deg 50deg, rgba(10, 92, 255, 0.5) 52deg 55deg, transparent 57deg 90deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  pointer-events: none;
+  animation: pet-burst 0.75s ease-out forwards;
+}
+
+@keyframes pet-out {
+  to {
+    opacity: 0;
+    transform: rotate(200deg) scale(0.2);
+    filter: brightness(2) blur(3px);
+  }
+}
+
+@keyframes pet-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: brightness(2) blur(4px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: none;
+  }
+}
+
+@keyframes pet-burst {
+  from {
+    opacity: 1;
+    scale: 0.3;
+    rotate: 0deg;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+    rotate: 120deg;
+  }
+}
+
+/* la bulle « bonjour » : amicale, sans le rond « ! » des erreurs */
+.pet-say.is-hello {
+  padding: 10px 18px;
+  border-color: #dbe4fb;
+  box-shadow: 0 16px 36px -18px rgba(31, 63, 143, 0.35);
+  font-weight: 700;
+  color: var(--ink-blue, #1f3f8f);
+}
+
+.pet-say.is-hello::before {
+  display: none;
+}
+
+.pet-say.is-hello::after {
+  border-color: #dbe4fb;
+}
+
+/* accueil : les deux lignes du titre rapprochées ; plus d'air entre le titre, le texte, le champ et
+   le lien « 还没有网站 » */
+.page:not(.profile) .title {
+  line-height: 1.12;
+}
+
+.page:not(.profile) .title-line + .title-line {
+  margin-top: 0.02em;
+}
+
+.page:not(.profile) .subtitle {
+  margin-top: 44px;
+}
+
+.page:not(.profile) .analyze {
+  margin-top: 48px;
+}
+
+.page:not(.profile) .hero-alts {
+  margin-top: 22px;
+}
+
+@media (max-width: 640px) {
+  .page:not(.profile) .title {
+    line-height: 1.14;
+  }
+
+  .page:not(.profile) .title-line + .title-line {
+    margin-top: 0;
+  }
+
+  .page:not(.profile) .subtitle {
+    margin-top: 26px;
+  }
+
+  .page:not(.profile) .analyze {
+    margin-top: 32px;
+  }
+
+  .page:not(.profile) .hero-alts {
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  /* le bloc titre → boutons descend vers le milieu de l'écran (moins de vide entre lui et le personnage) */
+  .page:not(.profile) .title {
+    margin-top: clamp(9vw, calc(16svh - 18px), 30vw);
+  }
+}
+
+/* téléphone : le coin de papier en haut à gauche, plus grand */
+@media (max-width: 640px) {
+  .page .layer-paper-tl {
+    width: 42vw;
+  }
+}
+
+/* la pointe des bulles « il te parle » : seule la moitié qui dépasse est dessinée (avec son contour),
+   elle recouvre le bord de la bulle à sa base, sans carré visible ni trait qui la traverse */
+.pet-say::after {
+  right: -7px;
+  clip-path: polygon(-6px 0, 100% 0, 100% calc(100% + 6px));
+}
+
+/* téléphone : la bulle du personnage (accueil) se place au-dessus de lui, centrée, sans jamais sortir
+   de l'écran ; la pointe descend vers sa tête */
+@media (max-width: 640px) {
+  .mascot.is-peek .pet-say {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: 100%;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+    margin-bottom: 6px;
+    font-size: 14px;
+    text-align: left;
+    translate: -50% 0;
+    transform: translateY(10px) scale(0.6);
+    transform-origin: 50% 100%;
+  }
+
+  .mascot.is-peek.is-saying .pet-say {
+    transform: none;
+  }
+
+  .mascot.is-peek .pet-say::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -7px;
+    margin-left: -8px;
+    border-top: 0;
+    border-right: 2px solid #ffd0c2;
+    border-bottom: 2px solid #ffd0c2;
+    border-radius: 0 0 4px 0;
+    clip-path: polygon(100% -6px, 100% 100%, -6px 100%);
+  }
+
+  .mascot.is-peek .pet-say.is-hello::after {
+    border-color: #dbe4fb;
+  }
+}
+
+/* --- tablettes (641–1100 px) : texte centré, globe de taille raisonnable, personnage sur son rocher
+   en bas à droite, sans rien de coupé --- */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .page:not(.profile) {
+    /* en paysage, la hauteur limite la taille du rocher et du personnage */
+    --sw: min(46vw, 52svh);
+    --sr: 2vw;
+    --sb: 0vw;
+  }
+
+  .page:not(.profile) .hero {
+    justify-items: center;
+    padding-top: clamp(40px, 9vh, 110px);
+    padding-bottom: calc(0.6 * var(--sw) + 24px);
+    text-align: center;
+  }
+
+  .page:not(.profile) .hero-text {
+    display: grid;
+    justify-items: center;
+    max-width: 640px;
+  }
+
+  .page:not(.profile) .title {
+    font-size: clamp(40px, 6.2vw, 60px);
+  }
+
+  .page:not(.profile) .subtitle {
+    max-width: 30em;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page:not(.profile) .analyze {
+    width: min(100%, 600px);
+  }
+
+  /* pas de globe sur tablette (il poussait le personnage sous le bas de l'écran) */
+  .page:not(.profile) .hero-visual {
+    display: none;
+  }
+}
+
+/* grands écrans : les sections prennent la largeur, le texte des colonnes grandit un peu avec */
+@media (min-width: 1400px) {
+  .step {
+    padding: 0 52px;
+  }
+
+  .step h3 {
+    font-size: 21px;
+  }
+
+  .step p {
+    font-size: 16px;
+  }
+}
+
+/* coin haut gauche de l'accueil : feuille claire bordée de rubans bleus (le logo est posé dessus) */
+.page .layer-wave-tl {
+  width: max(34vw, 420px);
+}
+
+/* ordinateur : jamais plus petite qu'il ne faut pour que tout le logo reste sur le papier blanc. Le logo suit
+   l'échelle de l'en-tête (--ui) et se décale quand l'en-tête (1680px max) est centré sur un très grand écran ;
+   à la hauteur du logo, le blanc couvre un peu plus de la moitié de la feuille, d'où le × 1,8 */
+@media (min-width: 1101px) {
+  .page .layer-wave-tl {
+    width: max(min(34vw, 54vh), calc((max(0px, (100vw - 1680px * var(--ui, 1)) / 2) + 280px * var(--ui, 1)) * 1.8));
+  }
+}
+
+/* téléphone : le coin bleu assez grand pour passer sous tout le logo (comme sur les autres pages) */
+@media (max-width: 760px) {
+  .page .layer-wave-tl {
+    width: 300px;
+    max-width: 80vw;
+  }
+}
+
+/* coin bas droite de l'accueil : la feuille du haut à gauche, retournée (`rotate` à part : l'animation
+   d'entrée garde la main sur `transform`) */
+.page .layer-wave-br {
+  width: 34vw;
+  rotate: 180deg;
+}
+
+@media (min-width: 1101px) {
+  .page .layer-wave-br {
+    width: min(34vw, 54vh);
+  }
+}
+
+@media (max-width: 760px) {
+  .page .layer-wave-br {
+    width: 240px;
+    max-width: 62vw;
+  }
+}
+
+/* ---------- téléphone : premier écran retouché (logo plus à gauche, bouton noir entier, titre plus grand et plus
+   haut, champ du lien mis en avant avec une consigne claire, « 滚动向下 » centré) ---------- */
+.analyze-hint {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding-left: 10px;
+    padding-right: 12px;
+  }
+
+  /* téléphone : pas de place pour GitHub, le bouton noir doit tenir en entier */
+  .gh-link.gh-btn {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .idea-cta {
+    padding: 6px 12px 6px 14px;
+  }
+
+  .hero {
+    margin-top: -66px;
+  }
+
+  /* 11 caractères sur toute la largeur utile */
+  html[data-lang='zh'] .title {
+    font-size: min(calc((100vw - 40px) / 12), 34px);
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .analyze-hint {
+    display: block;
+    order: 0;
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--blue);
+  }
+
+  .analyze {
+    margin-top: 4px;
+    padding: 7px 7px 7px 18px;
+    border: 2px solid var(--blue);
+    box-shadow:
+      0 0 0 5px rgba(10, 92, 255, 0.1),
+      0 18px 36px -18px rgba(10, 92, 255, 0.55);
+  }
+
+  .analyze-input {
+    height: 48px;
+    font-size: 17px;
+  }
+
+  .analyze-btn {
+    padding: 13px 18px;
+    font-size: 16px;
+  }
+
+  .hero-scroll {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .hero-text .iv-card-wrap {
+    margin-top: 50px;
+  }
+}
+
+/* téléphone : « 还没有网站？上传资料，照样分析 » tient sur une seule ligne, textes un peu plus petits */
+@media (max-width: 640px) {
+  .nosite {
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+  .nosite-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .nosite-arrow {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ---------- en-tête : « 登录 » ou « 我的空间 », du texte comme « 演示 » ---------- */
+.nav-me {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+}
+
+.nav-me:empty { display: none; }
+
+.nav-me-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-me-ava {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: #056de8;
+}
+
+.nav-me-ava img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 640px) {
+  .nav-actions { gap: 10px; }
+  .nav-me-link > span:last-child { display: none; }
+  .nav .nav-actions .fav-link { font-size: 14px; }
+  .nav .nav-actions .idea-cta { gap: 6px; padding: 5px 10px 5px 12px; }
+  .nav .nav-actions .idea-cta-t small { font-size: 9.5px; }
+  .nav .nav-actions .idea-cta-t b { font-size: 12px; }
+  .nav .nav-actions .idea-cta svg { width: 14px; height: 14px; }
+}

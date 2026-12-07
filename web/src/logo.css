@@ -1,0 +1,189 @@
+/* Le logo ZhihuAtlas : le globe, « Zhihu », puis « Atlas » qui se transforme en « 探界 » (et revient), en
+   douceur : le mot se brouille et s'efface pendant que l'autre se précise à sa place. La hauteur se règle
+   avec --zl-h (hauteur du globe). */
+.zl {
+  --zl-h: 40px;
+  --zl-w: calc(var(--zl-h) * 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--zl-h) * 0.18);
+  height: var(--zl-h);
+  line-height: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.zl img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.zl-globe {
+  height: var(--zl-h);
+  width: auto;
+  flex: none;
+}
+
+.zl-word {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--zl-w) * 0.04);
+}
+
+.zl-atlas {
+  height: var(--zl-w);
+  width: auto;
+}
+
+/* « Zhihu » : la forme des lettres de l'image, remplie d'un bleu ardoise assez soutenu pour se lire sur
+   les fonds clairs (dans l'image d'origine, le haut des lettres était presque blanc) */
+.zl-zhihu {
+  display: block;
+  height: var(--zl-w);
+  width: calc(var(--zl-w) * 346 / 120);
+  background: linear-gradient(180deg, #8296cf 0%, #4a64b8 100%);
+  -webkit-mask: url('/brand/zhihu.webp?v=3') center / contain no-repeat;
+  mask: url('/brand/zhihu.webp?v=3') center / contain no-repeat;
+}
+
+/* « Atlas » et « 探界 » au même endroit ; les caractères chinois, plus hauts, gardent la même échelle */
+.zl-swap {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+
+.zl-swap > img {
+  grid-area: 1 / 1;
+}
+
+.zl-cn {
+  height: calc(var(--zl-w) * 1.267);
+  width: auto;
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .zl {
+    --zl-h: 32px;
+  }
+}
+
+/* en boucle (14 s) : le globe seul au milieu de la place du logo → il glisse à gauche et « ZhihuAtlas » se
+   dévoile à côté → « Atlas » devient « 探界 » (plus haut) puis revient → le nom se replie et le globe revient
+   seul au milieu, et ça recommence */
+@media (prefers-reduced-motion: no-preference) {
+  .zl-globe {
+    animation: zl-globe 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .zl-word {
+    animation: zl-word 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .zl-atlas {
+    animation: zl-out 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .zl-cn {
+    animation: zl-in 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /* la première fois, le globe arrive en grandissant (une seule fois, puis la boucle) */
+  .zl.is-intro {
+    animation: zl-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+@keyframes zl-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zl-globe {
+  0%,
+  7% {
+    transform: translateX(calc(var(--zl-h) * 1.45));
+  }
+  10% {
+    transform: translateX(calc(var(--zl-h) * 1.45)) scale(1.06);
+  }
+  17%,
+  82% {
+    transform: none;
+  }
+  90%,
+  100% {
+    transform: translateX(calc(var(--zl-h) * 1.45));
+  }
+}
+
+@keyframes zl-word {
+  0%,
+  12% {
+    opacity: 0;
+    clip-path: inset(-20% 100% -20% 0);
+    transform: translateX(calc(var(--zl-h) * -0.4));
+  }
+  20%,
+  80% {
+    opacity: 1;
+    clip-path: inset(-20% -5% -20% 0);
+    transform: none;
+  }
+  87%,
+  100% {
+    opacity: 0;
+    clip-path: inset(-20% 100% -20% 0);
+    transform: translateX(calc(var(--zl-h) * -0.4));
+  }
+}
+
+@keyframes zl-out {
+  0%,
+  32% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  38%,
+  60% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-14%) scale(0.92);
+  }
+  66%,
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes zl-in {
+  0%,
+  32% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(14%) scale(0.92);
+  }
+  38%,
+  60% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(14%) scale(0.92);
+  }
+}

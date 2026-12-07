@@ -1,0 +1,674 @@
+/* 合规清单 en mini-jeu (voir comply-game.ts) : mêmes dalles et même tuto que la feuille de route
+   (roadmap.css), mais un fond blanc quadrillé de points, trois couleurs (une par 关) et des étoiles. */
+
+.st-sec[data-sec='comply'] .st-head {
+  display: none;
+}
+
+.tl-sec-comply {
+  max-width: none;
+}
+
+/* une couleur par 关 : ambre (le produit), violet (avant d'ouvrir), corail (en ligne) */
+.rm-cg [data-p='0'],
+.rm-card[data-p='0'] {
+  --c: #ffb02e;
+  --c-d: #e08a00;
+  --c-dd: #b86f00;
+  --c-l: #fff1d6;
+  --c-m: #f6d496;
+}
+
+.rm-cg [data-p='1'],
+.rm-card[data-p='1'] {
+  --c: #8b6cf0;
+  --c-d: #6847d6;
+  --c-dd: #4f33b0;
+  --c-l: #eee8ff;
+  --c-m: #cdbffa;
+}
+
+.rm-cg [data-p='2'],
+.rm-card[data-p='2'] {
+  --c: #f0677f;
+  --c-d: #d6455f;
+  --c-dd: #b02f48;
+  --c-l: #ffe5ea;
+  --c-m: #f6b9c4;
+}
+
+/* --- le fond : blanc, une trame de points, trois taches de couleur très douces --- */
+
+.cg-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle, #dfe4f0 1.3px, transparent 1.6px) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.35));
+  mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.35));
+}
+
+/* la grande tache en haut à droite prend la couleur de la case choisie (ambre, violet, corail ; vert si
+   elle est cochée ; doré à l'arrivée) et glisse en douceur d'une couleur à l'autre */
+@property --cg-tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 196, 102, 0.34);
+}
+
+.rm-cg {
+  --cg-tone: rgba(255, 196, 102, 0.34);
+  transition: --cg-tone 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rm-cg[data-tone='1'] {
+  --cg-tone: rgba(150, 122, 245, 0.3);
+}
+
+.rm-cg[data-tone='2'] {
+  --cg-tone: rgba(246, 112, 138, 0.28);
+}
+
+.rm-cg[data-tone='done'] {
+  --cg-tone: rgba(82, 201, 122, 0.28);
+}
+
+.rm-cg[data-tone='goal'] {
+  --cg-tone: rgba(255, 200, 60, 0.36);
+}
+
+/* les taches de couleur : de simples dégradés qui s'éteignent avant les bords (aucune arête visible),
+   l'ambre en haut à droite, le violet à gauche, le corail en bas */
+.cg-bg i {
+  display: none;
+}
+
+.cg-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 80% 20%, var(--cg-tone), color-mix(in srgb, var(--cg-tone) 35%, transparent) 55%, transparent 78%),
+    radial-gradient(34% 40% at 16% 58%, rgba(176, 152, 250, 0.2), transparent 75%),
+    radial-gradient(40% 34% at 70% 92%, rgba(255, 160, 178, 0.22), transparent 75%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* l'illustration de droite (web/public/comply/hero.webp) : en couleur, nette, qui s'efface vers le bas */
+.rm-cg .cg-hero {
+  right: 6%;
+  top: 26%;
+  height: auto;
+  width: min(300px, 22%);
+  opacity: 0.5;
+  filter: saturate(0.85);
+  /* les bords s'effacent tout autour : l'image se fond dans le fond blanc */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+/* --- les panneaux et les dalles, à la couleur de leur 关 --- */
+
+.rm-cg .rm-sign {
+  background: linear-gradient(180deg, var(--c), var(--c-d));
+  box-shadow: 0 5px 0 var(--c-dd), 0 14px 20px -10px rgba(24, 37, 74, 0.4);
+}
+
+.rm-cg .rm-node .rm-tile {
+  background: radial-gradient(70% 80% at 50% 30%, #fff, var(--c-l));
+  box-shadow:
+    0 9px 0 var(--c-m),
+    0 22px 18px -10px rgba(24, 37, 74, 0.3);
+}
+
+.rm-cg .rm-node .rm-tile i {
+  color: var(--c-d);
+}
+
+.rm-cg .rm-node:active .rm-tile {
+  box-shadow:
+    0 4px 0 var(--c-m),
+    0 12px 12px -8px rgba(24, 37, 74, 0.3);
+}
+
+.rm-cg .rm-node.is-selected .rm-tile {
+  background: radial-gradient(70% 80% at 50% 30%, #fff, var(--c-m));
+  box-shadow:
+    0 9px 0 var(--c-d),
+    0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent),
+    0 22px 18px -10px rgba(24, 37, 74, 0.3);
+}
+
+.rm-cg .rm-node.is-done .rm-tile {
+  background: radial-gradient(70% 80% at 50% 30%, #a3ecbb, var(--rm-green));
+  box-shadow:
+    0 9px 0 var(--rm-green-d),
+    0 22px 18px -10px rgba(24, 37, 74, 0.3);
+}
+
+.rm-cg .rm-node.is-done.is-selected .rm-tile {
+  box-shadow:
+    0 9px 0 var(--rm-green-d),
+    0 0 0 6px rgba(63, 191, 107, 0.2),
+    0 22px 18px -10px rgba(24, 37, 74, 0.3);
+}
+
+.rm-cg .rm-node.is-done .rm-tile i {
+  color: #fff;
+}
+
+.rm-cg .rm-node.is-selected .rm-label {
+  background: var(--c-d);
+}
+
+.rm-cg .rm-node.is-done.is-selected .rm-label {
+  background: var(--rm-green-d);
+}
+
+/* --- les étoiles en haut : une par 关 --- */
+
+.cg-star svg {
+  width: 26px;
+  height: 26px;
+  fill: #d5dae6;
+  transition: fill 0.4s, filter 0.4s;
+}
+
+.rm-cg .cg-star:not(.is-on)::after {
+  display: none;
+}
+
+.rm-cg .cg-star:not(.is-on) > * {
+  filter: none;
+}
+
+.cg-star.is-on {
+  background: #fff6df;
+}
+
+.cg-star.is-on svg {
+  fill: #ffc233;
+  filter: drop-shadow(0 2px 3px rgba(224, 138, 0, 0.35));
+}
+
+.rm-cg .cg-stars.is-spot {
+  position: relative;
+  z-index: 3;
+  scale: 1.08;
+  transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- l'arrivée : trois étoiles et un tampon « 合规 » --- */
+
+.cg-goal {
+  gap: 14px;
+  margin-top: 30px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cg-goal-stars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.cg-goal-stars i {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.cg-goal-stars i:nth-child(2) {
+  width: 50px;
+  height: 50px;
+  translate: 0 -10px;
+}
+
+.cg-goal-stars svg {
+  width: 100%;
+  height: 100%;
+  fill: #e3e7f0;
+  transition: fill 0.4s;
+}
+
+.cg-goal-stars i.is-on svg {
+  fill: #ffc233;
+  filter: drop-shadow(0 3px 4px rgba(224, 138, 0, 0.35));
+}
+
+.cg-goal-stars i.is-new {
+  animation: rm-win 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cg-goal-seal {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 116px;
+  height: 116px;
+  border: 3px dashed #d3d9e6;
+  border-radius: 50%;
+  color: #a9b1c4;
+  background: #fff;
+  box-shadow: 0 14px 26px -16px rgba(24, 37, 74, 0.35);
+  rotate: -8deg;
+  transition: color 0.4s, border-color 0.4s, background 0.4s, scale 0.3s;
+}
+
+.cg-goal-seal b {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.08em;
+}
+
+.rm-cg .cg-goal-seal small {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+.cg-goal:hover .cg-goal-seal,
+.cg-goal.is-selected .cg-goal-seal {
+  scale: 1.05;
+}
+
+.cg-goal.is-on .cg-goal-seal {
+  color: #d23a3a;
+  border: 3px double #e05252;
+  background: radial-gradient(circle, #fff 55%, #fff1f1);
+  box-shadow: 0 0 0 6px rgba(224, 82, 82, 0.1), 0 14px 26px -16px rgba(24, 37, 74, 0.35);
+}
+
+/* --- la boîte du bas --- */
+
+.rm-card[data-p] .rm-card-k {
+  color: var(--c-d, var(--accent));
+}
+
+.rm-card-k span {
+  margin-left: 12px;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+.rm-card-k mark {
+  color: inherit;
+  background: none;
+}
+
+.rm-card-k mark.is-must {
+  color: var(--text);
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 58%, var(--c-m, #ffe08a) 58%);
+}
+
+.cg-src {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.cg-src:empty {
+  display: none;
+}
+
+.cg-src a {
+  color: var(--accent);
+}
+
+/* le tuto : le fond et l'arrivée passent aussi au flou */
+.is-tour .cg-bg,
+.is-tour .cg-goal:not(.is-spot) {
+  filter: blur(2.5px);
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .rm-cg .cg-hero {
+    right: 2%;
+    top: 30%;
+    width: 46%;
+    opacity: 0.16;
+  }
+
+  .cg-star svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cg-goal-seal {
+    width: 96px;
+    height: 96px;
+  }
+
+  /* le jeu tient dans l'écran (la barre 中文/Français est au-dessus) */
+  .rm-cg .rm-world {
+    height: max(480px, calc(100svh - 234px));
+  }
+
+  /* l'étiquette à côté de la case sortait de l'écran : le titre est déjà dans la boîte du bas */
+  .rm-cg .rm-label {
+    display: none;
+  }
+
+  /* boîte du bas plus courte : 2 lignes d'explication, les sources sont dans la bulle de Liu */
+  .rm-cg .rm-card-x {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .rm-cg .cg-src {
+    display: none;
+  }
+}
+
+/* --- « 问刘看山 » : le bouton, et la bulle qui éclot au-dessus de la boîte du bas --- */
+
+.cg-ask {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 18px 0 12px;
+  border: 1px solid #dfe5f1;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1f3f8f;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s, translate 0.12s;
+}
+
+.cg-ask:hover {
+  background: #f4f7fd;
+}
+
+.cg-ask:active {
+  translate: 0 2px;
+}
+
+/* la petite tête de Liu : le corps et l'œil (deux images du même cadre, superposées) */
+.cg-liu {
+  position: relative;
+  flex-shrink: 0;
+  width: 26px;
+  aspect-ratio: 850 / 1110;
+}
+
+.cg-liu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cg-ask[hidden] {
+  display: none;
+}
+
+.rm-cg .rm-card-btns {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.rm-cg .rm-card-btns .rm-do {
+  flex: 1;
+  min-width: 200px;
+}
+
+.cg-tip {
+  --ax: 80%;
+  position: absolute;
+  right: 20px;
+  z-index: 7;
+  width: min(440px, calc(100% - 40px));
+  padding: 14px 18px 16px;
+  border: 1px solid rgba(23, 114, 246, 0.14);
+  border-radius: 20px;
+  color: #18254a;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 26px 60px -24px rgba(24, 40, 90, 0.45);
+  transform-origin: var(--ax) 100%;
+}
+
+.cg-tip::after {
+  content: '';
+  position: absolute;
+  left: var(--ax);
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-right: 1px solid rgba(23, 114, 246, 0.14);
+  border-bottom: 1px solid rgba(23, 114, 246, 0.14);
+  background: #fff;
+  rotate: 45deg;
+}
+
+/* l'apparition : un fondu inversé (du flou au net), la bulle gonfle depuis le bouton */
+.cg-tip.is-in {
+  animation: cg-tip-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes cg-tip-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(14px);
+  }
+  55% {
+    filter: blur(2px);
+  }
+}
+
+.cg-tip.is-out {
+  animation: cg-tip-out 0.22s ease-in both;
+}
+
+@keyframes cg-tip-out {
+  to {
+    opacity: 0;
+    scale: 0.85;
+    filter: blur(8px);
+  }
+}
+
+.cg-tip-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cg-tip-h .cg-liu {
+  width: 28px;
+}
+
+.cg-tip-h b {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.cg-tip-h small {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--soft);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cg-tip-x {
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 19px;
+  line-height: 1;
+  color: #8a94ab;
+  background: none;
+  cursor: pointer;
+}
+
+.cg-tip-x:hover {
+  color: #18254a;
+  background: #f1f4fa;
+}
+
+/* Liu réfléchit : trois points qui sautillent */
+.cg-tip-think {
+  display: flex;
+  gap: 5px;
+  margin: 6px 0 4px 38px;
+}
+
+.cg-tip-think i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fb3e0;
+  animation: cg-think 0.9s ease-in-out infinite;
+}
+
+.cg-tip-think i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.cg-tip-think i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes cg-think {
+  50% {
+    translate: 0 -4px;
+    background: #1772f6;
+  }
+}
+
+.cg-tip-body ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cg;
+}
+
+.cg-tip-body li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3a4664;
+  counter-increment: cg;
+  animation: cg-step 0.45s calc(var(--i) * 0.12s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cg-tip-body li::before {
+  content: counter(cg);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: #1772f6;
+}
+
+@keyframes cg-step {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    filter: blur(4px);
+  }
+}
+
+.cg-tip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--soft);
+  animation: cg-step 0.45s 0.5s both;
+}
+
+.cg-tip-meta b {
+  color: #18254a;
+  font-weight: 600;
+}
+
+.cg-tip-src,
+.cg-tip-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--soft);
+  animation: cg-step 0.45s 0.6s both;
+}
+
+.cg-tip-src a {
+  color: var(--accent);
+}
+
+.cg-tip-note {
+  color: #a3abbd;
+}
+
+@media (max-width: 760px) {
+  .rm-cg .rm-card-btns {
+    flex-direction: row;
+  }
+
+  .rm-cg .rm-card-btns .rm-do {
+    flex: 1;
+  }
+
+  .cg-tip {
+    right: 12px;
+    width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-tip.is-in,
+  .cg-tip.is-out,
+  .cg-tip-body li,
+  .cg-tip-meta,
+  .cg-tip-src,
+  .cg-tip-note {
+    animation: none;
+  }
+}
+
+/* Liu à la longue-vue : le dessin penche à gauche (la longue-vue dépasse à droite), on le recale pour que ses pieds soient au milieu de la case */
+.rm-cg .rm-pet {
+  translate: -36% -100%;
+}

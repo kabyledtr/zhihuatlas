@@ -1,0 +1,6378 @@
+/* Studio : barre de catégories à gauche, cours vidéo et tableau de bord à droite.
+   Papier clair, encre bleue, traits fins : sobre, dans l'esprit de la carte. */
+
+html:has(.studio),
+html:has(.studio) body {
+  background: #fff;
+}
+
+.studio {
+  --paper: #fff;
+  --line: rgba(15, 23, 42, 0.22);
+  --ink-blue: #1f3f8f;
+  --accent: #1f4fd1;
+  --text: #1c2a4a;
+  --soft: #5f6b84;
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 100svh;
+  color: var(--text);
+  font-family: var(--font-text, system-ui, sans-serif);
+}
+
+/* --- barre de gauche --- */
+
+.st-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100svh;
+  /* le menu est plus haut que l'écran : il défile dans la barre, pas toute la page
+     (sinon, dans le chat, le champ remontait en laissant un vide dessous) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 22px 16px 18px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  animation: st-from-left 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.st-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 18px;
+  color: #fff;
+  background: var(--accent);
+}
+
+.st-project {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.st-project b {
+  display: block;
+  font-size: 14.5px;
+}
+
+.st-project small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.st-project-logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.st-project-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* un vrai logo : juste l'image, sans pastille ni contour derrière */
+.st-project-logo:has(img) {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.st-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-nav-h {
+  margin: 14px 10px 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #98a1b3;
+}
+
+.st-nav a,
+.st-others a,
+.st-back {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: #3a4664;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.st-nav a:hover,
+.st-others a:hover,
+.st-back:hover {
+  background: rgba(31, 79, 209, 0.06);
+}
+
+.st-nav a i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(31, 63, 143, 0.2);
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  /* le chiffre pile au centre du rond (la police le posait ~1 px trop bas) */
+  line-height: 1;
+  padding-bottom: 1px;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  background: #fff;
+}
+
+.st-nav a.is-on {
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(31, 79, 209, 0.09);
+}
+
+.st-nav a.is-on i {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
+.st-nav-video svg,
+.st-nav-zhihu svg {
+  flex: none;
+  margin: 0 3px;
+}
+
+.st-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #b4630c;
+  background: #fff3e0;
+}
+
+.st-badge.is-done {
+  color: #137a4b;
+  background: #e5f6ee;
+}
+
+/* feuille de route fermée tant que le cours se fabrique : grisée, un petit cadenas */
+.st-nav a.is-locked {
+  position: relative;
+  color: #9aa3b5;
+  cursor: not-allowed;
+}
+
+.st-nav a.is-locked:hover {
+  background: rgba(31, 63, 143, 0.04);
+}
+
+.st-nav a.is-locked > svg {
+  opacity: 0.55;
+}
+
+.st-lock {
+  display: none;
+  margin-left: auto;
+  color: #a3abbd;
+}
+
+.st-nav a.is-locked .st-lock {
+  display: grid;
+  place-items: center;
+}
+
+.st-lock svg {
+  display: block;
+  overflow: visible;
+}
+
+.st-lock-arc {
+  transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* on a cliqué quand même : il secoue la tête, une petite bulle explique */
+.st-nav a.is-shake .st-lock {
+  animation: st-lock-shake 0.45s ease;
+}
+
+@keyframes st-lock-shake {
+  20%,
+  60% {
+    rotate: -14deg;
+  }
+  40%,
+  80% {
+    rotate: 14deg;
+  }
+}
+
+.st-lock-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+  background: #18254a;
+  opacity: 0;
+  translate: -50% 4px;
+  pointer-events: none;
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+.st-lock-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: #18254a;
+  translate: -50% 0;
+}
+
+.st-nav a.is-locked:not(.is-tip) .st-lock-tip,
+.st-nav a:not(.is-locked) .st-lock-tip {
+  display: none;
+}
+
+.st-nav a.is-tip .st-lock-tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* le cours est prêt : l'anse se lève, le cadenas s'efface, le lien reprend sa couleur */
+.st-nav a.is-unlocking {
+  color: #3a4664;
+  transition: color 0.5s;
+}
+
+.st-nav a.is-unlocking .st-lock {
+  color: #137a4b;
+  animation: st-lock-out 0.9s ease forwards;
+}
+
+.st-nav a.is-unlocking .st-lock-arc {
+  translate: 0 -3px;
+}
+
+@keyframes st-lock-out {
+  0%,
+  45% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+.st-others a .flag {
+  width: 20px;
+  height: 14px;
+}
+
+.st-back {
+  margin-top: auto;
+  color: var(--soft);
+}
+
+/* --- partie droite --- */
+
+.st-main {
+  min-width: 0;
+  padding: 26px clamp(22px, 4.2vw, 72px) 84px;
+}
+
+.st-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 38px;
+  animation: st-from-top 0.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.st-crumb i {
+  font-style: normal;
+  color: #b3bacb;
+}
+
+.st-crumb b {
+  color: var(--text);
+}
+
+/* l'avancement de la fabrication du cours : un anneau fin (trait plat, petit vide en haut), le pourcentage
+   à côté, puis « 课程制作中 » en gris ; il suit le pourcentage écrit sur le tableau (drawShown dans studio.ts) */
+.st-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.st-ring {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.st-ring svg {
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 3.2;
+}
+
+.st-ring circle {
+  stroke: rgba(15, 23, 42, 0.09);
+}
+
+.st-ring .st-ring-arc {
+  stroke: #1f4fd1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.st-progress-pct {
+  min-width: 3ch;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #1c2a4a;
+}
+
+/* cours terminé : plus besoin de l'indicateur en haut à droite */
+.st-progress.is-done {
+  display: none;
+}
+
+/* une section à la fois */
+.st-sec {
+  display: none;
+}
+
+.st-sec.is-on {
+  display: block;
+  animation: st-sec-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-head {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.st-head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 900;
+  color: var(--ink-blue);
+}
+
+.st-head p {
+  max-width: 640px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+/* page du cours vidéo : titre et phrase centrés au-dessus du tableau */
+.st-sec-video .st-head,
+.st-sec[data-sec='practice'] .st-head {
+  text-align: center;
+}
+
+.st-sec-video .st-head h1,
+.st-sec[data-sec='practice'] .st-head h1 {
+  justify-content: center;
+}
+
+.st-sec-video .st-head p,
+.st-sec[data-sec='practice'] .st-head p {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* 实战演练 : la phrase sous l'aperçu, centrée elle aussi */
+.st-sec[data-sec='practice'] .st-vnp-note {
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* info à côté du titre : texte surligné, pas de pastille */
+.st-head-tag {
+  font-family: var(--font-text, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-blue);
+  background: linear-gradient(180deg, transparent 58%, rgba(31, 79, 209, 0.18) 58%, rgba(31, 79, 209, 0.18) 92%, transparent 92%);
+}
+
+.st-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-family: var(--font-text, system-ui, sans-serif);
+  font-size: 16px;
+  color: #fff;
+  background: var(--accent);
+}
+
+.st-watch {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(31, 79, 209, 0.3);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    translate 0.2s;
+}
+
+.st-watch:hover {
+  translate: 0 -1px;
+  background: #f3f6ff;
+}
+
+/* --- fabrication du cours --- */
+
+.st-video {
+  position: relative;
+}
+
+.st-making {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  transition:
+    opacity 0.45s,
+    scale 0.45s;
+}
+
+.st-making[hidden],
+.st-player[hidden] {
+  display: none;
+}
+
+.st-making.is-gone {
+  opacity: 0;
+  scale: 0.98;
+}
+
+.mk-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f2f5ff, #fbfaf6 70%);
+  container-type: inline-size;
+}
+
+.mk-lines {
+  position: absolute;
+  inset: 12% 8% auto;
+  display: grid;
+  gap: 2.4cqw;
+}
+
+.mk-lines i {
+  display: block;
+  height: 1.1cqw;
+  border-radius: 999px;
+  background: rgba(31, 79, 209, 0.16);
+  transform-origin: left;
+  animation: mk-write 2.6s ease-in-out infinite;
+}
+
+.mk-lines i:nth-child(1) {
+  width: 46%;
+  height: 2cqw;
+  background: rgba(31, 63, 143, 0.35);
+}
+
+.mk-lines i:nth-child(2n) { width: 78%; animation-delay: 0.3s; }
+.mk-lines i:nth-child(3n) { width: 64%; animation-delay: 0.6s; }
+.mk-lines i:nth-child(4) { width: 30%; }
+.mk-lines i:nth-child(n + 5) { display: none; }
+
+.mk-cols {
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6cqw;
+  height: 36%;
+}
+
+.mk-cols i {
+  width: 3.6cqw;
+  height: calc(28% + var(--p, 0) * 60%);
+  border-radius: 0.6cqw 0.6cqw 0 0;
+  background: rgba(31, 79, 209, 0.25);
+  transition: height 0.6s;
+}
+
+.mk-cols i:nth-child(2) { height: calc(36% + var(--p, 0) * 50%); }
+.mk-cols i:nth-child(3) { height: calc(44% + var(--p, 0) * 44%); }
+.mk-cols i:nth-child(4) { height: calc(50% + var(--p, 0) * 40%); }
+.mk-cols i:nth-child(5) { height: calc(60% + var(--p, 0) * 40%); background: rgba(31, 79, 209, 0.6); }
+
+@keyframes mk-write {
+  0% { scale: 0 1; opacity: 0.5; }
+  60%, 100% { scale: 1 1; opacity: 1; }
+}
+
+.mk-pet {
+  position: absolute;
+  left: 3%;
+  bottom: 0;
+  width: 27%;
+  animation: st-pet-busy 1.4s ease-in-out infinite;
+}
+
+.mk-say {
+  position: absolute;
+  left: 26%;
+  bottom: 50%;
+  max-width: 34%;
+  padding: 1.2cqw 1.6cqw;
+  border-radius: 1.4cqw;
+  font-size: max(12px, 1.5cqw);
+  line-height: 1.6;
+  color: #26345a;
+  background: #fffdf6;
+  filter: drop-shadow(0 0 0.6px rgba(31, 63, 143, 0.5)) drop-shadow(0 8px 12px rgba(31, 63, 143, 0.2));
+}
+
+.mk-say::after {
+  content: '';
+  position: absolute;
+  left: 1.6cqw;
+  bottom: -1.4cqw;
+  width: 1.8cqw;
+  height: 1.6cqw;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 20% 100%);
+}
+
+.mk-say p {
+  margin: 0;
+}
+
+.mk-side {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.mk-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mk-pct {
+  margin: 10px 0 8px;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.mk-pct b {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-blue);
+}
+
+.mk-bar {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31, 63, 143, 0.1);
+}
+
+.mk-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4d7cf0, var(--accent));
+  transition: width 0.3s linear;
+}
+
+.mk-steps {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #a3abbd;
+  transition: color 0.3s;
+}
+
+.mk-steps em {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #d6dbe6;
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.mk-steps li.is-now {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mk-steps li.is-now em {
+  border-color: var(--accent);
+  border-right-color: transparent;
+  animation: st-spin 0.9s linear infinite;
+}
+
+.mk-steps li.is-done {
+  color: #3a4664;
+}
+
+.mk-steps li.is-done em {
+  border-color: #1f9d63;
+  color: #fff;
+  background: #1f9d63;
+}
+
+.mk-hint {
+  margin: auto 0 0;
+  padding-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* --- chapitres sous le lecteur --- */
+
+.st-chapters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.st-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    translate 0.2s,
+    background 0.2s;
+  animation: st-up 0.5s calc(0.2s + var(--i) * 0.06s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-chapter:hover {
+  translate: 0 -2px;
+  border-color: rgba(31, 79, 209, 0.35);
+}
+
+.st-chapter.is-on {
+  border-color: var(--accent);
+  background: #f4f7ff;
+}
+
+.st-chapter em {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.st-chapter b {
+  font-size: 14.5px;
+}
+
+.st-chapter span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* --- graphiques (tableau et tableau de bord) --- */
+
+.viz {
+  height: 100%;
+  font-size: inherit;
+}
+
+.viz-title {
+  margin: 0 0 0.9em;
+  font-size: 1em;
+  font-weight: 700;
+  color: #24324f;
+}
+
+.viz-bars {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.viz-badge {
+  position: absolute;
+  top: 1.8em;
+  right: 6%;
+  padding: 0.35em 0.9em;
+  border: 1px solid rgba(31, 79, 209, 0.35);
+  border-radius: 999px;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: var(--accent);
+  background: #f4f7ff;
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.4s 0.9s,
+    scale 0.5s 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.viz.is-in .viz-badge {
+  opacity: 1;
+  scale: 1;
+}
+
+.viz-cols {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+  min-height: 7em;
+  padding: 2.6em 4% 0;
+  border-bottom: 1px solid rgba(31, 63, 143, 0.15);
+}
+
+.viz-col {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.viz-col i {
+  width: 100%;
+  height: 0;
+  border-radius: 0.4em 0.4em 0 0;
+  background: #c9d6fb;
+  transition: height 0.8s calc(var(--i) * 0.1s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viz-col.is-hi i {
+  background: linear-gradient(180deg, #4d7cf0, var(--accent));
+}
+
+.viz.is-in .viz-col i {
+  height: var(--h);
+}
+
+.viz-col b {
+  margin-bottom: 0.3em;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  color: #3a4664;
+  opacity: 0;
+  transition: opacity 0.4s calc(0.4s + var(--i) * 0.1s);
+}
+
+.viz.is-in .viz-col b {
+  opacity: 1;
+}
+
+.viz-col span {
+  position: absolute;
+  top: 100%;
+  margin-top: 0.4em;
+  font-size: 0.85em;
+  color: var(--soft);
+}
+
+.viz-bars {
+  padding-bottom: 1.6em;
+}
+
+.viz-rows {
+  display: grid;
+  gap: 0.75em;
+}
+
+.viz-row {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr) 3.4em;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.95em;
+  color: #3a4664;
+}
+
+.viz-row span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.viz-track {
+  height: 0.9em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31, 63, 143, 0.07);
+}
+
+.viz-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #9fb7f5;
+  transition: width 0.8s calc(var(--i) * 0.09s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viz.is-in .viz-track i {
+  width: var(--w);
+}
+
+.viz-row b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.viz-row.is-mine {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.viz-row.is-mine .viz-track i,
+.viz-row:first-child:not(.is-mine) .viz-track i {
+  background: linear-gradient(90deg, #4d7cf0, var(--accent));
+}
+
+.viz-hbars .viz-row:first-child:not(.is-mine) .viz-track i {
+  background: #9fb7f5;
+}
+
+.viz-hbars .viz-rows:not(:has(.is-mine)) .viz-row:first-child .viz-track i {
+  background: linear-gradient(90deg, #4d7cf0, var(--accent));
+}
+
+.viz-list ol {
+  display: grid;
+  gap: 0.9em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viz-list li {
+  display: flex;
+  gap: 0.9em;
+  opacity: 0;
+  translate: 1.2em 0;
+  transition:
+    opacity 0.5s calc(0.1s + var(--i) * 0.18s),
+    translate 0.6s calc(0.1s + var(--i) * 0.18s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viz.is-in li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.viz-list em {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+}
+
+.viz-list b {
+  display: block;
+  font-size: 1.05em;
+  color: #24324f;
+}
+
+.viz-list span {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.92em;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.viz-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9em;
+  height: 100%;
+  align-content: center;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 1.1em;
+  border-radius: 0.9em;
+  background: #f4f7ff;
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 0.45s calc(var(--i) * 0.15s),
+    scale 0.55s calc(var(--i) * 0.15s) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.viz.is-in .viz-stat {
+  opacity: 1;
+  scale: 1;
+}
+
+.viz-stat:first-child {
+  color: #fff;
+  background: linear-gradient(160deg, #4d7cf0, var(--accent));
+}
+
+.viz-stat small {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.viz-stat b {
+  font-family: var(--font-display);
+  font-size: 2.4em;
+  line-height: 1.1;
+}
+
+.viz-stat span {
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+/* --- tableau de bord --- */
+
+.st-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.st-kpi {
+  position: relative;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  animation: st-up 0.5s calc(0.05s + var(--i) * 0.06s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-kpi small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.st-kpi b {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-blue);
+}
+
+.st-kpi em {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  color: #137a4b;
+}
+
+.st-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.st-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  animation: st-up 0.5s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-card-viz {
+  min-height: 300px;
+  font-size: 14px;
+}
+
+.st-card-viz .viz-bars {
+  height: 100%;
+}
+
+.st-card-h {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #24324f;
+}
+
+.st-card-insights ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-card-insights li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3a4664;
+}
+
+.st-card-insights li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.st-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-blue);
+  background: #f4f7ff;
+}
+
+.st-quotes-h {
+  margin-top: 26px;
+}
+
+.st-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.st-quote {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  animation: st-up 0.5s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-quote.is-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, translate 0.2s;
+}
+
+.st-quote.is-link:hover {
+  border-color: rgba(0, 102, 255, 0.35);
+  translate: 0 -1px;
+}
+
+.st-quote-go {
+  margin-left: 6px;
+  font-style: normal;
+  color: #0066ff;
+}
+
+.st-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.st-quote small {
+  color: #98a1b3;
+}
+
+.st-avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: #e9efff;
+}
+
+.st-quote blockquote {
+  margin: 10px 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #24324f;
+}
+
+.st-votes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: #eef3ff;
+}
+
+.st-quote-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.st-quote-tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--soft);
+  background: rgba(31, 63, 143, 0.06);
+}
+
+/* --- animations --- */
+
+@keyframes st-from-left {
+  from {
+    opacity: 0;
+    translate: -20px 0;
+  }
+}
+
+@keyframes st-from-top {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes st-sec-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes st-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes st-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes st-pet-busy {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -1deg;
+  }
+  50% {
+    translate: 0 -1.5%;
+    rotate: 1deg;
+  }
+}
+
+/* --- écrans moyens et téléphones --- */
+
+@media (max-width: 1180px) {
+  .st-making {
+    grid-template-columns: 1fr;
+  }
+
+  .st-chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .st-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .st-side {
+    min-width: 0;
+  }
+
+  /* la barre de gauche devient une barre en haut : le projet, et un bouton qui ouvre le menu */
+  .st-side {
+    position: sticky;
+    z-index: 20;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+    padding: 10px 14px;
+    border-right: 0;
+    overflow: visible;
+    border-bottom: 1px solid var(--line);
+    /* blanc plein, toujours : rien ne transparaît dessous quand on fait défiler */
+    background: #fff;
+  }
+
+  /* sur téléphone, le globe seul */
+  .st-brand .zl-word {
+    display: none;
+  }
+
+  .st-brand {
+    padding: 0;
+  }
+
+  .st-project {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+  }
+
+  .st-project b,
+  .st-project small {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .st-menu-btn {
+    display: grid;
+  }
+
+  /* le menu déroulant */
+  .st-drawer {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: calc(100svh - 90px);
+    padding: 10px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 48px -20px rgba(24, 37, 74, 0.4);
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.98;
+    transform-origin: 100% 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .st-side.is-open .st-drawer {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    pointer-events: auto;
+  }
+
+  .st-back {
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+    padding-top: 12px;
+  }
+
+  .st-main {
+    padding: 14px 14px 48px;
+  }
+
+  .st-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .st-watch {
+    position: static;
+    margin-top: 12px;
+  }
+
+  .st-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .st-chapters {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .st-chapter {
+    flex: none;
+    width: 150px;
+  }
+
+  .mk-say {
+    font-size: 11.5px;
+    max-width: 44%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio *,
+  .studio *::before,
+  .studio *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .viz-col i {
+    height: var(--h);
+  }
+}
+
+/* ================================================================
+   Le tableau (lecteur et captures) : cadre en bois clair aux bords
+   bien arrondis, accroché par une ficelle, monument en filigrane.
+   Toutes les tailles suivent la largeur du tableau (cqw).
+   ================================================================ */
+
+.bd {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/* le cadre : un dégradé de bois clair, bord intérieur plus foncé, ombre douce */
+.bd::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5cqw;
+  background: linear-gradient(160deg, #fae2bf 0%, #f2c992 45%, #e9b677 100%);
+  box-shadow:
+    inset 0 0.5cqw 0.8cqw rgba(255, 255, 255, 0.7),
+    inset 0 -0.5cqw 0.8cqw rgba(150, 90, 30, 0.25),
+    0 2.6cqw 4cqw -1.6cqw rgba(120, 80, 30, 0.35),
+    0 0.6cqw 1.2cqw rgba(120, 80, 30, 0.12);
+}
+
+.bd-string {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0.22cqw;
+  height: 40cqh;
+  translate: -50% 0;
+  background: linear-gradient(180deg, rgba(200, 185, 160, 0), #cbb796);
+}
+
+/* l'attache en bois sur le haut du cadre */
+.bd-hook {
+  position: absolute;
+  left: 50%;
+  top: -3.2cqw;
+  width: 7.5cqw;
+  height: 4.4cqw;
+  translate: -50% 0;
+  border-radius: 4cqw 4cqw 0.8cqw 0.8cqw;
+  background: radial-gradient(circle at 50% 40%, #fff 0 0.7cqw, transparent 0.8cqw), linear-gradient(180deg, #e7a24c, #c97f2c);
+  box-shadow: inset 0 -0.4cqw 0.5cqw rgba(110, 60, 10, 0.3);
+}
+
+.bd-hook::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2.2cqw;
+  width: 1.6cqw;
+  height: 2.6cqw;
+  translate: -50% 0;
+  border-radius: 0.8cqw;
+  background: linear-gradient(180deg, #d9963f, #b87022);
+}
+
+/* la surface : blanche, légèrement bleutée, coins arrondis, ombre intérieure */
+.bd-panel {
+  position: absolute;
+  inset: 2.6cqw;
+  overflow: hidden;
+  border-radius: 3cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8fe 60%, #eef1fb 100%);
+  box-shadow:
+    inset 0 0 0 0.15cqw rgba(160, 110, 50, 0.25),
+    inset 0 0.8cqw 2cqw rgba(31, 63, 143, 0.08);
+}
+
+/* le monument du pays, à l'encre bleue, en filigrane dans le coin */
+.bd-landmark {
+  position: absolute;
+  right: 1.5cqw;
+  bottom: 0;
+  width: 22cqw;
+  opacity: 0.22;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+
+.bd-cloud {
+  position: absolute;
+  width: 9cqw;
+  height: 3cqw;
+  border-radius: 999px;
+  background: rgba(190, 205, 245, 0.5);
+  filter: blur(0.3cqw);
+}
+
+.bd-cloud::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  bottom: 40%;
+  width: 45%;
+  height: 120%;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.bd-cloud-a {
+  right: 22cqw;
+  top: 12cqh;
+}
+
+.bd-cloud-b {
+  right: 3cqw;
+  top: 30cqh;
+  scale: 0.8;
+}
+
+.bd-eraser {
+  position: absolute;
+  right: 10cqw;
+  bottom: 0.8cqw;
+  width: 9cqw;
+  height: 2cqw;
+  border-radius: 0.6cqw;
+  background: linear-gradient(180deg, #f1eefb, #d4cfe9);
+  box-shadow: 0 0.3cqw 0.5cqw rgba(80, 70, 120, 0.25);
+}
+
+.bd-in {
+  position: absolute;
+  inset: 5cqw 5cqw 4.5cqw;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.bd-head {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+}
+
+.bd-chip {
+  padding: 0.8cqw 2cqw;
+  border-radius: 999px;
+  font-size: 2.6cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #1f4fd1;
+  background: #e8eeff;
+}
+
+.bd-title {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin: 0;
+  font-size: 5.2cqw;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #18254a;
+}
+
+.bd-title .flag-wave {
+  width: 6cqw;
+  height: 4cqw;
+}
+
+.bd-sub {
+  margin: 1.4cqw 0 0;
+  font-size: 2.4cqw;
+  color: #6b7790;
+}
+
+.bd-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 3cqw;
+  min-height: 0;
+  margin-top: 3cqw;
+}
+
+.bd-viz {
+  min-height: 0;
+  padding: 2.4cqw 3cqw;
+  border-radius: 2.4cqw;
+  font-size: 2.1cqw;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 0.15cqw rgba(31, 63, 143, 0.06),
+    0 1.6cqw 3cqw -2cqw rgba(31, 63, 143, 0.35);
+}
+
+.bd-note {
+  position: relative;
+  align-self: center;
+  padding: 5cqw 2.8cqw 2.8cqw;
+  border-radius: 2.4cqw;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 0.15cqw rgba(31, 63, 143, 0.06),
+    0 1.6cqw 3cqw -2cqw rgba(31, 63, 143, 0.35);
+}
+
+.bd-note p {
+  margin: 0;
+  font-size: 2.35cqw;
+  line-height: 1.75;
+  color: #26345a;
+}
+
+/* petite icône « graphique » qui dépasse en haut de la note */
+.bd-note-ico {
+  position: absolute;
+  top: -3cqw;
+  left: 2.8cqw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5cqw;
+  width: 6.4cqw;
+  height: 6.4cqw;
+  padding-bottom: 1.6cqw;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.8cqw 1.6cqw -0.6cqw rgba(31, 63, 143, 0.35);
+}
+
+.bd-note-ico i {
+  width: 0.9cqw;
+  border-radius: 0.3cqw;
+  background: #1f4fd1;
+}
+
+.bd-note-ico i:nth-child(1) { height: 1.4cqw; }
+.bd-note-ico i:nth-child(2) { height: 2.6cqw; }
+.bd-note-ico i:nth-child(3) { height: 1.9cqw; }
+
+/* le tableau change : le contenu glisse et sort du flou, morceau par morceau */
+.bd-in.is-in > * {
+  animation: bd-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bd-in.is-in > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.bd-in.is-in > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes bd-in {
+  from {
+    opacity: 0;
+    translate: 0 2cqw;
+    filter: blur(0.4cqw);
+  }
+}
+
+/* profils de clients, au tableau */
+.viz-personas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8em;
+  height: 100%;
+  align-content: center;
+}
+
+.viz-persona {
+  padding: 0.9em;
+  border-radius: 0.8em;
+  background: #f4f7ff;
+  opacity: 0;
+  translate: 0 0.8em;
+  transition:
+    opacity 0.45s calc(var(--i) * 0.16s),
+    translate 0.55s calc(var(--i) * 0.16s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viz.is-in .viz-persona {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.viz-persona:first-child {
+  background: #e6edff;
+  box-shadow: inset 0 0 0 0.12em #1f4fd1;
+}
+
+.viz-persona-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+
+.viz-persona-top b {
+  font-size: 1em;
+  color: #18254a;
+}
+
+.viz-persona-top em {
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  font-style: normal;
+  font-weight: 800;
+  color: #1f4fd1;
+}
+
+.viz-persona-age {
+  font-size: 0.8em;
+  color: #6b7790;
+}
+
+.viz-persona dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25em 0.5em;
+  margin: 0.6em 0 0;
+  font-size: 0.78em;
+  line-height: 1.45;
+}
+
+.viz-persona dt {
+  color: #8a93a6;
+}
+
+.viz-persona dd {
+  margin: 0;
+  color: #26345a;
+}
+
+/* ================================================================
+   Le lecteur : la pièce, le personnage animé
+   ================================================================ */
+
+.pl-room {
+  background:
+    radial-gradient(40% 50% at 12% 30%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, transparent 84%, rgba(160, 170, 220, 0.14) 84.2%, rgba(160, 170, 220, 0.2));
+}
+
+.pl-hill {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+  background: rgba(150, 165, 225, 0.16);
+  filter: blur(2px);
+}
+
+.pl-hill-a {
+  left: -6%;
+  width: 40%;
+  height: 26%;
+}
+
+.pl-hill-b {
+  left: 20%;
+  width: 30%;
+  height: 16%;
+}
+
+.pl-pet {
+  left: 1%;
+  bottom: 2%;
+  width: 29%;
+  animation: pl-breathe 3.2s ease-in-out infinite;
+}
+
+/* respiration au repos */
+@keyframes pl-breathe {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.008 1.018;
+  }
+}
+
+/* quand il parle : il hoche un peu la tête et se balance */
+.pl-pet.is-talking {
+  animation:
+    pl-breathe 3.2s ease-in-out infinite,
+    pl-talk 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes pl-talk {
+  from {
+    transform: rotate(-0.8deg) translateY(0);
+  }
+  to {
+    transform: rotate(0.8deg) translateY(-0.6%);
+  }
+}
+
+/* nouveau tableau : il se tourne vers lui (petit bond vers la droite) et s'exclame « ! » */
+.pl-pet.is-point .costume,
+.pl-pet.is-point > :not(.pl-spark):not(.pl-shadow) {
+  animation: pl-point 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pl-point {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  35% {
+    translate: 2% -5%;
+    rotate: 4deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+.pl-shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -1%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 40, 80, 0.25), transparent);
+  z-index: -1;
+}
+
+/* les petits traits jaunes « ! » au-dessus de sa tête */
+.pl-spark {
+  position: absolute;
+  top: 2%;
+  right: 4%;
+  width: 16%;
+  aspect-ratio: 1;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pl-spark i {
+  position: absolute;
+  bottom: 0;
+  width: 28%;
+  height: 70%;
+  border-radius: 999px;
+  background: #ffc83a;
+  box-shadow: 0 0 0.6cqw rgba(255, 190, 40, 0.6);
+}
+
+.pl-spark i:nth-child(1) {
+  left: 10%;
+  rotate: -18deg;
+}
+
+.pl-spark i:nth-child(2) {
+  left: 55%;
+  height: 50%;
+  rotate: 40deg;
+}
+
+.pl-pet.is-point .pl-spark {
+  animation: pl-spark 1.1s ease-out;
+}
+
+@keyframes pl-spark {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  20% {
+    opacity: 1;
+    scale: 1.1;
+  }
+  70% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* ================================================================
+   Fabrication : un tableau qui se remplit
+   ================================================================ */
+
+.mk-board {
+  position: absolute;
+  top: 10%;
+  right: 4%;
+  width: 64%;
+  height: 74%;
+  border-radius: 3.4cqw;
+  background: linear-gradient(160deg, #fae2bf, #f2c992 45%, #e9b677);
+  box-shadow: 0 2cqw 3cqw -1.6cqw rgba(120, 80, 30, 0.35);
+}
+
+.mk-hook {
+  position: absolute;
+  left: 50%;
+  top: -2.4cqw;
+  width: 5cqw;
+  height: 3cqw;
+  translate: -50% 0;
+  border-radius: 3cqw 3cqw 0.5cqw 0.5cqw;
+  background: linear-gradient(180deg, #e7a24c, #c97f2c);
+}
+
+.mk-panel {
+  position: absolute;
+  inset: 1.8cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(180deg, #fff, #f3f5fc);
+}
+
+/* ================================================================
+   Barre de gauche : sous-parties du cours
+   ================================================================ */
+
+.st-nav-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 6px 21px;
+  padding-left: 10px;
+  border-left: 1.5px solid rgba(31, 63, 143, 0.12);
+}
+
+.st-nav-sub a {
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+.st-nav-sub a small {
+  margin-left: auto;
+  font-size: 11px;
+  color: #a3abbd;
+}
+
+/* ================================================================
+   Page d'une partie : captures, ce qu'il dit, points détaillés
+   ================================================================ */
+
+.st-block-h {
+  margin-top: 28px;
+}
+
+.st-parts {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.st-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  animation: st-up 0.5s calc(0.15s + var(--i) * 0.08s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* la capture : le tableau en petit, dans un décor clair ; un clic lance le cours à cet endroit */
+.st-cap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #eef2ff, #f8f6f0);
+  cursor: pointer;
+}
+
+.st-cap .bd {
+  inset: 13% 4% 5%;
+}
+
+.st-cap .bd-string,
+.st-cap .bd-hanger,
+.st-cap .bd-hook {
+  display: none;
+}
+
+.st-cap-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px -8px rgba(15, 27, 51, 0.5);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.2s,
+    scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.st-cap:hover .st-cap-play,
+.st-cap:focus-visible .st-cap-play {
+  opacity: 1;
+  scale: 1;
+}
+
+.st-cap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 27, 51, 0);
+  transition: background 0.2s;
+}
+
+.st-cap:hover::after {
+  background: rgba(15, 27, 51, 0.12);
+}
+
+.st-part-n {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.st-part h2 {
+  margin: 2px 0 12px;
+  font-size: 20px;
+  color: var(--text);
+}
+
+.st-said {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #3a4664;
+  background: #f6f7fb;
+}
+
+.st-said svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+.st-points {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #26345a;
+}
+
+.st-points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* profils détaillés */
+.st-personas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.st-persona {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  animation: st-up 0.5s calc(0.2s + var(--i) * 0.08s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-persona:first-child {
+  border-color: rgba(31, 79, 209, 0.4);
+  box-shadow: 0 10px 24px -18px rgba(31, 79, 209, 0.7);
+}
+
+.st-persona header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.st-persona header b {
+  font-size: 16px;
+}
+
+.st-persona header span {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.st-persona header em {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.st-share {
+  display: block;
+  height: 5px;
+  margin: 8px 0 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31, 63, 143, 0.08);
+}
+
+.st-share i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.st-persona dl {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px 10px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.st-persona dt {
+  color: #8a93a6;
+}
+
+.st-persona dd {
+  margin: 0;
+  color: #26345a;
+}
+
+.st-tag {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--accent);
+  background: #eef3ff;
+}
+
+/* ================================================================
+   刘看山助手 : la discussion
+   ================================================================ */
+
+.st-ava {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #eef2ff, #dfe6fb);
+}
+
+.st-ava img {
+  width: 150%;
+  max-width: none;
+  height: auto;
+  margin-top: 30%;
+}
+
+/* --- 刘看山助手 : plein écran, façon ChatGPT, avec l'orbe --- */
+.st-main:has(.st-sec-chat.is-on) {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding-bottom: 0;
+}
+
+/* le chat prend toute la hauteur qui reste : le champ est collé en bas de l'écran */
+.st-main:has(.st-sec-chat.is-on) .st-sections {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.st-sec-chat.is-on {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.st-sec-chat.is-on .ch {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.st-sec-chat .ch-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ch {
+  --ch-w: 760px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 96px);
+  min-height: 460px;
+}
+
+/* accueil : orbe + question au centre */
+.ch-hero {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 0 20px 26px;
+  text-align: center;
+}
+
+/* Liu en peluche (liu-pet.ts) : il arrive en douceur, regarde la souris, saute quand on clique */
+.ch-pet {
+  display: block;
+  width: 120px;
+  margin-bottom: 6px;
+  animation: ch-orb-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch-hero h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink-blue);
+  animation: ch-rise 0.7s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch-hero p {
+  max-width: 560px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--soft);
+  animation: ch-rise 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch.is-empty .ch-list {
+  display: none;
+}
+
+.ch:not(.is-empty) .ch-hero {
+  display: none;
+}
+
+/* la conversation : une colonne centrée, la barre de défilement au bord */
+.ch-list {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(180deg, transparent, #000 28px, #000 calc(100% - 20px), transparent);
+}
+
+.ch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: min(var(--ch-w), 100%);
+  margin: 0 auto;
+  padding: 36px 20px 28px;
+}
+
+.ch-msg {
+  display: flex;
+  gap: 14px;
+  animation: ch-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch-msg.is-me {
+  justify-content: flex-end;
+}
+
+/* petit Liu devant chaque réponse */
+.ch-ava {
+  flex: none;
+  display: block;
+  width: 34px;
+  margin-top: -6px;
+}
+
+/* il « réfléchit » : petits sauts */
+.ch-ava.is-thinking .bob {
+  animation: ch-ava-think 0.7s ease-in-out infinite;
+}
+
+@keyframes ch-ava-think {
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+.ch-bubble {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.ch-msg.is-me .ch-bubble {
+  max-width: 78%;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: #ebeef6;
+}
+
+.ch-bubble p {
+  margin: 0;
+}
+
+.ch-bubble p + p,
+.ch-bubble ul + p {
+  margin-top: 10px;
+}
+
+.ch-bubble ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.ch-bubble li + li {
+  margin-top: 4px;
+}
+
+.ch-bubble b {
+  color: var(--ink-blue);
+}
+
+.ch-think {
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(90deg, #8b95ad 0%, #8b95ad 35%, #1f4fd1 50%, #8b95ad 65%, #8b95ad 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ch-shine 1.6s linear infinite;
+}
+
+/* le champ : au milieu au début, en bas ensuite */
+.ch-dock {
+  display: grid;
+  gap: 14px;
+  width: min(var(--ch-w), 100%);
+  margin: 0 auto auto;
+  padding: 0 20px 18px;
+  animation: ch-rise 0.7s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch:not(.is-empty) .ch-dock {
+  margin-bottom: 0;
+}
+
+.ch-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 22px;
+  border: 1px solid rgba(31, 63, 143, 0.12);
+  border-radius: 30px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(20, 35, 80, 0.04),
+    0 16px 40px -22px rgba(20, 40, 110, 0.4);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.ch-form:focus-within {
+  border-color: rgba(31, 79, 209, 0.35);
+  box-shadow:
+    0 0 0 4px rgba(31, 79, 209, 0.08),
+    0 16px 40px -22px rgba(20, 40, 110, 0.45);
+}
+
+.ch-form input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: none;
+  outline: none;
+}
+
+.ch-form input::placeholder {
+  color: #9aa3b8;
+}
+
+.ch-form .mic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ch-form button[type='submit'] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+.ch-form button[type='submit']:hover {
+  transform: scale(1.06);
+}
+
+.ch-asks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ch:not(.is-empty) .ch-asks {
+  display: none;
+}
+
+.ch-asks button {
+  padding: 9px 16px;
+  border: 1px solid rgba(31, 63, 143, 0.12);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  animation: ch-rise 0.6s calc(0.4s + var(--i, 0) * 0.07s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    translate 0.2s;
+}
+
+.ch-asks button:hover {
+  translate: 0 -1px;
+  border-color: rgba(31, 79, 209, 0.3);
+  background: #fff;
+}
+
+.ch-hint {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: #9aa3b8;
+}
+
+/* réponse du moteur : points avec leurs sources, ligne « 依据 », questions suivantes */
+.ch-points {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.ch-points li {
+  margin: 6px 0;
+}
+
+.ch-ev {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.ch-ev > a,
+.ch-ev > span {
+  color: #5b6b8f;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 79, 209, 0.25);
+}
+
+.ch-ev a:hover {
+  color: var(--accent);
+}
+
+.ch-none {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #a0a8ba;
+}
+
+.ch-src {
+  margin: 10px 0 0 !important;
+  font-size: 12px;
+  color: #8a94aa;
+}
+
+.ch-src mark {
+  color: #3d4b6b;
+  background: linear-gradient(transparent 55%, rgba(31, 79, 209, 0.14) 0);
+}
+
+.ch-follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ch-follow button {
+  padding: 6px 12px;
+  border: 1px solid rgba(31, 63, 143, 0.14);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+
+.ch-follow button:hover {
+  border-color: rgba(31, 79, 209, 0.35);
+}
+
+.ch-quote {
+  margin: 6px 0 !important;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  background: #f4f7ff;
+}
+
+.ch-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 2px;
+}
+
+.ch-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a3abbd;
+  animation: ch-dot 0.9s ease-in-out infinite;
+}
+
+.ch-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ch-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ch-dot {
+  50% {
+    translate: 0 -4px;
+    background: var(--accent);
+  }
+}
+
+
+@keyframes ch-orb-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    filter: blur(12px);
+  }
+}
+
+@keyframes ch-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes ch-shine {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-pet,
+  .ch-hero h2,
+  .ch-hero p,
+  .ch-dock,
+  .ch-asks button,
+  .ch-msg {
+    animation: none;
+  }
+}
+
+/* ================================================================
+   微信智能体 : réglages + aperçu sur un téléphone
+   ================================================================ */
+
+.wx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.wx-form {
+  display: grid;
+  gap: 20px;
+}
+
+.wx-field {
+  display: grid;
+  gap: 8px;
+}
+
+.wx-field > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a4664;
+}
+
+.wx-field input[type='text'],
+.wx-field select {
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 63, 143, 0.18);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  background: #fff;
+}
+
+/* jour + heure du周报, côte à côte */
+.wx-when {
+  display: flex;
+  gap: 10px;
+}
+
+.wx-when select {
+  flex: 1;
+}
+
+/* « 已开启 · 下次推送：周一 08:00 » : texte surligné (pas de pastille) */
+.wx-next:not(:empty) {
+  justify-self: start;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a7f4b;
+  background: linear-gradient(transparent 62%, rgba(26, 127, 75, 0.18) 62%);
+}
+
+.wx-seg {
+  display: inline-flex;
+  justify-self: start;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(31, 63, 143, 0.07);
+}
+
+.wx-seg button {
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--soft);
+  background: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.wx-seg button.is-on {
+  color: var(--accent);
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(31, 63, 143, 0.15);
+}
+
+.wx-feeds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wx-feed {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.wx-feed input {
+  position: absolute;
+  opacity: 0;
+}
+
+.wx-feed i {
+  grid-row: span 2;
+  width: 34px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: #d6dbe6;
+  transition: background 0.2s;
+}
+
+.wx-feed i::after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: translate 0.2s;
+}
+
+.wx-feed:has(input:checked) {
+  border-color: rgba(31, 79, 209, 0.35);
+  background: #f6f8ff;
+}
+
+.wx-feed:has(input:checked) i {
+  background: #07c160;
+}
+
+.wx-feed:has(input:checked) i::after {
+  translate: 14px 0;
+}
+
+.wx-feed:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+
+.wx-feed b {
+  font-size: 14px;
+}
+
+.wx-feed small {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.wx-bind {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f6f7fb;
+}
+
+.wx-bind b {
+  display: block;
+  font-size: 14px;
+}
+
+.wx-bind small {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.wx-qr {
+  flex: none;
+  width: 76px;
+  padding: 6px;
+  border-radius: 8px;
+  color: #1c2a4a;
+  background: #fff;
+}
+
+.wx-qr svg {
+  display: block;
+}
+
+.wx-save {
+  justify-self: start;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #07c160;
+  cursor: pointer;
+}
+
+.wx-saved {
+  min-height: 1em;
+  margin: -10px 0 0;
+  font-size: 13px;
+  color: #137a4b;
+}
+
+/* le téléphone */
+.wx-phone {
+  position: sticky;
+  top: 20px;
+  padding: 10px;
+  border-radius: 38px;
+  background: #1c2230;
+  box-shadow: 0 30px 50px -30px rgba(15, 27, 51, 0.6);
+}
+
+.wx-screen {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #ededed;
+}
+
+.wx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 34px 16px 12px;
+  font-size: 15px;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ddd;
+}
+
+.wx-bar b {
+  font-size: 15px;
+}
+
+.wx-chat {
+  flex: 1;
+  padding: 14px 12px;
+}
+
+.wx-time {
+  margin: 0 0 12px;
+  font-size: 11px;
+  text-align: center;
+  color: #999;
+}
+
+.wx-msg {
+  display: flex;
+  gap: 8px;
+}
+
+.wx-msg .st-ava {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.wx-bubble {
+  position: relative;
+  max-width: 80%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #191919;
+  background: #fff;
+}
+
+.wx-bubble::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  background: #fff;
+}
+
+.wx-bubble p {
+  margin: 0;
+}
+
+.wx-bubble ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+}
+
+.wx-bubble li b {
+  display: block;
+}
+
+.wx-empty {
+  color: #999;
+}
+
+.wx-input {
+  height: 54px;
+  padding: 10px 12px;
+  border-top: 1px solid #ddd;
+  background: #f7f7f7;
+}
+
+.wx-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.wx-input input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  outline: 0;
+  font: inherit;
+  font-size: 14px;
+  color: #191919;
+  background: #fff;
+}
+
+.wx-input .wx-go {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #07c160;
+  cursor: pointer;
+}
+
+.wx-input .mic.mic.mic {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* mes messages : à droite, en vert WeChat */
+.wx-msg.is-me {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.wx-msg.is-me .wx-bubble {
+  background: #95ec69;
+}
+
+.wx-msg.is-me .wx-bubble::before {
+  left: auto;
+  right: -5px;
+  background: #95ec69;
+}
+
+.wx-msg.is-real:not(.is-me) {
+  margin-top: 12px;
+}
+
+@media (max-width: 1180px) {
+  .st-part {
+    grid-template-columns: 1fr;
+  }
+
+  .st-personas {
+    grid-template-columns: 1fr;
+  }
+
+  .wx {
+    grid-template-columns: 1fr;
+  }
+
+  .wx-phone {
+    position: static;
+    justify-self: center;
+    width: 300px;
+  }
+}
+
+@media (max-width: 860px) {
+  .wx-feeds {
+    grid-template-columns: 1fr;
+  }
+
+  .ch {
+    height: calc(100svh - 150px);
+  }
+
+  .ch-col,
+  .ch-dock {
+    padding-inline: 4px;
+  }
+}
+
+/* dans une capture (un bouton), les grilles du tableau gardent toute leur largeur */
+.bd .viz,
+.bd .viz-personas,
+.bd .viz-stats,
+.bd .viz-rows,
+.bd .viz-list {
+  justify-items: stretch;
+  text-align: left;
+}
+
+/* au tableau, les profils restent courts : nom, part, âge, budget (le détail est dans la page) */
+.bd-viz {
+  overflow: hidden;
+}
+
+.bd .viz-persona dt:nth-of-type(n + 2),
+.bd .viz-persona dd:nth-of-type(n + 2) {
+  display: none;
+}
+
+.bd .viz-persona {
+  padding: 0.8em 0.9em;
+}
+
+.bd .viz-persona dl {
+  font-size: 0.85em;
+}
+
+.viz-persona-top {
+  display: block;
+}
+
+.viz-persona-top b,
+.viz-persona-top em {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.viz-persona dd {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bd-body {
+  grid-template-columns: minmax(0, 1fr) 27%;
+}
+
+.viz-stat b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1.9em;
+}
+
+.viz-stat small,
+.viz-stat span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* avatar : on cadre la tête du personnage */
+.st-ava {
+  place-items: start;
+}
+
+.st-ava img {
+  width: 165%;
+  margin: 6% 0 0 -22%;
+}
+
+/* bouton du menu (téléphone uniquement) : trois traits qui deviennent une croix */
+.st-menu-btn {
+  display: none;
+  place-content: center;
+  gap: 4px;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.st-menu-btn i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition:
+    translate 0.25s,
+    rotate 0.25s,
+    opacity 0.2s;
+}
+
+.st-side.is-open .st-menu-btn i:nth-child(1) {
+  translate: 0 6px;
+  rotate: 45deg;
+}
+
+.st-side.is-open .st-menu-btn i:nth-child(2) {
+  opacity: 0;
+}
+
+.st-side.is-open .st-menu-btn i:nth-child(3) {
+  translate: 0 -6px;
+  rotate: -45deg;
+}
+
+/* ordinateur : le menu est simplement la barre de gauche */
+@media (min-width: 861px) {
+  .st-drawer {
+    display: contents;
+  }
+}
+
+@media (max-width: 860px) {
+  /* la barre du haut reste collée en haut pendant qu'on fait défiler */
+  .studio {
+    display: block;
+  }
+
+  .st-menu-btn {
+    display: grid;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-kpi {
+    padding: 12px 14px;
+  }
+
+  .st-kpi b {
+    font-size: 18px;
+  }
+
+  .st-head h1 {
+    font-size: 24px;
+  }
+
+  .st-part {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .wx-phone {
+    width: min(300px, 100%);
+  }
+}
+
+/* --- carte d'entrée dans la salle de classe --- */
+.st-enter {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9.4;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(60% 50% at 70% 40%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #f1f3fd, #eceefb);
+  cursor: pointer;
+  container-type: inline-size;
+  animation: st-sec-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-enter-board {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  width: 72%;
+  aspect-ratio: 1564 / 971;
+  transition: scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-enter:hover .st-enter-board {
+  scale: 1.015;
+}
+
+.st-enter-pet {
+  position: absolute;
+  left: 7%;
+  bottom: 3%;
+  width: 17%;
+}
+
+.st-enter-pet .costume-img {
+  display: block;
+  width: 100%;
+}
+
+/* voile + bouton au centre */
+.st-enter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(16, 24, 44, 0.08), rgba(16, 24, 44, 0.28));
+  transition: background 0.3s;
+}
+
+.st-enter:hover::after {
+  background: radial-gradient(60% 60% at 50% 50%, rgba(16, 24, 44, 0.04), rgba(16, 24, 44, 0.2));
+}
+
+.st-enter-cta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  translate: -50% -50%;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.st-enter-cta i {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 8cqw, 88px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--accent);
+  background: #fff;
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.2),
+    0 16px 36px -12px rgba(16, 24, 44, 0.6);
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.st-enter:hover .st-enter-cta i {
+  scale: 1.07;
+}
+
+.st-enter-cta i svg {
+  width: 40%;
+  height: 40%;
+  margin-left: 6%;
+}
+
+.st-enter-cta b {
+  font-size: clamp(17px, 2.2cqw, 24px);
+  letter-spacing: 0.06em;
+}
+
+.st-enter-cta small {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* --- 微信智能体 : vrai compte de test --- */
+.wx-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wx-send {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #07a050;
+  background: rgba(7, 193, 96, 0.1);
+  cursor: pointer;
+}
+
+.wx-send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.wx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: normal;
+  color: #8a94ab;
+}
+
+.wx-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c3c9d8;
+}
+
+.wx-status.is-ok {
+  color: #137a4b;
+}
+
+.wx-status.is-ok::before {
+  background: #07c160;
+}
+
+.wx-bind small {
+  display: block;
+}
+
+.wx-qr.is-real {
+  width: 96px;
+}
+
+.wx-qr img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* le vrai message envoyé, dans le téléphone d'aperçu */
+.wx-msg.is-real {
+  animation: wx-real-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wx-msg.is-real .wx-bubble {
+  white-space: pre-wrap;
+}
+
+.wx-time.is-real {
+  animation: wx-real-in 0.3s ease both;
+}
+
+.wx-chat {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+@keyframes wx-real-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* « 查看依据 » sous une scène : les chiffres et leurs avis comptés */
+.st-proofs {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.st-proofs > small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.st-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 10px 14px;
+  border: 1px solid rgba(10, 92, 255, 0.14);
+  border-radius: 14px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: #f5f8ff;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.st-proof:hover {
+  border-color: rgba(10, 92, 255, 0.4);
+  background: #eef3ff;
+}
+
+.st-proof b {
+  font-size: 14px;
+}
+
+.st-proof span {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.st-proof em {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 600;
+  color: #0a5cff;
+}
+
+/* « 出海须知 » : règles et sources officielles */
+.st-rules {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f7f8fb;
+}
+
+.st-rules-h {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+.st-rules-h small {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--soft);
+}
+
+.st-rule b {
+  font-size: 14px;
+}
+
+.st-rule p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.st-rule .st-rule-do {
+  color: #0a5cff;
+}
+
+.st-rule-src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px !important;
+}
+
+.st-rule-src a {
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  color: #3a4560;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e3e7f0;
+}
+
+.st-rule-src a::after {
+  content: ' ↗';
+}
+
+.st-rule-src a:hover {
+  border-color: #0a5cff;
+  color: #0a5cff;
+}
+
+/* « ! » dans la barre de gauche : quelque chose attend la personne dans ce compartiment */
+.st-alert {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: 50%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(160deg, #ff5a4e, #e5352b);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 3px 8px -2px rgba(229, 53, 43, 0.55);
+  animation:
+    st-alert-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    st-alert-ring 2.4s 0.6s ease-out 3;
+}
+
+@keyframes st-alert-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* trois petites ondes au début, puis le point reste calme */
+@keyframes st-alert-ring {
+  0% {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 2px rgba(229, 53, 43, 0.45),
+      0 3px 8px -2px rgba(229, 53, 43, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 10px rgba(229, 53, 43, 0),
+      0 3px 8px -2px rgba(229, 53, 43, 0.55);
+  }
+}
+
+/* téléphone : un petit point rouge sur le bouton du menu quand un « ! » est caché dedans */
+.st-menu-btn.has-alert {
+  position: relative;
+}
+
+.st-menu-btn.has-alert::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5352b;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-alert {
+    animation: none;
+  }
+}
+
+/* 实战演练 : la grande carte pour commencer */
+/* 实战演练 : aperçu flouté du visual novel, bouton au centre, Liu accroché au coin en haut à droite */
+.st-vnp-wrap {
+  position: relative;
+  margin-top: 34px;
+}
+
+.st-vnp {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  min-height: 300px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  color: #fff;
+  background: linear-gradient(160deg, #9fb6e8 0%, #c9b8e6 55%, #f3cfb4 100%);
+  box-shadow: 0 30px 60px -34px rgba(20, 40, 110, 0.55);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.st-vnp-scene {
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  filter: blur(9px) saturate(1.1);
+  transform: scale(1.02);
+  transition: filter 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-vnp:hover .st-vnp-scene {
+  filter: blur(6px) saturate(1.15);
+  transform: scale(1.05);
+}
+
+.st-vnp-scene img {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.st-vnp-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.st-vnp-who {
+  left: 54%;
+  bottom: 10%;
+  height: 74%;
+}
+
+.st-vnp-me {
+  left: 16%;
+  bottom: 6%;
+  height: 58%;
+}
+
+/* la boîte de dialogue du jeu, en bas, juste devinée */
+.st-vnp-box {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 9%;
+  display: grid;
+  gap: 10px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.st-vnp-box i {
+  display: block;
+  height: 10px;
+  border-radius: 9px;
+  background: rgba(31, 63, 143, 0.25);
+}
+
+.st-vnp-box i + i {
+  width: 60%;
+}
+
+/* voile pour que le bouton ressorte */
+.st-vnp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 55% 60% at 50% 50%, rgba(12, 22, 60, 0.38), rgba(12, 22, 60, 0.12) 70%, rgba(12, 22, 60, 0.05));
+}
+
+.st-vnp-c {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.st-vnp-play {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.22), 0 18px 40px -10px rgba(10, 30, 90, 0.55);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+}
+
+.st-vnp-play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+}
+
+.st-vnp:hover .st-vnp-play {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.18), 0 22px 46px -10px rgba(10, 30, 90, 0.6);
+}
+
+.st-vnp-c b {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 14px rgba(10, 25, 70, 0.45);
+}
+
+.st-vnp-c small {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* infos en texte surligné, pas de pastille */
+.st-vnp-c mark {
+  padding: 0 2px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent 55%, rgba(31, 79, 209, 0.85) 55%, rgba(31, 79, 209, 0.85) 92%, transparent 92%);
+}
+
+/* Liu accroché au coin : la moitié du bas passe derrière la carte, il salue */
+.st-vnp-liu {
+  position: absolute;
+  z-index: 0;
+  top: -78px;
+  right: 34px;
+  width: 112px;
+  aspect-ratio: 860 / 1100;
+  rotate: 10deg;
+  transform-origin: 50% 100%;
+  animation: st-vnp-sway 3.6s ease-in-out infinite;
+}
+
+.st-vnp-liu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* l'œil fermé est un petit morceau d'image : posé sur l'œil (cases de mascot.ts, WAVE), pas étiré sur tout le corps */
+.st-vnp-liu img.st-vnp-shut {
+  inset: auto;
+  left: 45.79%;
+  top: 23.44%;
+  width: 12.91%;
+  height: auto;
+}
+
+.st-vnp-shut {
+  opacity: 0;
+  animation: st-vnp-blink 4.2s infinite;
+}
+
+.st-vnp-eye {
+  animation: st-vnp-open 4.2s infinite;
+}
+
+@keyframes st-vnp-sway {
+  0%,
+  100% {
+    rotate: 10deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+@keyframes st-vnp-blink {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+}
+
+@keyframes st-vnp-open {
+  0%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+}
+
+.st-vnp-note {
+  max-width: 720px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-vnp-liu,
+  .st-vnp-eye,
+  .st-vnp-shut {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-vnp-wrap {
+    margin-top: 48px;
+  }
+
+  .st-vnp {
+    aspect-ratio: 4 / 3.4;
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  .st-vnp-scene {
+    filter: blur(7px) saturate(1.1);
+  }
+
+  .st-vnp-bg {
+    object-position: 50% 60%;
+  }
+
+  .st-vnp-who {
+    left: 50%;
+    height: 66%;
+  }
+
+  .st-vnp-me {
+    left: 4%;
+    height: 48%;
+  }
+
+  .st-vnp-box {
+    left: 8%;
+    right: 8%;
+    padding: 16px 18px;
+  }
+
+  .st-vnp-play {
+    width: 70px;
+    height: 70px;
+  }
+
+  .st-vnp-c b {
+    font-size: 20px;
+  }
+
+  .st-vnp-liu {
+    top: -58px;
+    right: 18px;
+    width: 82px;
+  }
+}
+
+/* téléphone : le chat prend tout l'écran sous la barre du haut (après les règles du chat plein écran) */
+@media (max-width: 860px) {
+  .st-main:has(.st-sec-chat.is-on) {
+    height: calc(100svh - 74px);
+  }
+}
+
+/* tant que le cours se fabrique, ses catégories ne sont pas encore là (ni sous « 课程视频 », ni en bas) */
+.is-building .st-chapters,
+.is-building .st-nav-sub {
+  display: none;
+}
+
+/* =====================================================================
+   Chargement du cours (demande d'Amir) : un vrai tableau blanc, « 课程加载中… » écrit à la main, un petit livre,
+   une barre tracée au feutre que Liu remplit de hachures, le pourcentage et l'étape écrits à la main.
+   Même taille que la carte du lecteur (.st-enter) : à la fin, le tableau s'efface par-dessus, sans saut.
+   ===================================================================== */
+
+.st-making {
+  display: block;
+}
+
+.st-making.is-over {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+
+.mk-wb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.4;
+  container-type: inline-size;
+  overflow: visible;
+}
+
+/* le tableau : la photo du vrai tableau (cadre bois, coins alu, reflets), comme en classe */
+.mk-wb::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 2%;
+  border: 3cqw solid transparent;
+  border-image: url('/scenery/whiteboard.webp') 60 fill / 3cqw stretch;
+  filter: drop-shadow(0 0.3cqw 0.4cqw rgba(20, 25, 45, 0.25)) drop-shadow(0 1cqw 1.6cqw rgba(20, 25, 45, 0.16));
+}
+
+.mk-ink {
+  position: absolute;
+  inset: 0 0 2%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 7%;
+  font-family: 'WenKai Board', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  color: #1f4fc8;
+  text-shadow: 0 0 0.03em rgba(27, 53, 144, 0.3);
+}
+
+/* le titre, écrit lettre par lettre */
+.mk-h {
+  margin: 0;
+  font-size: 5.6cqw;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  rotate: -0.8deg;
+}
+
+.mk-h > span {
+  display: inline-block;
+  clip-path: inset(-20% 100% -20% -10%);
+  animation: mk-ink 0.32s linear forwards;
+  animation-delay: calc(0.2s + var(--k) * 0.3s);
+}
+
+.mk-h > span:nth-child(2n) {
+  translate: 0 0.04em;
+  rotate: 1.5deg;
+}
+
+.mk-h > span:nth-child(3n) {
+  rotate: -2deg;
+}
+
+@keyframes mk-ink {
+  to {
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+/* les trois points qui « respirent », une fois le titre écrit */
+.mk-dots i {
+  font-style: normal;
+  animation: mk-dot 1.4s ease-in-out infinite;
+  animation-delay: calc(2s + var(--d, 0s));
+}
+
+.mk-dots i:nth-child(2) {
+  --d: 0.2s;
+}
+
+.mk-dots i:nth-child(3) {
+  --d: 0.4s;
+}
+
+@keyframes mk-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.mk-wb svg {
+  fill: none;
+  stroke: #1f56d0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mk-ul {
+  width: 52%;
+  height: 1.6cqw;
+  margin-top: 0.4cqw;
+}
+
+.mk-ul path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mk-draw 0.6s ease-out 1.9s forwards;
+}
+
+.mk-ul path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.32cqw;
+}
+
+.mk-book {
+  width: 10cqw;
+  margin-top: 1.2cqw;
+  stroke-width: 2.6;
+}
+
+.mk-book path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mk-draw 1s ease-out 2.3s forwards;
+}
+
+.mk-book .mk-rays {
+  animation:
+    mk-draw 0.5s ease-out 3.1s forwards,
+    mk-ray 1.6s ease-in-out 3.6s infinite;
+}
+
+@keyframes mk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mk-ray {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* la barre : un contour tracé à la main, rempli de hachures au feutre */
+.mk-row {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  width: 70%;
+  margin-top: 1.6cqw;
+  padding-left: 6%;
+}
+
+.mk-wb .mk-bar {
+  position: relative;
+  flex: 1;
+  height: 5.4cqw;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mk-out {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mk-out path {
+  fill: #1f56d0;
+  stroke: none;
+}
+
+.mk-fill {
+  position: absolute;
+  inset: 0.5cqw 0.4cqw;
+  width: calc(100% - 0.8cqw);
+  height: calc(100% - 1cqw);
+  overflow: visible;
+  clip-path: inset(-20% 100% -20% 0);
+}
+
+.mk-fill path {
+  stroke: #1f56d0;
+  stroke-width: 0.36cqw;
+  vector-effect: non-scaling-stroke;
+}
+
+
+.mk-pct {
+  flex-shrink: 0;
+  width: 8cqw;
+  margin: 0;
+  font-size: 3.4cqw;
+  rotate: 0.6deg;
+}
+
+.mk-pct b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-wb .mk-say {
+  position: static;
+  max-width: 80%;
+  min-height: 1.4em;
+  margin: 1.4cqw 0 0;
+  padding: 0;
+  font-size: 2.1cqw;
+  line-height: 1.4;
+  text-align: center;
+  color: #1d2852;
+  background: none;
+  filter: none;
+}
+
+.mk-wb .mk-say::after {
+  display: none;
+}
+
+/* Liu, debout devant le tableau, le bras levé : il colorie la barre */
+.mk-wb .cr-pet {
+  position: absolute;
+  left: 18%;
+  top: 30%;
+  bottom: auto;
+  z-index: 4;
+  width: 18%;
+  animation: none;
+  filter: drop-shadow(0.1em 0.16em 0.12em rgba(15, 20, 40, 0.3)) drop-shadow(0.6em 0.45em 0.7em rgba(15, 20, 40, 0.14));
+}
+
+.mk-wb .cr-pet::after {
+  display: none;
+}
+
+/* le feutre gratte : un petit va-et-vient quand il colorie (pas quand il attend) */
+.st-making.is-moving .mk-wb .cr-pet > * {
+  animation: mk-scrib 0.22s ease-in-out infinite alternate;
+}
+
+.st-making.is-done .mk-wb .cr-pet > * {
+  animation: none;
+}
+
+@keyframes mk-scrib {
+  to {
+    translate: 0.15cqw -0.5cqw;
+  }
+}
+
+.mk-hint {
+  position: absolute;
+  left: 8%;
+  bottom: 9.5%;
+  z-index: 2;
+  max-width: 44%;
+  margin: 0;
+  font-family: 'WenKai Board', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  font-size: 1.6cqw;
+  line-height: 1.4;
+  color: #5b74bf;
+}
+
+/* la fin : le tableau s'efface et laisse voir le lecteur, à la même place */
+.st-making.is-gone {
+  opacity: 0;
+  scale: 1;
+  transition: opacity 0.5s ease;
+}
+
+@media (max-width: 760px) {
+  .mk-wb {
+    border-radius: 16px;
+  }
+
+  .mk-h {
+    font-size: 6.4cqw;
+  }
+
+  .mk-say {
+    font-size: 3cqw;
+  }
+
+  .mk-hint {
+    font-size: 2.6cqw;
+    max-width: 40%;
+  }
+
+  .mk-wb .cr-pet {
+    width: 17%;
+  }
+
+  /* sur téléphone, la petite phrase du bas gênerait Liu : seule l'annonce « le début est prêt » reste */
+  .mk-hint:not(.is-news) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-h > span {
+    animation: none;
+    clip-path: none;
+  }
+
+  .mk-wb svg path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .mk-wb .cr-pet > * {
+    animation: none;
+  }
+}
+
+/* le pourcentage : écrit au feutre, à la même taille que le reste (l'ancien style le grossissait) */
+.mk-wb .mk-pct,
+.mk-wb .mk-pct b {
+  font-family: inherit;
+  font-size: 3.4cqw;
+  font-weight: 400;
+  line-height: 1;
+  color: #1f4fc8;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .mk-wb .mk-pct,
+  .mk-wb .mk-pct b {
+    font-size: 4.4cqw;
+  }
+}
+
+/* le tableau du chargement : centré, 90 % de la largeur (même marge à gauche et à droite), même photo et même
+   cadre que le tableau de la carte du cours ; le bloc garde la hauteur de la carte (16 / 9,4), donc à la fin
+   rien en dessous ne bouge (le tableau s'efface). Marges en % de la largeur. */
+.mk-wb {
+  width: 90%;
+  aspect-ratio: 1564 / 971;
+  margin: 1.4% auto calc(58.75% - 1.4% - 90% * 971 / 1564);
+}
+
+.mk-wb::before {
+  inset: 0;
+  border-width: 3.54cqw;
+  border-image: url('/scenery/whiteboard.webp') 60 fill / 3.54cqw stretch;
+}
+
+.mk-ink {
+  inset: 0;
+}
+
+.st-making.is-over {
+  inset: 0;
+  background: #fff;
+}
+
+/* la marge du haut du tableau reste dans le bloc (sinon elle « fuit » au-dessus et tout se décale à la fin) */
+.st-making:not([hidden]) {
+  display: flow-root;
+}
+
+/* sur téléphone, l'indicateur « 课程制作中 » a sa propre ligne : à la fin on le cache sans retirer sa place,
+   sinon toute la page remonte d'un coup au moment où le tableau du chargement laisse place au cours */
+@media (max-width: 760px) {
+  .st-progress.is-done {
+    display: flex;
+    visibility: hidden;
+  }
+}
+
+/* le logo ZhihuAtlas dans la barre de gauche */
+.st-brand .zl {
+  --zl-h: 36px;
+}
+
+/* ================================================================
+   Barre latérale épurée (ordinateur) : fond blanc, icônes fines
+   et grises, titres de rubrique discrets, compteurs en gris ; la rubrique ouverte en bleu sur un fond
+   très clair. Le logo est au milieu de la barre (le globe seul de la boucle tombe au centre).
+   ================================================================ */
+@media (min-width: 861px) {
+  .st-side {
+    gap: 10px;
+    padding: 22px 14px 18px;
+    border-right: 1px solid rgba(15, 23, 42, 0.16);
+    background: #fff;
+  }
+
+  .st-brand {
+    justify-content: center;
+    padding: 2px 0 6px;
+  }
+
+  .st-project {
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(15, 23, 42, 0.2);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 16px -12px rgba(31, 63, 143, 0.35);
+  }
+
+  .st-project b {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .st-project small {
+    font-size: 12px;
+    color: #8d96a8;
+  }
+
+  .st-nav {
+    gap: 1px;
+  }
+
+  .st-nav-h {
+    margin: 18px 12px 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: #a3abbb;
+  }
+
+  .st-nav a,
+  .st-others a,
+  .st-back {
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #4a5470;
+  }
+
+  .st-nav a > svg,
+  .st-back > svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    stroke-width: 1.6;
+    color: #8f98ab;
+    transition: color 0.2s;
+  }
+
+  .st-nav a:hover,
+  .st-others a:hover,
+  .st-back:hover {
+    color: #1c2a4a;
+    background: #f5f7fb;
+  }
+
+  .st-nav a:hover > svg {
+    color: #4a5470;
+  }
+
+  .st-nav a.is-on {
+    font-weight: 600;
+    color: #1f4fd1;
+    background: #eef3ff;
+  }
+
+  .st-nav a.is-on > svg {
+    color: #1f4fd1;
+  }
+
+  /* compteurs et étiquettes : discrets, alignés à droite */
+  .st-badge {
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #8f98ab;
+    background: #f2f4f8;
+  }
+
+  .st-badge.is-done {
+    color: #1f9d63;
+    background: #ebf8f1;
+  }
+
+  /* les parties du cours : fine ligne à gauche, petits numéros */
+  .st-nav-sub {
+    margin: 2px 0 6px 20px;
+    padding-left: 8px;
+    border-left: 1px solid rgba(15, 23, 42, 0.16);
+  }
+
+  .st-nav-sub a {
+    padding: 6px 10px;
+    font-size: 13.5px;
+    color: #5a6480;
+  }
+
+  .st-nav a i {
+    width: 20px;
+    height: 20px;
+    border-color: rgba(15, 23, 42, 0.22);
+    font-size: 11px;
+    color: #8f98ab;
+  }
+
+  .st-nav-sub a small {
+    color: #b0b7c6;
+  }
+
+  .st-back {
+    color: #8f98ab;
+  }
+}
+
+/* tout le tableau de bord sur fond blanc : contours fins et sombres, le bleu seulement pour l'essentiel */
+html:has(.studio),
+html:has(.studio) body,
+.studio {
+  background: #fff;
+}
+
+/* logo de la barre du studio : posé, toujours au même endroit (pas d'aller-retour du globe qui le faisait
+   partir trop à gauche ou chevaucher le texte) ; seul « Atlas ⇄ 探界 » change, sur place. Un clic ramène à la
+   vidéo du cours (pas à l'accueil). */
+.st-brand {
+  cursor: pointer;
+  user-select: none;
+}
+
+.st-brand .zl-globe,
+.st-brand .zl-word,
+.st-brand .zl.is-intro {
+  animation: none;
+  transform: none;
+  clip-path: none;
+  opacity: 1;
+}
+
+/* ---------- la marque, en haut de la barre latérale ----------
+   pas de carte à bordure : une plaque très claire, le logo en grand (bords vides coupés), le marché en dessous
+   avec son drapeau, et une petite flèche ronde qui ouvre le site de la marque */
+.st-side .st-project {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 14px 14px 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f7f9fd, #f1f4fa);
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.05);
+}
+
+.st-side .st-project-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 30px;
+}
+
+.st-side .st-project-logo {
+  display: none;
+  flex: 0 1 auto;
+  width: auto;
+  height: 30px;
+  min-width: 0;
+  max-width: calc(100% - 44px);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.st-side .st-project-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.st-side .st-project.has-logo .st-project-logo {
+  display: block;
+}
+
+/* sans logo : le nom de la marque, en gras */
+.st-side .st-project-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #1d1d1f;
+}
+
+.st-side .st-project.has-logo .st-project-name {
+  display: none;
+}
+
+.st-side .st-project-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: #1d1d1f;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.08),
+    0 2px 6px -2px rgb(15 23 42 / 0.18);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.st-side .st-project-go[hidden] {
+  display: none;
+}
+
+.st-side .st-project-go:hover {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+  box-shadow:
+    0 0 0 1px rgb(31 79 209 / 0.25),
+    0 4px 10px -3px rgb(31 79 209 / 0.3);
+}
+
+.st-side .st-project-mk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 12.5px;
+  color: #6e6e73;
+}
+
+.st-side .st-project-flag {
+  display: inline-flex;
+  overflow: hidden;
+  width: 18px;
+  height: 13px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 0.5px rgb(15 23 42 / 0.15);
+}
+
+.st-side .st-project-flag > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* téléphone : la plaque tient sur une ligne, à côté du menu */
+@media (max-width: 900px) {
+  .st-side .st-project {
+    gap: 2px;
+    padding: 6px 10px;
+  }
+
+  .st-side .st-project-top {
+    min-height: 24px;
+  }
+
+  .st-side .st-project-logo {
+    height: 22px;
+  }
+
+  .st-side .st-project-mk {
+    font-size: 11px;
+  }
+}
+
+/* la marque, version discrète : une seule ligne fine comme les entrées du menu, sans plaque ni ombre ;
+   logo petit, drapeau + marché en gris, une simple flèche au bout (bleue au survol) */
+.st-side .st-project {
+  display: block;
+  padding: 6px 10px 12px;
+  border: 0;
+  border-bottom: 1px solid rgb(15 23 42 / 0.07);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.st-side .st-project-top {
+  gap: 8px;
+  min-height: 22px;
+}
+
+.st-side .st-project-logo {
+  height: 16px;
+  max-width: 96px;
+}
+
+.st-side .st-project-name {
+  flex: 0 1 auto;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.st-side .st-project-mk {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  padding-left: 8px;
+  border-left: 1px solid rgb(15 23 42 / 0.12);
+  font-size: 12px;
+  line-height: 1;
+  color: #8d96a8;
+}
+
+.st-side .st-project-flag {
+  width: 15px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.st-side .st-project-go {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: #a3abbb;
+  background: none;
+  box-shadow: none;
+}
+
+.st-side .st-project-go:hover {
+  color: var(--accent);
+  background: rgb(31 79 209 / 0.07);
+  box-shadow: none;
+  transform: none;
+}
+
+.st-side .st-project-go svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* le nom, le marché et la flèche : un seul groupe centré, la flèche juste après le marché */
+.st-side .st-project-top {
+  justify-content: center;
+}
+
+.st-side .st-project-go {
+  margin-left: -2px;
+}
+
+@media (max-width: 900px) {
+  .st-side .st-project {
+    padding: 4px 8px;
+    border-bottom: 0;
+  }
+
+  .st-side .st-project-logo {
+    height: 14px;
+  }
+}
+
+/* ================================================================
+   知乎声音 : les sources du cours. En-tête centré (Liu à la loupe, une phrase, trois chiffres), les sources en
+   tuiles (cliquer filtre), les sujets en onglets soulignés, puis les citations rangées par sujet en deux
+   colonnes (une sur téléphone).
+   ================================================================ */
+
+.st-sec-voices {
+  --vo-blue: #1f4fd1;
+  --vo-ink: #0f1a33;
+  --vo-soft: #5f6b84;
+  --vo-faint: #98a1b3;
+  --vo-line: rgba(15, 26, 51, 0.08);
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.vo-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.vo-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  left: 50%;
+  width: min(760px, 100%);
+  height: 420px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(31, 79, 209, 0.11), transparent);
+  pointer-events: none;
+}
+
+.vo-liu {
+  position: relative;
+  width: 104px;
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+}
+
+.vo-liu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
+.vo-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 900;
+  color: var(--vo-ink);
+}
+
+.vo-hero > p {
+  max-width: 560px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--vo-soft);
+  text-wrap: balance;
+}
+
+.vo-hero .vo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 26px;
+  margin-top: 20px;
+  font-size: 13.5px;
+  color: var(--vo-faint);
+}
+
+.vo-stats b {
+  margin-right: 3px;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vo-ink);
+}
+
+/* les sources : des tuiles (logo, nom, nombre) ; un clic garde seulement cette source */
+.vo-sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0 0;
+}
+
+.st-sec-voices .vo-src {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  padding: 10px 16px 10px 10px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  color: var(--vo-ink);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--vo-line),
+    0 8px 22px -16px rgba(15, 26, 51, 0.3);
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+
+.st-sec-voices .vo-src:hover {
+  box-shadow:
+    0 0 0 1px rgba(31, 79, 209, 0.3),
+    0 10px 26px -16px rgba(15, 26, 51, 0.35);
+}
+
+.st-sec-voices .vo-src:active {
+  transform: scale(0.97);
+}
+
+.st-sec-voices .vo-src[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--vo-blue),
+    0 10px 26px -16px rgba(31, 79, 209, 0.5);
+}
+
+.vo-src > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.vo-src b {
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.vo-src small {
+  font-size: 12.5px;
+  color: var(--vo-faint);
+}
+
+/* la marque d'une source */
+.vo-mark {
+  --tint: #64748b;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 10px -6px rgba(15, 27, 51, 0.45);
+}
+
+.vo-mark svg {
+  display: block;
+  width: 78%;
+  height: 78%;
+}
+
+
+/* les sujets : onglets soulignés, qui défilent de côté sur téléphone */
+.vo-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 30px 0 0;
+  border-bottom: 1px solid var(--vo-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vo-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.st-sec-voices .vo-tab {
+  position: relative;
+  flex: none;
+  padding: 12px 12px 14px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--vo-soft);
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.st-sec-voices .vo-tab small {
+  margin-left: 5px;
+  font-size: 12px;
+  color: var(--vo-faint);
+}
+
+.st-sec-voices .vo-tab:hover {
+  color: var(--vo-ink);
+}
+
+.st-sec-voices .vo-tab.is-on {
+  font-weight: 650;
+  color: var(--vo-ink);
+}
+
+.st-sec-voices .vo-tab::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vo-blue);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+
+.st-sec-voices .vo-tab.is-on::after {
+  transform: none;
+}
+
+/* les citations, par sujet */
+.vo-group {
+  margin-top: 34px;
+}
+
+.vo-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--vo-soft);
+}
+
+.vo-group h2 small {
+  font-weight: 500;
+  color: var(--vo-faint);
+}
+
+.vo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 22px 22px 16px;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--vo-line),
+    0 12px 30px -24px rgba(15, 26, 51, 0.35);
+  animation: vo-in 0.5s calc(min(var(--i, 0), 10) * 40ms) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+/* un grand guillemet pâle, en filigrane */
+.vo-card::before {
+  content: '“';
+  position: absolute;
+  top: 4px;
+  right: 18px;
+  font-family: Georgia, serif;
+  font-size: 64px;
+  line-height: 1;
+  color: rgba(31, 79, 209, 0.1);
+  pointer-events: none;
+}
+
+a.vo-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(31, 79, 209, 0.25),
+    0 16px 34px -22px rgba(15, 26, 51, 0.4);
+}
+
+.vo-text {
+  flex: 1;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--vo-ink);
+}
+
+.vo-card footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--vo-line);
+}
+
+.vo-card .vo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.vo-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+  line-height: 1.3;
+}
+
+.vo-who b {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vo-who small {
+  font-size: 12px;
+  color: var(--vo-faint);
+}
+
+.vo-votes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--vo-soft);
+}
+
+.vo-go {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--vo-blue);
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+a.vo-card:hover .vo-go {
+  opacity: 1;
+}
+
+.vo-empty,
+.vo-note {
+  margin: 34px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--vo-faint);
+}
+
+@keyframes vo-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vo-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .vo-liu {
+    width: 84px;
+  }
+
+  .vo-hero > p {
+    font-size: 14.5px;
+  }
+
+  /* une seule rangée de sources (elle défile de côté s'il y en a beaucoup) */
+  .vo-sources {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-inline: -16px;
+    padding: 2px 16px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .vo-sources::-webkit-scrollbar {
+    display: none;
+  }
+
+  .st-sec-voices .vo-src {
+    flex: 1 0 auto;
+    min-width: 0;
+    gap: 8px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .vo-src .vo-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  /* les onglets défilent : ils partent du bord gauche, pas du centre */
+  .vo-tabs {
+    justify-content: flex-start;
+    margin-inline: -16px;
+    padding-inline: 8px;
+  }
+
+  .vo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .vo-card {
+    padding: 18px 18px 14px;
+  }
+
+  .vo-text {
+    font-size: 15px;
+  }
+}
+
+/* ================================================================
+   微信智能体 — refonte : réglages en 4 étapes numérotées, iPhone en 3D à droite
+   ================================================================ */
+
+.wx {
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 40px;
+}
+
+.wx-form {
+  gap: 0;
+  padding: 6px 28px;
+}
+
+.wx-group {
+  display: grid;
+  gap: 14px;
+  padding: 22px 0;
+}
+
+.wx-group + .wx-group {
+  border-top: 1px solid rgba(31, 63, 143, 0.08);
+}
+
+.wx-gh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-blue);
+}
+
+.wx-gh em {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 700;
+  color: #07a050;
+  background: rgba(7, 193, 96, 0.12);
+}
+
+.wx-row2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.wx-row2 input[type='text'] {
+  height: 44px;
+}
+
+.wx-row2 .wx-seg {
+  height: 44px;
+}
+
+.wx-when {
+  max-width: 420px;
+}
+
+.wx-when select {
+  height: 44px;
+}
+
+.wx-bind {
+  padding: 12px;
+  background: linear-gradient(135deg, #f6f8fc, #f1f7f3);
+}
+
+.wx-bind > div {
+  display: grid;
+  gap: 6px;
+}
+
+.wx-bind small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wx-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 -28px;
+  padding: 18px 28px 20px;
+  border-top: 1px solid rgba(31, 63, 143, 0.08);
+}
+
+.wx-foot .wx-saved {
+  margin: 0;
+}
+
+.wx-save,
+.wx-send {
+  height: 46px;
+  padding: 0 26px;
+  transition: translate 0.15s, filter 0.2s, background 0.2s;
+}
+
+.wx-save {
+  box-shadow: 0 10px 20px -10px rgba(7, 160, 80, 0.7);
+}
+
+.wx-save:hover {
+  filter: brightness(1.05);
+}
+
+.wx-send:hover {
+  background: rgba(7, 193, 96, 0.16);
+}
+
+.wx-save:active,
+.wx-send:active {
+  translate: 0 1px;
+}
+
+/* --- l'iPhone : cadre titane, Dynamic Island, barre d'état ; légèrement tourné, se redresse au survol --- */
+
+.wx-stage {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  perspective: 1800px;
+}
+
+/* l'ombre posée sous le téléphone */
+.wx-stage::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: calc(100% - 64px);
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 27, 51, 0.32), transparent);
+  filter: blur(6px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wx-stage .wx-phone {
+  position: relative;
+  top: auto;
+  width: 320px;
+  padding: 12px;
+  border-radius: 58px;
+  background: linear-gradient(145deg, #c9ccd2 0%, #7d828b 18%, #3b3f46 48%, #8a8f97 82%, #d5d8dd 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.35),
+    inset 0 0 0 4px #121418,
+    0 1px 0 rgba(255, 255, 255, 0.5),
+    0 50px 70px -40px rgba(15, 27, 51, 0.55),
+    0 24px 40px -24px rgba(15, 27, 51, 0.35);
+  transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg);
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wx-stage:hover .wx-phone,
+.wx-stage:focus-within .wx-phone {
+  transform: rotateY(-4deg) rotateX(2deg);
+}
+
+/* l'épaisseur du téléphone, derrière */
+.wx-stage .wx-phone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2a2d33, #5d626a 60%, #2a2d33);
+  transform: translateZ(-14px);
+}
+
+/* boutons sur les côtés */
+.wx-key {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4a4e55, #a3a8b0, #4a4e55);
+}
+
+.wx-key-a {
+  left: -3px;
+  top: 108px;
+  height: 26px;
+}
+
+.wx-key-b {
+  left: -3px;
+  top: 152px;
+  height: 52px;
+}
+
+.wx-key-c {
+  left: -3px;
+  top: 214px;
+  height: 52px;
+}
+
+.wx-key-d {
+  right: -3px;
+  top: 172px;
+  height: 80px;
+}
+
+.wx-stage .wx-screen {
+  position: relative;
+  height: 640px;
+  border-radius: 46px;
+  background: #ededed;
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* le reflet sur la vitre */
+.wx-glare {
+  position: absolute;
+  inset: 12px;
+  border-radius: 46px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 28%, transparent 42%);
+  pointer-events: none;
+}
+
+/* barre d'état iOS */
+.wx-sb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 4px 26px 0 34px;
+  background: #f7f7f7;
+  color: #111;
+}
+
+.wx-sb b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wx-island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 98px;
+  height: 29px;
+  translate: -50% 0;
+  border-radius: 20px;
+  background: #000;
+}
+
+.wx-sb-r {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wx-sb-r svg {
+  height: 11px;
+  fill: #111;
+}
+
+.wx-batt {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  padding: 1.5px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+}
+
+.wx-batt::after {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  top: 3.5px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.wx-batt i {
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: 2px;
+  background: #111;
+}
+
+.wx-stage .wx-bar {
+  padding: 8px 18px 12px;
+}
+
+.wx-stage .wx-chat {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.wx-stage .wx-input {
+  padding-bottom: 28px;
+}
+
+/* la barre « home » en bas de l'écran */
+.wx-home {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 124px;
+  height: 5px;
+  translate: -50% 0;
+  border-radius: 3px;
+  background: #111;
+  pointer-events: none;
+}
+
+.wx-cap {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+@media (max-width: 1180px) {
+  .wx {
+    grid-template-columns: 1fr;
+  }
+
+  .wx-stage {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .wx-form {
+    padding: 4px 18px;
+  }
+
+  .wx-foot {
+    margin: 0 -18px;
+    padding: 16px 18px 18px;
+  }
+
+  .wx-row2 {
+    grid-template-columns: 1fr;
+  }
+
+  .wx-stage .wx-phone {
+    width: min(320px, 100%);
+    transform: none;
+  }
+
+  .wx-stage .wx-screen {
+    height: 600px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-stage .wx-phone {
+    transition: none;
+  }
+}
+
+/* --- « 测试版 » : limites actuelles et ce qui arrive --- */
+.wx-beta {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 22px 26px;
+  border: 1px solid rgba(7, 160, 80, 0.16);
+  border-radius: 20px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(7, 193, 96, 0.08), transparent 70%),
+    linear-gradient(180deg, #fbfdfc, #f6f9fb);
+}
+
+.wx-beta-h b {
+  font-size: 15.5px;
+  color: var(--ink-blue);
+}
+
+.wx-beta-h mark {
+  padding: 0 2px;
+  color: inherit;
+  background: linear-gradient(transparent 55%, rgba(7, 193, 96, 0.28) 55%);
+}
+
+.wx-beta-h p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.wx-beta-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.wx-beta-cols > div {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(31, 63, 143, 0.07);
+}
+
+.wx-beta h4 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #b4690e;
+}
+
+.wx-beta-cols > div + div h4 {
+  color: #07a050;
+}
+
+.wx-beta ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wx-beta li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a5675;
+}
+
+.wx-beta li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e0a04a;
+}
+
+.wx-beta .is-soon li::before {
+  background: #07c160;
+}
+
+.wx-beta li b {
+  color: var(--text);
+}
+
+/* jour + heure : les menus gardent leur style hors de .wx-field */
+.wx-when select {
+  padding: 0 14px;
+  border: 1px solid rgba(31, 63, 143, 0.18);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  background: #fff;
+}
+
+.wx-group > .wx-next:empty {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .wx-beta-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wx-beta {
+    padding: 18px;
+  }
+}
+
+/* téléphone : le nom de la marque et le marché, centrés dans la barre du haut */
+@media (max-width: 900px) {
+  .st-side .st-project-top {
+    justify-content: center;
+  }
+
+  /* pas de flèche vers le site dans la barre du haut du téléphone */
+  .st-side .st-project-go {
+    display: none;
+  }
+}
+
+/* « 卖出去，四步走 » : un numéro à la place de l'icône, une coche verte quand l'étape est faite */
+.st-nav a .st-step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.6px solid #b4bccc;
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  color: #7d879c;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.st-nav a.is-on .st-step,
+.st-nav a[aria-current] .st-step {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.st-nav a.is-done .st-step {
+  border-color: #1f9d63;
+  background: #1f9d63;
+  color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E");
+  background-size: 13px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.st-nav a.is-locked .st-step {
+  opacity: 0.55;
+}
+
+/* ---------- 微信智能体 réservé au jury : la rubrique reste, la page dit « 开发中 » ---------- */
+.st-nav-soon {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--soft);
+}
+
+.wx-lock {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: 6vh auto 0;
+  padding: 0 8px;
+  text-align: center;
+  animation: st-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wx-lock-i {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: #07c160;
+  box-shadow: 0 16px 30px -16px rgba(7, 193, 96, 0.8);
+}
+
+.wx-lock-k {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--soft);
+}
+
+.wx-lock h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 900;
+  line-height: 1.35;
+  color: #111;
+}
+
+.wx-lock p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4a5368;
+}
+
+.wx-lock-go {
+  margin-top: 14px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #111;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.wx-lock-go:hover {
+  background: #2b2b2b;
+}
+
+@media (max-width: 640px) {
+  .wx-lock {
+    margin-top: 24px;
+  }
+}
+
+/* la page verrouillée : tout au centre, le titre aussi */
+.st-sec-wechat:has(.wx-lock) .st-head {
+  text-align: center;
+}
+
+.st-sec-wechat:has(.wx-lock) .st-head h1 {
+  justify-content: center;
+}
+
+.st-sec-wechat:has(.wx-lock) .st-head p {
+  margin-inline: auto;
+}
+
+/* téléphone : sur la feuille de route, pas de bande du haut (le choix « 中文 | Français », le fil d'Ariane caché sous l'en-tête) */
+@media (max-width: 860px) {
+  html:has(.st-sec.is-on[data-sec='roadmap']) .st-top {
+    display: none;
+  }
+}
+
+/* téléphone : pas de choix « 中文 | Français » en haut du studio (il poussait tout le contenu vers le bas) */
+@media (max-width: 860px) {
+  .st-top .fr-switch {
+    display: none !important;
+  }
+}
+
+/* ---------- 课程视频 : l'aperçu du cours se fond dans le blanc (comme le parcours sans produit, ideas.css) ----------
+   Plus de cadre gris ni de voile sombre : le mur s'efface en blanc sur les bords, le bouton lecture reste au centre
+   dans une pastille blanche. Les cartes de chapitres du bas disparaissent : la barre de gauche les a déjà. */
+.st-enter {
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse 58% 62% at 54% 46%, #dfe6f4 0%, #e9eef8 45%, #fff 100%);
+  /* deux fondus croisés : l'ovale (côtés et coins) et un fondu vertical (le haut et le bas, sans bord net) */
+  -webkit-mask:
+    radial-gradient(ellipse 74% 80% at 52% 48%, #000 60%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(ellipse 74% 80% at 52% 48%, #000 60%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.st-enter::after,
+.st-enter:hover::after {
+  background: radial-gradient(40% 40% at 50% 50%, rgba(255, 255, 255, 0.35), transparent 70%);
+}
+
+.st-enter-cta {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 0;
+  padding: 10px 26px 10px 10px;
+  border-radius: 999px;
+  color: var(--text, #1c2a4a);
+  text-shadow: none;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 40px -18px rgba(15, 27, 51, 0.55);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.st-enter:hover .st-enter-cta {
+  transform: scale(1.04);
+}
+
+.st-enter-cta i {
+  grid-row: span 2;
+  width: clamp(44px, 5cqw, 56px);
+  color: #fff;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.st-enter:hover .st-enter-cta i {
+  scale: 1;
+}
+
+.st-enter-cta b {
+  font-size: clamp(16px, 1.8cqw, 19px);
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.st-enter-cta small {
+  font-size: 12.5px;
+  text-align: left;
+  color: var(--soft, #5f6b84);
+  opacity: 1;
+}
+
+.st-chapters {
+  display: none;
+}
+
+/* téléphone : un aperçu plus haut (le tableau reste lisible), la pastille plus compacte */
+@media (max-width: 860px) {
+  .st-enter {
+    aspect-ratio: 4 / 3.1;
+    -webkit-mask:
+      radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 100%),
+      linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 100%),
+      linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .st-enter-board {
+    top: 11%;
+    right: 3%;
+    width: 86%;
+  }
+  .st-enter-pet {
+    left: 3%;
+    bottom: 10%;
+    width: 24%;
+  }
+  .st-enter-cta {
+    top: 58%;
+    column-gap: 10px;
+    padding: 7px 18px 7px 7px;
+  }
+  .st-enter-cta i {
+    width: 40px;
+  }
+  .st-enter-cta b {
+    font-size: 15px;
+  }
+  .st-enter-cta small {
+    font-size: 11px;
+  }
+  .st-enter-cta b,
+  .st-enter-cta small {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- téléphone : page du cours plus compacte (demande d'Amir) ----------
+   La barre du haut : chaque élément sur une seule ligne, en plus petit. Le titre et le cours remontent.
+   Les chapitres reviennent sous le cours, en petites étiquettes légères sur une ligne (on fait défiler du doigt). */
+@media (max-width: 860px) {
+  .st-top {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .st-crumb {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  .st-crumb > *,
+  .st-crumb b {
+    white-space: nowrap;
+  }
+  .st-crumb .st-demo-note,
+  .st-crumb .st-demo-again {
+    margin-left: 2px;
+    font-size: 11px;
+  }
+  .st-sec-video .st-head {
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+  .st-sec-video .st-head h1 {
+    font-size: 24px;
+  }
+  .st-sec-video .st-head p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* les chapitres : une liste légère sous le cours (numéro, titre, scènes en gris), séparée par des filets fins */
+  .st-sec-video .st-chapters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 4px 0 0;
+    padding: 4px 14px;
+    border-radius: 16px;
+    background: #f6f8fd;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .st-sec-video .st-chapters::-webkit-scrollbar {
+    display: none;
+  }
+  .st-sec-video .st-chapters.is-more {
+    -webkit-mask: linear-gradient(180deg, #000 calc(100% - 44px), transparent);
+    mask: linear-gradient(180deg, #000 calc(100% - 44px), transparent);
+  }
+  .st-sec-video .st-chapter {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 1px;
+    width: auto;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(31, 63, 143, 0.07);
+    border-radius: 0;
+    background: none;
+  }
+  .st-sec-video .st-chapter:last-child {
+    border-bottom: 0;
+  }
+  .st-sec-video .st-chapter:hover {
+    translate: none;
+  }
+  .st-sec-video .st-chapter em {
+    grid-row: span 2;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .st-sec-video .st-chapter b {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .st-sec-video .st-chapter span {
+    display: block;
+    overflow: hidden;
+    font-size: 11.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+/* la marque sans logo ni nom : plus de vide ni de trait, juste le drapeau et le marché, centrés */
+.st-side .st-project:not(.has-logo) .st-project-name:empty {
+  display: none;
+}
+
+.st-side .st-project:not(.has-logo):has(.st-project-name:empty) .st-project-mk {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.st-side .st-project:not(.has-logo):has(.st-project-name:empty) .st-project-top {
+  justify-content: center;
+}
+
+/* ---------- 微信助手, comme le 商机助手 du parcours « 还没有生意 » (ideas.css, .ag) : posé sur la page, sans
+   carte — les étapes numérotées reliées par un fil à gauche, l'iPhone à droite ---------- */
+.wx.wx2 {
+  grid-template-columns: minmax(0, 440px) 300px;
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  margin-top: 8px;
+}
+
+.wx2 .wx-form {
+  display: block;
+  padding: 0;
+}
+
+.wx2-steps {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wx2-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* le fil qui relie un numéro au suivant (s'arrête au dernier) */
+.wx2-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: -26px;
+  width: 2px;
+  background: #dbe7fb;
+}
+
+.wx2-n {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: #056de8;
+  box-shadow: 0 0 0 5px #fff, 0 6px 14px -6px rgba(5, 109, 232, 0.8);
+}
+
+.wx2-body {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.wx2-body > b {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink, #0f1b33);
+}
+
+.wx2-body > small {
+  max-width: 340px;
+  margin-top: -4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.wx2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* des pastilles qu'on allume (un bouton, ou une case cochée cachée dedans) — plus d'interrupteur ici */
+.wx2-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #0f1b33);
+  background: #f1f4fa;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s, color 0.2s, scale 0.15s;
+}
+
+.wx2-chip:hover {
+  background: #e6ecf7;
+}
+
+.wx2-chip:active {
+  scale: 0.96;
+}
+
+.wx2-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wx2-chip.is-on,
+.wx2-chip:has(input:checked) {
+  color: #fff;
+  background: #056de8;
+}
+
+.wx2-chip:has(input:focus-visible),
+.wx2-chip:focus-visible {
+  outline: 2px solid #056de8;
+  outline-offset: 2px;
+}
+
+.wx2-when {
+  display: flex;
+  gap: 8px;
+}
+
+.wx2-when select {
+  height: 40px;
+  padding: 0 34px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #0f1b33);
+  background: #f1f4fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7891' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  appearance: none;
+  cursor: pointer;
+}
+
+.wx2 .wx-next:not(:empty) {
+  margin-top: -2px;
+}
+
+.wx2-qr.wx-qr {
+  width: 132px;
+  height: 132px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #edf0f6, 0 10px 24px -16px rgba(15, 27, 51, 0.45);
+}
+
+.wx2-qr img,
+.wx2-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wx2 .wx-status {
+  font-size: 12.5px;
+  font-style: normal;
+  color: var(--soft);
+}
+
+.wx2 .wx-status.is-ok {
+  color: #137a4b;
+}
+
+.wx2-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.wx2-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #056de8;
+  box-shadow: 0 12px 26px -14px rgba(5, 109, 232, 0.9);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wx2-go:hover {
+  transform: translateY(-1px);
+}
+
+.wx2-try {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #056de8;
+  background: none;
+  cursor: pointer;
+}
+
+.wx2-try:hover {
+  text-decoration: underline;
+}
+
+.wx2-try:disabled {
+  color: var(--soft);
+  cursor: default;
+  text-decoration: none;
+}
+
+.wx2 .wx-saved {
+  margin: 0;
+}
+
+.wx2 .wx-saved:empty {
+  display: none;
+}
+
+/* « 测试版 » : une ligne de texte surlignée, pas de pastille ni de bloc */
+.wx2-beta {
+  margin: 30px auto 0;
+  max-width: 640px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--soft);
+}
+
+.wx2-beta mark {
+  padding: 0 3px;
+  font-weight: 700;
+  color: #1f3f8f;
+  background: linear-gradient(transparent 55%, #cfe0fb 55%);
+}
+
+@media (max-width: 1180px) {
+  .wx.wx2 {
+    grid-template-columns: minmax(0, 480px);
+    gap: 44px;
+  }
+}
+
+/* téléphone : les étapes centrées (le numéro au-dessus), comme le 商机助手 */
+@media (max-width: 640px) {
+  .wx2 .wx-form {
+    padding: 0;
+  }
+
+  .wx2-steps {
+    gap: 34px;
+  }
+
+  .wx2-steps li {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .wx2-steps li:not(:last-child)::before {
+    display: none;
+  }
+
+  .wx2-body {
+    justify-items: center;
+    padding-top: 0;
+  }
+
+  .wx2-body > small {
+    margin-top: 0;
+  }
+
+  .wx2-chips,
+  .wx2-btns {
+    justify-content: center;
+  }
+
+  .wx2-btns {
+    flex-direction: column;
+  }
+
+  .wx2-go {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* titre centré, comme le 商机助手 */
+.st-sec-wechat .st-head {
+  text-align: center;
+}
+
+.st-sec-wechat .st-head h1 {
+  justify-content: center;
+}
+
+.st-sec-wechat .st-head p {
+  max-width: 640px;
+  margin-inline: auto;
+}

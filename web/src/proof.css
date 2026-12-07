@@ -1,0 +1,186 @@
+/* « 查看依据 » : le panneau des avis comptés */
+.pf {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(16, 24, 48, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.pf.is-on {
+  opacity: 1;
+}
+
+.pf-card {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(82vh, 760px);
+  overflow: hidden;
+  border-radius: 24px;
+  color: #18223d;
+  background: #fff;
+  box-shadow: 0 40px 80px -30px rgba(16, 24, 48, 0.6);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pf.is-on .pf-card {
+  transform: none;
+}
+
+.pf-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px 22px 16px;
+  border-bottom: 1px solid #eef1f7;
+}
+
+.pf-head small {
+  font-size: 12px;
+  color: #1f4fd1;
+}
+
+.pf-head b {
+  display: block;
+  margin: 2px 0 6px;
+  font-size: 20px;
+}
+
+.pf-head p {
+  margin: 0;
+  font-size: 14px;
+  color: #5b6684;
+}
+
+.pf-head strong {
+  font-size: 18px;
+  color: #18223d;
+}
+
+.pf-head em {
+  margin-left: 4px;
+  font-style: normal;
+  font-weight: 700;
+  color: #1f4fd1;
+}
+
+.pf-neg {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  color: #c2410c;
+  background: #fff1e8;
+}
+
+.pf-x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  color: #5b6684;
+  background: #f2f4fa;
+  cursor: pointer;
+}
+
+.pf-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 16px 22px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pf-list li {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #f7f8fc;
+}
+
+.pf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: #5b6684;
+}
+
+.pf-meta i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa3b8;
+}
+
+.is-positive .pf-meta i {
+  background: #16a34a;
+}
+
+.is-negative .pf-meta i {
+  background: #dc2626;
+}
+
+.is-mixed .pf-meta i {
+  background: #f59e0b;
+}
+
+.pf-meta b {
+  color: #18223d;
+}
+
+.pf-detail {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: #1f4fd1;
+}
+
+.pf-list blockquote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pf-list a {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f4fd1;
+  text-decoration: none;
+}
+
+.pf-foot {
+  margin: 0;
+  padding: 12px 22px 18px;
+  border-top: 1px solid #eef1f7;
+  font-size: 12px;
+  color: #8a93ab;
+}
+
+@media (max-width: 560px) {
+  .pf {
+    align-items: end;
+    padding: 0;
+  }
+
+  .pf-card {
+    width: 100%;
+    max-height: 86vh;
+    border-radius: 24px 24px 0 0;
+  }
+}

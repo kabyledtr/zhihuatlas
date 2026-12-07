@@ -1,0 +1,486 @@
+/* « 不知道去哪？帮我比较 » : le comparatif des destinations, par-dessus la carte (compare.ts) */
+
+.cmp-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1840b8;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1.5px rgba(24, 64, 184, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.cmp-open:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1.5px #1840b8;
+}
+
+.cmp {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(24, 37, 74, 0.32);
+  backdrop-filter: blur(6px);
+  animation: cmp-in 0.25s ease both;
+}
+
+.cmp.is-out {
+  animation: cmp-in 0.2s ease reverse both;
+}
+
+@keyframes cmp-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.cmp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  max-height: min(88vh, 900px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 80px -20px rgba(24, 37, 74, 0.45);
+  animation: cmp-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cmp-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.cmp-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #5b6478;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cmp-x:hover {
+  background: #f1f3f8;
+}
+
+.cmp-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 56px 18px 22px;
+  border-bottom: 1px solid #efe8da;
+}
+
+.cmp-liu {
+  flex-shrink: 0;
+  width: 86px;
+  height: 96px;
+}
+
+.cmp-say {
+  flex: 1;
+  min-width: 0;
+}
+
+.cmp-say small {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2a5be0;
+}
+
+.cmp-sum {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #18254a;
+}
+
+.cmp-bar {
+  display: block;
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #ece6d8;
+}
+
+.cmp-bar[hidden] {
+  display: none;
+}
+
+.cmp-bar i {
+  display: block;
+  width: 6%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2a5be0, #5c8bff);
+  transition: width 0.6s ease;
+}
+
+.cmp-list {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 18px 4px;
+}
+
+.cmp-row {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #ece6d8;
+  animation: cmp-up 0.4s calc(var(--k, 0) * 70ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cmp-row.is-best {
+  box-shadow:
+    0 0 0 2px #2a5be0,
+    0 12px 26px -14px rgba(42, 91, 224, 0.55);
+}
+
+.cmp-row.is-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8d95a8;
+}
+
+.cmp-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.cmp-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5cbd8;
+  animation: cmp-dot 1s infinite ease-in-out;
+}
+
+.cmp-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.cmp-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes cmp-dot {
+  50% {
+    opacity: 0.3;
+    translate: 0 -3px;
+  }
+}
+
+.cmp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmp-rank {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5b6478;
+  background: #f1f3f8;
+}
+
+.is-best .cmp-rank {
+  color: #fff;
+  background: #2a5be0;
+}
+
+.cmp-flag .flag {
+  display: block;
+  width: 28px;
+  height: 19px;
+  background-position: center;
+  background-size: 100% 100%;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+}
+
+.cmp-name {
+  font-size: 17px;
+  color: #18254a;
+}
+
+.cmp-tag {
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+  background: #2a5be0;
+}
+
+.cmp-score {
+  margin-left: auto;
+  color: #18254a;
+}
+
+.cmp-score b {
+  font-size: 24px;
+}
+
+.cmp-score small {
+  font-size: 12px;
+  color: #8d95a8;
+}
+
+.cmp-pick {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1840b8;
+  background: #eef3ff;
+  cursor: pointer;
+}
+
+.cmp-pick.is-main {
+  color: #fff;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+}
+
+.cmp-meter {
+  display: block;
+  height: 5px;
+  margin: 10px 0 2px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #f1f3f8;
+}
+
+.cmp-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #9fb7f5;
+}
+
+.is-best .cmp-meter i {
+  background: #2a5be0;
+}
+
+.cmp-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cmp-facts > * {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  background: #faf7f0;
+}
+
+.cmp-facts a:hover {
+  background: #eef3ff;
+}
+
+.cmp-facts b {
+  font-size: 16px;
+  color: #18254a;
+}
+
+.cmp-facts small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #6b7387;
+}
+
+.cmp-why {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.cmp-why li {
+  position: relative;
+  padding-left: 18px;
+  color: #3b4562;
+}
+
+.cmp-why li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.cmp-why .is-pro::before {
+  content: '+';
+  color: #279150;
+}
+
+.cmp-why .is-con::before {
+  content: '–';
+  color: #c2410c;
+}
+
+.cmp-zh {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #6b7387;
+}
+
+.cmp-zh a {
+  color: #1772f6;
+  text-decoration: none;
+}
+
+.cmp-foot {
+  margin: 0;
+  padding: 10px 22px 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #8d95a8;
+}
+
+@media (max-width: 640px) {
+  .cmp {
+    padding: 0;
+    place-items: end stretch;
+  }
+
+  .cmp-card {
+    max-height: 92vh;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .cmp-head {
+    padding: 16px 48px 14px 14px;
+  }
+
+  .cmp-liu {
+    width: 60px;
+    height: 68px;
+  }
+
+  .cmp-sum {
+    font-size: 14.5px;
+  }
+
+  .cmp-score {
+    margin-left: 0;
+  }
+
+  .cmp-pick {
+    width: 100%;
+  }
+}
+
+/* pas de comparatif (rien à comparer, erreur) : une petite carte centrée, sans la liste ni la formule */
+.cmp-card.is-fail {
+  width: min(460px, 100%);
+  padding: 30px 30px 28px;
+  text-align: center;
+}
+
+.cmp-card.is-fail .cmp-head {
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+
+.cmp-card.is-fail .cmp-liu {
+  width: 110px;
+  height: 124px;
+}
+
+.cmp-card.is-fail .cmp-sum {
+  margin-top: 6px;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.cmp-card.is-fail .cmp-list,
+.cmp-card.is-fail .cmp-foot {
+  display: none;
+}
+
+.cmp-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: #1840b8;
+  box-shadow: 0 10px 22px -10px rgba(24, 64, 184, 0.7);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.cmp-go:hover {
+  background: #2a5be0;
+  transform: translateY(-1px);
+}
+
+/* Liu tient dans sa place : sa hauteur suit sa largeur (plus de pieds qui débordent sous le trait),
+   et son ombre au sol n'a rien à faire dans la fenêtre */
+.cmp-liu,
+.cmp-card.is-fail .cmp-liu {
+  position: relative;
+  height: auto;
+}
+
+.cmp-liu {
+  width: 74px;
+}
+
+.cmp-card.is-fail .cmp-liu {
+  width: 96px;
+}
+
+.cmp-liu .feet-shadow {
+  display: none;
+}
+
+.cmp-card.is-fail .cmp-say small {
+  display: block;
+  margin-top: 4px;
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "url": "http://lovekeeps.com/products/info/23.html",
+    "name": "女神塑颜高光粉膏",
+    "image": null,
+    "price": null,
+    "currency": null,
+    "status": "done",
+    "engine": "claude",
+    "detail": {
+      "name": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）",
+      "category": "彩妆 / 底妆：高光膏",
+      "materials": [],
+      "manufacturing": null,
+      "origin": null,
+      "dimensions": null,
+      "weight": null,
+      "capacity": "净含量 10g",
+      "colors": [],
+      "sizes": [
+        "10g"
+      ],
+      "specs": [
+        {
+          "label": "英文名",
+          "value": "Goddess Fix Highlight Foundation"
+        },
+        {
+          "label": "产品型号",
+          "value": "L01"
+        },
+        {
+          "label": "净含量",
+          "value": "10g"
+        },
+        {
+          "label": "官网价格",
+          "value": "￥295 / 10g"
+        },
+        {
+          "label": "品牌方",
+          "value": "杭州至爱终生化妆品有限公司"
+        }
+      ],
+      "features": [
+        "膏状质地的高光产品（据品名推断）",
+        "用于面部高光提亮、塑造立体轮廓（据品名推断）",
+        "官网将其列为品牌“明星产品”"
+      ],
+      "care": null,
+      "certifications": [],
+      "useCases": [
+        "日常妆容中在颧骨、鼻梁等部位提亮",
+        "需要打造立体轮廓的妆容"
+      ],
+      "sellingPoints": [
+        "品牌官网主推的明星单品",
+        "膏状高光，主打塑颜提亮"
+      ],
+      "exportNotes": [
+        "页面未公布成分表，出海前须取得完整成分清单（INCI 名称），并逐项核对目标市场的禁用、限用物质及着色剂许可清单，如欧盟 EC 1223/2009 附录、美国 FDA 色素规定。",
+        "按目标市场完成合规手续：欧盟需指定责任人、完成 CPNP 通报并准备 PIF/安全评估；美国需按 MoCRA 完成工厂注册和产品列名。",
+        "外包装标签需按当地语言标注成分、净含量（10g / 0.35 oz）、开封后保质期（PAO）或保质期、批号及责任人信息。",
+        "高光类产品常用云母等珠光颜料，若配方含有，需核查原料来源合规性和重金属检测报告。"
+      ],
+      "summary": "女神塑颜高光粉膏是杭州至爱终生化妆品有限公司推出的膏状高光产品，型号 L01，净含量 10g，官网售价 ￥295。官网仅提供名称、型号、规格和价格，成分、色号和功效细节均未披露。"
+    },
+    "error": null,
+    "addedAt": "2026-12-06T18:31:38.579Z",
+    "analyzedAt": "2026-12-06T18:32:11.134Z"
+  }
+]

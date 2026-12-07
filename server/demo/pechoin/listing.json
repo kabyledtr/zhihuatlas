@@ -1,0 +1,489 @@
+{
+ "kit": {
+  "id": "demo-pechoin",
+  "status": "ready",
+  "progress": 1,
+  "error": null,
+  "market": "fr",
+  "product": {
+   "name": "百雀羚多效蛋白修护精华液（Pechoin）",
+   "image": "https://www.pechoin.com/wp-content/uploads/2025/09/2025-09-18-0325183400.jpg",
+   "price": null
+  },
+  "drafts": [
+   {
+    "platform": "amazon",
+    "language": "fr",
+    "title": {
+     "text": "Pechoin Sérum visage Protéines Multi-Effets – 6 protéines homologues de la peau, extrait de bourgeon de cryptomère, texture légère et aqueuse",
+     "textZh": "Pechoin 百雀羚多效蛋白修护精华液——6重肌肤同源蛋白、柳杉芽提取物、轻盈水润质地",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "百雀羚多效蛋白修护精华液（Pechoin）"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "6 PROTÉINES HOMOLOGUES DE LA PEAU : collagènes de types I, III, IV et XVII, élastine et fibronectine (composants à l'état de traces), associés à la protéine de riz hydrolysée. La marque annonce un soutien à la production de collagène et à l'élasticité.",
+      "textZh": "6重肌肤同源蛋白：I、III、IV、XVII型胶原蛋白、弹性蛋白、纤连蛋白（微量成分），搭配水解大米蛋白。品牌宣称促生胶原、提升弹润。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[1]",
+       "quote": "6重肌肤同源蛋白：I型、III型、IV型、XVII型胶原蛋白，以及弹性蛋白、纤连蛋白（微量成分）"
+      },
+      "risk": null
+     },
+     {
+      "text": "APAISANT ET RÉPARATEUR : extrait de bourgeon de cryptomère (ingrédient breveté), extrait de fleur de Magnolia biondii et extrait de fleur et feuille d'edelweiss des Alpes. La marque annonce un effet apaisant sur les rougeurs et un renforcement de la barrière cutanée.",
+      "textZh": "舒缓修护：专利柳杉芽提取物、望春花花提取物、高山火绒草花/叶提取物。品牌宣称舒缓泛红、加固肌肤屏障。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[3]",
+       "quote": "植物提取物：柳杉（CRYPTOMERIA JAPONICA）芽提取物（专利成分）、望春花（MAGNOLIA BIONDII）花提取物、高山火绒草（LEONTOPODIUM ALPINUM）花/叶提取物、马齿苋（PORTULACA OLERACEA）提取物（均为微量成分）"
+      },
+      "risk": null
+     },
+     {
+      "text": "TEXTURE LÉGÈRE ET AQUEUSE : une texture de sérum fluide, pensée pour celles et ceux qui préfèrent les soins légers à absorption rapide. La marque annonce une peau immédiatement hydratée et lumineuse.",
+      "textZh": "轻盈水润质地：适合偏好轻薄、快速吸收质地的人群。品牌宣称上脸即刻水润有光泽。",
+      "source": {
+       "kind": "product",
+       "ref": "features[3]",
+       "quote": "轻盈水润质地，宣称快速渗透，上脸即刻水润有光泽"
+      },
+      "risk": null
+     },
+     {
+      "text": "HYDRATATION : plusieurs formes d'hyaluronate de sodium (acétylé, réticulé, hydrolysé) et du panthénol pour un soutien hydratant au quotidien.",
+      "textZh": "保湿支持：多种透明质酸钠（乙酰化、交联、水解型）与泛醇，日常保湿支持。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[4]",
+       "quote": "保湿成分：乙酰化透明质酸钠、透明质酸钠交联聚合物、水解透明质酸钠、透明质酸钠（微量成分）"
+      },
+      "risk": null
+     },
+     {
+      "text": "DOUBLE TECHNOLOGIE DE PÉNÉTRATION : technologie hydrophile et lipophile à base d'éthoxydiglycol, pour favoriser en douceur l'absorption des actifs. Application : étaler une quantité adaptée sur le visage, puis masser et tapoter délicatement jusqu'à absorption complète.",
+      "textZh": "双导促渗技术：亲水亲油技术（乙氧基二甘醇），温和促进活性成分吸收。用法：取适量涂于面部，轻轻按摩拍打至完全吸收。",
+      "source": {
+       "kind": "product",
+       "ref": "features[2]",
+       "quote": "亲水亲油双导促渗技术，温和促进活性成分吸收"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Le sérum Pechoin Protéines Multi-Effets, de la gamme Protéines, est un sérum pour le visage qui associe 6 protéines homologues de la peau à la protéine de riz hydrolysée. Il s'intègre comme étape sérum dans une routine de soin quotidienne.",
+      "textZh": "Pechoin 蛋白系列面部精华，6重肌肤同源蛋白搭配水解大米蛋白，适合作为日常护肤流程中的精华步骤。",
+      "source": {
+       "kind": "product",
+       "ref": "name",
+       "quote": "百雀羚多效蛋白修护精华液（Pechoin）"
+      },
+      "risk": null
+     },
+     {
+      "text": "Il s'adresse aux peaux matures soucieuses d'élasticité et de fermeté, ainsi qu'aux peaux sujettes aux rougeurs ou à la barrière fragilisée qui cherchent un soin apaisant. Les effets annoncés relèvent des allégations de la marque.",
+      "textZh": "适合关注弹性、紧致的成熟肌，以及易泛红、屏障偏弱需要舒缓修护的肌肤。功效为品牌宣称。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[1]",
+       "quote": "关注肌肤弹性、初老紧致的成熟肌人群"
+      },
+      "risk": null
+     },
+     {
+      "text": "Produit de la marque chinoise centenaire Pechoin, positionnée sur les soins aux herbes orientales. Fabricant : Shanghai Pechoin Daily Chemical Co., Ltd.",
+      "textZh": "中国百年品牌百雀羚出品，东方草本护肤定位。企业：上海百雀羚日用化学有限公司。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "中国百年护肤品牌百雀羚出品，东方草本护肤定位鲜明，质地轻薄易吸收"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "sérum visage",
+     "Pechoin",
+     "protéines",
+     "collagène",
+     "hydratation",
+     "barrière cutanée",
+     "peau sensible",
+     "sérum léger",
+     "anti-âge",
+     "soin du visage"
+    ]
+   },
+   {
+    "platform": "tiktok",
+    "language": "fr",
+    "title": {
+     "text": "Sérum léger Pechoin aux 6 protéines",
+     "textZh": "百雀羚6重蛋白轻盈精华",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "百雀羚多效蛋白修护精华液（Pechoin）"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "Texture fluide et aqueuse, pour celles qui aiment les soins légers.",
+      "textZh": "轻盈水润质地，适合喜欢轻薄质地的人。",
+      "source": {
+       "kind": "product",
+       "ref": "specs[2]",
+       "quote": "质地：轻盈水润精华质地"
+      },
+      "risk": null
+     },
+     {
+      "text": "6 protéines homologues de la peau et protéine de riz hydrolysée.",
+      "textZh": "6重肌肤同源蛋白搭配水解大米蛋白。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[1]",
+       "quote": "6重肌肤同源蛋白：I型、III型、IV型、XVII型胶原蛋白，以及弹性蛋白、纤连蛋白（微量成分）"
+      },
+      "risk": null
+     },
+     {
+      "text": "Extraits de plantes apaisants, dont le cryptomère breveté.",
+      "textZh": "含专利柳杉芽等植萃舒缓成分。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[3]",
+       "quote": "植物提取物：柳杉（CRYPTOMERIA JAPONICA）芽提取物（专利成分）、望春花（MAGNOLIA BIONDII）花提取物、高山火绒草（LEONTOPODIUM ALPINUM）花/叶提取物、马齿苋（PORTULACA OLERACEA）提取物（均为微量成分）"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Le sérum Pechoin aux protéines, léger et hydratant, pour ta routine visage. Les effets sont annoncés par la marque.",
+      "textZh": "百雀羚蛋白精华，轻盈保湿，适合面部日常护理。功效为品牌宣称。",
+      "source": {
+       "kind": "product",
+       "ref": "name",
+       "quote": "百雀羚多效蛋白修护精华液（Pechoin）"
+      },
+      "risk": null
+     }
+    ],
+    "script": [
+     {
+      "shot": "手持精华瓶，对镜头展示包装和品牌名",
+      "line": {
+       "text": "Un sérum léger pour ta routine visage ? Regarde celui-ci.",
+       "textZh": "想要一款适合日常护肤的轻盈精华？看看这瓶。",
+       "source": {
+        "kind": "product",
+        "ref": "name",
+        "quote": "百雀羚多效蛋白修护精华液（Pechoin）"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "滴出精华，特写水润流动的质地",
+      "line": {
+       "text": "Sa texture est fluide et aqueuse, pensée pour les soins légers.",
+       "textZh": "质地轻盈水润，适合喜欢轻薄护肤的人。",
+       "source": {
+        "kind": "product",
+        "ref": "specs[2]",
+        "quote": "质地：轻盈水润精华质地"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "用图示展示6重蛋白成分",
+      "line": {
+       "text": "Il associe 6 protéines homologues de la peau à la protéine de riz.",
+       "textZh": "6重肌肤同源蛋白搭配大米蛋白。",
+       "source": {
+        "kind": "product",
+        "ref": "materials[1]",
+        "quote": "6重肌肤同源蛋白：I型、III型、IV型、XVII型胶原蛋白，以及弹性蛋白、纤连蛋白（微量成分）"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "将精华涂在脸上，轻轻按摩拍打",
+      "line": {
+       "text": "Étale sur le visage, masse et tapote jusqu'à absorption.",
+       "textZh": "涂在脸上，按摩拍打至吸收。",
+       "source": {
+        "kind": "product",
+        "ref": "specs[4]",
+        "quote": "使用方法：取适量均匀涂抹于面部，轻轻按摩拍打至完全吸收"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "展示上脸后水润光泽的肌肤特写",
+      "line": {
+       "text": "La marque annonce une peau hydratée et lumineuse tout de suite.",
+       "textZh": "品牌宣称上脸即刻水润有光泽。",
+       "source": {
+        "kind": "product",
+        "ref": "features[3]",
+        "quote": "轻盈水润质地，宣称快速渗透，上脸即刻水润有光泽"
+       },
+       "risk": null
+      }
+     }
+    ],
+    "keywords": [
+     "sérum visage",
+     "Pechoin",
+     "soin léger",
+     "protéines",
+     "hydratation",
+     "routine visage"
+    ]
+   },
+   {
+    "platform": "site",
+    "language": "fr",
+    "title": {
+     "text": "Pechoin Sérum Protéines Multi-Effets : douceur et légèreté",
+     "textZh": "百雀羚多效蛋白修护精华液：温和与轻盈",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "百雀羚多效蛋白修护精华液（Pechoin）"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "6 protéines homologues de la peau : collagènes I, III, IV et XVII, élastine et fibronectine (traces), avec la protéine de riz hydrolysée.",
+      "textZh": "6重肌肤同源蛋白：I、III、IV、XVII型胶原蛋白、弹性蛋白、纤连蛋白（微量），搭配水解大米蛋白。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[1]",
+       "quote": "6重肌肤同源蛋白：I型、III型、IV型、XVII型胶原蛋白，以及弹性蛋白、纤连蛋白（微量成分）"
+      },
+      "risk": null
+     },
+     {
+      "text": "Des extraits de plantes apaisants : cryptomère (ingrédient breveté), magnolia, edelweiss des Alpes. La marque annonce un effet sur les rougeurs et la barrière cutanée.",
+      "textZh": "植萃舒缓：专利柳杉芽、望春花、高山火绒草。品牌宣称舒缓泛红、加固屏障。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[3]",
+       "quote": "植物提取物：柳杉（CRYPTOMERIA JAPONICA）芽提取物（专利成分）、望春花（MAGNOLIA BIONDII）花提取物、高山火绒草（LEONTOPODIUM ALPINUM）花/叶提取物、马齿苋（PORTULACA OLERACEA）提取物（均为微量成分）"
+      },
+      "risk": null
+     },
+     {
+      "text": "Une texture légère et aqueuse qui s'absorbe vite, pour les adeptes de soins fins.",
+      "textZh": "轻盈水润、易吸收的质地，适合偏好轻薄的人。",
+      "source": {
+       "kind": "product",
+       "ref": "features[3]",
+       "quote": "轻盈水润质地，宣称快速渗透，上脸即刻水润有光泽"
+      },
+      "risk": null
+     },
+     {
+      "text": "Une double technologie de pénétration hydrophile et lipophile pour favoriser en douceur l'absorption des actifs.",
+      "textZh": "亲水亲油双导促渗技术，温和促进活性成分吸收。",
+      "source": {
+       "kind": "product",
+       "ref": "features[2]",
+       "quote": "亲水亲油双导促渗技术，温和促进活性成分吸收"
+      },
+      "risk": null
+     },
+     {
+      "text": "Plusieurs formes d'hyaluronate de sodium et du panthénol pour soutenir l'hydratation.",
+      "textZh": "多种透明质酸钠与泛醇，提供保湿支持。",
+      "source": {
+       "kind": "product",
+       "ref": "features[4]",
+       "quote": "复配多种透明质酸钠（含乙酰化、交联、水解型）及泛醇，提供保湿支持"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Pechoin, marque chinoise centenaire de soins aux herbes orientales, présente son sérum de la gamme Protéines. Il associe protéines homologues de la peau et extraits de plantes dans une texture fluide qui trouve sa place dans la routine quotidienne.",
+      "textZh": "百雀羚是中国百年东方草本护肤品牌，蛋白系列精华结合同源蛋白与植萃，质地轻盈，适合日常护肤。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "中国百年护肤品牌百雀羚出品，东方草本护肤定位鲜明，质地轻薄易吸收"
+      },
+      "risk": null
+     },
+     {
+      "text": "Il est pensé pour les peaux matures attentives à l'élasticité, comme pour les peaux sujettes aux rougeurs qui ont besoin d'apaisement. Les effets décrits sont des allégations de la marque.",
+      "textZh": "适合关注弹性的成熟肌，以及易泛红需要舒缓的肌肤。功效为品牌宣称。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[1]",
+       "quote": "关注肌肤弹性、初老紧致的成熟肌人群"
+      },
+      "risk": null
+     },
+     {
+      "text": "En France, la tolérance, l'hydratation et des résultats progressifs et réalistes comptent beaucoup pour les acheteurs. Nous décrivons donc la composition de façon transparente, sans promesse de miracle.",
+      "textZh": "法国买家看重耐受性、保湿和渐进现实的效果，因此我们透明描述成分，不做奇迹承诺。",
+      "source": {
+       "kind": "product",
+       "ref": "materials[0]",
+       "quote": "主成分（按页面标注顺序）：水、1,3-丙二醇、双丙甘醇、1,2-戊二醇、聚乙二醇-8、甘油聚醚-26、泛醇、丁二醇、1,2-己二醇、对羟基苯乙酮、丙烯酸（酯）类/C10-30 烷醇丙烯酸酯交联聚合物、甘油、氨丁三醇、腺苷、聚甘油-3、双甘油、PEG/PPG-14/7 二甲基醚"
+      },
+      "risk": {
+       "level": "warn",
+       "why": "绝对化或夸大的说法，平台常会拒绝，建议改成可以验证的描述"
+      }
+     },
+     {
+      "text": "Mode d'emploi : étaler une quantité adaptée sur le visage, puis masser et tapoter délicatement jusqu'à absorption complète. Fabricant : Shanghai Pechoin Daily Chemical Co., Ltd.",
+      "textZh": "用法：取适量涂于面部，轻轻按摩拍打至完全吸收。企业：上海百雀羚日用化学有限公司。",
+      "source": {
+       "kind": "product",
+       "ref": "specs[4]",
+       "quote": "使用方法：取适量均匀涂抹于面部，轻轻按摩拍打至完全吸收"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "sérum visage",
+     "Pechoin",
+     "protéines",
+     "soin apaisant",
+     "hydratation",
+     "peau mature",
+     "cryptomère",
+     "routine beauté"
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "field": "尺寸",
+    "ask": "请补充尺寸",
+    "why": "Amazon 详情页必填"
+   },
+   {
+    "field": "重量",
+    "ask": "请补充重量",
+    "why": "影响运费，也是买家比较的依据"
+   },
+   {
+    "field": "认证证书",
+    "ask": "请补充认证证书",
+    "why": "当地规定：电子电器、玩具、机械、个人防护用品等属于欧盟协调法规的产品，须加贴 CE 标志…"
+   }
+  ],
+  "images": [],
+  "engine": "claude"
+ },
+ "product": {
+  "url": "https://www.pechoin.com/products/%E7%99%BE%E9%9B%80%E7%BE%9A%E5%A4%9A%E6%95%88%E8%9B%8B%E7%99%BD%E4%BF%AE%E6%8A%A4%E7%B2%BE%E5%8D%8E%E6%B6%B2/",
+  "name": "百雀羚多效蛋白修护精华液",
+  "image": "https://www.pechoin.com/wp-content/uploads/2025/09/2025-09-18-0325183400.jpg",
+  "price": null,
+  "currency": null,
+  "status": "done",
+  "engine": "claude",
+  "detail": {
+   "name": "百雀羚多效蛋白修护精华液（Pechoin）",
+   "category": "护肤品 / 面部精华液",
+   "materials": [
+    "主成分（按页面标注顺序）：水、1,3-丙二醇、双丙甘醇、1,2-戊二醇、聚乙二醇-8、甘油聚醚-26、泛醇、丁二醇、1,2-己二醇、对羟基苯乙酮、丙烯酸（酯）类/C10-30 烷醇丙烯酸酯交联聚合物、甘油、氨丁三醇、腺苷、聚甘油-3、双甘油、PEG/PPG-14/7 二甲基醚",
+    "6重肌肤同源蛋白：I型、III型、IV型、XVII型胶原蛋白，以及弹性蛋白、纤连蛋白（微量成分）",
+    "植物蛋白：水解大米蛋白（微量成分）",
+    "植物提取物：柳杉（CRYPTOMERIA JAPONICA）芽提取物（专利成分）、望春花（MAGNOLIA BIONDII）花提取物、高山火绒草（LEONTOPODIUM ALPINUM）花/叶提取物、马齿苋（PORTULACA OLERACEA）提取物（均为微量成分）",
+    "保湿成分：乙酰化透明质酸钠、透明质酸钠交联聚合物、水解透明质酸钠、透明质酸钠（微量成分）",
+    "其他微量成分：尿囊素、甘草酸二钾、EDTA 二钠、硅石、柠檬酸、聚乙二醇-90M、乙氧基二甘醇（促渗成分）、乙基己基甘油、丁羟甲苯"
+   ],
+   "manufacturing": null,
+   "origin": null,
+   "dimensions": null,
+   "weight": null,
+   "capacity": null,
+   "colors": [],
+   "sizes": [],
+   "specs": [
+    {
+     "label": "品牌",
+     "value": "Pechoin 百雀羚"
+    },
+    {
+     "label": "产品系列",
+     "value": "蛋白系列"
+    },
+    {
+     "label": "质地",
+     "value": "轻盈水润精华质地"
+    },
+    {
+     "label": "使用部位",
+     "value": "面部"
+    },
+    {
+     "label": "使用方法",
+     "value": "取适量均匀涂抹于面部，轻轻按摩拍打至完全吸收"
+    },
+    {
+     "label": "促渗技术",
+     "value": "亲水亲油双导促渗技术（乙氧基二甘醇）"
+    },
+    {
+     "label": "生产/品牌企业",
+     "value": "上海百雀羚日用化学有限公司"
+    }
+   ],
+   "features": [
+    "6重肌肤同源蛋白（I/III/IV/XVII型胶原蛋白、弹性蛋白、纤连蛋白）搭配水解大米蛋白，宣称促生胶原、强韧肌底、提升弹润",
+    "专利柳杉芽提取物搭配望春花精粹、高山火绒草精，宣称舒缓泛红、加固肌肤屏障",
+    "亲水亲油双导促渗技术，温和促进活性成分吸收",
+    "轻盈水润质地，宣称快速渗透，上脸即刻水润有光泽",
+    "复配多种透明质酸钠（含乙酰化、交联、水解型）及泛醇，提供保湿支持"
+   ],
+   "care": null,
+   "certifications": [],
+   "useCases": [
+    "日常面部护肤流程中的精华步骤",
+    "关注肌肤弹性、初老紧致的成熟肌人群",
+    "易泛红、屏障偏弱、需要舒缓修护的肌肤",
+    "偏好轻薄、快速吸收质地的消费者"
+   ],
+   "sellingPoints": [
+    "多重胶原蛋白+弹性蛋白+纤连蛋白的“肌肤同源蛋白”复配，抗初老与修护概念清晰",
+    "专利柳杉芽提取物+高山火绒草等植萃舒缓配方，契合海外对“温和修护”的需求",
+    "中国百年护肤品牌百雀羚出品，东方草本护肤定位鲜明，质地轻薄易吸收"
+   ],
+   "exportNotes": [
+    "页面未标注净含量、产地、保质期，出口前需补齐；并按目标市场要求准备 INCI 英文成分表及本地语言标签（如欧盟 CPNP 通报、美国 MoCRA 设施注册与产品列名）",
+    "核查受限成分在目标市场的限量与合规性，如丁羟甲苯（BHT）、EDTA 二钠、乙氧基二甘醇、对羟基苯乙酮等，并准备安全评估报告",
+    "胶原蛋白、弹性蛋白来源未注明，需确认是否为动物源（牛/鱼等），涉及进口检疫、清真/素食声明及部分市场动物源原料限制",
+    "“促生胶原”“修护屏障”“舒缓泛红”等功效宣称在欧美可能被认定为药品宣称，需调整措辞或准备功效验证资料；“专利”字样需确认目标市场专利有效性"
+   ],
+   "summary": "百雀羚多效蛋白修护精华液是蛋白系列面部精华，以6重肌肤同源蛋白搭配水解大米蛋白，宣称促生胶原、强韧肌底、提升弹润。配方加入专利柳杉芽提取物等植萃舒缓成分，并采用双导促渗技术，质地轻盈水润，适合关注抗初老与屏障修护的人群。"
+  },
+  "error": null,
+  "addedAt": "2026-12-06T18:31:38.804Z",
+  "analyzedAt": "2026-12-06T18:32:27.757Z"
+ }
+}

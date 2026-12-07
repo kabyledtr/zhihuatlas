@@ -1,0 +1,1721 @@
+/* « 企业档案 » (voir company.ts) : la fiche entreprise, modifiable, en cartes sobres. */
+
+.co-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.co-status {
+  flex-shrink: 0;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--soft);
+  transition: color 0.2s;
+}
+
+.co-status.is-ok {
+  color: #137a4b;
+}
+
+.co-status.is-err {
+  color: #c2410c;
+}
+
+.co-empty {
+  padding: 28px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--soft);
+  background: #fff;
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.co-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.co-wide {
+  grid-column: 1 / -1;
+}
+
+.co-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-blue, #1f3f8f);
+}
+
+.co-card h2 small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+.co-f {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.co-f > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.co-card input,
+.co-card textarea,
+.co-card select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(31, 63, 143, 0.14);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #fbfcff;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.co-card textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.co-card input:focus,
+.co-card textarea:focus,
+.co-card select:focus {
+  outline: 0;
+  border-color: rgba(31, 79, 209, 0.5);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(31, 79, 209, 0.08);
+}
+
+.co-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* d'où vient l'info */
+.co-src {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  color: #5f6b84;
+  background: #eef1f7;
+}
+
+.co-src.is-user {
+  color: #137a4b;
+  background: #e6f6ec;
+}
+
+.co-src.is-ai {
+  color: #6b3fd1;
+  background: #f0ebff;
+}
+
+.co-logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent, #1f4fd1);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.co-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  pointer-events: none;
+}
+
+.co-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.co-seg button {
+  padding: 7px 14px;
+  border: 1px solid rgba(31, 63, 143, 0.14);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+
+.co-seg button.is-on {
+  border-color: transparent;
+  color: #fff;
+  background: var(--accent, #1f4fd1);
+}
+
+/* produits */
+.co-products,
+.co-lines {
+  display: grid;
+  gap: 8px;
+}
+
+.co-prod {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 110px 86px 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.co-prod-img {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3f5fa;
+}
+
+.co-prod-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.co-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) 32px;
+  gap: 8px;
+}
+
+.co-x {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--soft);
+  background: #f2f4fa;
+  cursor: pointer;
+}
+
+.co-x:hover {
+  color: #c2410c;
+  background: #fff1ea;
+}
+
+.co-add {
+  justify-self: start;
+  padding: 8px 14px;
+  border: 1px dashed rgba(31, 79, 209, 0.4);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent, #1f4fd1);
+  background: none;
+  cursor: pointer;
+}
+
+/* étiquettes */
+.co-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 30px;
+}
+
+.co-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #26345a;
+  background: #eef2fd;
+}
+
+.co-tag button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  color: #7a86a3;
+  background: none;
+  cursor: pointer;
+}
+
+.co-tag button:hover {
+  color: #c2410c;
+  background: #fff;
+}
+
+.co-muted {
+  font-size: 13px;
+  font-style: normal;
+  color: #98a1b6;
+}
+
+.co-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.co-chips span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--accent, #1f4fd1);
+}
+
+.co-link {
+  justify-self: start;
+  font-size: 13px;
+  color: var(--accent, #1f4fd1);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .co-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .co-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .co-prod {
+    grid-template-columns: 40px minmax(0, 1fr) 32px;
+  }
+
+  .co-prod-price,
+  .co-prod select {
+    grid-column: 2;
+  }
+
+  .co-line {
+    grid-template-columns: minmax(0, 1fr) 32px;
+  }
+
+  .co-line input:not(:first-child) {
+    grid-column: 1;
+  }
+
+  .co-card input,
+  .co-card textarea,
+  .co-card select {
+    font-size: 16px; /* pas de zoom automatique sur iPhone */
+  }
+}
+
+/* --- articles analysés en détail --- */
+.co-deep-list {
+  display: grid;
+  gap: 12px;
+}
+
+.co-deep-list .pd {
+  position: relative;
+}
+
+.co-deep-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* la fenêtre pour choisir des articles du site */
+.co-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 27, 51, 0.35);
+  backdrop-filter: blur(4px);
+  animation: co-fade 0.2s ease both;
+}
+
+.co-modal-in {
+  display: grid;
+  gap: 12px;
+  width: min(760px, 100%);
+  max-height: calc(100svh - 32px);
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 30px 60px -20px rgba(15, 27, 51, 0.5);
+  animation: co-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-modal-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.co-modal-f {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.co-go {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent, #1f4fd1);
+  cursor: pointer;
+}
+
+.co-go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@keyframes co-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes co-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.co-add[hidden] {
+  display: none;
+}
+
+/* téléphone : un produit sur deux lignes compactes — photo, nom, × ; puis prix et devise côte à côte */
+@media (max-width: 860px) {
+  .co-prod {
+    grid-template-columns: 44px minmax(0, 1fr) 92px 32px;
+    grid-template-areas:
+      'img name name x'
+      'img price cur .';
+    row-gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .co-prod:last-child {
+    border-bottom: 0;
+  }
+
+  .co-prod-img {
+    grid-area: img;
+    align-self: start;
+  }
+
+  .co-prod .co-prod-name {
+    grid-area: name;
+  }
+
+  .co-prod .co-prod-price {
+    grid-area: price;
+    grid-column: auto;
+  }
+
+  .co-prod select {
+    grid-area: cur;
+    grid-column: auto;
+  }
+
+  .co-prod .co-x {
+    grid-area: x;
+  }
+}
+
+/* un produit choisi : la liste de tous les articles du site est cachée, seul « 你的商品 » reste */
+.co-allprod[hidden] {
+  display: none;
+}
+
+/* =====================================================================
+   Nouvelle présentation (demande d'Amir) : le logo de l'entreprise à côté du titre, une colonne de petits
+   compartiments à gauche, et le premier, « 商品展示 », met l'article au centre, détouré, en grand
+   ===================================================================== */
+
+.co-head {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.co-head > div:not(.co-brand) {
+  flex: 1;
+  min-width: 0;
+}
+
+.co-brand {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  overflow: hidden;
+  border-radius: 18px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 10px 24px -14px rgba(20, 33, 61, 0.35);
+}
+
+.co-brand span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--accent, #1f4fd1);
+}
+
+.co-brand img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.co-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+/* les compartiments */
+.co-tabs {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.co-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text, #24304d);
+  background: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.co-tabs button svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  opacity: 0.75;
+}
+
+.co-tabs button:hover {
+  background: rgba(31, 79, 209, 0.05);
+}
+
+.co-tabs button.is-on {
+  font-weight: 600;
+  color: var(--accent, #1f4fd1);
+  background: rgba(31, 79, 209, 0.09);
+}
+
+.co-tabs button.is-on svg {
+  opacity: 1;
+}
+
+.co-panels {
+  min-width: 0;
+}
+
+.co-panel {
+  display: grid;
+  gap: 14px;
+  animation: co-fade 0.25s ease both;
+}
+
+.co-panel[hidden] {
+  display: none;
+}
+
+.co-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.co-id-top {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+
+/* ---------- 商品展示 ---------- */
+.cs {
+  position: relative;
+  gap: 22px;
+  padding: 26px;
+}
+
+.cs-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+}
+
+/* la photo : détourée, posée sur une ombre douce, sur un fond très clair */
+.cs-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 520px;
+  border-radius: 20px;
+  background: radial-gradient(70% 60% at 50% 42%, #fff, #f3f5fa 100%);
+}
+
+.cs-photo img {
+  position: absolute;
+  inset: 5%;
+  z-index: 1;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  border-radius: 12px;
+  opacity: 0.001;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* détourée : plus de coins arrondis (c'est l'article lui-même), une ombre qui suit sa forme */
+.cs-photo.is-clean img {
+  opacity: 1;
+  border-radius: 0;
+  filter: drop-shadow(0 14px 18px rgba(20, 33, 61, 0.14));
+}
+
+/* si le détourage échoue ou tarde trop, la photo d'origine finit par s'afficher */
+.cs-photo:not(.is-clean) img {
+  animation: cs-show 0.4s ease 2.5s forwards;
+}
+
+@keyframes cs-show {
+  to {
+    opacity: 1;
+  }
+}
+
+.cs-floor {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 6%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 33, 61, 0.16), transparent);
+}
+
+.cs-photo.is-none span {
+  font-size: 64px;
+  font-weight: 700;
+  color: #c3cbe0;
+}
+
+.cs-photo.is-none img {
+  display: none;
+}
+
+.cs-info {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cs-kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent, #1f4fd1);
+}
+
+/* pas de pastille : le texte, souligné au surligneur */
+.cs-kicker mark {
+  padding: 0 2px;
+  color: inherit;
+  background: linear-gradient(transparent 58%, rgba(31, 79, 209, 0.16) 58%);
+}
+
+.cs .cs-name {
+  display: block;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink, #111a33);
+}
+
+.cs-price {
+  margin: -4px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #2a3654;
+}
+
+.cs-sum {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #4a5672;
+}
+
+/* les caractéristiques : une ligne chacune, icône + nom à gauche, valeur à droite */
+.cs-specs {
+  display: grid;
+  margin: 4px 0 0;
+}
+
+.cs-specs > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 2px;
+  border-top: 1px solid var(--line);
+}
+
+.cs-specs > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-specs dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+.cs-specs dt svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: #6a7795;
+}
+
+.cs-specs dd {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text, #24304d);
+}
+
+.cs-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-dots i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgba(20, 33, 61, 0.14),
+    0 1px 2px rgba(20, 33, 61, 0.12);
+}
+
+/* plusieurs articles : flèches 1 / 4 */
+.cs-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+
+.cs-nav button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text, #24304d);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.cs-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* les petits boutons en haut à droite */
+.cs-tools {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  color: #3a4664;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cs-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cs-btn:hover {
+  color: var(--accent, #1f4fd1);
+  background: #f6f8fe;
+}
+
+.cs-remove:hover {
+  color: #c2410c;
+  background: #fff7f3;
+}
+
+/* ses points forts, en 4 petites colonnes sous la vitrine */
+.cs-lists {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.cs-list {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8f9fd;
+}
+
+.cs-list h3 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--ink-blue, #1f3f8f);
+}
+
+.cs-list ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a5672;
+}
+
+.cs-empty {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 26px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--soft);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.cs-empty p {
+  margin: 0;
+}
+
+.cs .pd-wait {
+  margin: 0;
+}
+
+/* tablette : la vitrine passe sur une colonne, les points forts sur deux */
+@media (max-width: 1180px) {
+  .cs-main {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-photo {
+    max-height: 420px;
+    margin-top: 28px;
+  }
+
+  .cs-lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* téléphone : les compartiments en bande qui défile, une seule colonne partout */
+@media (max-width: 860px) {
+  .co-head {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .co-brand {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .co-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .co-tabs {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .co-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .co-tabs button {
+    flex-shrink: 0;
+    padding: 9px 12px;
+  }
+
+  .co-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs {
+    padding: 16px;
+  }
+
+  .cs-tools {
+    position: static;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .cs-photo {
+    margin-top: 0;
+    max-height: 340px;
+  }
+
+  .cs .cs-name {
+    font-size: 19px;
+  }
+
+  .cs-price {
+    font-size: 20px;
+  }
+
+  .cs-specs > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .cs-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cs-lists {
+  align-items: start;
+}
+
+/* ---------- vitrine épurée (demande d'Amir) : un seul produit, détouré, seul au centre ; les infos à côté ---------- */
+.cs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+  align-items: center;
+  gap: 40px;
+  padding: 8px 0 20px;
+}
+
+.cs-photo {
+  aspect-ratio: 1;
+  max-height: 560px;
+  border-radius: 0;
+  background: none;
+}
+
+.cs-photo.is-clean img {
+  filter: drop-shadow(0 18px 22px rgba(20, 33, 61, 0.16));
+}
+
+.cs-floor {
+  left: 26%;
+  right: 26%;
+  bottom: 3%;
+  height: 4%;
+}
+
+.cs-info {
+  gap: 14px;
+}
+
+.cs-kicker {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--soft);
+}
+
+.cs .cs-name {
+  font-size: 22px;
+}
+
+.cs-sum {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cs-specs > div {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  font-size: 13px;
+  color: var(--accent, #1f4fd1);
+  text-decoration: none;
+}
+
+.cs-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.co-pair {
+  display: grid;
+  gap: 14px;
+}
+
+.co-tabs {
+  top: 16px;
+}
+
+@media (max-width: 1180px) {
+  .cs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .cs-photo {
+    max-height: 440px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .cs-photo {
+    max-height: 340px;
+  }
+}
+
+/* ---------- une seule page qui défile (demande d'Amir) : la vitrine en haut (produit à gauche, infos à droite),
+   un petit rond flèche en bas, puis le reste de la fiche au scroll ---------- */
+.co-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.co-panels {
+  display: grid;
+  gap: 14px;
+}
+
+.co-hero {
+  position: relative;
+  min-height: calc(100svh - 250px);
+  align-content: center;
+  padding-bottom: 72px;
+}
+
+.co-panel[data-panel='id'] {
+  scroll-margin-top: 24px;
+}
+
+/* pas d'ombre sous le produit : juste lui, détouré */
+.cs-photo.is-clean img {
+  filter: none;
+}
+
+.cs-floor {
+  display: none;
+}
+
+.cs {
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 56px;
+}
+
+.cs-photo {
+  justify-self: start;
+  width: 100%;
+}
+
+.co-down {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  translate: -50% 0;
+  border: 0;
+  border-radius: 50%;
+  color: #2a3654;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 8px 20px -10px rgba(20, 33, 61, 0.35);
+  cursor: pointer;
+  animation: co-nudge 2.2s ease-in-out infinite;
+  transition: background 0.2s;
+}
+
+.co-down:hover {
+  background: #f6f8fe;
+}
+
+.co-down svg {
+  width: 22px;
+  height: 22px;
+}
+
+@keyframes co-nudge {
+  50% {
+    translate: -50% 5px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .cs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .co-hero {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-down {
+    animation: none;
+  }
+}
+
+/* ================================================================
+   Vitrine aérée : le produit choisi, plus grand et plus à gauche, puis des compartiments choisis au
+   centre ; la flèche reste en bas de l'écran.
+   ================================================================ */
+.cs {
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 64px;
+}
+
+.cs-photo {
+  max-height: 700px;
+  margin-left: -4%;
+}
+
+.cs-photo img {
+  object-position: 12% 50%;
+}
+
+@media (max-width: 1180px) {
+  .cs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-photo {
+    margin-left: 0;
+  }
+}
+
+/* les compartiments : au centre, la barre d'onglets en verre liquide (glisse, voir tabbar.ts), en verre
+   bleu presque opaque (thème sombre de glisse, data-theme="dark" sur le conteneur), texte blanc, un peu
+   plus grande que d'origine. Au-dessus, une petite séparation discrète avec le produit. */
+.co-compart {
+  --lg-field-glass: rgb(31 79 209 / 0.94);
+  --lg-field-glass-active: rgb(40 92 226 / 0.96);
+  --lg-foreground: #fff;
+  --lg-tab-well: rgb(8 30 110 / 0.35);
+  --lg-selection: rgb(255 255 255 / 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  margin: 28px auto 34px;
+  scroll-margin-top: 24px;
+}
+
+/* la séparation : trois petites vagues bleues, fines et nettes, plus près du produit que de la barre */
+.co-compart::before {
+  content: '';
+  width: 64px;
+  height: 10px;
+  margin-bottom: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M2 5c5-5 10-5 15 0s10 5 15 0 10-5 15 0 10 5 15 0' fill='none' stroke='%231f4fd1' stroke-width='1.6' stroke-linecap='round' stroke-opacity='.55'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.co-compart .lg-tab-bar[data-icons] {
+  --lg-tab-width: 98px;
+  --lg-tab-height: 64px;
+  --lg-tab-inset: 5px;
+  --lg-tab-selected: #fff;
+  box-shadow: 0 14px 30px -16px rgb(31 79 209 / 0.7);
+  border-radius: 999px;
+}
+
+.co-compart .lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) {
+  gap: 4px;
+  font-size: 12.5px;
+  color: #fff;
+}
+
+.co-compart .tb-icon {
+  display: inline-flex;
+}
+
+.co-compart .tb-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* un compartiment : centré, aéré */
+.co-panel:not(.co-hero) {
+  width: min(880px, 100%);
+  justify-self: center;
+  animation: co-panel-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-panel:not(.co-hero) .co-card {
+  padding: 26px 28px;
+}
+
+.co-panel[data-panel='more'] {
+  display: grid;
+  gap: 16px;
+}
+
+.co-panel[data-panel='more'][hidden] {
+  display: none;
+}
+
+@keyframes co-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* la flèche : en bas de l'écran (au milieu de la partie droite), elle suit le défilement */
+.co-down {
+  position: fixed;
+  left: calc(252px + (100vw - 252px) / 2);
+  bottom: 22px;
+  z-index: 30;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    background 0.2s;
+}
+
+.co-down.is-gone {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 860px) {
+  .co-down {
+    left: 50%;
+  }
+
+  .co-compart {
+    width: 100%;
+  }
+}
+
+/* ---------- les compartiments, aérés ; les champs en verre liquide ---------- */
+.co-panel:not(.co-hero) .co-card {
+  gap: 22px;
+  padding: 30px 32px;
+}
+
+.co-panel:not(.co-hero) .co-row,
+.co-panel:not(.co-hero) .co-id-top {
+  gap: 18px;
+}
+
+.co-panel:not(.co-hero) .co-f {
+  gap: 9px;
+}
+
+.co-panel:not(.co-hero) .co-f > span {
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5672;
+}
+
+/* un champ : une plaque de verre clair, reflet blanc en haut, liseré fin, ombre douce dessous */
+.co-panel:not(.co-hero) .co-card :is(input, textarea, select) {
+  padding: 12px 15px;
+  border: 1px solid rgb(15 23 42 / 0.1);
+  border-radius: 14px;
+  font-size: 14.5px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(243 246 252 / 0.9));
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 2px rgb(15 23 42 / 0.04),
+    0 1px 2px rgb(15 23 42 / 0.05),
+    0 8px 18px -14px rgb(31 63 143 / 0.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+
+.co-panel:not(.co-hero) .co-card :is(input, textarea, select):hover {
+  border-color: rgb(31 79 209 / 0.22);
+}
+
+.co-panel:not(.co-hero) .co-card :is(input, textarea, select):focus {
+  border-color: rgb(31 79 209 / 0.45);
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 4px rgb(31 79 209 / 0.1),
+    0 8px 18px -14px rgb(31 63 143 / 0.45);
+}
+
+.co-panel:not(.co-hero) .co-logo {
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgb(15 23 42 / 0.1),
+    0 8px 18px -14px rgb(31 63 143 / 0.4);
+}
+
+/* d'où vient l'info : pas de pastille, juste le mot surligné au feutre dans sa couleur */
+.co-src,
+.co-src.is-user,
+.co-src.is-ai {
+  padding: 0 2px;
+  border-radius: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%);
+}
+
+.co-src {
+  --mark: rgb(95 107 132 / 0.16);
+  color: #5f6b84;
+}
+
+.co-src.is-user {
+  --mark: rgb(19 122 75 / 0.18);
+  color: #137a4b;
+}
+
+.co-src.is-ai {
+  --mark: rgb(107 63 209 / 0.16);
+  color: #6b3fd1;
+}
+
+/* ================================================================
+   Fiche entreprise, version épurée (façon Apple)
+   ================================================================ */
+
+/* la petite vague : plus haut (loin du produit au-dessus n'est plus le but : elle respire), et bien plus
+   d'espace entre elle et la barre d'onglets */
+.co-compart {
+  margin: 8px auto 40px;
+}
+
+.co-compart::before {
+  margin: 0 0 72px;
+}
+
+/* la barre d'onglets : une pilule blanche, liseré fin, texte noir ; l'onglet choisi en gras sur une pastille
+   gris très clair qui glisse de l'un à l'autre */
+.co-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  height: 52px;
+  padding: 0 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.07),
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 12px 32px -18px rgb(15 23 42 / 0.25);
+}
+
+.co-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.co-compart .co-tab-pill {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.06);
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.co-compart .co-tabs .co-tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: #6e6e73;
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.co-compart .co-tabs .co-tab:hover {
+  color: #1d1d1f;
+  background: none;
+}
+
+.co-compart .co-tabs .co-tab.is-on {
+  font-weight: 600;
+  color: #1d1d1f;
+  background: none;
+  box-shadow: none;
+}
+
+.co-compart .co-tabs .co-tab:focus-visible {
+  outline: 2px solid rgb(31 79 209 / 0.5);
+  outline-offset: -2px;
+}
+
+.co-tab-ic {
+  display: inline-flex;
+}
+
+.co-tab-ic svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* une carte : blanche, coins doux, ombre à peine là ; titre centré */
+.co-panel:not(.co-hero) .co-card {
+  gap: 20px;
+  padding: 34px 40px 38px;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.06),
+    0 20px 50px -34px rgb(15 23 42 / 0.3);
+}
+
+.co-panel:not(.co-hero) .co-card h2 {
+  justify-content: center;
+  margin-bottom: 4px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #1d1d1f;
+}
+
+/* l'identité : le logo au centre, au-dessus du nom */
+.co-panel:not(.co-hero) .co-id-top {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 18px;
+}
+
+.co-panel:not(.co-hero) .co-id-top .co-f {
+  width: 100%;
+}
+
+.co-panel:not(.co-hero) .co-logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.08),
+    0 10px 24px -16px rgb(15 23 42 / 0.4);
+}
+
+.co-panel:not(.co-hero) .co-f > span {
+  padding-left: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6e6e73;
+}
+
+/* les champs : plats, gris très clair, sans relief ; l'anneau bleu seulement quand on écrit */
+.co-panel:not(.co-hero) .co-card :is(input, textarea, select) {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.co-panel:not(.co-hero) .co-card :is(input, textarea, select):hover {
+  background: #efeff2;
+}
+
+.co-panel:not(.co-hero) .co-card :is(input, textarea, select):focus {
+  background: #fff;
+  box-shadow: 0 0 0 3.5px rgb(31 79 209 / 0.22);
+}
+
+/* les boutons « ＋ 添加… » et le choix du prix : discrets, en texte bleu, sans cadre lourd */
+.co-panel:not(.co-hero) .co-add {
+  justify-self: center;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f4fd1;
+  background: rgb(31 79 209 / 0.07);
+  box-shadow: none;
+}
+
+.co-panel:not(.co-hero) .co-add:hover {
+  background: rgb(31 79 209 / 0.12);
+}
+
+@media (max-width: 640px) {
+  .co-panel:not(.co-hero) .co-card {
+    padding: 26px 20px 28px;
+  }
+
+  .co-compart::before {
+    margin-bottom: 48px;
+  }
+
+  .co-tab {
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+}
+
+/* le choix du prix : un sélecteur segmenté (rail gris, la case choisie en blanc) */
+.co-panel:not(.co-hero) .co-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: #f0f0f3;
+}
+
+.co-panel:not(.co-hero) .co-seg button {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 13.5px;
+  color: #3a3a3c;
+  background: none;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.co-panel:not(.co-hero) .co-seg button.is-on {
+  font-weight: 600;
+  color: #1d1d1f;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.12),
+    0 0 0 0.5px rgb(15 23 42 / 0.06);
+}
+
+/* ---------- plus léger encore : pas de carte derrière, juste les champs ---------- */
+
+/* plus d'air entre la barre d'onglets et les champs */
+.co-compart {
+  margin-bottom: 64px;
+}
+
+.co-panel:not(.co-hero) .co-card {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* le titre de la carte répétait l'onglet choisi */
+.co-panel:not(.co-hero) .co-card > h2:first-child:not(:has(small, em)) {
+  display: none;
+}
+
+/* « 你填写的 » : tu le sais déjà ; on ne garde que ce qui vient d'ailleurs (官网, IA) */
+.co-src.is-user {
+  display: none;
+}
+
+/* l'en-tête de la page : centré, le logo plus grand, sans cadre */
+.co-head {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.co-head > div:not(.co-brand) {
+  flex: none;
+  max-width: 34em;
+}
+
+.co-head .co-status {
+  margin-top: 0;
+}
+
+.co-brand {
+  width: 132px;
+  height: 72px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.co-brand img {
+  width: 100%;
+  height: 100%;
+}
+
+.co-brand span {
+  width: 72px;
+  border-radius: 20px;
+}
+
+.co-head h1 {
+  justify-content: center;
+}
+
+.co-head p {
+  margin-inline: auto;
+}
+
+/* logo en longueur (un nom de marque) : il prend sa place, sans être tassé */
+.co-head .co-brand {
+  width: 220px;
+  height: 84px;
+}
+
+/* « 价格档次 » (品牌定位) : le titre et le sélecteur, centrés sous les champs */
+.co-panel:not(.co-hero) .co-f.co-tier {
+  justify-items: center;
+  margin-top: 6px;
+}
+
+.co-panel:not(.co-hero) .co-f.co-tier > span {
+  padding-left: 0;
+}
+
+.co-panel:not(.co-hero) .co-tier .co-seg {
+  justify-self: center;
+  justify-content: center;
+}

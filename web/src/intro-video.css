@@ -1,0 +1,661 @@
+/* Accueil : bouton « ▶ 第一次来？先看介绍 74 秒 » et son lecteur (ordinateur), carte vidéo avec 刘看山 (téléphone). */
+
+/* même allure que « 你的商机助手找到了 6 个机会 · 去看看 » (.idea-cta) : pastille noire, deux lignes (petite ligne grise,
+   ligne en gras), puis un rond blanc avec le triangle lecture à droite ; même hauteur que « 还没有网站？ » à côté */
+.iv-btn,
+.iv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  padding: 0 5px 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  text-align: left;
+  color: #fff;
+  background: #111;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.7);
+}
+
+.iv-btn {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s,
+    box-shadow 0.35s var(--ease, ease),
+    transform 0.35s var(--ease, ease);
+}
+
+.iv-t {
+  display: grid;
+  line-height: 1.2;
+}
+
+.iv-t small {
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.iv-t b {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* le rond lecture : blanc sur la pastille noire, avec un anneau qui « respire » */
+.iv-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #111;
+  background: #fff;
+  transition: transform 0.3s var(--ease, ease);
+}
+
+.iv-play svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.iv-btn .iv-play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  opacity: 0;
+  animation: iv-breathe 2.6s var(--ease, ease) 1.5s infinite;
+}
+
+@keyframes iv-breathe {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.iv-btn:hover {
+  background: #000;
+  box-shadow: 0 18px 32px -16px rgba(0, 0, 0, 0.75);
+  transform: translateY(-2px);
+}
+
+.iv-btn:hover .iv-play {
+  transform: scale(1.08);
+}
+
+.iv-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* le lecteur : une seule carte nette, exactement en 16:9 (largeur limitée aussi par la hauteur de l'écran, pour ne
+   jamais laisser de bandes noires à l'intérieur), bord noir et ombre décalée bleue */
+.iv {
+  width: min(1100px, calc(100vw - 96px), calc((100vh - 120px) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+}
+
+.iv::backdrop {
+  background: rgba(240, 244, 252, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.iv[open] {
+  animation: iv-in 0.35s var(--ease, ease) both;
+}
+
+@keyframes iv-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.iv-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid var(--ink, #0f1b33);
+  border-radius: 20px;
+  background: #050b1f;
+  box-shadow: 7px 7px 0 var(--blue, #1a5cff);
+}
+
+.iv-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #050b1f;
+  cursor: pointer;
+}
+
+.iv-video[hidden] {
+  display: none;
+}
+
+.iv-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.iv-wait[hidden] {
+  display: none;
+}
+
+.iv-wait b {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 700;
+}
+
+.iv-wait span {
+  font-size: 15px;
+  opacity: 0.75;
+}
+
+.is-missing .iv-ctl,
+.is-missing .iv-big {
+  display: none;
+}
+
+/* ---------- les commandes (ordinateur et téléphone) ---------- */
+.iv-big {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink, #0f1b33);
+  background: #fff;
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.6);
+  translate: -50% -50%;
+  cursor: pointer;
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease, ease);
+}
+
+.iv-big svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.iv-big:hover {
+  transform: scale(1.06);
+  color: var(--blue, #1a5cff);
+}
+
+.is-playing .iv-big {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.iv-ctl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 16px 12px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(5, 11, 31, 0.78), transparent);
+  transition: opacity 0.3s;
+}
+
+.is-idle .iv-ctl {
+  opacity: 0;
+}
+
+.is-idle {
+  cursor: none;
+}
+
+.iv-ctl button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.iv-ctl button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.iv-ctl svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iv-ctl .iv-pp svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.iv-ctl .iv-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.iv-time {
+  flex: none;
+  min-width: 74px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-vol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* les glissières : piste fine, partie jouée en bleu, rond blanc */
+.iv-range {
+  --p: 0%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.iv-seek {
+  flex: 1;
+  min-width: 60px;
+}
+
+.iv-volr {
+  width: 76px;
+}
+
+.iv-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--blue, #1a5cff) var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+
+.iv-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--blue, #1a5cff) var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+
+.iv-range::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  appearance: none;
+}
+
+.iv-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.iv-box:fullscreen {
+  border: 0;
+  border-radius: 0;
+}
+
+.iv-box:fullscreen .iv-video {
+  object-fit: contain;
+}
+
+.iv-x {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--ink, #0f1b33);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink, #0f1b33);
+  cursor: pointer;
+}
+
+.iv-x path {
+  fill: none;
+  stroke: var(--ink, #0f1b33);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.iv-x:focus {
+  outline: none;
+}
+
+.iv-x:focus-visible {
+  outline: 3px solid var(--blue, #1a5cff);
+  outline-offset: 3px;
+}
+
+.iv-x:hover {
+  background: #f2f5fb;
+}
+
+.iv-x:active {
+  box-shadow: 1px 1px 0 var(--ink, #0f1b33);
+  translate: 2px 2px;
+}
+
+html.iv-open {
+  overflow: hidden;
+}
+
+/* ---------- téléphone : la carte vidéo, 刘看山 accroché au coin (comme la carte 实战演练 du studio) ---------- */
+.iv-card-wrap {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* le bouton laisse la place à la carte */
+  .iv-btn {
+    display: none;
+  }
+
+  .iv-card-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 64px auto 8px;
+  }
+
+  .iv-card {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 2px solid var(--ink, #0f1b33);
+    border-radius: 18px;
+    background: #050b1f;
+    box-shadow: 5px 5px 0 var(--blue, #1a5cff);
+  }
+
+  .iv-card-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .iv-card.is-on .iv-card-video {
+    object-fit: contain;
+    background: #000;
+  }
+
+  /* le bouton lecture : la même pastille noire que sur ordinateur, en bas à gauche de l'image */
+  .iv-card-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 12px;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    background: linear-gradient(to top, rgba(8, 14, 32, 0.55), transparent 55%);
+    cursor: pointer;
+  }
+
+  .iv-card-play .iv-pill {
+    height: 44px;
+    transition: transform 0.25s var(--ease, ease);
+  }
+
+  .iv-card-play:active .iv-pill {
+    transform: scale(0.96);
+  }
+
+  .iv-card.is-on .iv-card-play {
+    display: none;
+  }
+
+  .iv-card.is-missing .iv-card-play .iv-pill {
+    opacity: 0.5;
+  }
+
+  /* 刘看山 dépasse du coin haut-droit, derrière la carte, et se balance en faisant coucou */
+  .iv-card-liu {
+    position: absolute;
+    z-index: 0;
+    top: -60px;
+    right: 18px;
+    width: 76px;
+    aspect-ratio: 860 / 1100;
+    rotate: 10deg;
+    transform-origin: 50% 100%;
+    animation: iv-liu-sway 3.6s ease-in-out infinite;
+  }
+
+  .iv-card-liu img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* l'œil fermé est un petit morceau d'image : posé sur l'œil (cases de mascot.ts, WAVE), pas étiré sur tout le corps */
+  .iv-card-liu img.iv-card-shut {
+    inset: auto;
+    left: 45.79%;
+    top: 23.44%;
+    width: 12.91%;
+    height: auto;
+  }
+
+  .iv-card-shut {
+    opacity: 0;
+    animation: iv-liu-blink 4.2s infinite;
+  }
+
+  .iv-card-eye {
+    animation: iv-liu-open 4.2s infinite;
+  }
+
+  .iv {
+    width: calc(100vw - 28px);
+  }
+
+  .iv-box {
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 var(--blue, #1a5cff);
+  }
+
+  .iv-x {
+    top: -18px;
+    right: -6px;
+    width: 42px;
+    height: 42px;
+  }
+
+  /* téléphone : le volume se règle avec les boutons du téléphone, la barre reste simple */
+  .iv-volr {
+    display: none;
+  }
+
+  .iv-ctl {
+    gap: 6px;
+    padding: 22px 8px 6px;
+  }
+
+  .iv-time {
+    min-width: 62px;
+    font-size: 12px;
+  }
+
+  .iv-big {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@keyframes iv-liu-sway {
+  0%,
+  100% {
+    rotate: 10deg;
+  }
+
+  50% {
+    rotate: 4deg;
+  }
+}
+
+@keyframes iv-liu-blink {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+
+  96% {
+    opacity: 1;
+  }
+}
+
+@keyframes iv-liu-open {
+  0%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+
+  96% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv[open],
+  .iv-btn .iv-play::after,
+  .iv-card-liu,
+  .iv-card-eye,
+  .iv-card-shut {
+    animation: none;
+  }
+}
+
+/* version claire en relief : fond blanc, contour bleu, ombre pleine décalée bleu foncé (on dirait une touche) ;
+   au survol elle s'enfonce un peu, au clic tout à fait */
+.iv-btn,
+.iv-pill {
+  gap: 12px;
+  padding-left: 18px;
+  color: var(--ink, #0f1b33);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #1a5cff, 4px 4px 0 #0f3aa8;
+}
+.iv-t b {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.iv-play {
+  color: #fff;
+  background: var(--blue, #1a5cff);
+}
+.iv-btn .iv-play::after {
+  border-color: var(--blue, #1a5cff);
+}
+.iv-btn:hover {
+  background: #f3f7ff;
+  box-shadow: inset 0 0 0 2px #1a5cff, 2px 2px 0 #0f3aa8;
+  transform: translate(2px, 2px);
+}
+.iv-btn:active {
+  box-shadow: inset 0 0 0 2px #1a5cff, 0 0 0 #0f3aa8;
+  transform: translate(4px, 4px);
+}
+
+/* téléphone : sur la carte vidéo, juste un grand bouton lecture rond au centre (plus de texte « 第一次来？… ») */
+@media (max-width: 640px) {
+  .iv-card-play {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(8, 14, 32, 0.28), transparent 60%);
+  }
+  .iv-card-play .iv-pill {
+    width: auto;
+    height: auto;
+    padding: 0;
+    gap: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .iv-card-play .iv-t {
+    display: none;
+  }
+  .iv-card-play .iv-play {
+    width: 46px;
+    height: 46px;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3), 0 10px 22px -10px rgba(0, 0, 0, 0.6);
+  }
+  .iv-card-play .iv-play svg {
+    width: 17px;
+    height: 17px;
+  }
+}

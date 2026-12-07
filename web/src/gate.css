@@ -1,0 +1,132 @@
+/* fenêtre d'accueil : se connecter avec Zhihu ou entrer sans compte (voir gate.ts) */
+
+.zg {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(238, 244, 255, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.zg.is-in {
+  opacity: 1;
+}
+
+html.zg-on {
+  overflow: hidden;
+}
+
+.zg-card {
+  width: min(400px, 100%);
+  padding: 34px 30px 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 60px -18px rgba(30, 70, 160, 0.35),
+    0 2px 8px rgba(15, 27, 51, 0.06);
+  text-align: center;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zg.is-in .zg-card {
+  transform: none;
+}
+
+.zg-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.zg-logo .zl {
+  --zl-h: 44px;
+}
+
+.zg-t {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f1b33;
+}
+
+.zg-p {
+  margin: 0 0 24px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #3b4760;
+}
+
+.zg-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 999px;
+  background: #0a5cff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(10, 92, 255, 0.7);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.zg-login:hover {
+  background: #084fe0;
+  transform: translateY(-1px);
+}
+
+.zg-login:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.zg-zhi {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #fff;
+  color: #0a5cff;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.zg-skip {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: #3b4760;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.zg-skip:hover {
+  color: #0a5cff;
+  background: #eef4ff;
+}
+
+.zg-login:focus-visible {
+  outline: 3px solid rgba(10, 92, 255, 0.25);
+  outline-offset: 3px;
+}

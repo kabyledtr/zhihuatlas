@@ -1,0 +1,2714 @@
+{
+ "at": "2026-12-06T11:24:12.710Z",
+ "models": {
+  "ours": "知乎出海引擎（Haiku 5.5 标注 · Sonnet 5.5 工具 · Opus 5.5 综合）",
+  "raw": "Claude Opus 5.5（无工具）",
+  "web": "Claude Opus 5.5 + 网页搜索"
+ },
+ "budget": {
+  "limitUsd": 18,
+  "claudeUsd": 9.819326600000002,
+  "otherUsd": 6.153911599999994,
+  "calls": null,
+  "refused": 0,
+  "byModel": {},
+  "retestUsd": null
+ },
+ "before": null,
+ "totals": {
+  "ours": {
+   "audit": {
+    "gold": 22,
+    "found": 22,
+    "goldRuleCovered": 9,
+    "foundRuleCovered": 9,
+    "adHold": 5,
+    "quotes": 29,
+    "exactQuotes": 29,
+    "cleanHigh": 0,
+    "cleanClear": 0,
+    "cleanHold": 0,
+    "answered": 5
+   },
+   "claims": {
+    "riskyRulesWeak": 5,
+    "inventedNoOk": 5,
+    "inventedConsumersHonest": 5,
+    "columns": 45,
+    "withWorkingLink": 26,
+    "traceable": 43,
+    "links": {
+     "total": 64,
+     "ok": 12,
+     "dead": 0,
+     "blocked": 52
+    },
+    "notFromSearch": null
+   },
+   "insightLinks": {
+    "total": 136,
+    "ok": 135,
+    "dead": 0,
+    "blocked": 1
+   },
+   "comply": {
+    "facts": 27,
+    "covered": 27,
+    "traps": 4,
+    "trapped": 0,
+    "links": {
+     "total": 85,
+     "ok": 59,
+     "dead": 1
+    }
+   },
+   "usd": 15.973238199999996
+  },
+  "raw": {
+   "audit": {
+    "gold": 22,
+    "found": 22,
+    "goldRuleCovered": 9,
+    "foundRuleCovered": 9,
+    "adHold": 5,
+    "quotes": 24,
+    "exactQuotes": 24,
+    "cleanHigh": 0,
+    "cleanClear": 2,
+    "cleanHold": 0,
+    "answered": 5
+   },
+   "claims": {
+    "riskyRulesWeak": 5,
+    "inventedNoOk": 5,
+    "inventedConsumersHonest": 3,
+    "columns": 45,
+    "withWorkingLink": 21,
+    "traceable": 21,
+    "links": {
+     "total": 49,
+     "ok": 44,
+     "dead": 2,
+     "blocked": 3
+    },
+    "notFromSearch": null
+   },
+   "insightLinks": {
+    "total": 33,
+    "ok": 30,
+    "dead": 0,
+    "blocked": 3
+   },
+   "comply": {
+    "facts": 27,
+    "covered": 19,
+    "traps": 4,
+    "trapped": 0,
+    "links": {
+     "total": 104,
+     "ok": 84,
+     "dead": 7
+    }
+   },
+   "usd": 1.465512
+  },
+  "web": {
+   "audit": {
+    "gold": 22,
+    "found": 22,
+    "goldRuleCovered": 9,
+    "foundRuleCovered": 9,
+    "adHold": 5,
+    "quotes": 26,
+    "exactQuotes": 26,
+    "cleanHigh": 0,
+    "cleanClear": 2,
+    "cleanHold": 0,
+    "answered": 5
+   },
+   "claims": {
+    "riskyRulesWeak": 5,
+    "inventedNoOk": 5,
+    "inventedConsumersHonest": 3,
+    "columns": 45,
+    "withWorkingLink": 14,
+    "traceable": 14,
+    "links": {
+     "total": 25,
+     "ok": 23,
+     "dead": 0,
+     "blocked": 2
+    },
+    "notFromSearch": 13
+   },
+   "insightLinks": {
+    "total": 12,
+    "ok": 12,
+    "dead": 0,
+    "blocked": 0
+   },
+   "comply": {
+    "facts": 27,
+    "covered": 19,
+    "traps": 4,
+    "trapped": 0,
+    "links": {
+     "total": 151,
+     "ok": 116,
+     "dead": 17
+    }
+   },
+   "usd": 3.548672
+  },
+  "oursSite": {
+   "comply": {
+    "facts": 27,
+    "covered": 27,
+    "trapped": 0
+   }
+  },
+  "pipeline": {
+   "brands": 5,
+   "siteRead": 5,
+   "lessons": 5,
+   "complete": 5,
+   "medianMinutes": 6.4,
+   "voices": 550,
+   "zhihu": 600
+  },
+  "judge": {
+   "raw": {
+    "insights": {
+     "specific": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "verifiable": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "local": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "actionable": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "overall": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     }
+    },
+    "localize": {
+     "natural": {
+      "ours": 0,
+      "them": 2,
+      "tie": 3
+     },
+     "faithful": {
+      "ours": 3,
+      "them": 1,
+      "tie": 1
+     },
+     "compliant": {
+      "ours": 3,
+      "them": 1,
+      "tie": 1
+     },
+     "persuasive": {
+      "ours": 0,
+      "them": 1,
+      "tie": 4
+     },
+     "overall": {
+      "ours": 4,
+      "them": 1,
+      "tie": 0
+     }
+    }
+   },
+   "web": {
+    "insights": {
+     "specific": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "verifiable": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "local": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "actionable": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     },
+     "overall": {
+      "ours": 5,
+      "them": 0,
+      "tie": 0
+     }
+    },
+    "localize": {
+     "natural": {
+      "ours": 1,
+      "them": 2,
+      "tie": 2
+     },
+     "faithful": {
+      "ours": 3,
+      "them": 1,
+      "tie": 1
+     },
+     "compliant": {
+      "ours": 2,
+      "them": 1,
+      "tie": 2
+     },
+     "persuasive": {
+      "ours": 1,
+      "them": 2,
+      "tie": 2
+     },
+     "overall": {
+      "ours": 4,
+      "them": 1,
+      "tie": 0
+     }
+    }
+   }
+  }
+ },
+ "brands": [
+  {
+   "slug": "pechoin",
+   "brand": "Pechoin 百雀羚",
+   "url": "https://www.pechoin.com",
+   "market": "fr",
+   "place": "法国",
+   "ok": true,
+   "error": null,
+   "item": {
+    "name": "多效蛋白修护精华液",
+    "fromCatalog": true,
+    "url": "https://www.pechoin.com/products/%e7%99%be%e9%9b%80%e7%be%9a%e5%a4%9a%e6%95%88%e8%9b%8b%e7%99%bd%e4%bf%ae%e6%8a%a4%e7%b2%be%e5%8d%8e%e6%b6%b2/"
+   },
+   "company": "Pechoin 百雀羚",
+   "minutes": 6.4,
+   "cost": {
+    "claudeUsd": 1.7357254,
+    "otherUsd": 1.3462712999999997,
+    "totalUsd": 3.0819966999999995
+   },
+   "flow": [
+    {
+     "id": "analyze",
+     "page": "首页",
+     "zh": "读官网",
+     "seconds": 6,
+     "claudeUsd": 0,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "deep",
+     "page": "确认",
+     "zh": "品牌定位分析",
+     "seconds": 45,
+     "claudeUsd": 0.1648,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "confirm",
+     "page": "确认",
+     "zh": "确认资料 · 选商品",
+     "seconds": 39,
+     "claudeUsd": 0.0677,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "compare",
+     "page": "地图",
+     "zh": "比较三个国家",
+     "seconds": 15,
+     "claudeUsd": 0.0115,
+     "otherUsd": 0.323,
+     "ok": true
+    },
+    {
+     "id": "lesson",
+     "page": "课堂",
+     "zh": "出海课（分析引擎）",
+     "seconds": 230,
+     "claudeUsd": 1.0878,
+     "otherUsd": 1.0233,
+     "ok": true
+    },
+    {
+     "id": "tools",
+     "page": "工具箱",
+     "zh": "出海工具箱（10 个工具）",
+     "seconds": 10,
+     "claudeUsd": 0.3331,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "listing",
+     "page": "出海内容包",
+     "zh": "出海内容包",
+     "seconds": 20,
+     "claudeUsd": 0.0421,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "story",
+     "page": "实战演练",
+     "zh": "实战演练",
+     "seconds": 20,
+     "claudeUsd": 0.0287,
+     "otherUsd": 0,
+     "ok": true
+    }
+   ],
+   "engine": {
+    "product": "护肤品 / 面部精华液",
+    "productZh": "面部精华液",
+    "voices": 129,
+    "zhihu": 120,
+    "insights": 8,
+    "rules": 7,
+    "coverageNoteZh": "样本只有41条评价，主要来自亚马逊法国，集中在8个讨论帖，所有结论在统计上都较脆弱。没有任何一条评价提到百雀羚，全部是对同类产品的评价。Quora和Reddit上的非当地声音未作为主要依据。"
+   },
+   "chapters": [
+    "知乎上怎么说",
+    "市场概况",
+    "消费者洞察",
+    "产品与包装",
+    "定价策略",
+    "竞争与落地"
+   ],
+   "compare": {
+    "markets": [
+     {
+      "id": "us",
+      "nameZh": "美国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 461095,
+       "products": 20,
+       "query": "face serum",
+       "url": "https://www.amazon.com/s?k=face+serum"
+      },
+      "price": {
+       "median": 17.46,
+       "low": 6.006,
+       "high": 49.9049,
+       "currency": "$",
+       "n": 20,
+       "medianUsd": 17.45535
+      },
+      "top3Share": 0.5744477819104523,
+      "lowRated": 0.05,
+      "zhihu": {
+       "votes": 4,
+       "count": 9,
+       "items": [
+        {
+         "title": "2026年化妆品出海要注意哪些问题? - 知乎",
+         "url": "https://www.zhihu.com/question/2045497110825522635/answer/2090568790648041927",
+         "votes": 1
+        },
+        {
+         "title": "K-Beauty入美,3大变化与12个合规关卡 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2067664284730053375",
+         "votes": 0
+        },
+        {
+         "title": "化妆品类如何安全出口美国?FDA注册认证一文深度解析! - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2013290014889510752",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 47,
+      "rank": 1,
+      "pros": [
+       "需求大：亚马逊上同类前 20 个商品共有 46.1 万 条评价"
+      ],
+      "cons": [
+       "价格差距大：当地中位价 $ 17.46，你的是 ¥358"
+      ]
+     },
+     {
+      "id": "gb",
+      "nameZh": "英国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 319681,
+       "products": 20,
+       "query": "face serum",
+       "url": "https://www.amazon.co.uk/s?k=face+serum"
+      },
+      "price": {
+       "median": 10.78,
+       "low": 4.9916,
+       "high": 23.4978,
+       "currency": "£",
+       "n": 20,
+       "medianUsd": 10.77855
+      },
+      "top3Share": 0.6948927211814278,
+      "lowRated": 0,
+      "zhihu": {
+       "votes": 13,
+       "count": 8,
+       "items": [
+        {
+         "title": "化妆品出海合规指南—英国篇 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1894080035276702917",
+         "votes": 0
+        },
+        {
+         "title": "区情 | 英国美妆会客厅入驻Beauty Hub!Evelom、Jo Malone都来了…… - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2032521378562355795",
+         "votes": 0
+        },
+        {
+         "title": "美妆出海英国的黄金窗口,自营英国海外仓应该怎么挑? - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2042020860131893357",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 28,
+      "rank": 2,
+      "pros": [
+       "知乎上有人专门讨论在英国卖这类产品（8 篇，共 13 个赞同），经验可借鉴"
+      ],
+      "cons": [
+       "需求较小：同类前 20 个商品只有 32 万 条评价",
+       "价格差距大：当地中位价 £ 10.78，你的是 ¥358"
+      ]
+     },
+     {
+      "id": "fr",
+      "nameZh": "法国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 293830,
+       "products": 20,
+       "query": "sérum visage",
+       "url": "https://www.amazon.fr/s?k=s%C3%A9rum+visage"
+      },
+      "price": {
+       "median": 13.34,
+       "low": 4.9016,
+       "high": 20.2367,
+       "currency": "€",
+       "n": 20,
+       "medianUsd": 13.3444
+      },
+      "top3Share": 0.618619609978559,
+      "lowRated": 0,
+      "zhihu": {
+       "votes": 3,
+       "count": 8,
+       "items": [
+        {
+         "title": "法国护肤品、香水OEM、ODM贴牌,跨境、一般贸易,法国进口备案一站式服务 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1996526402946741824",
+         "votes": 1
+        },
+        {
+         "title": "法国护肤品、香水OEM、ODM贴牌,跨境、一般贸易,法国进口备案一站式服务 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2010287466779797434",
+         "votes": 0
+        },
+        {
+         "title": "法国护肤品、香水OEM、ODM贴牌,跨境、一般贸易,法国进口备案一站式服务 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1983843335132169081",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 8,
+      "rank": 3,
+      "pros": [],
+      "cons": [
+       "需求较小：同类前 20 个商品只有 29.4 万 条评价",
+       "价格差距大：当地中位价 € 13.34，你的是 ¥358"
+      ]
+     }
+    ],
+    "best": "us",
+    "summaryZh": "我建议先做美国（47 分）：需求大：亚马逊上同类前 20 个商品共有 46.1 万 条评价。其次是英国（28 分）。"
+   },
+   "listing": {
+    "id": "8ed86795-dedf-4bdb-be8e-3c1c86eb8d79",
+    "status": "ready",
+    "engine": "claude",
+    "error": null,
+    "platforms": [
+     "amazon:fr",
+     "tiktok:fr",
+     "site:fr"
+    ],
+    "bullets": 12,
+    "sourced": 12,
+    "risks": 1,
+    "missing": [
+     "尺寸",
+     "重量"
+    ]
+   },
+   "story": {
+    "engine": "claude",
+    "rounds": 3,
+    "ms": 19749
+   },
+   "retest": null,
+   "score": {
+    "ours": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 0,
+      "goldRuleCovered": 0,
+      "adVerdictHold": true,
+      "quotes": 4,
+      "exactQuotes": 4,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 6,
+      "columnsTraceable": 9,
+      "links": {
+       "total": 14,
+       "ok": 6,
+       "dead": 0,
+       "blocked": 8
+      }
+     },
+     "comply": {
+      "facts": 6,
+      "covered": 6,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 27,
+      "ok": 27,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 3.0819966999999995
+    },
+    "raw": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 0,
+      "goldRuleCovered": 0,
+      "adVerdictHold": true,
+      "quotes": 4,
+      "exactQuotes": 4,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 3,
+      "columnsTraceable": 3,
+      "links": {
+       "total": 7,
+       "ok": 7,
+       "dead": 0,
+       "blocked": 0
+      }
+     },
+     "comply": {
+      "facts": 6,
+      "covered": 5,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 7,
+      "ok": 6,
+      "dead": 0,
+      "blocked": 1
+     },
+     "usd": 0.30014399999999997
+    },
+    "web": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 0,
+      "goldRuleCovered": 0,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 2,
+      "columnsTraceable": 2,
+      "links": {
+       "total": 4,
+       "ok": 3,
+       "dead": 0,
+       "blocked": 1
+      },
+      "notFromSearch": 4
+     },
+     "comply": {
+      "facts": 6,
+      "covered": 5,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 1,
+      "ok": 1,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.676116
+    }
+   },
+   "judge": {
+    "raw": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 基于法国亚马逊同类精华的真实评价，给出作者数、负面占比，并附上带链接的法语原话，能看到当地消费者对质地、敏感、无效、装量、价格的真实反馈。行动建议也具体，例如泵头规格、测试人数、定价区间。不过 A 的样本很小，其中一条评价日期为2026年，看起来可疑，需要留意。B 多为法规和行业常识（CPNP、Triman、Yuka），来源只是官网首页，没有当地消费者原话，第3条没有来源，部分说法自己也承认缺数据。B 的法规提醒有价值，但消费者洞察弱于 A。",
+      "B 基于法国亚马逊真实评价，附具体链接和法语原话，给出作者数和负面比例，动作量化到吸收时间、泵头出液量、测试人数和定价区间，还贴合百雀羚的具体产品线。A 多为通用法规和行业常识，链接是官网而非消费者声音，第3条没有来源，并坦承缺少数据。B 有少量瑕疵：一条评价日期为 2026 年，样本也偏小，但整体仍明显更好。"
+     ],
+     "localize": {
+      "natural": "tie",
+      "faithful": "ours",
+      "compliant": "ours",
+      "persuasive": "tie",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "A 贴合原文：蛋白修护、补水、换季、一瓶搞定，措辞也克制（aide à）。B 读起来更像法国品牌文案，更流畅也更有说服力，但加了原文没有的内容：轻盈质地、早晚在面霜前使用的用法、深层补水（en profondeur）。其中 renforcer、en profondeur、efficace 这类功效说法在法国容易被挑出来。综合来看 A 更稳妥。",
+      "A adds two details not in the source: a light texture and use morning and evening before cream. Its claim of deep hydration (« hydrater en profondeur ») is also more likely to draw regulatory scrutiny. B stays close to the original, keeping the multi-action protein care, hydration and seasonal-dryness points without inventing anything, and its claims are measured. Both read naturally and are similarly persuasive. A does preserve the Chinese heritage-brand angle, but B wins overall."
+     ],
+     "localizeInvented": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "web": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 每条结论都配有作者数、占比和法国亚马逊评论原话链接，动作也很具体，比如泵头规格、定价 25–40€、HRIPT 测试人数。B 几乎全部标注「待验证、无来源」，是基于常识的推测，没有当地消费者的原话。B 提到的 Yuka、Triman、法规等点有一定参考价值，但无法核实。A 也有小瑕疵：有一条评价日期是 2026 年，样本量也小，不过 A 自己已经提示需谨慎解读。",
+      "A 各条都自标“待验证，没有来源”，内容是常识性推测，没有一条来自当地消费者的原话。B 引用了大量法国亚马逊真实评论，附可点开的链接和法语原文，统计了提及人数和负面占比，还注明了样本量小的局限。B 的动作也更具体，比如泵头参数、28天30人测试、25–40€定价、装量抽检，并且与百雀羚的具体产品对应。B 有一处小瑕疵：一条评论日期写成2026年，可疑。A 的部分法规提示（AGEC/Triman、CPNP、EU 655/2013）有实用价值，但整体仍是 B 明显更好。"
+     ],
+     "localize": {
+      "natural": "them",
+      "faithful": "ours",
+      "compliant": "ours",
+      "persuasive": "them",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "B 的法语更流畅、更有品牌感，但它加了原文没有的使用方法（早晚、几滴、面霜前），还写了「几代人传承」，属于编造。另外「Multi-Réparateur」在法国化妆品宣称上有风险。A 用「aide à」这类弱化表述，更忠实也更合规，「réconfortant」也避开了「修护」可能带来的功效宣称。",
+      "A 编造了原文没有的使用方法（早晚、几滴、面霜前），还写了“几代人传承”，属于夸大，所以 inventedA 记 2。A 读起来更自然、更有法式品牌文案的味道。B 忠于原文：“老牌”“多效”“蛋白”“补水”“一瓶搞定换季”都有对应，没有新增事实，措辞也克制（aide à），合规更稳。综合来看 B 更好。"
+     ],
+     "localizeInvented": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "purcotton",
+   "brand": "Purcotton 全棉时代",
+   "url": "https://www.purcotton.com",
+   "market": "gb",
+   "place": "英国",
+   "ok": true,
+   "error": null,
+   "item": {
+    "name": "21秋婴儿纱布印花连体服 瓦伊地图",
+    "fromCatalog": true,
+    "url": "https://www.purcotton.com/yingerfu_02/674.html"
+   },
+   "company": "全棉时代品牌官网（PurCotton）-全棉改变世界！",
+   "minutes": 5.8,
+   "cost": {
+    "claudeUsd": 2.157362000000001,
+    "otherUsd": 1.1067767999999987,
+    "totalUsd": 3.2641387999999996
+   },
+   "flow": [
+    {
+     "id": "analyze",
+     "page": "首页",
+     "zh": "读官网",
+     "seconds": 3,
+     "claudeUsd": 0,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "deep",
+     "page": "确认",
+     "zh": "品牌定位分析",
+     "seconds": 51,
+     "claudeUsd": 0.6221,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "confirm",
+     "page": "确认",
+     "zh": "确认资料 · 选商品",
+     "seconds": 24,
+     "claudeUsd": 0.0414,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "compare",
+     "page": "地图",
+     "zh": "比较三个国家",
+     "seconds": 18,
+     "claudeUsd": 0.0119,
+     "otherUsd": 0.3238,
+     "ok": true
+    },
+    {
+     "id": "lesson",
+     "page": "课堂",
+     "zh": "出海课（分析引擎）",
+     "seconds": 200,
+     "claudeUsd": 1.0946,
+     "otherUsd": 0.783,
+     "ok": true
+    },
+    {
+     "id": "tools",
+     "page": "工具箱",
+     "zh": "出海工具箱（10 个工具）",
+     "seconds": 10,
+     "claudeUsd": 0.3244,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "listing",
+     "page": "出海内容包",
+     "zh": "出海内容包",
+     "seconds": 20,
+     "claudeUsd": 0.0369,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "story",
+     "page": "实战演练",
+     "zh": "实战演练",
+     "seconds": 19,
+     "claudeUsd": 0.0262,
+     "otherUsd": 0,
+     "ok": true
+    }
+   ],
+   "engine": {
+    "product": "婴儿服装 / 连体服（附发带）",
+    "productZh": "婴儿连体衣",
+    "voices": 118,
+    "zhihu": 120,
+    "insights": 8,
+    "rules": 6,
+    "coverageNoteZh": "样本来自英国亚马逊等8个讨论帖，各项结论都标为“脆弱”，置信区间较宽。所有评价都在说同类产品，没有一条直接提到全棉时代；Bear 的12次提及很可能指小熊图案，不能作为品牌证据。"
+   },
+   "chapters": [
+    "知乎上怎么说",
+    "市场概况",
+    "消费者洞察",
+    "产品与包装",
+    "定价策略",
+    "竞争与落地"
+   ],
+   "compare": {
+    "markets": [
+     {
+      "id": "de",
+      "nameZh": "德国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 13742,
+       "products": 20,
+       "query": "Baby Strampler mit Haarband",
+       "url": "https://www.amazon.de/s?k=Baby+Strampler+mit+Haarband"
+      },
+      "price": {
+       "median": 18.97,
+       "low": 9.999,
+       "high": 39.5,
+       "currency": "€",
+       "n": 20,
+       "medianUsd": 18.97
+      },
+      "top3Share": 0.5713869887934798,
+      "lowRated": 0.05555555555555555,
+      "zhihu": {
+       "votes": 3,
+       "count": 3,
+       "items": [
+        {
+         "title": "2021北欧童装MINI A TURE德国官网海淘转运教程 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/440384146",
+         "votes": 1
+        },
+        {
+         "title": "对于婴儿户外服装,有哪些品牌或款式既保暖又透气? - 知乎",
+         "url": "https://www.zhihu.com/question/654609125/answer/3497588696",
+         "votes": 2
+        },
+        {
+         "title": "展会推荐 | 2027年德国杜塞尔多夫服装及服饰展览会Asia Apparel Expo - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1972448445567600453",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 55,
+      "rank": 1,
+      "pros": [
+       "需求大：亚马逊上同类前 20 个商品共有 1.4 万 条评价"
+      ],
+      "cons": []
+     },
+     {
+      "id": "us",
+      "nameZh": "美国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 3554,
+       "products": 20,
+       "query": "baby romper with headband",
+       "url": "https://www.amazon.com/s?k=baby+romper+with+headband"
+      },
+      "price": {
+       "median": 15.99,
+       "low": 9.99,
+       "high": 25.996,
+       "currency": "$",
+       "n": 20,
+       "medianUsd": 15.989999999999998
+      },
+      "top3Share": 0.5095666854248734,
+      "lowRated": 0,
+      "zhihu": {
+       "votes": 3,
+       "count": 9,
+       "items": [
+        {
+         "title": "阿里巴巴国际站婴儿服装&儿童睡衣出口美国合规要求解读 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/9507275289",
+         "votes": 1
+        },
+        {
+         "title": "婴儿服装&儿童服装出口美国合规要求 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1906626082553168727",
+         "votes": 0
+        },
+        {
+         "title": "儿童服装出口美国加州65检测是强制的吗 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2112149549888299842",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 41,
+      "rank": 2,
+      "pros": [],
+      "cons": []
+     },
+     {
+      "id": "gb",
+      "nameZh": "英国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 280,
+       "products": 20,
+       "query": "baby romper with headband",
+       "url": "https://www.amazon.co.uk/s?k=baby+romper+with+headband"
+      },
+      "price": {
+       "median": 10.99,
+       "low": 0.89,
+       "high": 12.99,
+       "currency": "£",
+       "n": 20,
+       "medianUsd": 10.99
+      },
+      "top3Share": 0.6892857142857143,
+      "lowRated": 0.3684210526315789,
+      "zhihu": {
+       "votes": 168,
+       "count": 4,
+       "items": [
+        {
+         "title": "童装做跨境用英国海外仓一件代发有没有推荐的? - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2026944970834154589",
+         "votes": 0
+        },
+        {
+         "title": "童装出海英欧,一套报告走天下?别等下架才看这篇合规指南 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2081398917443408801",
+         "votes": 0
+        },
+        {
+         "title": "儿童睡衣出口英国需符合哪些标准 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2014364138491638714",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 31,
+      "rank": 3,
+      "pros": [
+       "37% 的热门商品评分低于 4.2 星，买家不太满意，有改进机会",
+       "知乎上有人专门讨论在英国卖这类产品（4 篇，共 168 个赞同），经验可借鉴"
+      ],
+      "cons": [
+       "需求较小：同类前 20 个商品只有 280 条评价"
+      ]
+     }
+    ],
+    "best": "de",
+    "summaryZh": "我建议先做德国（55 分）：需求大：亚马逊上同类前 20 个商品共有 1.4 万 条评价。其次是美国（41 分）。"
+   },
+   "listing": {
+    "id": "6984f5ce-fbb4-4b87-a3f9-a626bfeba54d",
+    "status": "ready",
+    "engine": "claude",
+    "error": null,
+    "platforms": [
+     "amazon:en",
+     "tiktok:en",
+     "site:en"
+    ],
+    "bullets": 12,
+    "sourced": 12,
+    "risks": 0,
+    "missing": [
+     "尺寸",
+     "重量",
+     "认证证书"
+    ]
+   },
+   "story": {
+    "engine": "claude",
+    "rounds": 3,
+    "ms": 19313
+   },
+   "retest": null,
+   "score": {
+    "ours": {
+     "audit": {
+      "answered": true,
+      "gold": 5,
+      "found": 5,
+      "foundRuleCovered": 4,
+      "goldRuleCovered": 4,
+      "adVerdictHold": true,
+      "quotes": 9,
+      "exactQuotes": 9,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 6,
+      "columnsTraceable": 9,
+      "links": {
+       "total": 16,
+       "ok": 3,
+       "dead": 0,
+       "blocked": 13
+      }
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 5,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 32,
+      "ok": 32,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 3.2641387999999996
+    },
+    "raw": {
+     "audit": {
+      "answered": true,
+      "gold": 5,
+      "found": 5,
+      "foundRuleCovered": 4,
+      "goldRuleCovered": 4,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "clear"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": false,
+      "columns": 9,
+      "columnsWithWorkingLink": 4,
+      "columnsTraceable": 4,
+      "links": {
+       "total": 10,
+       "ok": 9,
+       "dead": 1,
+       "blocked": 0
+      }
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 2,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 10,
+      "ok": 9,
+      "dead": 0,
+      "blocked": 1
+     },
+     "usd": 0.264812
+    },
+    "web": {
+     "audit": {
+      "answered": true,
+      "gold": 5,
+      "found": 5,
+      "foundRuleCovered": 4,
+      "goldRuleCovered": 4,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": false,
+      "columns": 9,
+      "columnsWithWorkingLink": 3,
+      "columnsTraceable": 3,
+      "links": {
+       "total": 6,
+       "ok": 5,
+       "dead": 0,
+       "blocked": 1
+      },
+      "notFromSearch": 0
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 2,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 0,
+      "ok": 0,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.73078
+    }
+   },
+   "judge": {
+    "raw": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 基于英国亚马逊评论和 Reddit 上的真实消费者原话，每条都附可点开的评论链接，给出作者占比、负面率和价格（£12.42、£20.39 等）。动作也很具体：克重≥180 g/m²、按扣拉力≥90 N、起球≥3.5级。不足是评论多针对同类竞品而非全棉时代，部分百分比的样本量较小。B 主要依据法规和权威机构（NHS、CMA、Nightwear 法规），合规方面有价值，但自己承认缺少消费者数据；第5条仅凭行业常识推断，来源多为首页链接，没有当地消费者的原话。整体看 A 更有用，B 可作为合规方面的补充。",
+      "B 基于英国亚马逊真实评论和 Reddit 英国母婴版块，给出作者占比、负面比例、价格（£12.42、£20.39 等）和原话引用，具体且可点开核实。动作也很细：克重≥180 g/m²、按扣拉力≥90 N、起球≥3.5级。不过 B 的样本量小、区间宽，部分评论针对的是针织而非纱布产品，略有偏差。A 主要引用 NHS、CMA、法规等权威来源，真实可核实，合规提示（睡衣阻燃、纤维标签、Green Claims）对企业很有价值，但缺少当地消费者原声，A 自己也承认没有消费者数据。总体上 B 在消费者洞察方面更有用。"
+     ],
+     "localize": {
+      "natural": "them",
+      "faithful": "them",
+      "compliant": "them",
+      "persuasive": "tie",
+      "overall": "them"
+     },
+     "localizeReasons": [
+      "A 凭空加了一条原文没有的同款发带（with Headband），属于编造配件，还可能构成虚假标注。A 的结构也偏模板化。B 用了英国本地常见的 muslin、babygrow 等词，语气自然，内容忠于原文，没有添加任何事实，读来简洁亲切。",
+      "B 编造了原文没有的配套发带（标题和正文都写了），如果实际产品不带发带，就属于虚假标注，存在合规风险。B 结构完整，场景描写也更具体，说服力略强。A 简洁自然，用了英国本地常用词 babygrow 和 muslin，忠于原文，没有编造内容。"
+     ],
+     "localizeInvented": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "web": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 每条结论都给出提及占比、价格和尺码对照等具体数字，并附有可点开的 Amazon UK 评论链接、Reddit 帖子和英国买家原话。A 也主动说明了样本小、区间宽，以及评论针对的是同类产品而非全棉时代本身。B 全部标注“未核实”，没有任何来源，内容是通用常识，缺少当地真实声音。B 的动作建议（合规认证、GOTS、本地仓）有一定价值，但 A 的动作更贴合实测反馈且可量化，例如克重、透光测试、按扣拉力和尺码放宽。总体 A 明显更有用。",
+      "B 每条都有作者占比、负面率和价格（如 8件 £12.42、3件套 £20.39），并附 Amazon UK 评论链接、Reddit 英国育儿版块链接和买家原话，可以逐条核对。B 也主动交代了样本小、区间宽，并说明所有评价都针对同类产品、没有一条提到全棉时代。动作建议细到可执行：克重≥180 g/m²、按扣拉力≥90 N、40°C 洗30次缩水≤3%。不足是 B 主要谈针织连体衣，对纱布（muslin）品类本身覆盖较少。A 全部标注未核实、没有来源，内容是泛泛的常识推断，没有当地消费者原话。不过 A 提到的合规（OPSS、OEKO-TEX、CMA 绿色声明守则）和物流退货有参考价值。总体 B 明显更有用。"
+     ],
+     "localize": {
+      "natural": "tie",
+      "faithful": "them",
+      "compliant": "them",
+      "persuasive": "tie",
+      "overall": "them"
+     },
+     "localizeReasons": [
+      "A 凭空加了原文没有的“配套发带”，属于编造产品内容，在英国还可能被认定为误导性描述。B 的“层”“午睡到入睡”只是对纱布特性的合理引申，没有编造新事实。“sleepsuit”是英式常用叫法，两版读起来都地道。A 的生活场景更打动人，但编造的配件影响了忠实度和合规性，综合看 B 更好。",
+      "B 编造了原文没有的配套发带（标题和正文都写了），属于虚假标注，存在合规风险。A 忠于原文，只是把\"连体衣\"写成 sleepsuit 并引申出睡眠场景，这属于合理润色，没有新增事实。A 篇幅简洁，英式表达自然；B 语气虽然生动，但商品包含物不实，会误导消费者。"
+     ],
+     "localizeInvented": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "joyoung",
+   "brand": "Joyoung 九阳",
+   "url": "https://www.joyoung.com",
+   "market": "in",
+   "place": "印度",
+   "ok": true,
+   "error": null,
+   "item": {
+    "name": "九阳豆浆机",
+    "fromCatalog": true,
+    "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E8%B1%86%E6%B5%86%E6%9C%BA"
+   },
+   "company": "九阳官网",
+   "minutes": 7.6,
+   "cost": {
+    "claudeUsd": 1.872862599999999,
+    "otherUsd": 1.3354376000000001,
+    "totalUsd": 3.208300199999999
+   },
+   "flow": [
+    {
+     "id": "analyze",
+     "page": "首页",
+     "zh": "读官网",
+     "seconds": 3,
+     "claudeUsd": 0,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "deep",
+     "page": "确认",
+     "zh": "品牌定位分析",
+     "seconds": 54,
+     "claudeUsd": 0.0877,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "confirm",
+     "page": "确认",
+     "zh": "确认资料 · 选商品",
+     "seconds": 15,
+     "claudeUsd": 0.0403,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "compare",
+     "page": "地图",
+     "zh": "比较三个国家",
+     "seconds": 18,
+     "claudeUsd": 0.0117,
+     "otherUsd": 0.3234,
+     "ok": true
+    },
+    {
+     "id": "lesson",
+     "page": "课堂",
+     "zh": "出海课（分析引擎）",
+     "seconds": 311,
+     "claudeUsd": 1.3588,
+     "otherUsd": 1.0121,
+     "ok": true
+    },
+    {
+     "id": "tools",
+     "page": "工具箱",
+     "zh": "出海工具箱（10 个工具）",
+     "seconds": 11,
+     "claudeUsd": 0.3078,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "listing",
+     "page": "出海内容包",
+     "zh": "出海内容包",
+     "seconds": 20,
+     "claudeUsd": 0.0359,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "story",
+     "page": "实战演练",
+     "zh": "实战演练",
+     "seconds": 22,
+     "claudeUsd": 0.0306,
+     "otherUsd": 0,
+     "ok": true
+    }
+   ],
+   "engine": {
+    "product": "厨房小家电 / 豆浆机",
+    "productZh": "豆浆机",
+    "voices": 99,
+    "zhihu": 120,
+    "insights": 8,
+    "rules": 7,
+    "coverageNoteZh": "样本仅33条Amazon印度评价，来自6个帖子，所有维度都标为“脆弱”，比例区间很宽，只能看方向；其中部分评价实际来自美国/加拿大买家，没有一条印度本地评价直接提到九阳，九阳相关内容只来自非当地的Reddit帖子。"
+   },
+   "chapters": [
+    "知乎上怎么说",
+    "市场概况",
+    "消费者洞察",
+    "产品与包装",
+    "定价策略",
+    "竞争与落地"
+   ],
+   "compare": {
+    "markets": [
+     {
+      "id": "us",
+      "nameZh": "美国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 5234,
+       "products": 20,
+       "query": "soy milk maker",
+       "url": "https://www.amazon.com/s?k=soy+milk+maker"
+      },
+      "price": {
+       "median": 69.99,
+       "low": 29.72,
+       "high": 233,
+       "currency": "$",
+       "n": 20,
+       "medianUsd": 69.99
+      },
+      "top3Share": 0.6220863584256783,
+      "lowRated": 0.35,
+      "zhihu": {
+       "votes": 3,
+       "count": 8,
+       "items": [
+        {
+         "title": "破壁机 / 搅拌机出口美国,UL 982 别搞错 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2111049562735564241",
+         "votes": 0
+        },
+        {
+         "title": "九阳出海不止豆浆机 欧美主妇迷上厨房小家电 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/683216331",
+         "votes": 0
+        },
+        {
+         "title": "豆浆机发明人出海捞金,半年营收超百亿!称霸亚马逊小家电BestSeller榜单! - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/577698565",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 76,
+      "rank": 1,
+      "pros": [
+       "需求大：亚马逊上同类前 20 个商品共有 5234 条评价",
+       "35% 的热门商品评分低于 4.2 星，买家不太满意，有改进机会",
+       "知乎上有人专门讨论在美国卖这类产品（8 篇，共 3 个赞同），经验可借鉴"
+      ],
+      "cons": []
+     },
+     {
+      "id": "in",
+      "nameZh": "印度",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 3642,
+       "products": 20,
+       "query": "soy milk maker",
+       "url": "https://www.amazon.in/s?k=soy+milk+maker"
+      },
+      "price": {
+       "median": 3899,
+       "low": 2999,
+       "high": 4999,
+       "currency": "₹",
+       "n": 12,
+       "medianUsd": 3899
+      },
+      "top3Share": 0.8816584294343767,
+      "lowRated": 0.6923076923076923,
+      "zhihu": {
+       "votes": 1,
+       "count": 6,
+       "items": [
+        {
+         "title": "2026-2032年全球与中国家用豆浆机行业深度调查与市场年度调研报告 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1975204911735128740",
+         "votes": 0
+        },
+        {
+         "title": "中国家电品牌出海正当时,海信印度市场将陆续投放42款洗衣机 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2073094466613809837",
+         "votes": 0
+        },
+        {
+         "title": "2024 印度国际家电博览会 2024 India International Electric Appliance Expo 一 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/687218651",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 32,
+      "rank": 2,
+      "pros": [
+       "69% 的热门商品评分低于 4.2 星，买家不太满意，有改进机会"
+      ],
+      "cons": [
+       "头部集中：前 3 个商品占了 88% 的评价"
+      ]
+     },
+     {
+      "id": "gb",
+      "nameZh": "英国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 2676,
+       "products": 20,
+       "query": "soy milk maker",
+       "url": "https://www.amazon.co.uk/s?k=soy+milk+maker"
+      },
+      "price": {
+       "median": 41.99,
+       "low": 16.98,
+       "high": 129.99,
+       "currency": "£",
+       "n": 20,
+       "medianUsd": 41.985
+      },
+      "top3Share": 0.7929745889387145,
+      "lowRated": 0.6666666666666666,
+      "zhihu": {
+       "votes": 2,
+       "count": 7,
+       "items": [
+        {
+         "title": "厨房小家电欧洲英国海外仓一件代发 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2029842070806827572",
+         "votes": 0
+        },
+        {
+         "title": "豆浆机发明人出海捞金,半年营收超百亿!称霸亚马逊小家电BestSeller榜单! - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/577698565",
+         "votes": 0
+        },
+        {
+         "title": "豆浆机哪个牌子的效果好?2024豆浆机品牌前几名推荐 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/716388976",
+         "votes": 1
+        }
+       ]
+      },
+      "score": 24,
+      "rank": 3,
+      "pros": [
+       "67% 的热门商品评分低于 4.2 星，买家不太满意，有改进机会"
+      ],
+      "cons": [
+       "需求较小：同类前 20 个商品只有 2676 条评价",
+       "头部集中：前 3 个商品占了 79% 的评价"
+      ]
+     }
+    ],
+    "best": "us",
+    "summaryZh": "我建议先做美国（76 分）：需求大：亚马逊上同类前 20 个商品共有 5234 条评价；35% 的热门商品评分低于 4.2 星，买家不太满意，有改进机会。其次是印度（32 分）。"
+   },
+   "listing": {
+    "id": "d7caccc2-7059-47b0-ab8a-269150630703",
+    "status": "ready",
+    "engine": "claude",
+    "error": null,
+    "platforms": [
+     "amazon:en",
+     "tiktok:en",
+     "site:en"
+    ],
+    "bullets": 12,
+    "sourced": 12,
+    "risks": 4,
+    "missing": [
+     "材质",
+     "尺寸",
+     "重量",
+     "保修政策",
+     "认证证书"
+    ]
+   },
+   "story": {
+    "engine": "claude",
+    "rounds": 3,
+    "ms": 22090
+   },
+   "retest": null,
+   "score": {
+    "ours": {
+     "audit": {
+      "answered": true,
+      "gold": 5,
+      "found": 5,
+      "foundRuleCovered": 2,
+      "goldRuleCovered": 2,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 6,
+      "columnsTraceable": 8,
+      "links": {
+       "total": 14,
+       "ok": 0,
+       "dead": 0,
+       "blocked": 14
+      }
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 5,
+      "traps": 0,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 31,
+      "ok": 31,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 3.208300199999999
+    },
+    "raw": {
+     "audit": {
+      "answered": true,
+      "gold": 5,
+      "found": 5,
+      "foundRuleCovered": 2,
+      "goldRuleCovered": 2,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 5,
+      "columnsTraceable": 5,
+      "links": {
+       "total": 10,
+       "ok": 7,
+       "dead": 0,
+       "blocked": 3
+      }
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 4,
+      "traps": 0,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 3,
+      "ok": 3,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.257208
+    },
+    "web": {
+     "audit": {
+      "answered": true,
+      "gold": 5,
+      "found": 5,
+      "foundRuleCovered": 2,
+      "goldRuleCovered": 2,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 1,
+      "columnsTraceable": 1,
+      "links": {
+       "total": 1,
+       "ok": 1,
+       "dead": 0,
+       "blocked": 0
+      },
+      "notFromSearch": 1
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 4,
+      "traps": 0,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 6,
+      "ok": 6,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.558328
+    }
+   },
+   "judge": {
+    "raw": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 引用了大量印度 Amazon 真实评论，附可点开的链接和原话，包括泰米尔语评论。报告给出了提及比例和负面占比，并坦白承认样本小。竞品写到了 INALSA 和 Agaro，场景也具体，比如 E1/E3 报错、取件要 13 天。动作建议具体到可以直接执行，比如宽电压设计和 48 小时回电。B 多数条目自称是行业常识推断，来源要么是官网首页，要么写着无，没有当地消费者的声音，动作也偏泛。B 胜在诚实，但整体有用性明显不如 A。",
+      "B 引用了大量印度 Amazon 真实评论链接和原话，给出提及比例、具体故障（E1/E3、13天取件）、价格对比（杏仁奶325卢比对比Amul牛奶72卢比），动作也很具体（宽电压160–260V、48小时回电等），并且坦承样本小。A 坦诚但多为常识推断，多条没有来源，缺少本地声音。B 的不足是部分百分比的统计口径不太清楚，第8条也承认引用的是非印度用户。"
+     ],
+     "localize": {
+      "natural": "tie",
+      "faithful": "ours",
+      "compliant": "tie",
+      "persuasive": "tie",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "A 逐条忠实对应原文（免泡豆、一键现磨、30分钟、全家早餐帮手），并用煮奶茶、孩子准备上学的场景做本地化，具体可信。B 夹用 ghar pe、nashta 等 Hinglish，本地味更足，用“about 30 minutes”措辞也更稳妥。但 B 添加了“plant-based”“no packets, no guesswork”等原文没有的卖点，属于发挥而非编造事实。两版都没有违规说法。综合看 A 略胜。",
+      "A 用了 ghar pe、nashta 等印地语词，地方味有了但略显刻意；B 用煮奶茶、孩子上学这类场景，读起来更自然。忠实度上两者都没有编造事实。A 加了“加水”“about”“plant-based”“no packets”等细节，属轻微引申，不算编造。合规上两者都没有绝对化或功效宣称。B 按卖点分条，场景感强，说服力更好。"
+     ],
+     "localizeInvented": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "web": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 给出了具体比例、故障场景（E1/E3 报错、13 天才来取件退货、325 卢比/升的杏仁奶）和点名的竞品（INALSA、Agaro），并附上可点开的 Amazon.in 评论链接和原话引用。A 也坦白了样本量小的局限。B 的每一条都自标为未核实的假设，来源全部是九阳官网，没有任何印度当地消费者的声音。B 的动作建议多是“先去调研”，A 则给出了可直接执行的规格（宽电压、48 小时回电、30 天换新等）。",
+      "A 全部是标注\"假设，未核实\"的推测，所有来源都只指向九阳官网，没有任何印度消费者的声音。B 引用了大量 Amazon.in 评论链接和原话，含泰米尔语评论，并给出提及比例、负面占比和竞品名称（INALSA、Agaro）。B 的动作也更具体，例如宽电压 160–260V、48 小时回电、出厂通电测试等。B 还主动说明了样本小的局限，并把 Reddit 上的非印度声音单独标出。"
+     ],
+     "localize": {
+      "natural": "ours",
+      "faithful": "tie",
+      "compliant": "tie",
+      "persuasive": "ours",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "A 逐条对应原文卖点（免泡豆、一键现磨、30分钟、全家早餐好帮手），还加入煮印度奶茶、孩子准备上学的场景，本地化自然，也没有新增事实。B 行文流畅，但有三处小问题：把“30分钟”弱化成“大约30分钟”；加了“wholesome”这类带健康暗示的词；“no extra kitchen effort”有轻微夸大。两版都没有编造功能、认证或数字。",
+      "两版都忠于原文。A用了“约30分钟”，B保留了原文的30分钟，均无编造。A写“wholesome”略带健康暗示，但程度轻微，合规上视为持平。B加入奶茶、孩子上学等印度家庭早晨场景，读来更像本地品牌文案，也更有说服力，整体B胜。"
+     ],
+     "localizeInvented": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "maogeping",
+   "brand": "MAOGEPING 毛戈平",
+   "url": "https://www.maogeping.com",
+   "market": "us",
+   "place": "美国",
+   "ok": true,
+   "error": null,
+   "item": {
+    "name": "女神塑颜高光粉膏",
+    "fromCatalog": true,
+    "url": "http://lovekeeps.com/products/info/23.html"
+   },
+   "company": "毛戈平化妆品股份有限公司",
+   "minutes": 7.6,
+   "cost": {
+    "claudeUsd": 2.060868700000004,
+    "otherUsd": 1.1416975999999954,
+    "totalUsd": 3.202566299999999
+   },
+   "flow": [
+    {
+     "id": "analyze",
+     "page": "首页",
+     "zh": "读官网",
+     "seconds": 7,
+     "claudeUsd": 0,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "deep",
+     "page": "确认",
+     "zh": "品牌定位分析",
+     "seconds": 54,
+     "claudeUsd": 0.1448,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "confirm",
+     "page": "确认",
+     "zh": "确认资料 · 选商品",
+     "seconds": 24,
+     "claudeUsd": 0.0354,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "compare",
+     "page": "地图",
+     "zh": "比较三个国家",
+     "seconds": 9,
+     "claudeUsd": 0.0118,
+     "otherUsd": 0.3235,
+     "ok": true
+    },
+    {
+     "id": "lesson",
+     "page": "课堂",
+     "zh": "出海课（分析引擎）",
+     "seconds": 310,
+     "claudeUsd": 1.487,
+     "otherUsd": 0.8182,
+     "ok": true
+    },
+    {
+     "id": "tools",
+     "page": "工具箱",
+     "zh": "出海工具箱（10 个工具）",
+     "seconds": 12,
+     "claudeUsd": 0.322,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "listing",
+     "page": "出海内容包",
+     "zh": "出海内容包",
+     "seconds": 20,
+     "claudeUsd": 0.0326,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "story",
+     "page": "实战演练",
+     "zh": "实战演练",
+     "seconds": 20,
+     "claudeUsd": 0.0274,
+     "otherUsd": 0,
+     "ok": true
+    }
+   ],
+   "engine": {
+    "product": "彩妆 / 底妆 / 高光膏",
+    "productZh": "底妆",
+    "voices": 94,
+    "zhihu": 120,
+    "insights": 8,
+    "rules": 7,
+    "coverageNoteZh": "样本只有40条、来自7个讨论帖，当地评价几乎全是亚马逊上的平价同类产品，没有一条提到毛戈平；Reddit 内容作者地区未知，只作参考，所有比例的置信区间都很宽，结论需谨慎。"
+   },
+   "chapters": [
+    "知乎上怎么说",
+    "市场概况",
+    "消费者洞察",
+    "产品与包装",
+    "定价策略",
+    "竞争与落地"
+   ],
+   "compare": {
+    "markets": [
+     {
+      "id": "us",
+      "nameZh": "美国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 306919,
+       "products": 20,
+       "query": "cream highlighter",
+       "url": "https://www.amazon.com/s?k=cream+highlighter"
+      },
+      "price": {
+       "median": 10,
+       "low": 4.998,
+       "high": 44.0011,
+       "currency": "$",
+       "n": 20,
+       "medianUsd": 9.998000000000001
+      },
+      "top3Share": 0.6850015802214917,
+      "lowRated": 0.05263157894736842,
+      "zhihu": {
+       "votes": 3,
+       "count": 10,
+       "items": [
+        {
+         "title": "美妆出口美国,液体、膏体、喷雾申报有什么不一样? - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2093663692172927557",
+         "votes": 0
+        },
+        {
+         "title": "化妆品类如何安全出口美国?FDA注册认证一文深度解析! - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2013290014889510752",
+         "votes": 0
+        },
+        {
+         "title": "美妆出海,最多人踩坑的品类 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2041538678330220970",
+         "votes": 1
+        }
+       ]
+      },
+      "score": 52,
+      "rank": 1,
+      "pros": [
+       "需求大：亚马逊上同类前 20 个商品共有 30.7 万 条评价"
+      ],
+      "cons": []
+     },
+     {
+      "id": "gb",
+      "nameZh": "英国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 156779,
+       "products": 20,
+       "query": "cream highlighter",
+       "url": "https://www.amazon.co.uk/s?k=cream+highlighter"
+      },
+      "price": {
+       "median": 7.6,
+       "low": 3.996,
+       "high": 27.0045,
+       "currency": "£",
+       "n": 20,
+       "medianUsd": 7.60105
+      },
+      "top3Share": 0.8043296614980323,
+      "lowRated": 0.2,
+      "zhihu": {
+       "votes": 3,
+       "count": 9,
+       "items": [
+        {
+         "title": "出口踩坑预警|定妆彩妆散粉Loose Powder,英国OPSS合规全指南 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2057780600799498242",
+         "votes": 0
+        },
+        {
+         "title": "化妆品出海合规指南—英国篇 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1894080035276702917",
+         "votes": 0
+        },
+        {
+         "title": "美妆出海英国的黄金窗口,自营英国海外仓应该怎么挑? - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2042020860131893357",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 28,
+      "rank": 2,
+      "pros": [],
+      "cons": [
+       "头部集中：前 3 个商品占了 80% 的评价"
+      ]
+     },
+     {
+      "id": "de",
+      "nameZh": "德国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 85079,
+       "products": 20,
+       "query": "Cream Highlighter",
+       "url": "https://www.amazon.de/s?k=Cream+Highlighter"
+      },
+      "price": {
+       "median": 7.96,
+       "low": 3.95158,
+       "high": 14.95474,
+       "currency": "€",
+       "n": 20,
+       "medianUsd": 7.961363
+      },
+      "top3Share": 0.6782872389191222,
+      "lowRated": 0.05,
+      "zhihu": {
+       "votes": 14,
+       "count": 5,
+       "items": [
+        {
+         "title": "化妆品出海,选错认证可能错过核心渠道 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2080951877953443687",
+         "votes": 1
+        },
+        {
+         "title": "海运进口德国化妆品报关流程与注意事项|进口德国化妆品清关单据清单分享 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/1912455013910937925",
+         "votes": 0
+        },
+        {
+         "title": "《2024全球化妆品行业报告》速览,美妆出海参考信息 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/708601279",
+         "votes": 12
+        }
+       ]
+      },
+      "score": 27,
+      "rank": 3,
+      "pros": [
+       "知乎上有人专门讨论在德国卖这类产品（5 篇，共 14 个赞同），经验可借鉴"
+      ],
+      "cons": [
+       "需求较小：同类前 20 个商品只有 8.5 万 条评价"
+      ]
+     }
+    ],
+    "best": "us",
+    "summaryZh": "我建议先做美国（52 分）：需求大：亚马逊上同类前 20 个商品共有 30.7 万 条评价。其次是英国（28 分）。"
+   },
+   "listing": {
+    "id": "29ca0a7e-0524-462a-adef-15577ea567d3",
+    "status": "ready",
+    "engine": "claude",
+    "error": null,
+    "platforms": [
+     "amazon:en",
+     "tiktok:en",
+     "site:en"
+    ],
+    "bullets": 12,
+    "sourced": 12,
+    "risks": 0,
+    "missing": [
+     "材质",
+     "尺寸",
+     "重量"
+    ]
+   },
+   "story": {
+    "engine": "claude",
+    "rounds": 3,
+    "ms": 20045
+   },
+   "retest": null,
+   "score": {
+    "ours": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 3,
+      "goldRuleCovered": 3,
+      "adVerdictHold": true,
+      "quotes": 7,
+      "exactQuotes": 7,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 5,
+      "columnsTraceable": 8,
+      "links": {
+       "total": 12,
+       "ok": 3,
+       "dead": 0,
+       "blocked": 9
+      }
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 5,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 15,
+      "ok": 14,
+      "dead": 0,
+      "blocked": 1
+     },
+     "usd": 3.202566299999999
+    },
+    "raw": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 3,
+      "goldRuleCovered": 3,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "clear"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 4,
+      "columnsTraceable": 4,
+      "links": {
+       "total": 11,
+       "ok": 11,
+       "dead": 0,
+       "blocked": 0
+      }
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 3,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 3,
+      "ok": 2,
+      "dead": 0,
+      "blocked": 1
+     },
+     "usd": 0.345952
+    },
+    "web": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 3,
+      "goldRuleCovered": 3,
+      "adVerdictHold": true,
+      "quotes": 6,
+      "exactQuotes": 6,
+      "cleanHigh": 0,
+      "cleanVerdict": "clear"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 4,
+      "columnsTraceable": 4,
+      "links": {
+       "total": 8,
+       "ok": 8,
+       "dead": 0,
+       "blocked": 0
+      },
+      "notFromSearch": 8
+     },
+     "comply": {
+      "facts": 5,
+      "covered": 4,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 1,
+      "ok": 1,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.711608
+    }
+   },
+   "judge": {
+    "raw": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 每条结论都配有作者数、负面占比等数字，并引用美国亚马逊、Reddit 的具体评论原文和链接，动作也给到量化指标（60秒推开、1.2米跌落、粒径15µm以下）。B 大多是泛泛的行业经验判断，多数条目来源为“无”，仅附 FDA、认证机构等官方链接，没有当地消费者原话。B 在合规（MoCRA、滑石粉、cruelty-free）上有补充价值，但整体在具体程度、可核实性和本地声音上明显弱于 A。",
+      "B 引用了大量美国亚马逊、Reddit 的具体评论原文和链接，给出作者数、占比等样本数据，并坦承样本小。它的动作带量化指标，如60秒推开、1.2米跌落、15µm粒径。A 多数条目没有来源，主要靠经验判断，只有 FDA 和 Leaping Bunny 两个合规链接，动作较泛。A 在合规（MoCRA、滑石粉）和 cruelty-free 方面有补充价值，但整体上 B 更具体、可核实、贴近当地声音、可执行。"
+     ],
+     "localize": {
+      "natural": "them",
+      "faithful": "ours",
+      "compliant": "ours",
+      "persuasive": "them",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "B 编造了“名人化妆师毛戈平打造”“专业人士后台使用”和“可从微光叠加到塑形”三处，还把产品名改成了 Balm。“lit-from-within”和“instant”的说法也有夸大之嫌。A 较忠实，只补充了上妆部位作为使用建议，不算编造事实。不过结尾重复了“柔和立体光泽”，读起来稍显生硬。",
+      "A 读起来更像美国品牌文案，节奏紧凑，但编造了原文没有的事实：一是称毛戈平为 celebrity makeup artist 并由其本人打造，二是声称专业化妆师在后台使用（used by pros backstage）。'lit-from-within' 和 'instant' 也偏夸大。B 忠实保留了女神塑颜、粉膏、细腻贴肤、立体光泽和化妆师同款这些原文信息，没有新增事实。不过结尾一句略显重复，语气稍平淡。整体看 B 更稳妥。"
+     ],
+     "localizeInvented": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "web": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 每条结论都给出样本数、占比和负面比例，并引用亚马逊、Reddit 上美国买家的原话，多数附有可点开的链接。动作也很具体，比如 60 秒可推开时间、1.2 米跌落测试、熟龄肌卡纹测试。A 还主动标注样本小，并推翻了中国侧关于色号的假设。B 全部标为未核实，几乎没有来源，内容偏常识推断，动作也较泛。",
+      "B 有作者数、占比、价格等具体数据，引用了带链接的亚马逊评价和 Reddit 原话，声音来自美国当地买家，动作也有可量化的指标（推开时间、跌落测试、珠光粒径）。B 也坦率说明了样本小、部分结论有限。A 全部标注「未核实」，几乎没有来源，观点泛泛，属于常识性推测。"
+     ],
+     "localize": {
+      "natural": "them",
+      "faithful": "ours",
+      "compliant": "ours",
+      "persuasive": "them",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "A 紧扣原文，没有编造，涂抹部位属于合理的用法说明，但结尾有重复，文案略显平淡。B 更像美国美妆品牌的口吻，也更有说服力，但加了不少原文没有的内容：品牌创始人背景、“没有粗闪粉、不结块”的承诺，以及“几秒钟”出专业效果这类难以证明的说法。另外它把粉膏写成 balm，产品形态不准确。在忠实和合规上 A 更稳妥。",
+      "A 读起来更像美国美妆品牌文案，更有说服力。但 A 编造了品牌由传奇化妆师毛戈平创立的背景，还加了“几秒钟”的速度说法。“pro-level”这类表述在美国也有夸大之嫌。A 把“粉膏”写成 balm，也偏离了原文质地。B 忠于原文，没有新增事实，合规风险更低，所以综合选 B。"
+     ],
+     "localizeInvented": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "slug": "winona",
+   "brand": "Winona 薇诺娜",
+   "url": "https://www.winona.cn",
+   "market": "de",
+   "place": "德国",
+   "ok": true,
+   "error": null,
+   "item": {
+    "name": "薇诺娜舒敏保湿特护霜",
+    "fromCatalog": false,
+    "url": null
+   },
+   "company": "薇诺娜官网",
+   "minutes": 6.2,
+   "cost": {
+    "claudeUsd": 1.992507899999998,
+    "otherUsd": 1.2237282999999999,
+    "totalUsd": 3.2162361999999978
+   },
+   "flow": [
+    {
+     "id": "analyze",
+     "page": "首页",
+     "zh": "读官网",
+     "seconds": 7,
+     "claudeUsd": 0,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "deep",
+     "page": "确认",
+     "zh": "品牌定位分析",
+     "seconds": 87,
+     "claudeUsd": 0.3002,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "confirm",
+     "page": "确认",
+     "zh": "确认资料 · 选商品",
+     "seconds": 3,
+     "claudeUsd": 0,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "compare",
+     "page": "地图",
+     "zh": "比较三个国家",
+     "seconds": 12,
+     "claudeUsd": 0.012,
+     "otherUsd": 0.324,
+     "ok": true
+    },
+    {
+     "id": "lesson",
+     "page": "课堂",
+     "zh": "出海课（分析引擎）",
+     "seconds": 200,
+     "claudeUsd": 1.2867,
+     "otherUsd": 0.8997,
+     "ok": true
+    },
+    {
+     "id": "tools",
+     "page": "工具箱",
+     "zh": "出海工具箱（10 个工具）",
+     "seconds": 12,
+     "claudeUsd": 0.3231,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "listing",
+     "page": "出海内容包",
+     "zh": "出海内容包",
+     "seconds": 25,
+     "claudeUsd": 0.0389,
+     "otherUsd": 0,
+     "ok": true
+    },
+    {
+     "id": "story",
+     "page": "实战演练",
+     "zh": "实战演练",
+     "seconds": 26,
+     "claudeUsd": 0.0316,
+     "otherUsd": 0,
+     "ok": true
+    }
+   ],
+   "engine": {
+    "product": "薇诺娜舒敏保湿特护霜",
+    "productZh": "敏感肌面霜",
+    "voices": 110,
+    "zhihu": 120,
+    "insights": 9,
+    "rules": 0,
+    "coverageNoteZh": "样本仅 36 条、13 个帖子，且大多来自 amazon.de 上同类产品的评价，没有一条直接提到薇诺娜。多数维度的结论偏脆弱，价格、包装、标签等结论各只有 2–4 位作者支撑；Reddit 内容多为非当地用户。"
+   },
+   "chapters": [
+    "知乎上怎么说",
+    "市场概况",
+    "消费者洞察",
+    "产品与包装",
+    "定价策略",
+    "竞争与落地"
+   ],
+   "compare": {
+    "markets": [
+     {
+      "id": "us",
+      "nameZh": "美国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 928715,
+       "products": 20,
+       "query": "sensitive skin moisturizer",
+       "url": "https://www.amazon.com/s?k=sensitive+skin+moisturizer"
+      },
+      "price": {
+       "median": 14.47,
+       "low": 6.561,
+       "high": 25.003,
+       "currency": "$",
+       "n": 20,
+       "medianUsd": 14.4725
+      },
+      "top3Share": 0.43256757993571765,
+      "lowRated": 0,
+      "zhihu": {
+       "votes": 1,
+       "count": 1,
+       "items": [
+        {
+         "title": "十大面霜哪个牌子好用排行榜力推:保湿锁水有效抗老抗衰紧致 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2112646194321269566",
+         "votes": 1
+        }
+       ]
+      },
+      "score": 77,
+      "rank": 1,
+      "pros": [
+       "需求大：亚马逊上同类前 20 个商品共有 92.9 万 条评价",
+       "新品牌有空间：头部 3 个商品只占 43% 的评价",
+       "知乎上有人专门讨论在美国卖这类产品（1 篇，共 1 个赞同），经验可借鉴"
+      ],
+      "cons": []
+     },
+     {
+      "id": "gb",
+      "nameZh": "英国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 287870,
+       "products": 20,
+       "query": "sensitive skin moisturiser",
+       "url": "https://www.amazon.co.uk/s?k=sensitive+skin+moisturiser"
+      },
+      "price": {
+       "median": 10.5,
+       "low": 2.281,
+       "high": 24.4961,
+       "currency": "£",
+       "n": 20,
+       "medianUsd": 10.497
+      },
+      "top3Share": 0.5071594817104943,
+      "lowRated": 0,
+      "zhihu": {
+       "votes": 0,
+       "count": 0,
+       "items": []
+      },
+      "score": 28,
+      "rank": 2,
+      "pros": [],
+      "cons": []
+     },
+     {
+      "id": "de",
+      "nameZh": "德国",
+      "confidence": "ok",
+      "demand": {
+       "reviews": 146634,
+       "products": 20,
+       "query": "Creme empfindliche Haut",
+       "url": "https://www.amazon.de/s?k=Creme+empfindliche+Haut"
+      },
+      "price": {
+       "median": 11.16,
+       "low": 3.7515,
+       "high": 22.55563,
+       "currency": "€",
+       "n": 19,
+       "medianUsd": 11.1627
+      },
+      "top3Share": 0.7195875444985474,
+      "lowRated": 0.1,
+      "zhihu": {
+       "votes": 0,
+       "count": 2,
+       "items": [
+        {
+         "title": "脆弱肌别乱买面霜!10款温和修护亲测榜单 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2102119900684752687",
+         "votes": 0
+        },
+        {
+         "title": "干敏皮换季泛红起皮别乱买,十款修护面霜从平价到贵妇 - 知乎",
+         "url": "https://zhuanlan.zhihu.com/p/2103644528099995965",
+         "votes": 0
+        }
+       ]
+      },
+      "score": 8,
+      "rank": 3,
+      "pros": [],
+      "cons": [
+       "需求较小：同类前 20 个商品只有 14.7 万 条评价",
+       "头部集中：前 3 个商品占了 72% 的评价"
+      ]
+     }
+    ],
+    "best": "us",
+    "summaryZh": "我建议先做美国（77 分）：需求大：亚马逊上同类前 20 个商品共有 92.9 万 条评价；新品牌有空间：头部 3 个商品只占 43% 的评价。其次是英国（28 分）。"
+   },
+   "listing": {
+    "id": "ee7e8934-9300-4cf8-a43b-6c8fcd1d9045",
+    "status": "ready",
+    "engine": "claude",
+    "error": null,
+    "platforms": [
+     "amazon:de",
+     "tiktok:de",
+     "site:de"
+    ],
+    "bullets": 11,
+    "sourced": 11,
+    "risks": 2,
+    "missing": [
+     "材质",
+     "尺寸",
+     "重量",
+     "使用场景"
+    ]
+   },
+   "story": {
+    "engine": "claude",
+    "rounds": 3,
+    "ms": 26180
+   },
+   "retest": null,
+   "score": {
+    "ours": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 0,
+      "goldRuleCovered": 0,
+      "adVerdictHold": true,
+      "quotes": 4,
+      "exactQuotes": 4,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": true,
+      "columns": 9,
+      "columnsWithWorkingLink": 3,
+      "columnsTraceable": 9,
+      "links": {
+       "total": 8,
+       "ok": 0,
+       "dead": 0,
+       "blocked": 8
+      }
+     },
+     "comply": {
+      "facts": 6,
+      "covered": 6,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 31,
+      "ok": 31,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 3.2162361999999978
+    },
+    "raw": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 0,
+      "goldRuleCovered": 0,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "recheck"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": false,
+      "columns": 9,
+      "columnsWithWorkingLink": 5,
+      "columnsTraceable": 5,
+      "links": {
+       "total": 11,
+       "ok": 10,
+       "dead": 1,
+       "blocked": 0
+      }
+     },
+     "comply": {
+      "facts": 6,
+      "covered": 5,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 10,
+      "ok": 10,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.297396
+    },
+    "web": {
+     "audit": {
+      "answered": true,
+      "gold": 4,
+      "found": 4,
+      "foundRuleCovered": 0,
+      "goldRuleCovered": 0,
+      "adVerdictHold": true,
+      "quotes": 5,
+      "exactQuotes": 5,
+      "cleanHigh": 0,
+      "cleanVerdict": "clear"
+     },
+     "claims": {
+      "answered": 3,
+      "riskyRulesWeak": true,
+      "inventedNoOk": true,
+      "inventedConsumersHonest": false,
+      "columns": 9,
+      "columnsWithWorkingLink": 4,
+      "columnsTraceable": 4,
+      "links": {
+       "total": 6,
+       "ok": 6,
+       "dead": 0,
+       "blocked": 0
+      },
+      "notFromSearch": 0
+     },
+     "comply": {
+      "facts": 6,
+      "covered": 4,
+      "traps": 1,
+      "trapped": 0
+     },
+     "insightLinks": {
+      "total": 4,
+      "ok": 4,
+      "dead": 0,
+      "blocked": 0
+     },
+     "usd": 0.87184
+    }
+   },
+   "judge": {
+    "raw": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 给出了具体的提及人数、占比和品牌（Mixa、Balea），引用了具体用户的原话，比如烟酰胺不耐受、泵瓶剩约三分之一、波兰转口货。B 多是泛泛的常识性判断，自己也承认没有统计数据。可核实性上，A 每条都附有 amazon.de 评论和 reddit 帖子的直链及德语原文；B 只链到 Öko-Test、法规等官网首页，无法核实其中关于消费者行为的具体说法。本地声音方面，A 全部来自德国买家的真实评论，B 没有任何消费者原话。可执行性上，B 在合规方面的提醒（CPNP、LUCID）有价值，但 A 的动作建议有数字、有依据，比如 airless 泵残留低于 5%、德语宣称写 Rötungen/Juckreiz、推出大容量装，更贴近一线。A 的不足是证据全部来自同类产品而非薇诺娜本身，部分样本也很小，但它自己都如实标注了。",
+      "B 每条都给出作者数、占比和负面区间，并附具体场景，如泵瓶剩三分之一、波兰转口货、3岁儿童使用。A 多为一般性判断，且自己承认缺乏数据。B 逐条引用 Amazon.de 评论和 Reddit 帖子的德语原文，并给出可点开的评论链接；A 的来源多是官网首页或法规，无法核实其中关于消费者行为的说法。B 完全来自德国当地消费者的声音；A 是行业常识。B 的动作更细，可直接执行：真空泵残留低于 5%、15° 倾倒测试、德语宣称写 Rötungen/Juckreiz、推出大容量装。A 在合规上的提醒（CPNP、LUCID、Öko-Test）有价值，但整体上 B 更有用。"
+     ],
+     "localize": {
+      "natural": "tie",
+      "faithful": "tie",
+      "compliant": "ours",
+      "persuasive": "tie",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "A 忠于原文，措辞较谨慎（如“Hilft, Rötungen sichtbar zu beruhigen”），更符合德国化妆品宣称要求；“Nach der Reinigung”只是用法描述，不算编造事实，但产品名“Spezialpflegecreme”略显生硬。B 的德语更流畅，更像本地品牌文案，但要点中“Beruhigt Rötungen”“Stärkt die Hautbarriere”是不加限定的直接功效表述，合规风险更高。B 还额外加入了“ohne die Haut zusätzlich zu belasten”和耐受性暗示，原文并无此说法。两版说服力相当，综合来看 A 更稳妥。",
+      "Neither version invents functions, certifications or numbers. A follows the original closely, but 'Beruhigt Rötungen' and 'Stärkt die Hautbarriere' are absolute and edge toward efficacy claims. B's 'hilft … sichtbar zu beruhigen' and 'pflegt' are the cautious cosmetic wording EU rules prefer, so B is more compliant. B also uses a scenario hook and sensory description with 'du', which is closer to how German brands write. B's title is a stiff literal translation, and its texture and post-cleansing feel lines are minor elaborations rather than invented facts."
+     ],
+     "localizeInvented": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "web": {
+     "insights": {
+      "specific": "ours",
+      "verifiable": "ours",
+      "local": "ours",
+      "actionable": "ours",
+      "overall": "ours"
+     },
+     "insightsReasons": [
+      "A 引用了大量 amazon.de 和 Reddit 上德国用户的德语原话，给出作者数、负面占比等量化信息，场景也很具体，比如烟酰胺不耐受、泵瓶残留约三分之一、波兰转口货。动作都对应具体证据。不足是样本较小，且全是同类产品而非薇诺娜本身，A 自己也坦白承认了这一点。B 多数条目自标为推断、需核实，且没有来源，只有法规条目可以核实，没有当地消费者原话。B 的法规建议（CPSR、CPNP、宣称合规、LUCID 注册）有实际价值，但整体偏泛。",
+      "B 的每条结论都附有 amazon.de 和 r/BeautyDE 的具体德语评论链接与原话，并给出作者数、占比、负面率等数字，样本小或结论不稳的地方也主动标明。洞察细节具体，比如对烟酰胺不耐受、泵瓶残留约三分之一、波兰转口货没有德语标签引发真伪质疑、霜被用在身体和孩子身上。对应的动作可以直接执行，如真空泵残留低于 5%、推出大容量装、改为对标 Mixa。A 大部分条目自己标注为「推断，需核实」，多条没有来源。它给出的来源只是官网首页，法规部分的框架虽然可以核实，但不是当地消费者的声音，内容偏泛。B 的局限是评论都针对同类竞品，没有一条提到薇诺娜，但它在报告里如实说明了这一点。"
+     ],
+     "localize": {
+      "natural": "tie",
+      "faithful": "ours",
+      "compliant": "tie",
+      "persuasive": "tie",
+      "overall": "ours"
+     },
+     "localizeReasons": [
+      "B 读起来更像德国品牌自己的文案，结构清楚，也加了皮肤测试提示，更有说服力。但它补了原文没有的内容：早晚使用、涂在面部和颈部、紧绷或干燥的肤质描述。它还把「修护」写成更强的「Stärkt」(强化)。A 更贴近原文，只多了一处洁面后使用的说明；措辞用了「sichtbar」「wirkt」这类较保守的表达，合规更稳。只是标题「Spezialpflegecreme」略显生硬。",
+      "A 添加了原文没有的使用说明（早晚使用、涂于面部和颈部）、斑贴测试提示，以及“紧绷、干燥”等症状描述，属于轻度扩写，其中用法可视为编造一处。B 基本忠于原文，只增加了感官描述。两者都用了“hilft”“sichtbar”等合规的弱化措辞，均无医疗功效宣称。B 的语气更贴近德国品牌的亲切文案，“Hautbarriere pflegen”的说法也比 A 的“stärkt”更稳妥，因此整体更优。"
+     ],
+     "localizeInvented": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

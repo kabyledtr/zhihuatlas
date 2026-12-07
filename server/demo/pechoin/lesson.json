@@ -1,0 +1,1876 @@
+{
+  "market": "fr",
+  "place": "法国",
+  "company": "Pechoin 百雀羚",
+  "title": "百雀羚精华液·法国",
+  "landmark": "fr",
+  "chapters": [
+    {
+      "id": "zhihu",
+      "title": "知乎上怎么说",
+      "sub": "知乎怎么看你的精华液进法国",
+      "scenes": [
+        {
+          "title": "知乎上的看法",
+          "lines": [
+            "大家好，我是刘看山。出发去法国之前，我们先回知乎看看。",
+            "今天的主角是Pechoin 百雀羚的「百雀羚多效蛋白修护精华液（Pechoin）」。",
+            "我读了知乎上 422 条关于「护肤品 / 面部精华液」出海法国的讨论，大家最常说的有 5 点。",
+            "比如答主「欧棒巴黎」说：「但对于法国人来说，最好的地方其实是药妆店，在那里你可以学习到皮肤护理的专业知识」",
+            "这些看法在法国到底对不对？接下来我们去听听当地网友的真实讨论。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎上大家常说",
+            "items": [
+              {
+                "title": "欧棒巴黎 · 3 赞同",
+                "text": "法国本地人更信药房/药妆渠道，看重专业建议和安全性"
+              },
+              {
+                "title": "跨境电商小助手 · 1 赞同",
+                "text": "法国买家最在意成分安全、是否刺激，物流要快"
+              },
+              {
+                "title": "缺星眼er · 72 赞同",
+                "text": "法国人偏爱精简天然配方的本土药剂师品牌"
+              },
+              {
+                "title": "jonily · 1 赞同",
+                "text": "法国消费者从看品牌溢价转向看功效实证"
+              }
+            ]
+          },
+          "note": "5 个看法，接下来一个个拿到法国去验证。",
+          "points": [
+            "法国本地人更信药房/药妆渠道，看重专业建议和安全性（原话：「但对于法国人来说，最好的地方其实是药妆店，在那里你可以学习到皮肤护理的专业知识」——欧棒巴黎，3 赞同）",
+            "法国买家最在意成分安全、是否刺激，物流要快（原话：「消费者关注点：①产品成分是否安全 ②对皮肤是否刺激 ③物流是否够快-15天以内为佳」——跨境电商小助手，1 赞同）",
+            "法国人偏爱精简天然配方的本土药剂师品牌（原话：「保证产品配方尽量精简且天然成分占95%以上」——缺星眼er，72 赞同）",
+            "法国消费者从看品牌溢价转向看功效实证（原话：「随着消费者护肤需求从“品牌溢价”转向“功效务实”」——jonily，1 赞同）",
+            "卖到法国要走欧盟合规：RP、安全报告、CPNP通报（原话：「产品上市前应指定欧盟境内负责人（Responsible Person，RP）」——化妆品产业颜究，1 赞同）"
+          ]
+        },
+        {
+          "title": "拿到当地验证",
+          "lines": [
+            "六个常见看法，说对了4个，只对一半2个。",
+            "对你们的精华液来说，抗老和成分安全都是被证实的重点。",
+            "还有2个盲点，知乎里没人提。"
+          ],
+          "visual": {
+            "kind": "stats",
+            "items": [
+              {
+                "label": "说对了",
+                "value": "4",
+                "note": "当地讨论证实"
+              },
+              {
+                "label": "只对一半",
+                "value": "2",
+                "note": "有人提，但不是重点"
+              },
+              {
+                "label": "说反了 / 看不出",
+                "value": "0",
+                "note": "要小心照搬"
+              }
+            ]
+          },
+          "note": "4个说对了，2个是盲点。",
+          "points": [
+            "高活性成分（A醇、高浓度VC、酸类）容易刺激，敏感肌需要建立耐受；中国测评者认为温和的植物、胜肽路线更安全。 → ≈ 部分成立：评价褒贬不一：负面占比44%（区间0%–100%，6条有态度的评价）",
+            "中国卖家认为法国护肤的主流是植物、天然、药妆叙事，其代表品牌在敏感肌和屏障护理上口碑好。 → ≈ 部分成立：评价褒贬不一：负面占比10%（区间0%–56%，6条有态度的评价）",
+            "法国消费者买美妆首先关心成分是否安全、对皮肤是否刺激，同时偏好绿色健康成分和环保包装。 → ✓ 得到验证：市场确实关注：32%的作者提到（区间18%–47%，第1/11位）",
+            "法国人偏好补水、除皱、祛黑头祛痘的护肤功效，法国大多数化妆品专注于抗衰老。 → ✓ 得到验证：市场确实关注：26%的作者提到（区间14%–39%，第2/11位）",
+            "法国消费者更认可自然渐进的抗老，而不是立竿见影的逆龄，因此口服美容与外用护肤搭配使用。 → ✓ 得到验证：市场确实关注：26%的作者提到（区间14%–39%，第2/11位）",
+            "法国本地消费者很看重价格，会等美妆连锁店的折扣和折扣码，打折季囤货；平价款以低价和高评价取胜。 → ✓ 得到验证：市场确实关注：24%的作者提到（区间11%–39%，第3/11位）"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "知乎讨论",
+          "value": "422 条"
+        },
+        {
+          "label": "常见看法",
+          "value": "6 个"
+        },
+        {
+          "label": "说对了",
+          "value": "4 个"
+        },
+        {
+          "label": "知乎没人提的盲点",
+          "value": "2 个"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "配方师-陈思潼（知乎）",
+          "text": "A醇、高浓度VC、酸类属于猛药，哪怕皮肤健康，也要从低浓度、低频率起步慢慢建立耐受",
+          "votes": 0,
+          "url": "https://zhuanlan.zhihu.com/p/2109702478883198798"
+        },
+        {
+          "user": "jonily（知乎）",
+          "text": "这类品牌依托法国药妆体系，主打温和配方与针对性护理，适合敏感肌、问题肌人群。",
+          "votes": 1,
+          "url": "https://zhuanlan.zhihu.com/p/2050517434243737402"
+        },
+        {
+          "user": "跨境电商小助手（知乎）",
+          "text": "消费者关注点：①产品成分是否安全 ②对皮肤是否刺激 ③物流是否够快-15天以内为佳",
+          "votes": 1,
+          "url": "https://zhuanlan.zhihu.com/p/387200932"
+        },
+        {
+          "user": "派大星同学（知乎）",
+          "text": "功能上法国人偏好补水、除皱、祛黑头祛痘",
+          "votes": 0,
+          "url": "https://zhuanlan.zhihu.com/p/387439633"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "市场概况",
+      "sub": "法国市场对多效蛋白修护精华液怎么说",
+      "scenes": [
+        {
+          "title": "我们读了什么",
+          "lines": [
+            "我们读了38条发言，其中19位网友真用过这类产品。",
+            "说实话，没有一条直接提到百雀羚。",
+            "所以法国人是否信任中国品牌，现在还看不准。"
+          ],
+          "visual": {
+            "kind": "stats",
+            "items": [
+              {
+                "label": "读过的发言",
+                "value": "38",
+                "note": "网页 · 亚马逊买家评价 · Reddit"
+              },
+              {
+                "label": "讨论串",
+                "value": "35",
+                "note": "独立的讨论"
+              },
+              {
+                "label": "网友",
+                "value": "38",
+                "note": "其中 19 位真正用过"
+              }
+            ]
+          },
+          "note": "数据偏少，别把结论说满。",
+          "points": [
+            "数据来源：网页、亚马逊买家评价、Reddit，以及知乎 422 条。",
+            "19 位网友明确说自己用过这类产品。",
+            "局限：样本只有38条评价，统计中能确认在法国的作者仅7位，大部分是来源不明的 Reddit 帖子；价格数据只有2个。当地评价几乎都在说同类产品，没有一条直接提到百雀羚或任何中国品牌，因此无法衡量法国人对中国品牌的信任度。"
+          ]
+        },
+        {
+          "title": "今天的主角",
+          "lines": [
+            "今天的主角是百雀羚多效蛋白修护精华液（Pechoin）。",
+            "它属于蛋白系列，质地轻盈水润，用在面部。"
+          ],
+          "visual": {
+            "kind": "product",
+            "name": "百雀羚多效蛋白修护精华液（Pechoin）",
+            "image": "https://www.pechoin.com/wp-content/uploads/2025/09/2025-09-18-0325183400.jpg",
+            "price": null,
+            "category": "护肤品 / 面部精华液",
+            "specs": [
+              "品牌 Pechoin 百雀羚",
+              "产品系列 蛋白系列",
+              "质地 轻盈水润精华质地",
+              "使用部位 面部"
+            ]
+          },
+          "note": "研究对象：「百雀羚多效蛋白修护精华液（Pechoin）」",
+          "points": [
+            "产品：百雀羚多效蛋白修护精华液（Pechoin）（护肤品 / 面部精华液）",
+            "参数：品牌 Pechoin 百雀羚",
+            "参数：产品系列 蛋白系列",
+            "参数：质地 轻盈水润精华质地",
+            "参数：使用部位 面部"
+          ]
+        },
+        {
+          "title": "你的产品在这里",
+          "lines": [
+            "百雀羚多效蛋白修护精华液（Pechoin）属于蛋白系列，主打抗初老和屏障修护。",
+            "法国网友最常聊耐受性32%和抗老26%，方向对得上。",
+            "但价格样本只有2个，数据还很薄。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "你的产品在这里",
+            "items": [
+              {
+                "title": "机会",
+                "text": "质地轻盈水润，对上本地买家爱的吸收快不油腻"
+              },
+              {
+                "title": "风险",
+                "text": "东方香调对敏感肌有风险，当地几乎没人认识百雀羚"
+              },
+              {
+                "title": "先做什么",
+                "text": "先做无香精版，再补齐净含量和法文标签"
+              }
+            ]
+          },
+          "note": "温和修护是切入点，先稳住耐受性。",
+          "points": [
+            "机会：质地轻盈水润，对上本地买家爱的吸收快不油腻",
+            "风险：东方香调对敏感肌有风险，当地几乎没人认识百雀羚",
+            "先做什么：先做无香精版，再补齐净含量和法文标签"
+          ]
+        },
+        {
+          "title": "大家最常聊的话题",
+          "lines": [
+            "耐受性与过敏刺激最热，32%的网友提到。",
+            "抗老紧致效果26%，价格与性价比24%。",
+            "像百雀羚多效蛋白修护精华液（Pechoin）这样的产品，得先过耐受性这关。"
+          ],
+          "visual": {
+            "kind": "hbars",
+            "title": "话题提及率（% 网友）",
+            "unit": "%",
+            "items": [
+              {
+                "label": "抗老紧致效果",
+                "value": 26
+              },
+              {
+                "label": "耐受性与过敏刺激",
+                "value": 32
+              },
+              {
+                "label": "价格与性价比",
+                "value": 24
+              },
+              {
+                "label": "保湿与屏障修护",
+                "value": 21
+              },
+              {
+                "label": "活性成分与配方",
+                "value": 13
+              },
+              {
+                "label": "质地与使用感",
+                "value": 11
+              }
+            ]
+          },
+          "note": "先讲温和，再讲抗老。",
+          "points": [
+            "抗老紧致效果：26% 的网友提到，35% 的意见是负面的。",
+            "耐受性与过敏刺激：32% 的网友提到，44% 的意见是负面的。",
+            "价格与性价比：24% 的网友提到，56% 的意见是负面的。",
+            "保湿与屏障修护：21% 的网友提到，10% 的意见是负面的。",
+            "活性成分与配方：13% 的网友提到，0% 的意见是负面的。",
+            "质地与使用感：11% 的网友提到，67% 的意见是负面的。"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "读过的发言",
+          "value": "38"
+        },
+        {
+          "label": "讨论串",
+          "value": "35"
+        },
+        {
+          "label": "最热话题",
+          "value": "抗老紧致效果"
+        },
+        {
+          "label": "提炼结论",
+          "value": "8 条"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "网页 · dealabs.com",
+          "text": "Revitalift Laser X3 在亚马逊只要 7.84 欧元",
+          "votes": 0,
+          "url": "https://www.dealabs.com/bons-plans/loreal-paris-revitalift-laser-creme-jour-anti-age-triple-action-50ml-3451121"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.fr",
+          "text": "精华不错，但别指望奇迹。",
+          "votes": 0,
+          "url": "https://www.amazon.fr/gp/customer-reviews/R1CF6Q21A8U6PO"
+        }
+      ]
+    },
+    {
+      "id": "consumers",
+      "title": "消费者洞察",
+      "sub": "法国买家想从你的精华液得到什么",
+      "scenes": [
+        {
+          "title": "他们想要什么",
+          "lines": [
+            "法国买家要渐进、现实的抗老，不信奇迹。",
+            "对你们的精华液来说，轻薄吸收快是加分项。",
+            "3位作者夸精华不油不黏，适合早上上妆前用。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "买家的期待",
+            "items": [
+              {
+                "title": "抗老紧致效果",
+                "text": "抗老功效是第二大话题：26%的作者提到（区间14%–39%），负面占35%（区间10%–75%）。法国本地买家期待的是“渐进、现实”的效果，不信“奇迹”，更看重补水、饱满这类当下就能感受到的效果。这与中国侧的判断（b4）一致。"
+              },
+              {
+                "title": "质地与使用感",
+                "text": "盲点：中国侧没人提“质地轻薄不油腻”，但市场上有3位作者讨论。本地买家特别称赞精华吸收快、不油不黏，适合早上上妆前使用。非当地用户则抱怨油性维C精华会让粉底变差。"
+              },
+              {
+                "title": "美白淡斑提亮",
+                "text": "盲点：中国侧没人提“维C淡斑提亮”，但市场上有4位作者、4个帖子在问或推荐淡斑提亮精华，例如本地论坛上的 Flavo C 维C精华和蜗牛精华。样本量小，属于方向性信号。"
+              }
+            ]
+          },
+          "note": "别吹奇迹，讲当下能感受到的。",
+          "points": [
+            "抗老功效是第二大话题：26%的作者提到（区间14%–39%），负面占35%（区间10%–75%）。法国本地买家期待的是“渐进、现实”的效果，不信“奇迹”，更看重补水、饱满这类当下就能感受到的效果。这与中国侧的判断（b4）一致。（4 条发言支持）",
+            "盲点：中国侧没人提“质地轻薄不油腻”，但市场上有3位作者讨论。本地买家特别称赞精华吸收快、不油不黏，适合早上上妆前使用。非当地用户则抱怨油性维C精华会让粉底变差。（4 条发言支持）",
+            "盲点：中国侧没人提“维C淡斑提亮”，但市场上有4位作者、4个帖子在问或推荐淡斑提亮精华，例如本地论坛上的 Flavo C 维C精华和蜗牛精华。样本量小，属于方向性信号。（4 条发言支持）",
+            "法国本地论坛用户推崇“天然植物”抗老，例如100%仙人掌果籽油，并强调原料必须纯、不能是浸泡油。这说明植物路线在法国有市场（b11 部分成立），但用户认的是当地熟悉、讲得清纯度的植物。（2 条发言支持）",
+            "本地亚马逊买家会把精华当作礼物买给家人，也会专门用作晚间护理。这与百雀羚“东方臻礼”的定位有契合点，但样本只有少数几条。（2 条发言支持）"
+          ]
+        },
+        {
+          "title": "知乎说 vs 当地实际",
+          "lines": [
+            "知乎上答主「jonily」说：「这类品牌依托法国药妆体系，主打温和配方与针对性护理，适合敏感肌、问题肌人群。」",
+            "当地网友说：「E (anti oxidant) superieur a 100% contre 65% pour l'argant l'huile de figue de …」",
+            "21%的当地网友提到，只算部分成立，植物要讲清纯度。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎说 vs 当地实际",
+            "items": [
+              {
+                "title": "知乎上的看法",
+                "text": "中国卖家认为法国护肤的主流是植物、天然、药妆叙事，其代表品牌在敏感肌和屏障护理上口碑好。"
+              },
+              {
+                "title": "法国的实际情况",
+                "text": "≈ 部分成立。评价褒贬不一：负面占比10%（区间0%–56%，6条有态度的评价）"
+              },
+              {
+                "title": "知乎原话",
+                "text": "这类品牌依托法国药妆体系，主打温和配方与针对性护理，适合敏感肌、问题肌人群。"
+              },
+              {
+                "title": "当地网友原话·网页",
+                "text": "E (anti oxidant) 高达100%，而 argan 油为65%，无花果籽油是一款真正的天然抗衰精华…"
+              },
+              {
+                "title": "当地网友原文",
+                "text": "E (anti oxidant) superieur a 100% contre 65% pour l'argant l'huile de figue de …"
+              },
+              {
+                "title": "当地提到比例",
+                "text": "21% 的当地网友提到（8/38 位）"
+              }
+            ]
+          },
+          "note": "≈ 说对一半",
+          "points": [
+            "知乎：中国卖家认为法国护肤的主流是植物、天然、药妆叙事，其代表品牌在敏感肌和屏障护理上口碑好。（「这类品牌依托法国药妆体系，主打温和配方与针对性护理，适合敏感肌、问题肌人群。」——jonily）",
+            "法国：≈ 部分成立，评价褒贬不一：负面占比10%（区间0%–56%，6条有态度的评价）",
+            "当地网友原话：「E (anti oxidant) superieur a 100% contre 65% pour l'argant l'huile de figue de barbarie est un vrai serum anti age natu…」（网页）"
+          ]
+        },
+        {
+          "title": "最常见的抱怨",
+          "lines": [
+            "质地与使用感负面占67%，但只有3条意见。",
+            "价格与性价比8条意见，56%负面。",
+            "百雀羚多效蛋白修护精华液（Pechoin）要在轻薄不黏上做足功课。"
+          ],
+          "visual": {
+            "kind": "hbars",
+            "title": "负面意见占比（%）",
+            "unit": "%",
+            "items": [
+              {
+                "label": "质地与使用感",
+                "value": 67
+              },
+              {
+                "label": "搭配与使用顺序",
+                "value": 67
+              },
+              {
+                "label": "价格与性价比",
+                "value": 56
+              },
+              {
+                "label": "美白淡斑提亮",
+                "value": 53
+              },
+              {
+                "label": "痘痘与肤质纹理",
+                "value": 45
+              }
+            ]
+          },
+          "note": "意见不多，但质地最敏感。",
+          "points": [
+            "质地与使用感：3 条有态度的意见中 67% 负面，常见问题是「light texture absorbs fast without greasy feel」。",
+            "搭配与使用顺序：3 条有态度的意见中 67% 负面，常见问题是「night serum pleasant and beneficial for skin」。",
+            "价格与性价比：8 条有态度的意见中 56% 负面，常见问题是「richer skincare lines versus affordable options」。",
+            "美白淡斑提亮：4 条有态度的意见中 53% 负面，常见问题是「snail slime serum fades brown spots」。",
+            "痘痘与肤质纹理：3 条有态度的意见中 45% 负面，常见问题是「serum says it tightens enlarged pores」。"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "最大痛点",
+          "value": "质地与使用感"
+        },
+        {
+          "label": "负面占比",
+          "value": "67%"
+        },
+        {
+          "label": "真实用户",
+          "value": "19"
+        },
+        {
+          "label": "主要期待",
+          "value": "抗老紧致效果"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.fr",
+          "text": "精华不错，但别指望奇迹。",
+          "votes": 0,
+          "url": "https://www.amazon.fr/gp/customer-reviews/R1CF6Q21A8U6PO"
+        },
+        {
+          "user": "亚马逊买家评价 · www.amazon.fr",
+          "text": "吸收很快，不留油腻或黏腻感。",
+          "votes": 0,
+          "url": "https://www.amazon.fr/gp/customer-reviews/R3NZAY31OZ9HOQ"
+        },
+        {
+          "user": "网页 · forum.doctissimo.fr",
+          "text": "这款配方能让皮肤最大程度吸收维C，让气色变好。",
+          "votes": 0,
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/temoignages-flavo-serum-sujet_144586_1.htm"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "产品与包装",
+      "sub": "多效蛋白修护精华液要改什么",
+      "scenes": [
+        {
+          "title": "三条产品建议",
+          "lines": [
+            "耐受性讨论最多，但负面44%区间是0%–100%，很不确定。",
+            "你们的东方香调有风险，建议出口版做无香精版本。",
+            "在当地做至少 50 人的 HRIPT 测试，再说适合敏感肌。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "产品建议",
+            "items": [
+              {
+                "title": "做无香精版",
+                "text": "蛋白系列出口版去掉东方香调，标注26种香料过敏原"
+              },
+              {
+                "title": "补齐产品信息",
+                "text": "补净含量、产地、保质期，准备INCI英文成分表和法文标签"
+              },
+              {
+                "title": "突出轻薄质地",
+                "text": "60秒内无黏感，并做精华叠粉底8小时测试"
+              }
+            ]
+          },
+          "note": "先做无香版，再测试。",
+          "points": [
+            "耐受性和敏感是讨论最多的话题：32%的作者提到（区间18%–47%），负面占44%，但区间是0%–100%，非常不确定。主要是非当地用户的声音：A醇精华让皮肤爆痘，号称无香的维C精华却有浓烈香味。本地只有1位用户说某款敏感肌面霜对她太刺激。 → 你们的“东方香调”在敏感肌人群中有风险。建议蛋白修护系列出口版做无香精版本，并按欧盟要求标注26种香料过敏原。在当地做至少 50 人的 HRIPT 皮肤斑贴测试后，再宣称“适合敏感肌”。"
+          ]
+        },
+        {
+          "title": "知乎说 vs 当地实际",
+          "lines": [
+            "知乎上答主「配方师-陈思潼」说：「A醇、高浓度VC、酸类属于猛药，哪怕皮肤健康，也要从低浓度、低频率起步慢慢建立…」",
+            "当地网友说：「Ce que j'aime dans ce sérum，c'est à quel point il est apaisant. Ma peau est tr…」",
+            "32%的当地网友提到，百雀羚多效蛋白修护精华液（Pechoin）主打温和，正对路。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎说 vs 当地实际",
+            "items": [
+              {
+                "title": "知乎上的看法",
+                "text": "高活性成分（A醇、高浓度VC、酸类）容易刺激，敏感肌需要建立耐受；中国测评者认为温和的植物、胜肽路线更安全。"
+              },
+              {
+                "title": "法国的实际情况",
+                "text": "≈ 部分成立。评价褒贬不一：负面占比44%（区间0%–100%，6条有态度的评价）"
+              },
+              {
+                "title": "知乎原话",
+                "text": "A醇、高浓度VC、酸类属于猛药，哪怕皮肤健康，也要从低浓度、低频率起步慢慢建立耐受"
+              },
+              {
+                "title": "当地网友原话·Reddit",
+                "text": "我喜欢这款精华的地方，是它特别舒缓。我的皮肤很敏感…"
+              },
+              {
+                "title": "当地网友原文",
+                "text": "Ce que j'aime dans ce sérum, c'est à quel point il est apaisant. Ma peau est tr…"
+              },
+              {
+                "title": "当地提到比例",
+                "text": "32% 的当地网友提到（12/38 位）"
+              }
+            ]
+          },
+          "note": "≈ 说对一半",
+          "points": [
+            "知乎：高活性成分（A醇、高浓度VC、酸类）容易刺激，敏感肌需要建立耐受；中国测评者认为温和的植物、胜肽路线更安全。（「A醇、高浓度VC、酸类属于猛药，哪怕皮肤健康，也要从低浓度、低频率起步慢慢建立耐受」——配方师-陈思潼）",
+            "法国：≈ 部分成立，评价褒贬不一：负面占比44%（区间0%–100%，6条有态度的评价）",
+            "当地网友原话：「Ce que j'aime dans ce sérum, c'est à quel point il est apaisant. Ma peau est très sensible et chaque fois qu'elle est v…」（Reddit）"
+          ]
+        },
+        {
+          "title": "国内很少有人提的盲点",
+          "lines": [
+            "维C淡斑提亮，中国侧没人提，法国有4位作者聊到。",
+            "质地轻薄不油腻，有3位作者讨论。",
+            "百雀羚多效蛋白修护精华液（Pechoin）的轻盈质地，可以直接当卖点。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "出海盲点",
+            "items": [
+              {
+                "title": "维C淡斑提亮（美白淡斑提亮）",
+                "text": "中国侧没人提，但市场有4位作者（4个讨论帖）提到，其中1条负面或褒贬不一"
+              },
+              {
+                "title": "质地轻薄不油腻（质地与使用感）",
+                "text": "中国侧没人提，但市场有3位作者（3个讨论帖）提到，其中1条负面或褒贬不一"
+              }
+            ]
+          },
+          "note": "轻薄质地是被忽略的卖点。",
+          "points": [
+            "维C淡斑提亮（美白淡斑提亮）：中国侧没人提，但市场有4位作者（4个讨论帖）提到，其中1条负面或褒贬不一",
+            "质地轻薄不油腻（质地与使用感）：中国侧没人提，但市场有3位作者（3个讨论帖）提到，其中1条负面或褒贬不一"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "建议优先级",
+          "value": "耐受性与过敏刺激"
+        },
+        {
+          "label": "反对意见",
+          "value": "1 条"
+        },
+        {
+          "label": "出海盲点",
+          "value": "2 个"
+        },
+        {
+          "label": "结论可信度",
+          "value": "高"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "Reddit · r/FragranceFreeBeauty",
+          "text": "他们说维C精华无香，可味道浓到我连靠近都受不了，更别说涂了。",
+          "votes": 0,
+          "url": "https://www.reddit.com/r/FragranceFreeBeauty/comments/1svewst/"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "定价策略",
+      "sub": "精华液进法国怎么定价",
+      "scenes": [
+        {
+          "title": "网友提到的价格",
+          "lines": [
+            "价格样本只有2个，咱们不乱下结论。",
+            "你们的精华液官网价 ¥360/45ml、¥517/30ml。",
+            "建议先用 25–40 欧元的入门价，上线后再做价格测试。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "价格",
+            "items": [
+              {
+                "title": "数据不足",
+                "text": "提到具体价格的发言太少，建议上线后做价格测试。"
+              }
+            ]
+          },
+          "note": "价格数据不足，先测试。",
+          "points": [
+            "性价比是第三大话题：24%的作者提到，负面占56%（区间22%–88%）。本地有人在折扣网站上分享 Revitalift 面霜 7.84€ 的特价，也有人推荐“平价替代款”来代替 SkinCeuticals。非当地用户觉得 Caudalie 82 美元的精华“贵得离谱”。价格样本只有2个，结论需谨慎。 → 你们的精华液官网价 ¥360/45ml、¥517/30ml。进入法国时建议以 25–40 欧元的入门价切入，避免与 80 美元档的国际大牌正面竞争。同时预留 20–30% 的空间，用于亚马逊和美妆连锁店的折扣活动。"
+          ]
+        },
+        {
+          "title": "知乎说 vs 当地实际",
+          "lines": [
+            "知乎上答主「求学西游派」说：「法国美妆连锁店M家和N家常年都有打折，一般都是满99，25%off，满129，…」",
+            "当地网友说：「Nous pouvons vous proposer le sérum d'argan immortelle labellisé bio，tenseur e…」",
+            "24%的当地网友提到，百雀羚多效蛋白修护精华液（Pechoin）要预留20–30%折扣空间。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "知乎说 vs 当地实际",
+            "items": [
+              {
+                "title": "知乎上的看法",
+                "text": "法国本地消费者很看重价格，会等美妆连锁店的折扣和折扣码，打折季囤货；平价款以低价和高评价取胜。"
+              },
+              {
+                "title": "法国的实际情况",
+                "text": "✓ 得到验证。市场确实关注：24%的作者提到（区间11%–39%，第3/11位）"
+              },
+              {
+                "title": "知乎原话",
+                "text": "法国美妆连锁店M家和N家常年都有打折，一般都是满99，25%off，满129，30%off"
+              },
+              {
+                "title": "当地网友原话·网页",
+                "text": "我们可以为您提供有机认证的永生菊摩洛哥坚果精华，紧致又滋养…"
+              },
+              {
+                "title": "当地网友原文",
+                "text": "Nous pouvons vous proposer le sérum d'argan immortelle labellisé bio, tenseur e…"
+              },
+              {
+                "title": "当地提到比例",
+                "text": "24% 的当地网友提到（9/38 位）"
+              }
+            ]
+          },
+          "note": "✓ 说对了",
+          "points": [
+            "知乎：法国本地消费者很看重价格，会等美妆连锁店的折扣和折扣码，打折季囤货；平价款以低价和高评价取胜。（「法国美妆连锁店M家和N家常年都有打折，一般都是满99，25%off，满129，30%off」——求学西游派）",
+            "法国：✓ 得到验证，市场确实关注：24%的作者提到（区间11%–39%，第3/11位）",
+            "当地网友原话：「Nous pouvons vous proposer le sérum d'argan immortelle labellisé bio, tenseur et nourrissant, ce sérum lisse les traits…」（网页）"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "主流价格",
+          "value": "—"
+        },
+        {
+          "label": "建议价格",
+          "value": "待测试"
+        },
+        {
+          "label": "价格样本",
+          "value": "0"
+        },
+        {
+          "label": "价格相关结论",
+          "value": "1 条"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "网页 · dealabs.com",
+          "text": "Revitalift Laser X3 在亚马逊只要 7.84 欧元",
+          "votes": 0,
+          "url": "https://www.dealabs.com/bons-plans/loreal-paris-revitalift-laser-creme-jour-anti-age-triple-action-50ml-3451121"
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "title": "竞争与落地",
+      "sub": "精华液怎么在法国落地",
+      "scenes": [
+        {
+          "title": "大家在比较哪些品牌",
+          "lines": [
+            "法国人常提 L'Oréal Paris，4次。",
+            "你们自己列的对手欧莱雅复颜，正是当地标杆。",
+            "而与中国有关的品牌，一个都没出现。"
+          ],
+          "visual": {
+            "kind": "hbars",
+            "title": "品牌被提及次数（次）",
+            "unit": "",
+            "items": [
+              {
+                "label": "L'Oréal Paris",
+                "value": 4,
+                "mine": false
+              },
+              {
+                "label": "SkinCeuticals",
+                "value": 2,
+                "mine": false
+              },
+              {
+                "label": "CeraVe",
+                "value": 2,
+                "mine": false
+              },
+              {
+                "label": "Caudalie",
+                "value": 2,
+                "mine": false
+              },
+              {
+                "label": "Nuxe",
+                "value": 1
+              },
+              {
+                "label": "Bioderma",
+                "value": 1
+              }
+            ]
+          },
+          "note": "对手是欧莱雅，认知从零开始。",
+          "points": [
+            "L'Oréal Paris：4 次提及，0 次负面（L'Oréal S.A.）。",
+            "SkinCeuticals：2 次提及，0 次负面（L'Oréal (via L'Oréal USA / Active Cosmetics division)）。",
+            "CeraVe：2 次提及，1 次负面（L'Oréal S.A.）。",
+            "Caudalie：2 次提及，0 次负面（Caudalie SAS (founded by Mathilde and Bertrand Thomas, with Cathy and Bruno Thomas's family-led group)）。",
+            "Nuxe：1 次提及，1 次负面。",
+            "Bioderma：1 次提及，0 次负面。",
+            "国内的看法「法国消费者买美妆首先关心成分是否安全、对皮肤是否刺激，同时偏好绿色健康成分和环保包装。」：✓ 得到验证。市场确实关注：32%的作者提到（区间18%–47%，第1/11位）",
+            "国内的看法「法国人偏好补水、除皱、祛黑头祛痘的护肤功效，法国大多数化妆品专注于抗衰老。」：✓ 得到验证。市场确实关注：26%的作者提到（区间14%–39%，第2/11位）",
+            "国内的看法「法国消费者更认可自然渐进的抗老，而不是立竿见影的逆龄，因此口服美容与外用护肤搭配使用。」：✓ 得到验证。市场确实关注：26%的作者提到（区间14%–39%，第2/11位）",
+            "国内的看法「法国本地消费者很看重价格，会等美妆连锁店的折扣和折扣码，打折季囤货；平价款以低价和高评价取胜。」：✓ 得到验证。市场确实关注：24%的作者提到（区间11%–39%，第3/11位）"
+          ]
+        },
+        {
+          "title": "出海须知",
+          "lines": [
+            "网上卖给欧盟消费者，要有欧盟境内负责人。",
+            "每件要计入3欧元关税，标签说明书要有法语版本。",
+            "百雀羚多效蛋白修护精华液（Pechoin）还要补齐净含量、产地和保质期。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "出海须知（公开资料）",
+            "items": [
+              {
+                "title": "上市前义务",
+                "text": "指定欧盟负责人（进口商或欧代），补齐商品页信息，保存产品风险评估。"
+              },
+              {
+                "title": "关税与清关",
+                "text": "把每件3欧元计入售价。"
+              },
+              {
+                "title": "税务与经营",
+                "text": "开通 IOSS（或由平台代收），售价按含税价标示。"
+              },
+              {
+                "title": "标签与说明",
+                "text": "标签、说明书和商品页准备法语版本。"
+              }
+            ]
+          },
+          "note": "先补资料，再谈上架。",
+          "points": [
+            "上市前义务：据欧盟化妆品法规1223/2009第4条，面部精华须有设在欧盟境内的“责任人”，产品才能上市，且无小企业豁免。 → 在欧盟境内指定责任人（专业服务公司或进口商），并签订书面委托。（来源：https://cigreg.com/guides/eu/、https://www.novogenia.com/guides/cosmetics/responsible-person/）",
+            "上市前义务：首次销售前，须由合格评估师出具产品安全报告，并建立产品信息档案；档案须保存至最后一批产品上市后十年。 → 委托有资质的评估师做安全评估，备齐配方、检测与生产资料。（来源：https://eur-lex.europa.eu/legal-content/EN-FR/TXT/?uri=CELEX%3A32009R1223、https://www.novogenia.com/guides/cosmetics/responsible-person/）",
+            "上市前义务：每款产品上市前，须由责任人在欧盟化妆品通报门户（CPNP）免费通报；在法国设有生产或灌装场所的，另需向主管部门申报。 → 上市前完成CPNP通报；若在法国灌装，另做场所申报。（来源：https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-produits-cosmetiques）",
+            "标签与说明：外包装和容器须有清晰、不易擦除的标示：责任人名称地址、批号、成分表（INCI）、使用注意事项，以及保质期或开盖后使用期限。 → 按第19条逐项核对瓶身和外盒，补全缺项后再发货。（来源：https://eur-lex.europa.eu/legal-content/EN-FR/TXT/?uri=CELEX%3A32009R1223、https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-produits-cosmetiques）",
+            "标签与说明：除成分表外，标签上的法定信息语言由销售所在成员国法律决定；在法国销售，应使用法语。 → 制作法语标签和说明，不要只印中英文。（来源：https://cosmeticseurope.eu/wp-content/uploads/2024/10/Guidelines_on_Cosmetic_Product_Labelling_-_2011.pdf、https://sourcenutra.com/2025/12/eu-cosmetic-labelling-requirements/）",
+            "化学品与环保：据法国生态转型部，反浪费循环经济法（AGEC）自2022年起强制要求Triman标志和分类回收指引，进口并在法国上市的受回收责任制约产品也适用。 → 在包装上加印Triman标志和分类指引，并确认回收责任登记。（来源：https://www.ecologie.gouv.fr/actualites/5-ans-loi-anti-gaspillage-economie-circulaire、https://www.ecologie.gouv.fr/actualites/mieux-trier-ses-produits-lancement-dune-campagne-dinformation-linfo-tri）",
+            "税务与经营：据法国海关，自2021年7月1日起，来自欧盟境外的网购商品从第1欧元起征增值税；150欧元以内可通过进口一站式申报（IOSS）在售出时代收。 → 注册IOSS，或委托中介，在结账时向消费者收取增值税。（来源：https://www.douane.gouv.fr/actualites/e-commerce-et-achats-en-ligne-de-biens-situes-en-dehors-de-lue-les-regles-changent-au）",
+            "税务与经营：非欧盟卖家使用IOSS，须有欧盟内的中介代为注册，中介与卖家共同承担增值税责任；未使用IOSS的，消费者在收货时付税。 → 选好IOSS中介并核实资质；不用IOSS则提前告知买家。（来源：https://france-imports.com/ecommerce-importation/tva-marketplace-oss-ioss/、https://www.douane.gouv.fr/actualites/e-commerce-et-achats-en-ligne-de-biens-situes-en-dehors-de-lue-les-regles-changent-au）",
+            "关税与清关：据欧盟小包新规（2026年资料），2026年7月1日至2028年7月1日，150欧元以内的B2C直邮包裹，每个税号加收3欧元关税；2026年11月1日起另有每件2欧元处理费（已通过但待实施）。 → 核算每票包裹的税号数量，把新增关税和处理费计入定价。（来源：https://www.eurofiscalis.com/en/eu-3-euro-customs-duty-small-parcels/）",
+            "上市前义务：欧盟《通用产品安全法规》（2023/988）自2024年12月13日起适用：网上卖给欧盟消费者的产品须有欧盟境内负责人，商品页须写明制造商、欧盟负责人联系方式、产品标识和警示。 → 指定欧盟负责人（进口商或欧代），补齐商品页信息，保存产品风险评估。（来源：https://eur-lex.europa.eu/eli/reg/2023/988/oj）",
+            "标签与说明：法国要求面向消费者的标签、说明书、保修条款和广告使用法语（《杜蓬法》）。 → 标签、说明书和商品页准备法语版本。（来源：https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000349929）",
+            "退换货与平台：欧盟网购消费者有14天无理由撤销权，商品享有至少2年法定合规保证。 → 在商品页和订单确认里写明14天退货方式和2年保修。（来源：https://eur-lex.europa.eu/eli/dir/2011/83/oj、https://eur-lex.europa.eu/eli/dir/2019/771/oj）",
+            "数据隐私：处理欧盟顾客的个人数据适用 GDPR：要有隐私政策和 Cookie 同意，数据传回中国需有合法的跨境传输机制。 → 网站加隐私政策和 Cookie 同意，与服务商签数据处理协议。（来源：https://eur-lex.europa.eu/eli/reg/2016/679/oj）",
+            "广告与宣传用语：欧盟禁止误导性宣传；自2026年9月27日起，没有证明的笼统环保说法（如「环保」「绿色」「气候中和」）一律禁止。 → 环保说法写清具体材料和认证，删掉无法证明的笼统说法。（来源：https://eur-lex.europa.eu/eli/dir/2005/29/oj、https://eur-lex.europa.eu/eli/dir/2024/825/oj）",
+            "产品标准与认证：电子电器、玩具、机械、个人防护用品等属于欧盟协调法规的产品，须加贴 CE 标志并有符合性声明和技术文件。 → 确认产品是否在 CE 范围内，准备符合性声明和检测报告。（来源：https://single-market-economy.ec.europa.eu/single-market/ce-marking_en）"
+          ]
+        },
+        {
+          "title": "一年落地计划",
+          "lines": [
+            "先定价，再改宣称，最后处理香调。",
+            "帧颜系列的「28天」说法，不宜直接照搬。",
+            "每一步都要在当地做测试。"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "一年落地计划",
+            "items": [
+              {
+                "title": "第1–3个月",
+                "text": "补资料、定价25–40欧元，做无香版"
+              },
+              {
+                "title": "第4–6个月",
+                "text": "做HRIPT和仪器测试，改写宣称"
+              },
+              {
+                "title": "第7–12个月",
+                "text": "上亚马逊，积累评价，试做节日礼盒"
+              }
+            ]
+          },
+          "note": "先小规模验证，再扩大投入。",
+          "points": [
+            "你们的精华液官网价 ¥360/45ml、¥517/30ml。进入法国时建议以 25–40 欧元的入门价切入，避免与 80 美元档的国际大牌正面竞争。同时预留 20–30% 的空间，用于亚马逊和美妆连锁店的折扣活动。（可信度：高）",
+            "帧颜系列“28天皱纹不明显”的说法不宜直接照搬到法国。建议改成“即时补水饱满＋8–12周持续淡纹”的两段式宣称，并按欧盟要求在当地做至少 30 人、为期 8 周的仪器测试。受试者自评可以保留，但只作为辅助数据。（可信度：高）",
+            "你们的“东方香调”在敏感肌人群中有风险。建议蛋白修护系列出口版做无香精版本，并按欧盟要求标注26种香料过敏原。在当地做至少 50 人的 HRIPT 皮肤斑贴测试后，再宣称“适合敏感肌”。（可信度：中）",
+            "建议出口版精华液按“清爽水感”调配：涂抹后 60 秒内无黏感，并在产品上市前做“精华＋粉底叠加 8 小时”的不搓泥测试。精华霜可另做一款适合夏季和混合肌的凝胶版。（可信度：中）",
+            "百雀羚现有产品线以抗皱和修护为主，没有淡斑提亮款。建议评估推出一款 30 ml 的温和维C衍生物淡斑精华，浓度控制在 10–15%，并标注“敏感肌可用”，作为进入法国的补充单品。（可信度：中）",
+            "你们自己列的对手“欧莱雅复颜”正是法国本地的标杆。建议帧颜精华液以 Revitalift Filler 为直接对标：同样做 30 ml 装，在法文详情页上把 ProVTA® 与玻尿酸、PDRN 逐项对比。上市前在法国找至少 50 位用户做试用，先积累亚马逊评价，因为当地对百雀羚的认知从零开始。（可信度：中）",
+            "“东方草本”可以作为卖点，但要把人参、积雪草的产地、提取方式和浓度写清楚，例如“人参提取物 ≥1%”。同时在法文页面上解释 ProVTA® 是什么，不要只给一个专利名。（可信度：中）",
+            "建议把玉龄琮光的玉琮瓶做成法国节日礼盒，在圣诞和母亲节上线，定价控制在 50 欧元以内。礼盒内附法文成分说明卡，标明“晚间使用”。（可信度：中）"
+          ]
+        },
+        {
+          "title": "回到知乎继续聊",
+          "lines": [
+            "回知乎关注答主「求学西游派」和「欧棒巴黎」。",
+            "再把你们的问题发出来，问问做过法国的朋友。",
+            "百雀羚的朋友们，百雀羚多效蛋白修护精华液（Pechoin）进法国，祝你们好运！"
+          ],
+          "visual": {
+            "kind": "list",
+            "title": "回到知乎",
+            "items": [
+              {
+                "title": "关注 海淘退税秘笈",
+                "text": "37 赞同 · 法国美妆+护肤海淘网站整理,海淘大牌美妆、护肤品看这里"
+              },
+              {
+                "title": "关注 求学西游派",
+                "text": "在法国买化妆品好用又不贵!"
+              },
+              {
+                "title": "关注 欧棒巴黎",
+                "text": "法国的护肤品有什么好介绍?"
+              },
+              {
+                "title": "去回答",
+                "text": "敷完面膜后多的精华液可以加一片压缩面膜纸下次继续敷吗?"
+              },
+              {
+                "title": "发个问题",
+                "text": "我们是做面部精华液的Pechoin 百雀羚，准备进入法国市场。当地消费者很在意「维C淡斑提亮（美白淡斑提亮）」，知乎上…"
+              }
+            ]
+          },
+          "note": "知乎上的经验 + 当地的声音 = 更稳的出海。",
+          "points": [
+            "海淘退税秘笈：法国美妆+护肤海淘网站整理,海淘大牌美妆、护肤品看这里（https://zhuanlan.zhihu.com/p/60558192",
+            "求学西游派：在法国买化妆品好用又不贵!（https://zhuanlan.zhihu.com/p/404177158",
+            "欧棒巴黎：法国的护肤品有什么好介绍?（https://www.zhihu.com/question/295222824/answer/1799960956",
+            "可以去回答的知乎问题：敷完面膜后多的精华液可以加一片压缩面膜纸下次继续敷吗?（https://www.zhihu.com/question/1919534669390657310）",
+            "可以发到知乎的问题：我们是做面部精华液的Pechoin 百雀羚，准备进入法国市场。当地消费者很在意「维C淡斑提亮（美白淡斑提亮）」，知乎上却很少有人聊，有做过法国市场的朋友能分享一下经验吗？"
+          ]
+        }
+      ],
+      "kpis": [
+        {
+          "label": "最常提到",
+          "value": "L'Oréal Paris"
+        },
+        {
+          "label": "与中国有关的品牌",
+          "value": "0 个"
+        },
+        {
+          "label": "国内看法被验证",
+          "value": "4/4"
+        },
+        {
+          "label": "本次分析成本",
+          "value": "$1.41"
+        }
+      ],
+      "quotes": [
+        {
+          "user": "亚马逊买家评价 · www.amazon.fr",
+          "text": "她之前在我面前提过，说大家都在夸这款，她也想买。",
+          "votes": 0,
+          "url": "https://www.amazon.fr/gp/customer-reviews/R20G7RU8JGJJ2U"
+        }
+      ]
+    }
+  ],
+  "zhihu": {
+    "experts": [
+      {
+        "name": "海淘退税秘笈",
+        "votes": 37,
+        "title": "法国美妆+护肤海淘网站整理,海淘大牌美妆、护肤品看这里",
+        "url": "https://zhuanlan.zhihu.com/p/60558192"
+      },
+      {
+        "name": "求学西游派",
+        "votes": 4,
+        "title": "在法国买化妆品好用又不贵!",
+        "url": "https://zhuanlan.zhihu.com/p/404177158"
+      },
+      {
+        "name": "欧棒巴黎",
+        "votes": 3,
+        "title": "法国的护肤品有什么好介绍?",
+        "url": "https://www.zhihu.com/question/295222824/answer/1799960956"
+      }
+    ],
+    "question": "我们是做面部精华液的Pechoin 百雀羚，准备进入法国市场。当地消费者很在意「维C淡斑提亮（美白淡斑提亮）」，知乎上却很少有人聊，有做过法国市场的朋友能分享一下经验吗？",
+    "openQuestions": [
+      {
+        "title": "敷完面膜后多的精华液可以加一片压缩面膜纸下次继续敷吗?",
+        "url": "https://www.zhihu.com/question/1919534669390657310"
+      }
+    ],
+    "beliefs": [
+      {
+        "claim": "高活性成分（A醇、高浓度VC、酸类）容易刺激，敏感肌需要建立耐受；中国测评者认为温和的植物、胜肽路线更安全。",
+        "verdict": "≈ 部分成立",
+        "reason": "评价褒贬不一：负面占比44%（区间0%–100%，6条有态度的评价）",
+        "quote": "A醇、高浓度VC、酸类属于猛药，哪怕皮肤健康，也要从低浓度、低频率起步慢慢建立耐受",
+        "author": "配方师-陈思潼",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2109702478883198798"
+      },
+      {
+        "claim": "中国卖家认为法国护肤的主流是植物、天然、药妆叙事，其代表品牌在敏感肌和屏障护理上口碑好。",
+        "verdict": "≈ 部分成立",
+        "reason": "评价褒贬不一：负面占比10%（区间0%–56%，6条有态度的评价）",
+        "quote": "这类品牌依托法国药妆体系，主打温和配方与针对性护理，适合敏感肌、问题肌人群。",
+        "author": "jonily",
+        "votes": 1,
+        "url": "https://zhuanlan.zhihu.com/p/2050517434243737402"
+      },
+      {
+        "claim": "法国消费者买美妆首先关心成分是否安全、对皮肤是否刺激，同时偏好绿色健康成分和环保包装。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：32%的作者提到（区间18%–47%，第1/11位）",
+        "quote": "消费者关注点：①产品成分是否安全 ②对皮肤是否刺激 ③物流是否够快-15天以内为佳",
+        "author": "跨境电商小助手",
+        "votes": 1,
+        "url": "https://zhuanlan.zhihu.com/p/387200932"
+      },
+      {
+        "claim": "法国人偏好补水、除皱、祛黑头祛痘的护肤功效，法国大多数化妆品专注于抗衰老。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：26%的作者提到（区间14%–39%，第2/11位）",
+        "quote": "功能上法国人偏好补水、除皱、祛黑头祛痘",
+        "author": "派大星同学",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/387439633"
+      },
+      {
+        "claim": "法国消费者更认可自然渐进的抗老，而不是立竿见影的逆龄，因此口服美容与外用护肤搭配使用。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：26%的作者提到（区间14%–39%，第2/11位）",
+        "quote": "法国文化更推崇”自然老去但状态好”，而非”逆转年龄”。",
+        "author": "Q.Re Paris",
+        "votes": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2075210603413631819"
+      },
+      {
+        "claim": "法国本地消费者很看重价格，会等美妆连锁店的折扣和折扣码，打折季囤货；平价款以低价和高评价取胜。",
+        "verdict": "✓ 得到验证",
+        "reason": "市场确实关注：24%的作者提到（区间11%–39%，第3/11位）",
+        "quote": "法国美妆连锁店M家和N家常年都有打折，一般都是满99，25%off，满129，30%off",
+        "author": "求学西游派",
+        "votes": 4,
+        "url": "https://zhuanlan.zhihu.com/p/404177158"
+      }
+    ]
+  },
+  "proofs": {
+    "抗老紧致效果": {
+      "label": "抗老紧致效果",
+      "authors": 10,
+      "of": 38,
+      "percent": 26,
+      "negative": 35,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R1CF6Q21A8U6PO",
+          "sentiment": "mixed",
+          "detail": "good serum but no miracle results expected",
+          "text": "Sérum. Bon sérum, mais ne pas s attendre à des miracles [Rated 4/5 · verified purchase · Avis laissé en France le 1 décembre 2026]"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/recherche-serum-miracle-sujet_186621_1.htm",
+          "sentiment": "positive",
+          "detail": "fig oil seems to reduce wrinkles for user",
+          "text": "Nous pouvons vous proposer le sérum d'argan immortelle labellisé bio, tenseur et nourrissant, ce sérum lisse les traits, et aide à diminuer l'apparence des rides et ridules. De texture fondante et pénétrante, il est le complément idéal d'un soin hydratant, participant à rétablir…"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/huile-barbarie-puissant-sujet_144030_2.htm",
+          "sentiment": "positive",
+          "detail": "prickly pear seed oil reduces wrinkles and spots",
+          "text": "E (anti oxidant) superieur a 100% contre 65% pour l'argant l'huile de figue de barbarie est un vrai serum anti age naturel et un allié exeptionnel pour lutter contre le viellisement cutané [...] Cela fait un mois que j'utilise de l'huile 100% graines de figues de barbarie de NOP…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R3NZAY31OZ9HOQ",
+          "sentiment": "neutral",
+          "detail": "anti-wrinkle claims need realistic expectations",
+          "text": "Un très bon sérum pour une peau hydratée et repulpée !. Encore une belle découverte dans la gamme Revitalift Filler de L'Oréal Paris ! J'aime beaucoup les soins à base d'acide hyaluronique et j'étais particulièrement curieuse de découvrir cette nouvelle formule associée au PDRN …"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddictionLux",
+          "url": "https://www.reddit.com/r/SkincareAddictionLux/comments/1dnrjhd/",
+          "sentiment": "mixed",
+          "detail": "wrinkles unchanged but texture looks younger",
+          "text": "Mes ridules n'ont pas l'air d'avoir changé pour moi. Mais la texture générale de ma peau a l'air très jeune grâce à ce produit !"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddictionLux",
+          "url": "https://www.reddit.com/r/SkincareAddictionLux/comments/1ty9t8h/",
+          "sentiment": "positive",
+          "detail": "Sunday Riley retinol serum worked best",
+          "text": "Le sérum au rétinol A+ de Sunday Riley a été celui qui a le mieux répondu à ma peau. J'ai aussi utilisé Alastin Renewal Retinol 0.25, le sérum"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddictionLux",
+          "url": "https://www.reddit.com/r/SkincareAddictionLux/comments/1ty9t8h/",
+          "sentiment": "positive",
+          "detail": "Sunday Riley retinol serum worked best",
+          "text": "Le sérum au rétinol A+ de Sunday Riley a été celui qui a le mieux répondu à ma peau. J'ai aussi utilisé Alastin Renewal Retinol 0.25, le sérum"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/produit-beaute-coeur-sujet_178905_1.htm",
+          "sentiment": "negative",
+          "detail": "Nuxe expression-wrinkle creams disappointing",
+          "text": "un peu déçue des crèmes nuxe pour rides d'expression (crème jour et crème nuit) alors que le sérum contour des yeux anti rides est agréable 4\\) eau micellaire de bioderma : super reflexe nettoyant ! le gel aloé vera est naturel efficace également je l'utilise souvent après le ra…"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/mixte-creme-rides-sujet_174555_1.htm",
+          "sentiment": "neutral",
+          "detail": "serum recommended for anti-wrinkle on mixed skin",
+          "text": "Pour une peau mixte il vaut mieux cibler un bon sérum anti-rides et y ajouter un hydratant pas trop riche type fluide ou gel (l'été). Le sérum est beaucoup"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/30PlusSkinCare",
+          "url": "https://www.reddit.com/r/30PlusSkinCare/comments/1nlzj9c/",
+          "sentiment": "neutral",
+          "detail": "anti-aging needs retinoids or peptides",
+          "text": "Ce sont tous des sérums apaisants et hydratants. Pour plus d'effets anti-âge, il faut utiliser des actifs comme les rétinoïdes, les peptides, la"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/30PlusSkinCare",
+          "url": "https://www.reddit.com/r/30PlusSkinCare/comments/1lkxmgw/",
+          "sentiment": "negative",
+          "detail": "hard to find anti-aging serum that works",
+          "text": "I’ve been trying to upgrade my skincare routine with a good anti-aging serum, but honestly, it’s been tough to find one that actually works."
+        }
+      ]
+    },
+    "耐受性与过敏刺激": {
+      "label": "耐受性与过敏刺激",
+      "authors": 12,
+      "of": 38,
+      "percent": 32,
+      "negative": 44,
+      "posts": [
+        {
+          "author": null,
+          "where": "Reddit · r/AsianBeauty",
+          "url": "https://www.reddit.com/r/AsianBeauty/comments/15hlsui/",
+          "sentiment": "positive",
+          "detail": "soothing on very sensitive redness-prone skin",
+          "text": "Ce que j'aime dans ce sérum, c'est à quel point il est apaisant. Ma peau est très sensible et chaque fois qu'elle est vraiment rouge et"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddiction",
+          "url": "https://www.reddit.com/r/SkincareAddiction/comments/1hco628/",
+          "sentiment": "negative",
+          "detail": "rash in new areas after retinol use",
+          "text": "Title: [Acné] Le sérum à la rétinol resurfaçant CeraVe rend mon visage extrêmement gras et me donne des points noirs. : r/SkincareAddiction # [Acné] Le sérum à la rétinol resurfaçant CeraVe rend mon visage extrêmement gras et me donne des points noirs. Skip to main content[Acné]…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Skincare_Addiction",
+          "url": "https://www.reddit.com/r/Skincare_Addiction/comments/1y1oqaf/",
+          "sentiment": "positive",
+          "detail": "suitable for sensitive eczema-prone skin",
+          "text": "J'adore le sérum hydratant Caudalie Vino pour ma peau sensible et sujet à l'eczéma tout au long de l'année. Pour l'hiver, j'aime la crème de"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/GracefulAgingSkincare",
+          "url": "https://www.reddit.com/r/GracefulAgingSkincare/comments/1xe7j2m/",
+          "sentiment": "positive",
+          "detail": "gentle vitamin C for sensitive skin",
+          "text": "Skinceuticals propose un sérum à la vitamine C pour les peaux sensibles. Vita C est assez doux. 17% fonctionne vraiment bien pour moi. à 20 %."
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/produit-beaute-coeur-sujet_178905_1.htm",
+          "sentiment": "negative",
+          "detail": "Nivea sensitive cream aggressive for her",
+          "text": "un peu déçue des crèmes nuxe pour rides d'expression (crème jour et crème nuit) alors que le sérum contour des yeux anti rides est agréable 4\\) eau micellaire de bioderma : super reflexe nettoyant ! le gel aloé vera est naturel efficace également je l'utilise souvent après le ra…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/30PlusSkinCare",
+          "url": "https://www.reddit.com/r/30PlusSkinCare/comments/1osqbut/",
+          "sentiment": "negative",
+          "detail": "hydrating serums warned against for sensitive skin",
+          "text": "sérums hydratants a de nombreux avis récents disant que les personnes ayant la peau sensible devraient rester à l'écart."
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddiction",
+          "url": "https://www.reddit.com/r/SkincareAddiction/comments/om73eu/",
+          "sentiment": "neutral",
+          "detail": "coconut-derivative-free product list for allergies",
+          "text": "Title: [Divers] Liste de produits 100 % sans dérivés de noix de coco : r/SkincareAddiction # [Divers] Liste de produits 100 % sans dérivés de noix de coco : r/SkincareAddiction. Skip to main content[Divers] Liste de produits 100 % sans dérivés de noix de coco : r/SkincareAddicti…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/EuroSkincare",
+          "url": "https://www.reddit.com/r/EuroSkincare/comments/1csnnvx/",
+          "sentiment": "neutral",
+          "detail": "unsure if suitable for sensitive skin",
+          "text": "peau sensible. Par contre, ma belle-sœur a la peau grasse à tendance acnéique et sa peau adore ce sérum. le sérum booster à l'acide"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/AskMeuf",
+          "url": "https://www.reddit.com/r/AskMeuf/comments/1j0yj3d/",
+          "sentiment": "neutral",
+          "detail": "also has rosacea-prone skin",
+          "text": "Hello, Comme le titre l'indique, je suis à la recherche d'un sérum pour peau très (très très très) sèche (et rosacée en plus mais c'est optionnel,"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddicts",
+          "url": "https://www.reddit.com/r/SkincareAddicts/comments/1oticye/",
+          "sentiment": "neutral",
+          "detail": "sensitive skin needs gentle facial serum",
+          "text": "Salut tout le monde, J'ai la peau sensible (j'utilise déjà un gel nettoyant doux pour le visage et une crème hydratante sans parfum),"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddicts",
+          "url": "https://www.reddit.com/r/SkincareAddicts/comments/1xvatsd/",
+          "sentiment": "neutral",
+          "detail": "seeking products for sensitive skin",
+          "text": "Hydratant - La Roche Posay Toleraine Sensitive Fluid ou Vanicream Daily Moisturizer. SPF - EtnaMD, La Roche Posay Clear Skin ou Hero Cosmetics."
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Sephora",
+          "url": "https://www.reddit.com/r/Sephora/comments/1k5jk5c/",
+          "sentiment": "neutral",
+          "detail": "very sensitive dry skin wants non-irritating serum",
+          "text": "Title: Le sérum éclaircissant anti-tâches Caudalie Skip to main contentLe sérum éclaircissant anti-tâches Caudalie - Vinoperfect à la vitamine C vaut-il vraiment le coup ? Sign UpSign up for RedditLog InLog in to Reddit. # Le sérum éclaircissant anti-tâches Caudalie - Vinoperfec…"
+        }
+      ]
+    },
+    "价格与性价比": {
+      "label": "价格与性价比",
+      "authors": 9,
+      "of": 38,
+      "percent": 24,
+      "negative": 56,
+      "posts": [
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/recherche-serum-miracle-sujet_186621_1.htm",
+          "sentiment": "negative",
+          "detail": "spent much money on other serums",
+          "text": "Nous pouvons vous proposer le sérum d'argan immortelle labellisé bio, tenseur et nourrissant, ce sérum lisse les traits, et aide à diminuer l'apparence des rides et ridules. De texture fondante et pénétrante, il est le complément idéal d'un soin hydratant, participant à rétablir…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/AskMen",
+          "url": "https://www.reddit.com/r/AskMen/comments/z99z2y/",
+          "sentiment": "negative",
+          "detail": "Lumin too expensive to keep using",
+          "text": "Title: Hommes noirs, quels produits pour le visage/la peau utilisez-vous ? : r/AskMen # Hommes noirs, quels produits pour le visage/la peau utilisez-vous? Skip to main contentHommes noirs, quels produits pour le visage/la peau utilisez-vous? Open menu Open navigationGo to Reddit…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Sephora",
+          "url": "https://www.reddit.com/r/Sephora/comments/13o4sy8/",
+          "sentiment": "positive",
+          "detail": "Tanologist cheaper with same results",
+          "text": "Title: Le meilleur produit pour s'autobronzer le visage ? : r/Sephora # Le meilleur produit pour s'autobronzer le visage ? Skip to main contentLe meilleur produit pour s'autobronzer le visage ? Open menu Open navigationGo to Reddit Home. Sign UpSign up for RedditLog InLog in to …"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/produit-beaute-coeur-sujet_178905_1.htm",
+          "sentiment": "mixed",
+          "detail": "richer skincare lines versus affordable options",
+          "text": "un peu déçue des crèmes nuxe pour rides d'expression (crème jour et crème nuit) alors que le sérum contour des yeux anti rides est agréable 4\\) eau micellaire de bioderma : super reflexe nettoyant ! le gel aloé vera est naturel efficace également je l'utilise souvent après le ra…"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.hardware.fr",
+          "url": "https://forum.hardware.fr/hfr/Discussions/Viepratique/cosmetiques-sujet_119161_54.htm",
+          "sentiment": "positive",
+          "detail": "affordable alternative to premium vitamin C serum",
+          "text": "Pour la vitamine C, le sérum de chez Geek and Gorgeous fait souvent parler de lui comme étant un dupe abordable du CE Ferrulic de Skinceuticals. Moi j'aimais"
+        },
+        {
+          "author": null,
+          "where": "网页 · dealabs.com",
+          "url": "https://www.dealabs.com/bons-plans/loreal-paris-revitalift-laser-creme-jour-anti-age-triple-action-50ml-3451121",
+          "sentiment": "positive",
+          "detail": "cheap deal at 7.84 euros",
+          "text": "Les liens marqués sont monétisés : Dealabs en vit. Dealabs Menu Créer une alerte Connexion ou inscription Poster Ce deal n'est malheureusement plus d'actualité. Crème de Jour L'Oréal Paris Anti-Âge Triple Action Revitalift Laser X3 - 50 ml"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/pores-dilates-lisse-sujet_147371_1.htm",
+          "sentiment": "neutral",
+          "detail": "Sephora base about 10 euros",
+          "text": "Coucou! Alors moins je te conseille d'aller sur le site de clinique ils ont de trés bon produits pour resserer les pores et affiner le grain de peau il y a je crois un sérum que tu peut mettre avant ta créme de jour et un gomage aussi. Tu peut aussi mettre une base de teint mati…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Sephora",
+          "url": "https://www.reddit.com/r/Sephora/comments/1k5jk5c/",
+          "sentiment": "negative",
+          "detail": "82 dollars too expensive for serum",
+          "text": "Title: Le sérum éclaircissant anti-tâches Caudalie Skip to main contentLe sérum éclaircissant anti-tâches Caudalie - Vinoperfect à la vitamine C vaut-il vraiment le coup ? Sign UpSign up for RedditLog InLog in to Reddit. # Le sérum éclaircissant anti-tâches Caudalie - Vinoperfec…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Skincare_Addiction",
+          "url": "https://www.reddit.com/r/Skincare_Addiction/comments/1idkfs0/",
+          "sentiment": "negative",
+          "detail": "many serums are expensive and scammy",
+          "text": "J’ai l’impression qu’il y a beaucoup de sérums « arnaque » sur le marché. De plus, la plupart sont très chers. Quel sérum recommanderais-tu"
+        }
+      ]
+    },
+    "保湿与屏障修护": {
+      "label": "保湿与屏障修护",
+      "authors": 8,
+      "of": 38,
+      "percent": 21,
+      "negative": 10,
+      "posts": [
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/huile-barbarie-puissant-sujet_144030_2.htm",
+          "sentiment": "positive",
+          "detail": "prickly pear oil hydrates and nourishes skin",
+          "text": "E (anti oxidant) superieur a 100% contre 65% pour l'argant l'huile de figue de barbarie est un vrai serum anti age naturel et un allié exeptionnel pour lutter contre le viellisement cutané [...] Cela fait un mois que j'utilise de l'huile 100% graines de figues de barbarie de NOP…"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R3NZAY31OZ9HOQ",
+          "sentiment": "positive",
+          "detail": "skin looks plumper and well hydrated",
+          "text": "Un très bon sérum pour une peau hydratée et repulpée !. Encore une belle découverte dans la gamme Revitalift Filler de L'Oréal Paris ! J'aime beaucoup les soins à base d'acide hyaluronique et j'étais particulièrement curieuse de découvrir cette nouvelle formule associée au PDRN …"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/AsianBeauty",
+          "url": "https://www.reddit.com/r/AsianBeauty/comments/1prwtci/",
+          "sentiment": "positive",
+          "detail": "eye serum hydrating and calmed skin",
+          "text": "Title: Reddit - The heart of the internet **farmstay Ceramide Wrinkle Care Eye Serum** : texture gel ; j'ai vraiment apprécié le rouleau pour la sensation de fraîcheur ; hydratant, mais pas aussi hydratant que d'autres crèmes pour les yeux que j'ai utilisées (ci-dessous) 1/5 WNR…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Skincare_Addiction",
+          "url": "https://www.reddit.com/r/Skincare_Addiction/comments/1y1oqaf/",
+          "sentiment": "positive",
+          "detail": "Vino serum hydrates sensitive eczema-prone skin",
+          "text": "J'adore le sérum hydratant Caudalie Vino pour ma peau sensible et sujet à l'eczéma tout au long de l'année. Pour l'hiver, j'aime la crème de"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/mixte-creme-rides-sujet_174555_1.htm",
+          "sentiment": "neutral",
+          "detail": "lighter hydrating fluid or gel in summer",
+          "text": "Pour une peau mixte il vaut mieux cibler un bon sérum anti-rides et y ajouter un hydratant pas trop riche type fluide ou gel (l'été). Le sérum est beaucoup"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/30PlusSkinCare",
+          "url": "https://www.reddit.com/r/30PlusSkinCare/comments/1nlzj9c/",
+          "sentiment": "positive",
+          "detail": "soothing hydrating serums for super sensitive skin",
+          "text": "Ce sont tous des sérums apaisants et hydratants. Pour plus d'effets anti-âge, il faut utiliser des actifs comme les rétinoïdes, les peptides, la"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/AskMeuf",
+          "url": "https://www.reddit.com/r/AskMeuf/comments/1j0yj3d/",
+          "sentiment": "neutral",
+          "detail": "seeking serum for very dry skin",
+          "text": "Hello, Comme le titre l'indique, je suis à la recherche d'un sérum pour peau très (très très très) sèche (et rosacée en plus mais c'est optionnel,"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Indiadoingskincare",
+          "url": "https://www.reddit.com/r/Indiadoingskincare/comments/1y99lxt/",
+          "sentiment": "negative",
+          "detail": "dull, dehydrated skin in winter",
+          "text": "J'ai une peau mixte qui a tendance à être plus sèche en hiver... et pour être honnête, dernièrement ma peau semble très terne et déshydratée"
+        }
+      ]
+    },
+    "活性成分与配方": {
+      "label": "活性成分与配方",
+      "authors": 5,
+      "of": 38,
+      "percent": 13,
+      "negative": 0,
+      "posts": [
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/huile-barbarie-puissant-sujet_144030_2.htm",
+          "sentiment": "positive",
+          "detail": "100% seed oil preferred over macerated oils",
+          "text": "E (anti oxidant) superieur a 100% contre 65% pour l'argant l'huile de figue de barbarie est un vrai serum anti age naturel et un allié exeptionnel pour lutter contre le viellisement cutané [...] Cela fait un mois que j'utilise de l'huile 100% graines de figues de barbarie de NOP…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/AsianBeauty",
+          "url": "https://www.reddit.com/r/AsianBeauty/comments/15hlsui/",
+          "sentiment": "neutral",
+          "detail": "tranexamic acid 5% serum",
+          "text": "Ce que j'aime dans ce sérum, c'est à quel point il est apaisant. Ma peau est très sensible et chaque fois qu'elle est vraiment rouge et"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/GracefulAgingSkincare",
+          "url": "https://www.reddit.com/r/GracefulAgingSkincare/comments/1xe7j2m/",
+          "sentiment": "positive",
+          "detail": "17% vitamin C works well",
+          "text": "Skinceuticals propose un sérum à la vitamine C pour les peaux sensibles. Vita C est assez doux. 17% fonctionne vraiment bien pour moi. à 20 %."
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/temoignages-flavo-serum-sujet_144586_1.htm",
+          "sentiment": "positive",
+          "detail": "formula improves vitamin C absorption",
+          "text": "Le labo belge (Auriga) a mis au point une formule qui permet à la peau d'absorber de façon optimale cette vitamine C qui donne bonne mine et"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.hardware.fr",
+          "url": "https://forum.hardware.fr/hfr/Discussions/Viepratique/cosmetiques-sujet_119161_54.htm",
+          "sentiment": "positive",
+          "detail": "Geek and Gorgeous vitamin C dupe of SkinCeuticals",
+          "text": "Pour la vitamine C, le sérum de chez Geek and Gorgeous fait souvent parler de lui comme étant un dupe abordable du CE Ferrulic de Skinceuticals. Moi j'aimais"
+        }
+      ]
+    },
+    "质地与使用感": {
+      "label": "质地与使用感",
+      "authors": 4,
+      "of": 38,
+      "percent": 11,
+      "negative": 67,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R3NZAY31OZ9HOQ",
+          "sentiment": "positive",
+          "detail": "light texture, absorbs fast without greasy feel",
+          "text": "Un très bon sérum pour une peau hydratée et repulpée !. Encore une belle découverte dans la gamme Revitalift Filler de L'Oréal Paris ! J'aime beaucoup les soins à base d'acide hyaluronique et j'étais particulièrement curieuse de découvrir cette nouvelle formule associée au PDRN …"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/AsianBeauty",
+          "url": "https://www.reddit.com/r/AsianBeauty/comments/1prwtci/",
+          "sentiment": "negative",
+          "detail": "Roundlab sunscreen feels very greasy on skin",
+          "text": "Title: Reddit - The heart of the internet **farmstay Ceramide Wrinkle Care Eye Serum** : texture gel ; j'ai vraiment apprécié le rouleau pour la sensation de fraîcheur ; hydratant, mais pas aussi hydratant que d'autres crèmes pour les yeux que j'ai utilisées (ci-dessous) 1/5 WNR…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/MakeupAddiction",
+          "url": "https://www.reddit.com/r/MakeupAddiction/comments/xwklfx/",
+          "sentiment": "negative",
+          "detail": "oily vitamin C serum ruins foundation",
+          "text": "# Vitamine C serum under make up. ## Post details. ## Content. Recently I added Vitamine C serum to my morning routine, because I want to use an antioxidant. I use cleanser then vitamine C serum, then my moisturizer and/or sunscreen. I use the oily one from The Ordinary. It feel…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Sephora",
+          "url": "https://www.reddit.com/r/Sephora/comments/13o4sy8/",
+          "sentiment": "neutral",
+          "detail": "Isle of Paradise drops mixed into moisturiser",
+          "text": "Title: Le meilleur produit pour s'autobronzer le visage ? : r/Sephora # Le meilleur produit pour s'autobronzer le visage ? Skip to main contentLe meilleur produit pour s'autobronzer le visage ? Open menu Open navigationGo to Reddit Home. Sign UpSign up for RedditLog InLog in to …"
+        }
+      ]
+    },
+    "其他": {
+      "label": "其他",
+      "authors": 4,
+      "of": 38,
+      "percent": 11,
+      "negative": 27,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R1R1LGDSZ29NDV",
+          "sentiment": "positive",
+          "detail": "firming serum does the job",
+          "text": "Sérum raffermissant.. Excellent produit. Fait le job. [Rated 5/5 · verified purchase · Avis laissé en France le 3 décembre 2026]"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/RNQGDUA7QETYZ",
+          "sentiment": "positive",
+          "detail": "best product, five stars",
+          "text": "Medicube sérum. Le meilleur produit ❤️❤️❤️ [Rated 5/5 · verified purchase · Avis laissé en France le 30 novembre 2026]"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Sephora",
+          "url": "https://www.reddit.com/r/Sephora/comments/13o4sy8/",
+          "sentiment": "negative",
+          "detail": "self-tan fades in 5-7 days",
+          "text": "Title: Le meilleur produit pour s'autobronzer le visage ? : r/Sephora # Le meilleur produit pour s'autobronzer le visage ? Skip to main contentLe meilleur produit pour s'autobronzer le visage ? Open menu Open navigationGo to Reddit Home. Sign UpSign up for RedditLog InLog in to …"
+        },
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R20G7RU8JGJJ2U",
+          "sentiment": "positive",
+          "detail": "gift bought for sister, she is delighted",
+          "text": "Sérum Anti-Rides Revitalift Acide Hyaluronique).. J'ai acheté ce sérum pour l'offrir en cadeau à ma sœur. Elle en avait parlé devant moi en disant que tout le monde en faisait l'éloge et qu'elle voulait l'acheter, alors je le lui ai offert. Elle en est ravie [Rated 4/5 · verifie…"
+        }
+      ]
+    },
+    "美白淡斑提亮": {
+      "label": "美白淡斑提亮",
+      "authors": 5,
+      "of": 38,
+      "percent": 13,
+      "negative": 53,
+      "posts": [
+        {
+          "author": null,
+          "where": "Reddit · r/AskMen",
+          "url": "https://www.reddit.com/r/AskMen/comments/z99z2y/",
+          "sentiment": "negative",
+          "detail": "dark spots on cheeks where beard grows",
+          "text": "Title: Hommes noirs, quels produits pour le visage/la peau utilisez-vous ? : r/AskMen # Hommes noirs, quels produits pour le visage/la peau utilisez-vous? Skip to main contentHommes noirs, quels produits pour le visage/la peau utilisez-vous? Open menu Open navigationGo to Reddit…"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/peau-cheveux/tache-visage-sujet_186659_1.htm",
+          "sentiment": "positive",
+          "detail": "snail slime serum fades brown spots",
+          "text": "Par rapport à ce que j'ai pu avoir comme retour, le sérum à la bave d'escargot est de loin le meilleur pour atténuer largement les tâches brunes"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/temoignages-flavo-serum-sujet_144586_1.htm",
+          "sentiment": "positive",
+          "detail": "vitamin C gives healthy glow",
+          "text": "Le labo belge (Auriga) a mis au point une formule qui permet à la peau d'absorber de façon optimale cette vitamine C qui donne bonne mine et"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Sephora",
+          "url": "https://www.reddit.com/r/Sephora/comments/1k5jk5c/",
+          "sentiment": "neutral",
+          "detail": "seeking dark spot results of vitamin C serum",
+          "text": "Title: Le sérum éclaircissant anti-tâches Caudalie Skip to main contentLe sérum éclaircissant anti-tâches Caudalie - Vinoperfect à la vitamine C vaut-il vraiment le coup ? Sign UpSign up for RedditLog InLog in to Reddit. # Le sérum éclaircissant anti-tâches Caudalie - Vinoperfec…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Indiadoingskincare",
+          "url": "https://www.reddit.com/r/Indiadoingskincare/comments/1y99lxt/",
+          "sentiment": "negative",
+          "detail": "skin looks dull",
+          "text": "J'ai une peau mixte qui a tendance à être plus sèche en hiver... et pour être honnête, dernièrement ma peau semble très terne et déshydratée"
+        }
+      ]
+    },
+    "搭配与使用顺序": {
+      "label": "搭配与使用顺序",
+      "authors": 3,
+      "of": 38,
+      "percent": 8,
+      "negative": 67,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R1S8AM7UWEPO9Z",
+          "sentiment": "positive",
+          "detail": "night serum pleasant and beneficial for skin",
+          "text": "Sérum. Un sérum pour la nuit très agréable et bienfaisant pour ma peau ; je le recommande [Rated 5/5 · verified purchase · Avis laissé en France le 2 septembre 2026]"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/MakeupAddiction",
+          "url": "https://www.reddit.com/r/MakeupAddiction/comments/xwklfx/",
+          "sentiment": "negative",
+          "detail": "vitamin C under makeup makes base worse",
+          "text": "# Vitamine C serum under make up. ## Post details. ## Content. Recently I added Vitamine C serum to my morning routine, because I want to use an antioxidant. I use cleanser then vitamine C serum, then my moisturizer and/or sunscreen. I use the oily one from The Ordinary. It feel…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/Selftanning",
+          "url": "https://www.reddit.com/r/Selftanning/comments/1twgopt/",
+          "sentiment": "negative",
+          "detail": "difficulty getting even colour with tretinoin",
+          "text": "Title: Conseils pour le bronzage autonome du visage quand on utilise du tretinoin : r/Selftanning # Conseils pour le bronzage autonome du visage quand on utilise du tretinoin : r/Selftanning. Skip to main contentConseils pour le bronzage autonome du visage quand on utilise du tr…"
+        }
+      ]
+    },
+    "气味": {
+      "label": "气味",
+      "authors": 3,
+      "of": 38,
+      "percent": 8,
+      "negative": null,
+      "posts": [
+        {
+          "author": null,
+          "where": "Reddit · r/AsianBeauty",
+          "url": "https://www.reddit.com/r/AsianBeauty/comments/1prwtci/",
+          "sentiment": "mixed",
+          "detail": "Biore slightly scented but liked",
+          "text": "Title: Reddit - The heart of the internet **farmstay Ceramide Wrinkle Care Eye Serum** : texture gel ; j'ai vraiment apprécié le rouleau pour la sensation de fraîcheur ; hydratant, mais pas aussi hydratant que d'autres crèmes pour les yeux que j'ai utilisées (ci-dessous) 1/5 WNR…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/FragranceFreeBeauty",
+          "url": "https://www.reddit.com/r/FragranceFreeBeauty/comments/1svewst/",
+          "sentiment": "negative",
+          "detail": "strong synthetic fragrance in supposedly fragrance-free serum",
+          "text": "Title: Do NOT buy Mad Hippie or Good Molecules Vitamin C Serums—STRONG FRAGRANCE! : r/FragranceFreeBeauty Skip to main contentDo NOT buy Mad Hippie or Good Molecules Vitamin C Serums—STRONG FRAGRANCE! # Do NOT buy Mad Hippie or Good Molecules Vitamin C Serums—STRONG FRAGRANCE! I…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddicts",
+          "url": "https://www.reddit.com/r/SkincareAddicts/comments/1oticye/",
+          "sentiment": "neutral",
+          "detail": "prefers fragrance-free moisturiser",
+          "text": "Salut tout le monde, J'ai la peau sensible (j'utilise déjà un gel nettoyant doux pour le visage et une crème hydratante sans parfum),"
+        }
+      ]
+    },
+    "痘痘与肤质纹理": {
+      "label": "痘痘与肤质纹理",
+      "authors": 3,
+      "of": 38,
+      "percent": 8,
+      "negative": 45,
+      "posts": [
+        {
+          "author": null,
+          "where": "Reddit · r/SkincareAddiction",
+          "url": "https://www.reddit.com/r/SkincareAddiction/comments/1hco628/",
+          "sentiment": "negative",
+          "detail": "retinol serum worsened blackheads and oiliness",
+          "text": "Title: [Acné] Le sérum à la rétinol resurfaçant CeraVe rend mon visage extrêmement gras et me donne des points noirs. : r/SkincareAddiction # [Acné] Le sérum à la rétinol resurfaçant CeraVe rend mon visage extrêmement gras et me donne des points noirs. Skip to main content[Acné]…"
+        },
+        {
+          "author": null,
+          "where": "网页 · forum.doctissimo.fr",
+          "url": "https://forum.doctissimo.fr/forme-beaute/rides-vieillissement/pores-dilates-lisse-sujet_147371_1.htm",
+          "sentiment": "positive",
+          "detail": "serum says it tightens enlarged pores",
+          "text": "Coucou! Alors moins je te conseille d'aller sur le site de clinique ils ont de trés bon produits pour resserer les pores et affiner le grain de peau il y a je crois un sérum que tu peut mettre avant ta créme de jour et un gomage aussi. Tu peut aussi mettre une base de teint mati…"
+        },
+        {
+          "author": null,
+          "where": "Reddit · r/EuroSkincare",
+          "url": "https://www.reddit.com/r/EuroSkincare/comments/1csnnvx/",
+          "sentiment": "positive",
+          "detail": "sister with acne-prone skin likes serum",
+          "text": "peau sensible. Par contre, ma belle-sœur a la peau grasse à tendance acnéique et sa peau adore ce sérum. le sérum booster à l'acide"
+        }
+      ]
+    },
+    "包装与取用": {
+      "label": "包装与取用",
+      "authors": 1,
+      "of": 38,
+      "percent": 3,
+      "negative": null,
+      "posts": [
+        {
+          "author": null,
+          "where": "亚马逊买家评价 · www.amazon.fr",
+          "url": "https://www.amazon.fr/gp/customer-reviews/R3NZAY31OZ9HOQ",
+          "sentiment": "positive",
+          "detail": "30 ml bottle practical for easy dosing",
+          "text": "Un très bon sérum pour une peau hydratée et repulpée !. Encore une belle découverte dans la gamme Revitalift Filler de L'Oréal Paris ! J'aime beaucoup les soins à base d'acide hyaluronique et j'étais particulièrement curieuse de découvrir cette nouvelle formule associée au PDRN …"
+        }
+      ]
+    }
+  },
+  "item": {
+    "name": "百雀羚多效蛋白修护精华液（Pechoin）",
+    "image": "https://www.pechoin.com/wp-content/uploads/2025/09/2025-09-18-0325183400.jpg",
+    "price": null
+  },
+  "rules": [
+    {
+      "topic": "上市前义务",
+      "text": "据欧盟化妆品法规1223/2009第4条，面部精华须有设在欧盟境内的“责任人”，产品才能上市，且无小企业豁免。",
+      "action": "在欧盟境内指定责任人（专业服务公司或进口商），并签订书面委托。",
+      "sources": [
+        {
+          "title": "EU Cosmetics Regulation Guide: Reg. 1223/2009",
+          "url": "https://cigreg.com/guides/eu/"
+        },
+        {
+          "title": "Cosmetics Responsible Person, Safety Report, CPNP",
+          "url": "https://www.novogenia.com/guides/cosmetics/responsible-person/"
+        }
+      ]
+    },
+    {
+      "topic": "上市前义务",
+      "text": "首次销售前，须由合格评估师出具产品安全报告，并建立产品信息档案；档案须保存至最后一批产品上市后十年。",
+      "action": "委托有资质的评估师做安全评估，备齐配方、检测与生产资料。",
+      "sources": [
+        {
+          "title": "Regulation - 1223/2009 - EN - Cosmetic Products Regulation",
+          "url": "https://eur-lex.europa.eu/legal-content/EN-FR/TXT/?uri=CELEX%3A32009R1223"
+        },
+        {
+          "title": "Cosmetics Responsible Person, Safety Report, CPNP",
+          "url": "https://www.novogenia.com/guides/cosmetics/responsible-person/"
+        }
+      ]
+    },
+    {
+      "topic": "上市前义务",
+      "text": "每款产品上市前，须由责任人在欧盟化妆品通报门户（CPNP）免费通报；在法国设有生产或灌装场所的，另需向主管部门申报。",
+      "action": "上市前完成CPNP通报；若在法国灌装，另做场所申报。",
+      "sources": [
+        {
+          "title": "Les produits cosmétiques（法国竞争消费和反欺诈总局）",
+          "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-produits-cosmetiques"
+        }
+      ]
+    },
+    {
+      "topic": "标签与说明",
+      "text": "外包装和容器须有清晰、不易擦除的标示：责任人名称地址、批号、成分表（INCI）、使用注意事项，以及保质期或开盖后使用期限。",
+      "action": "按第19条逐项核对瓶身和外盒，补全缺项后再发货。",
+      "sources": [
+        {
+          "title": "Regulation - 1223/2009 - EN - Cosmetic Products Regulation",
+          "url": "https://eur-lex.europa.eu/legal-content/EN-FR/TXT/?uri=CELEX%3A32009R1223"
+        },
+        {
+          "title": "Les produits cosmétiques（法国竞争消费和反欺诈总局）",
+          "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-produits-cosmetiques"
+        }
+      ]
+    },
+    {
+      "topic": "标签与说明",
+      "text": "除成分表外，标签上的法定信息语言由销售所在成员国法律决定；在法国销售，应使用法语。",
+      "action": "制作法语标签和说明，不要只印中英文。",
+      "sources": [
+        {
+          "title": "Cosmetics Europe：化妆品标签指南（2011）",
+          "url": "https://cosmeticseurope.eu/wp-content/uploads/2024/10/Guidelines_on_Cosmetic_Product_Labelling_-_2011.pdf"
+        },
+        {
+          "title": "EU Cosmetic Labelling Compliance & Regulatory Support（2025年12月）",
+          "url": "https://sourcenutra.com/2025/12/eu-cosmetic-labelling-requirements/"
+        }
+      ]
+    },
+    {
+      "topic": "化学品与环保",
+      "text": "据法国生态转型部，反浪费循环经济法（AGEC）自2022年起强制要求Triman标志和分类回收指引，进口并在法国上市的受回收责任制约产品也适用。",
+      "action": "在包装上加印Triman标志和分类指引，并确认回收责任登记。",
+      "sources": [
+        {
+          "title": "5 ans de la loi anti-gaspillage pour une économie circulaire",
+          "url": "https://www.ecologie.gouv.fr/actualites/5-ans-loi-anti-gaspillage-economie-circulaire"
+        },
+        {
+          "title": "Mieux trier ses produits : campagne d’information sur l’Info-tri",
+          "url": "https://www.ecologie.gouv.fr/actualites/mieux-trier-ses-produits-lancement-dune-campagne-dinformation-linfo-tri"
+        }
+      ]
+    },
+    {
+      "topic": "税务与经营",
+      "text": "据法国海关，自2021年7月1日起，来自欧盟境外的网购商品从第1欧元起征增值税；150欧元以内可通过进口一站式申报（IOSS）在售出时代收。",
+      "action": "注册IOSS，或委托中介，在结账时向消费者收取增值税。",
+      "sources": [
+        {
+          "title": "E-commerce et achats en ligne de biens situés en dehors de l’UE（法国海关）",
+          "url": "https://www.douane.gouv.fr/actualites/e-commerce-et-achats-en-ligne-de-biens-situes-en-dehors-de-lue-les-regles-changent-au"
+        }
+      ]
+    },
+    {
+      "topic": "税务与经营",
+      "text": "非欧盟卖家使用IOSS，须有欧盟内的中介代为注册，中介与卖家共同承担增值税责任；未使用IOSS的，消费者在收货时付税。",
+      "action": "选好IOSS中介并核实资质；不用IOSS则提前告知买家。",
+      "sources": [
+        {
+          "title": "TVA marketplace en France：OSS、IOSS et obligations e-commerce",
+          "url": "https://france-imports.com/ecommerce-importation/tva-marketplace-oss-ioss/"
+        },
+        {
+          "title": "E-commerce et achats en ligne de biens situés en dehors de l’UE（法国海关）",
+          "url": "https://www.douane.gouv.fr/actualites/e-commerce-et-achats-en-ligne-de-biens-situes-en-dehors-de-lue-les-regles-changent-au"
+        }
+      ]
+    },
+    {
+      "topic": "关税与清关",
+      "text": "据欧盟小包新规（2026年资料），2026年7月1日至2028年7月1日，150欧元以内的B2C直邮包裹，每个税号加收3欧元关税；2026年11月1日起另有每件2欧元处理费（已通过但待实施）。",
+      "action": "核算每票包裹的税号数量，把新增关税和处理费计入定价。",
+      "sources": [
+        {
+          "title": "EU €3 customs duty on small parcels: 2026 seller guide",
+          "url": "https://www.eurofiscalis.com/en/eu-3-euro-customs-duty-small-parcels/"
+        }
+      ]
+    },
+    {
+      "topic": "上市前义务",
+      "text": "欧盟《通用产品安全法规》（2023/988）自2024年12月13日起适用：网上卖给欧盟消费者的产品须有欧盟境内负责人，商品页须写明制造商、欧盟负责人联系方式、产品标识和警示。",
+      "action": "指定欧盟负责人（进口商或欧代），补齐商品页信息，保存产品风险评估。",
+      "sources": [
+        {
+          "title": "Regulation (EU) 2023/988 (GPSR)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2023/988/oj"
+        }
+      ]
+    },
+    {
+      "topic": "标签与说明",
+      "text": "法国要求面向消费者的标签、说明书、保修条款和广告使用法语（《杜蓬法》）。",
+      "action": "标签、说明书和商品页准备法语版本。",
+      "sources": [
+        {
+          "title": "Loi n° 94-665 du 4 août 1994 (loi Toubon)",
+          "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000349929"
+        }
+      ]
+    },
+    {
+      "topic": "退换货与平台",
+      "text": "欧盟网购消费者有14天无理由撤销权，商品享有至少2年法定合规保证。",
+      "action": "在商品页和订单确认里写明14天退货方式和2年保修。",
+      "sources": [
+        {
+          "title": "Directive 2011/83/EU (consumer rights)",
+          "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+        },
+        {
+          "title": "Directive (EU) 2019/771 (sale of goods)",
+          "url": "https://eur-lex.europa.eu/eli/dir/2019/771/oj"
+        }
+      ]
+    },
+    {
+      "topic": "数据隐私",
+      "text": "处理欧盟顾客的个人数据适用 GDPR：要有隐私政策和 Cookie 同意，数据传回中国需有合法的跨境传输机制。",
+      "action": "网站加隐私政策和 Cookie 同意，与服务商签数据处理协议。",
+      "sources": [
+        {
+          "title": "Regulation (EU) 2016/679 (GDPR)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+        }
+      ]
+    },
+    {
+      "topic": "广告与宣传用语",
+      "text": "欧盟禁止误导性宣传；自2026年9月27日起，没有证明的笼统环保说法（如「环保」「绿色」「气候中和」）一律禁止。",
+      "action": "环保说法写清具体材料和认证，删掉无法证明的笼统说法。",
+      "sources": [
+        {
+          "title": "Directive 2005/29/EC (unfair commercial practices)",
+          "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+        },
+        {
+          "title": "Directive (EU) 2024/825 (empowering consumers for the green transition)",
+          "url": "https://eur-lex.europa.eu/eli/dir/2024/825/oj"
+        }
+      ]
+    },
+    {
+      "topic": "产品标准与认证",
+      "text": "电子电器、玩具、机械、个人防护用品等属于欧盟协调法规的产品，须加贴 CE 标志并有符合性声明和技术文件。",
+      "action": "确认产品是否在 CE 范围内，准备符合性声明和检测报告。",
+      "sources": [
+        {
+          "title": "European Commission – CE marking",
+          "url": "https://single-market-economy.ec.europa.eu/single-market/ce-marking_en"
+        }
+      ]
+    }
+  ]
+}

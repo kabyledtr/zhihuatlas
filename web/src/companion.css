@@ -1,0 +1,209 @@
+/* 刘看山, petit, en bas à droite du studio pendant que le cours se fabrique (voir companion.ts). */
+
+/* --- dans le coin --- */
+
+.lb {
+  --lift: 0px;
+  position: fixed;
+  right: 18px;
+  bottom: calc(10px + var(--lift));
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  transition:
+    bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s,
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lb > * {
+  pointer-events: auto;
+}
+
+.lb.is-hidden,
+.lb.is-busy {
+  opacity: 0;
+  translate: 0 30px;
+  pointer-events: none;
+}
+
+.lb.is-hidden > *,
+.lb.is-busy > * {
+  pointer-events: none;
+}
+
+.lb-liu {
+  position: relative;
+  width: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lb-liu:hover {
+  scale: 1.07;
+}
+
+.lb-liu:active {
+  scale: 0.95;
+}
+
+.lb-liu-in {
+  display: block;
+  filter: drop-shadow(0 10px 12px rgba(24, 37, 74, 0.18));
+}
+
+.lb-liu-in .rig {
+  cursor: pointer;
+}
+
+.lb-liu-in:not(.is-loaded) .bob {
+  visibility: hidden;
+}
+
+/* la bulle, au-dessus de Liu, la pointe vers sa tête */
+.lb-bubble {
+  position: relative;
+  width: min(280px, calc(100vw - 36px));
+  padding: 14px 16px 16px;
+  border: 1px solid rgba(23, 114, 246, 0.14);
+  border-radius: 18px 18px 6px 18px;
+  color: #18254a;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 22px 50px -22px rgba(24, 40, 90, 0.42);
+  transform-origin: 90% 100%;
+}
+
+.lb-bubble::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  border-right: 1px solid rgba(23, 114, 246, 0.14);
+  border-bottom: 1px solid rgba(23, 114, 246, 0.14);
+  background: #fff;
+  rotate: 45deg;
+}
+
+.lb-bubble.is-in {
+  animation: lb-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes lb-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 8px;
+  }
+}
+
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.lb-top small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1772f6;
+}
+
+.lb-x {
+  width: 26px;
+  height: 26px;
+  margin: -6px -8px 0 0;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 19px;
+  line-height: 1;
+  color: #8a94ab;
+  background: none;
+  cursor: pointer;
+}
+
+.lb-x:hover {
+  color: #18254a;
+  background: #f1f4fa;
+}
+
+.lb-t {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #3a4664;
+}
+
+.lb-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lb-btns button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #dfe5f1;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #18254a;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s, translate 0.15s;
+}
+
+.lb-btns button:hover {
+  background: #f3f6fc;
+}
+
+.lb-btns button:active {
+  translate: 0 1px;
+}
+
+.lb-btns .lb-act {
+  border-color: transparent;
+  color: #fff;
+  background: #1772f6;
+}
+
+.lb-btns .lb-act:hover {
+  background: #0f63dd;
+}
+
+@media (max-width: 640px) {
+  .lb {
+    right: 10px;
+    bottom: calc(6px + var(--lift));
+  }
+
+  .lb-liu {
+    width: 44px;
+  }
+
+  .lb-bubble {
+    width: calc(100vw - 24px);
+    margin-right: 2px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-bubble.is-in {
+    animation: none;
+  }
+}

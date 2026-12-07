@@ -1,0 +1,350 @@
+{
+  "id": "2f7c90f3-6689-4656-8b29-0c888c546592",
+  "schema": 1,
+  "origin": "site",
+  "createdAt": "2026-12-05T12:32:47.456Z",
+  "updatedAt": "2026-12-05T12:35:31.639Z",
+  "confirmedAt": "2026-12-05T12:32:47.456Z",
+  "identity": {
+    "name": "Beneunder",
+    "website": "https://www.beneunder.com",
+    "logoUrl": "/api/analyze/2f7c90f3-6689-4656-8b29-0c888c546592/logo",
+    "city": "深圳",
+    "country": "中国",
+    "language": "en",
+    "about": "蕉下（Beneunder）是来自深圳的城市户外品牌，以防晒伞、防晒衣等防晒产品起家，在国内很有名。现在已有英文官网，希望真正打开美国市场，在亚马逊和 TikTok Shop 上卖得更好。"
+  },
+  "offer": {
+    "category": "功能防晒服饰 / 轻量化户外生活方式",
+    "categories": [
+      "Coats",
+      "Bottoms",
+      "Sun Hats",
+      "Sunglasses",
+      "Underwears",
+      "Tank Tops"
+    ],
+    "productCount": 553,
+    "priceRange": {
+      "min": 115,
+      "max": 115,
+      "currency": "USD"
+    },
+    "priceTier": "中高端",
+    "products": [
+      {
+        "name": "Men's Sweatproof Tech T-Shirt UPF 100+ DR020",
+        "price": 36.75,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/vapor-mens-sweatproof-tech-tee-upf50",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/DR618_-1_4460945d-7962-471c-aa2b-951aaae1661b.jpg?v=1752735936"
+      },
+      {
+        "name": "Travel Comfort Series | Inflatable Pillow LC613 / Sleep Mask LC612",
+        "price": 49,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/travel-comfort-and-rest-set",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LC612.jpg?v=1752735936"
+      },
+      {
+        "name": "Lightweight Soft-Fleece Thermal Wrap PM060",
+        "price": 75,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/lightweight-soft-fleece-thermal-wrap-pm060",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/OrangeBrown_2.jpg?v=1793019047"
+      },
+      {
+        "name": "Women's Straight-Leg Softshell Pants (High Warmth) ST020",
+        "price": 109,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/womens-straight-leg-softshell-pants-high-warmth-st020",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/gray_3_46c25d38-fed9-4e63-afa8-52523dd3a40c.jpg?v=1793016173"
+      },
+      {
+        "name": "Compartmented High-Wind-Resistance Thermal Face Cover PM057",
+        "price": 35,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/compartmented-high-wind-resistance-thermal-face-cover-pm057",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightGray_3_dde40d40-a7fa-440c-9260-3326e80a2e7b.jpg?v=1792733324"
+      },
+      {
+        "name": "Plush Foldable Thermal Earmuffs PM062",
+        "price": 59,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/plush-foldable-thermal-earmuffs-pm062",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/Beige_2_51ef1f73-998b-478b-a8f8-f2a4a7dd417b.jpg?v=1792114691"
+      },
+      {
+        "name": "Women's Zone-Shielded Windproof Thermal Face Mask PM000",
+        "price": 29,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/women-s-zone-shielded-windproof-thermal-face-mask-pm000",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/01_2c700018-6a57-4092-ae6a-40945d011d18.jpg?v=1791875672"
+      },
+      {
+        "name": "Foldable Thermal Earmuffs PM061",
+        "price": 45,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/foldable-thermal-earmuffs-pm061",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/beige_4_7b74db0a-c0d5-4b68-aa7e-20c282a070cb.jpg?v=1789727486"
+      },
+      {
+        "name": "WindGlow – Women’s Windproof UV Protection Sport Jacket  with Hood UPF50+（AFF-Sa",
+        "price": 149,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/windglow-women-s-windproof-uv-protection-sport-jacket-with-hood-upf50-aff-sale",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/Black_2_070675a7-a8b0-4c31-9ccb-865f7c8692da.jpg?v=1754893677"
+      },
+      {
+        "name": "CozyDrift – Women’s Light-Warmth Relaxed-Fit Fleece Jacket（AFF-Sale）",
+        "price": 125,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/cozydrift-women-s-light-warmth-relaxed-fit-fleece-jacket-aff-sale",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/4_4e066e1a-b6fd-46f7-bf44-08edc976fdac.jpg?v=1762741657"
+      },
+      {
+        "name": "SoftFlare – Women’s All-Day Softshell Flare Pants with Adjustable Hem（AFF-Sale）",
+        "price": 149,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/softflare-women-s-all-day-softshell-flare-pants-with-adjustable-hem-aff-sale",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/Brown_9_ed971725-4369-452f-b28d-2217e7226ee9.jpg?v=1762415057"
+      },
+      {
+        "name": "AirShell – Women’s Windproof Sun Protection Zip Hoodie UPF50+（AFF-Sale）",
+        "price": 149,
+        "currency": "USD",
+        "url": "https://beneunder.com/products/airshell-women-s-windproof-sun-protection-zip-hoodie-upf50-aff-sale",
+        "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/6_29b5ca31-8211-46fb-aa81-0959064ef9c5.jpg?v=1762744995"
+      }
+    ],
+    "productLines": [
+      {
+        "name": "防晒外套 / 防晒衣（女款为主）",
+        "priceRange": "$115–149",
+        "note": "主打品类，如Flow凉感速干UPF100+、WindGlow、AirShell等"
+      },
+      {
+        "name": "功能上衣 / T恤",
+        "priceRange": "$36.75",
+        "note": "入门款，如男款UPF100+速干科技T恤"
+      },
+      {
+        "name": "秋冬保暖外套与软壳裤",
+        "priceRange": "$75–149",
+        "note": "季节延伸线，包括抓绒外套、保暖披肩和软壳直筒/喇叭裤"
+      },
+      {
+        "name": "面罩 / 耳罩等防护配件",
+        "priceRange": "$29–59",
+        "note": "提高客单价的配件，有防风保暖面罩、折叠耳罩等"
+      },
+      {
+        "name": "旅行配件",
+        "priceRange": "$49",
+        "note": "辅助品类，如充气颈枕加眼罩套装"
+      }
+    ]
+  },
+  "positioning": {
+    "summary": "Beneunder（蕉下）卖的是以防晒为核心的轻量户外服饰和配件，包括UPF50+/100+防晒衣、防晒帽、折叠墨镜、面罩，秋冬也延伸到保暖外套和软壳裤。主要客户是海外注重防晒的都市女性和轻户外人群。卖点是“防晒+凉感速干”的功能面料、按场景细分的全品类，以及全球包邮含税。",
+    "targetCustomers": [
+      "25–45岁注重防晒和体面穿着的都市女性，用于通勤、旅行和日常",
+      "徒步、高尔夫、网球、钓鱼、海滩等轻户外爱好者",
+      "愿意为功能面料和设计多付钱的欧美、澳洲和东南亚中产",
+      "给孩子买全套防晒装备的家长（官网有童装线）"
+    ],
+    "valueProps": [
+      "防晒指数高：UPF50+到UPF100+，并有凉感、速干、防风等复合功能",
+      "按运动和场景分类选购：通勤、旅行、徒步、钓鱼、跑步、高尔夫/网球、海滩等",
+      "从头到脚一站买齐：衣、裤、帽、墨镜、面罩、袖套、手套、旅行配件",
+      "全球包邮含税，支持多币种和多语言站点"
+    ],
+    "tone": "轻盈、阳光、都市感的轻户外，强调功能，也讲究好看",
+    "strengths": [
+      "母品牌蕉下在国内防晒品类有先发优势，已在防晒衣、防晒帽、墨镜上积累爆款经验",
+      "SKU多（约550个），夏季主打防晒、冬季做保暖，能缓解季节性",
+      "依托大湾区（深圳）服装和配件供应链，新品上得快、成本可控",
+      "独立站基础设施完善：多币种、多语言，并有联盟营销（AFF-Sale）渠道"
+    ],
+    "risks": [
+      "海外品牌认知低，$115–149的防晒衣价格高于亚马逊上的中国白牌，用户凭什么多付溢价需要讲清楚",
+      "欧美对UPF功效宣称有检测和标注要求，需要准备第三方认证，避免合规和广告风险",
+      "海外“防晒衣”还是小众品类，消费者习惯涂防晒霜，需要花钱做用户教育",
+      "国内曾被质疑营销投入高、依赖代工，相关负面舆论可能被海外媒体或竞品利用"
+    ],
+    "competitors": [
+      "Coolibar",
+      "Solbari",
+      "Columbia（Omni-Shade系列）",
+      "Uniqlo（UV Cut / AIRism）",
+      "Ohsunny"
+    ],
+    "keywords": [
+      "防晒衣",
+      "UPF50+",
+      "UPF100+",
+      "凉感速干",
+      "轻户外",
+      "折叠墨镜",
+      "防晒帽",
+      "通勤防晒",
+      "高尔夫网球",
+      "旅行配件"
+    ],
+    "engine": "claude"
+  },
+  "markets": {
+    "chosen": [
+      "us"
+    ],
+    "suggestedHome": [
+      {
+        "name": "深圳 / 广州",
+        "why": "日照强、湿热季长，全年都有防晒需求，又是品牌大本营，最好打透和做口碑"
+      },
+      {
+        "name": "海口 / 三亚",
+        "why": "海岛紫外线强，旅游度假人多，防晒衣、帽子、墨镜需求最直接"
+      },
+      {
+        "name": "上海 / 杭州",
+        "why": "都市女性对价格不太敏感，通勤加周末露营、骑行的轻户外人群多"
+      },
+      {
+        "name": "昆明 / 成都",
+        "why": "昆明海拔高、紫外线强，成都周边户外徒步热，两地都适合推户外场景"
+      },
+      {
+        "name": "北京",
+        "why": "高尔夫、网球和城市户外运动人群多，秋冬保暖线也能卖"
+      }
+    ],
+    "suggestedAbroad": [
+      {
+        "name": "澳大利亚",
+        "why": "紫外线全球最高之一，防晒观念成熟，愿意为UPF服饰付费"
+      },
+      {
+        "name": "美国",
+        "why": "官网默认美元，高尔夫、徒步、钓鱼人群大，南部阳光州需求集中"
+      },
+      {
+        "name": "新加坡",
+        "why": "热带全年日晒，华人多，对品牌接受度高，价格也承受得起"
+      },
+      {
+        "name": "马来西亚",
+        "why": "气候湿热，户外和通勤都有防晒需求，华人社群方便冷启动"
+      },
+      {
+        "name": "阿联酋",
+        "why": "日照极强、消费力高，长袖遮盖式防晒服符合当地着装习惯"
+      }
+    ]
+  },
+  "documents": [],
+  "provenance": {
+    "name": "user",
+    "city": "user",
+    "country": "user",
+    "about": "user"
+  },
+  "productDetails": [
+    {
+      "url": "https://beneunder.com/products/flow-womens-cooling-quick-dry-sun-jacket-upf100-aff-sale",
+      "name": "Flow - Women's Cooling Quick-Dry Sun Jacket UPF100+（AFF-Sale）",
+      "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156",
+      "price": 115,
+      "currency": "USD",
+      "status": "done",
+      "engine": "claude",
+      "detail": {
+        "name": "Beneunder Flow 女款凉感速干防晒外套 UPF100+",
+        "category": "女款防晒外套（户外服装）",
+        "materials": [],
+        "manufacturing": null,
+        "origin": null,
+        "dimensions": null,
+        "weight": "230g",
+        "capacity": null,
+        "colors": [
+          "黄色（Yellow）",
+          "浅紫色（Light Purple）",
+          "蓝色（Blue）",
+          "白色（White）"
+        ],
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ],
+        "specs": [
+          {
+            "label": "防晒等级",
+            "value": "UPF100+"
+          },
+          {
+            "label": "紫外线防护率",
+            "value": "99.7%"
+          },
+          {
+            "label": "防晒耐洗性",
+            "value": "洗涤 100 次后仍具防护效果"
+          },
+          {
+            "label": "重量",
+            "value": "230g"
+          },
+          {
+            "label": "结构配置",
+            "value": "大号可调节帽兜、面罩、拇指孔、下摆抽绳"
+          },
+          {
+            "label": "透气设计",
+            "value": "高出汗区域配网眼面板"
+          }
+        ],
+        "features": [
+          "UPF100+ 面料，紫外线防护率 99.7%，洗涤 100 次后防护仍有效",
+          "凉感面料可把身体热量从皮肤导出，速干吸湿，剧烈运动时也能保持干爽",
+          "高出汗区域配网眼面板，增强透气和排湿",
+          "大号可调节帽兜加面罩，可遮挡头部、面部、颈部和手部",
+          "拇指孔加下摆抽绳，可调节贴合度，手背也能得到防护",
+          "面料抗撕裂，适合高频户外使用，兼顾耐用和活动灵活性"
+        ],
+        "care": null,
+        "certifications": [],
+        "useCases": [
+          "春夏徒步、骑行等户外运动的女性",
+          "海边散步、沿海出行等强日晒场景",
+          "需要从头到手全方位防晒的户外爱好者",
+          "应对春夏多变天气的日常户外穿搭"
+        ],
+        "sellingPoints": [
+          "UPF100+、99.7% 防紫外线，洗 100 次仍有效，防晒数据具体可信",
+          "帽兜、面罩、拇指孔一件搞定头、脸、颈、手的全覆盖防晒",
+          "仅 230g，凉感速干又透气，炎热天气长时间穿着也不闷"
+        ],
+        "exportNotes": [
+          "页面未标注面料成分，出口须补充纤维成分标签（美国 FTC 纺织品标签规则、欧盟 1007/2011 纺织品纤维名称法规均有强制要求）",
+          "UPF100+ 和 99.7% 防护率属于功能性宣称，须备好第三方检测报告（如 AS/NZS 4399、EN 13758、AATCC 183/ASTM D6544）；澳洲、欧盟对 UPF 标注和最高等级写法有具体规范，例如澳洲常以 50+ 为最高标注",
+          "凉感、抗撕裂等宣称须有测试依据，防止被认定为虚假宣传；如果面料含功能性整理剂，须核查欧盟 REACH 有害物质限制（如 PFAS、偶氮染料）",
+          "须补齐原产地标签、洗涤保养标识（页面未提供）及各国尺码对照表"
+        ],
+        "summary": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+      },
+      "error": null,
+      "addedAt": "2026-12-05T12:32:47.522Z",
+      "analyzedAt": "2026-12-05T12:33:01.118Z"
+    }
+  ],
+  "edited": [
+    "identity.name",
+    "identity.website",
+    "identity.city",
+    "identity.country",
+    "identity.about"
+  ]
+}

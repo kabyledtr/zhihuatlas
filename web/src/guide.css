@@ -1,0 +1,350 @@
+/* 刘看山 fait le tour du studio (guide.ts) : lui en bas à droite, sa bulle au-dessus, les bords de l'écran floutés. */
+
+/* --- les bords flous : net au centre, flou doux vers les bords (et net autour du lien montré dans le menu) --- */
+.lg-veil {
+  --sx: -999px;
+  --sy: -999px;
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  pointer-events: none;
+  background: rgba(240, 245, 255, 0.28);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
+  mask-image: radial-gradient(ellipse 78% 74% at 56% 50%, transparent 58%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 56% 50%, transparent 58%, #000 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.lg-veil.has-spot {
+  mask-image:
+    radial-gradient(ellipse 78% 74% at 56% 50%, transparent 58%, #000 100%),
+    radial-gradient(circle at var(--sx) var(--sy), transparent 90px, #000 150px);
+  -webkit-mask-image:
+    radial-gradient(ellipse 78% 74% at 56% 50%, transparent 58%, #000 100%),
+    radial-gradient(circle at var(--sx) var(--sy), transparent 90px, #000 150px);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.lg-veil.is-on {
+  opacity: 1;
+}
+
+.lg-veil.is-out {
+  opacity: 0;
+}
+
+/* le lien du menu dont parle Liu (la partie n'est pas encore prête) */
+.lg-spot {
+  border-radius: 10px;
+  outline: 2px solid #1f4fd1;
+  outline-offset: 2px;
+  animation: lg-spot 1.4s ease-in-out infinite;
+}
+
+@keyframes lg-spot {
+  50% {
+    outline-color: rgba(31, 79, 209, 0.25);
+  }
+}
+
+/* --- dans le coin --- */
+.lg {
+  position: fixed;
+  right: 18px;
+  bottom: 12px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  pointer-events: none;
+  transition:
+    opacity 0.35s,
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg > * {
+  pointer-events: auto;
+}
+
+.lg.is-hidden {
+  opacity: 0;
+  translate: 40px 40px;
+}
+
+.lg.is-hidden > * {
+  pointer-events: none;
+}
+
+.lg-liu {
+  position: relative;
+  width: 96px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lg-liu-in {
+  display: block;
+  filter: drop-shadow(0 12px 14px rgba(24, 37, 74, 0.2));
+}
+
+.lg-liu-in:not(.is-loaded) .bob {
+  visibility: hidden;
+}
+
+/* --- la bulle : blanche, ronde, deux petits ronds vers la tête de Liu (comme les portes du jeu) --- */
+.lg-bubble {
+  position: relative;
+  width: min(330px, calc(100vw - 32px));
+  padding: 14px 18px 16px;
+  border-radius: 20px;
+  color: #18254a;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.08),
+    0 18px 40px -18px rgba(28, 42, 74, 0.5);
+  transform-origin: 86% 120%;
+}
+
+.lg-bubble:empty {
+  visibility: hidden;
+}
+
+.lg-bubble::after,
+.lg-bubble::before {
+  content: '';
+  position: absolute;
+  right: 52px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+}
+
+.lg-bubble::after {
+  top: calc(100% - 6px);
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 3px 4px -2px rgba(28, 42, 74, 0.22);
+}
+
+.lg-bubble::before {
+  top: calc(100% + 12px);
+  right: 46px;
+  width: 8px;
+  height: 8px;
+  box-shadow:
+    0 0 0 1px rgba(28, 42, 74, 0.07),
+    0 3px 5px -2px rgba(28, 42, 74, 0.3);
+}
+
+.lg-bubble.is-in {
+  animation: lg-bubble 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+@keyframes lg-bubble {
+  0% {
+    opacity: 0;
+    scale: 0.1;
+  }
+  45% {
+    opacity: 1;
+    scale: 1.06 0.95;
+  }
+  70% {
+    scale: 0.98 1.02;
+  }
+}
+
+.lg-bubble.is-in .lg-h,
+.lg-bubble.is-in .lg-row {
+  animation: lg-text 0.4s ease 0.3s backwards;
+}
+
+@keyframes lg-text {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.lg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.lg-top small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f4fd1;
+}
+
+.lg-x {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: #7b869c;
+  background: none;
+  cursor: pointer;
+}
+
+.lg-x:hover {
+  color: #18254a;
+  background: rgba(24, 37, 74, 0.06);
+}
+
+.lg-h {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lg-t {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #3a4766;
+}
+
+.lg-t .tw-ch:not(.on) {
+  opacity: 0;
+}
+
+.lg-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lg-row button {
+  padding: 8px 16px;
+  border: 1px solid rgba(24, 37, 74, 0.14);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #18254a;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.lg-row button:hover {
+  background: #f3f6fc;
+}
+
+.lg-row button:active {
+  transform: scale(0.96);
+}
+
+.lg-row .lg-next {
+  border-color: #1f4fd1;
+  color: #fff;
+  background: #1f4fd1;
+}
+
+.lg-row .lg-next:hover {
+  background: #1a43b5;
+}
+
+/* l'attente avant l'étape suivante : un fin trait bleu qui se remplit en bas de la bulle */
+.lg-bar {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(31, 79, 209, 0.1);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lg-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1f4fd1;
+  transform-origin: left;
+  scale: 0 1;
+}
+
+.lg-bubble.is-counting .lg-bar {
+  opacity: 1;
+}
+
+.lg-bubble.is-counting .lg-bar::after {
+  animation: lg-fill var(--wait, 3s) linear forwards;
+}
+
+@keyframes lg-fill {
+  to {
+    scale: 1 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .lg {
+    right: 10px;
+    bottom: 8px;
+    gap: 14px;
+  }
+
+  .lg-liu {
+    width: 68px;
+  }
+
+  .lg-bubble {
+    width: min(300px, calc(100vw - 20px));
+    padding: 12px 14px 14px;
+  }
+
+  .lg-bubble::after {
+    right: 36px;
+  }
+
+  .lg-bubble::before {
+    right: 30px;
+  }
+
+  .lg-h {
+    font-size: 15px;
+  }
+
+  .lg-t {
+    font-size: 13.5px;
+  }
+
+  .lg-veil {
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, #000 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, #000 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-bubble.is-in,
+  .lg-bubble.is-in .lg-h,
+  .lg-bubble.is-in .lg-row,
+  .lg-spot {
+    animation: none;
+  }
+}

@@ -1,0 +1,1745 @@
+/* 出海内容包 (voir listing.ts) : cartes sobres comme le 出海工具箱 ; les sources en texte surligné (pas de pastilles),
+   une phrase sans source surlignée en orange, une phrase risquée soulignée en rouge ondulé. */
+
+.ls-body {
+  display: grid;
+  gap: 16px;
+}
+
+.ls-card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  animation: st-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ls-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3a4664;
+}
+
+/* --- choix des plateformes --- */
+.ls-plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.ls-plat {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid rgba(31, 63, 143, 0.16);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.ls-plat:has(input:checked) {
+  border-color: rgba(31, 79, 209, 0.55);
+  background: #f5f8ff;
+}
+
+.ls-plat input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.ls-plat span {
+  display: grid;
+  gap: 2px;
+}
+
+.ls-plat small {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.ls-go,
+.ls-copy {
+  justify-self: start;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+  box-shadow: 0 12px 24px -12px rgba(24, 64, 184, 0.7);
+  cursor: pointer;
+  transition: translate 0.2s;
+}
+
+.ls-go:hover,
+.ls-copy:hover {
+  translate: 0 -1px;
+}
+
+.ls-go:disabled {
+  opacity: 0.45;
+  cursor: default;
+  translate: none;
+}
+
+.ls-error {
+  margin: 0;
+  font-size: 14px;
+  color: #b42318;
+}
+
+/* --- attente --- */
+.ls-wait {
+  justify-items: center;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.ls-spin {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(31, 79, 209, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: ls-spin 0.9s linear infinite;
+}
+
+@keyframes ls-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.ls-bar {
+  width: min(320px, 80%);
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(31, 79, 209, 0.1);
+  overflow: hidden;
+}
+
+.ls-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+
+/* --- le produit --- */
+.ls-product {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.ls-product:not(:has(img, .no-pic)) {
+  grid-template-columns: 1fr;
+}
+
+.ls-product img {
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f3f4f8;
+}
+
+.ls-product b {
+  font-size: 17px;
+}
+
+.ls-product p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.ls-product .ls-sum {
+  color: var(--text);
+}
+
+.ls-engine {
+  font-size: 13px !important;
+}
+
+/* surligneur : la moitié basse des lettres, dans la couleur de la source */
+.ls mark {
+  padding: 0 2px;
+  color: inherit;
+  font-weight: 600;
+  background: linear-gradient(180deg, transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+}
+
+.ls mark.is-product {
+  --hl: rgba(31, 79, 209, 0.2);
+}
+
+.ls mark.is-market {
+  --hl: rgba(16, 150, 110, 0.22);
+}
+
+.ls mark.is-rule {
+  --hl: rgba(120, 80, 200, 0.22);
+}
+
+.ls mark.is-none {
+  --hl: rgba(245, 150, 30, 0.38);
+}
+
+/* --- infos à compléter --- */
+.ls-missing {
+  border-color: rgba(245, 150, 30, 0.35);
+  background: #fffaf2;
+}
+
+.ls-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(245, 150, 30, 0.3);
+}
+
+.ls-ask label {
+  display: grid;
+  gap: 2px;
+  font-size: 14.5px;
+}
+
+.ls-ask label b {
+  font-size: 14px;
+}
+
+.ls-ask small {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.ls-ask-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ls-ask button {
+  padding: 9px 18px;
+}
+
+.ls-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(31, 63, 143, 0.18);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: #fff;
+}
+
+.ls-input:focus {
+  outline: 0;
+  border-color: rgba(31, 79, 209, 0.5);
+  box-shadow: 0 0 0 4px rgba(31, 79, 209, 0.08);
+}
+
+.ls-ask button {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.ls-ask button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* --- onglets des plateformes --- */
+.ls-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ls-tabs button {
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+  background: none;
+  cursor: pointer;
+}
+
+.ls-tabs button[aria-selected='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* --- une annonce --- */
+.ls-lang {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.ls-part {
+  display: grid;
+  gap: 8px;
+}
+
+.ls-part h3 {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #3a4664;
+}
+
+.ls-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.ls-claim {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.ls-text {
+  justify-self: start;
+  font-size: 15.5px;
+  color: var(--text);
+}
+
+.ls-claim.is-nosrc .ls-text {
+  background: linear-gradient(180deg, transparent 55%, rgba(245, 150, 30, 0.28) 55%, rgba(245, 150, 30, 0.28) 92%, transparent 92%);
+}
+
+.ls-claim.is-warn .ls-text,
+.ls-claim.is-block .ls-text {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.ls-claim.is-warn .ls-text {
+  text-decoration-color: rgba(220, 120, 20, 0.8);
+}
+
+.ls-claim.is-block .ls-text {
+  text-decoration-color: #d92d20;
+}
+
+.ls-zh {
+  font-size: 13.5px;
+  color: #4b5873;
+}
+
+.ls-src {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.ls-risk {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b54708;
+}
+
+.ls-claim.is-block .ls-risk {
+  color: #b42318;
+}
+
+.ls-script li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ls-shot {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.ls-shot::before {
+  content: '画面：';
+  font-weight: 600;
+}
+
+.ls-kw {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.ls-kw b {
+  margin-right: 10px;
+  font-size: 13px;
+  color: #3a4664;
+}
+
+.ls-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.ls-copied {
+  font-size: 13.5px;
+  color: #087443;
+}
+
+.ls-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.ls-again {
+  justify-self: start;
+  padding: 6px 2px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--soft);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ls-again:hover {
+  color: var(--accent);
+}
+
+/* --- images --- */
+.ls-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ls-pic {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 13px;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.ls-pic img {
+  width: 132px;
+  height: 132px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.ls-pic:hover img {
+  border-color: rgba(31, 79, 209, 0.4);
+}
+
+.ls-zip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 26px 10px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #2a5be0, #1840b8);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -12px rgba(24, 64, 184, 0.7);
+  transition: translate 0.2s;
+}
+.ls-zip small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.ls-zip:hover {
+  translate: 0 -1px;
+}
+@media (max-width: 760px) {
+  .ls-zip {
+    align-items: center;
+    text-align: center;
+  }
+}
+.ls-zip.is-busy {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+@media (max-width: 760px) {
+  .ls-pic img {
+    width: 104px;
+    height: 104px;
+  }
+
+  .ls-card {
+    padding: 16px;
+  }
+
+  .ls-ask {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-product img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .ls-tabs button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-spin {
+    animation-duration: 3s;
+  }
+}
+
+/* « 补充 » : l'ancien kit reste visible, grisé, pendant la réécriture ; l'attente reste en haut de l'écran */
+.ls-body.is-redo > :not(.ls-wait) {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.ls-wait.is-over {
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+  padding: 22px 20px;
+  box-shadow: 0 18px 40px -20px rgba(24, 40, 90, 0.4);
+}
+
+/* =====================================================================
+   Refonte : logos des plateformes, attente en 4 étapes, en-tête avec le cercle « 有依据 »,
+   aperçu « comme sur la plateforme » (亚马逊 / TikTok / 独立站) et vue « 逐句看依据 »
+   ===================================================================== */
+
+.ls-label small {
+  margin-left: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+/* --- les logos --- */
+.ls-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 10px -6px rgba(15, 27, 51, 0.5);
+}
+
+.ls-logo svg {
+  width: 74%;
+  height: 74%;
+}
+
+.ls-logo.is-amazon {
+  background: #232f3e;
+}
+
+.ls-logo.is-tiktok {
+  background: #000;
+}
+
+.ls-logo.is-site {
+  background: linear-gradient(150deg, #2a5be0, #1840b8);
+}
+
+/* --- le choix des plateformes : de grandes cartes, une coche ronde --- */
+.ls-start {
+  gap: 18px;
+  padding: 24px;
+}
+
+.ls-plats {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ls-plat {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1.5px solid rgba(31, 63, 143, 0.12);
+  border-radius: 16px;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.25s,
+    translate 0.2s;
+}
+
+.ls-plat:hover {
+  translate: 0 -2px;
+  box-shadow: 0 14px 28px -20px rgba(24, 40, 90, 0.45);
+}
+
+.ls-plat input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ls-plat:has(input:checked) {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #f6f9ff, #fff);
+  box-shadow: 0 0 0 3px rgba(31, 79, 209, 0.1);
+}
+
+.ls-plat:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ls-plat-top {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.ls-plat-top b {
+  flex: 1;
+  font-size: 16px;
+}
+
+.ls-tick {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid rgba(31, 63, 143, 0.25);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ls-tick::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 3.5px;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  rotate: 45deg;
+  scale: 0;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ls-plat:has(input:checked) .ls-tick {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.ls-plat:has(input:checked) .ls-tick::after {
+  scale: 1;
+}
+
+.ls-gets {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.ls-gets em {
+  position: relative;
+  padding-left: 12px;
+  font-size: 13px;
+  font-style: normal;
+  color: #4a5675;
+}
+
+.ls-gets em::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(31, 79, 209, 0.45);
+}
+
+/* les trois sources */
+.ls-from {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f6f8fc;
+}
+
+.ls-from p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #3a4664;
+}
+
+.ls-from ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ls-from li {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.ls-from li span {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.ls-go-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ls-go-row small {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.ls-go {
+  padding: 14px 30px;
+  font-size: 15.5px;
+}
+
+/* --- l'attente : 4 étapes qui se cochent --- */
+.ls-wait {
+  gap: 18px;
+  padding: 32px 24px;
+}
+
+.ls-wait > b {
+  font-size: 16px;
+}
+
+.ls-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.ls-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: #a3abbd;
+  transition: color 0.3s;
+}
+
+.ls-steps li i {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.ls-steps li.is-now {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ls-steps li.is-now i {
+  border-color: rgba(31, 79, 209, 0.2);
+  border-top-color: var(--accent);
+  animation: ls-spin 0.9s linear infinite;
+}
+
+.ls-steps li.is-done {
+  color: #4a5675;
+}
+
+.ls-steps li.is-done i {
+  border-color: #10966e;
+  background: #10966e;
+}
+
+.ls-steps li.is-done i::after {
+  content: '';
+  position: absolute;
+  left: 5.5px;
+  top: 2px;
+  width: 4px;
+  height: 9px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  rotate: 45deg;
+}
+
+/* --- l'en-tête : le produit et le cercle « 有依据 » --- */
+.ls-product {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 18px 22px;
+}
+
+.ls-product:not(:has(img, .no-pic)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ls-product img {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+}
+
+.ls-prod-t b {
+  font-size: 17.5px;
+  line-height: 1.4;
+}
+
+.ls-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.ls-stat > span:last-child {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.ls-stat > span:last-child b {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.ls-stat small {
+  font-size: 12.5px;
+}
+
+.ls-stat-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+
+.ls-stat-ring b {
+  position: absolute;
+  font-size: 13px;
+  font-weight: 800;
+  color: #10966e;
+}
+
+.ls-ring {
+  width: 56px;
+  height: 56px;
+  rotate: -90deg;
+}
+
+.ls-ring circle {
+  fill: none;
+  stroke-width: 5;
+  stroke: rgba(16, 150, 110, 0.12);
+}
+
+.ls-ring circle + circle {
+  stroke: #10966e;
+  stroke-linecap: round;
+  animation: ls-ring 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ls-ring {
+  from {
+    stroke-dashoffset: 140;
+  }
+}
+
+/* --- infos à compléter : une grille de petits champs --- */
+.ls-missing {
+  background: linear-gradient(180deg, #fffaf2, #fff);
+}
+
+.ls-asks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.ls-asks .ls-ask {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(245, 150, 30, 0.22);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ls-asks .ls-ask label {
+  display: grid;
+  gap: 2px;
+}
+
+.ls-asks .ls-ask-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ls-asks .ls-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- barre : onglets à logos + « 预览效果 / 逐句看依据 » --- */
+.ls-bar2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.ls-bar2 .ls-tabs {
+  gap: 6px;
+  border: 0;
+}
+
+.ls-bar2 .ls-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--soft);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ls-bar2 .ls-tabs .ls-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  filter: grayscale(0.6);
+  opacity: 0.75;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.ls-bar2 .ls-tabs button:hover {
+  background: #f4f6fb;
+}
+
+.ls-bar2 .ls-tabs button[aria-selected='true'] {
+  border-color: var(--line);
+  color: var(--text);
+  background: #fff;
+  box-shadow: 0 8px 18px -14px rgba(24, 40, 90, 0.5);
+}
+
+.ls-bar2 .ls-tabs button[aria-selected='true'] .ls-logo {
+  filter: none;
+  opacity: 1;
+}
+
+.ls-view {
+  display: flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: #eef1f7;
+}
+
+.ls-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--soft);
+  background: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ls-view button[aria-pressed='true'] {
+  color: var(--text);
+  background: #fff;
+  box-shadow: 0 2px 8px -4px rgba(24, 40, 90, 0.35);
+}
+
+.ls-view em {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-style: normal;
+  line-height: 18px;
+  text-align: center;
+  color: #b54708;
+  background: rgba(245, 150, 30, 0.18);
+}
+
+/* une phrase à revoir, dans l'aperçu */
+.ls-flag {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(220, 120, 20, 0.85);
+  cursor: help;
+}
+
+.ls-flag.is-block {
+  text-decoration-color: #d92d20;
+}
+
+.ls-flag.is-nosrc {
+  text-decoration: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(245, 150, 30, 0.28) 55%, rgba(245, 150, 30, 0.28) 92%, transparent 92%);
+}
+
+.ls-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.ls-draft.is-preview {
+  padding: 22px;
+  background: #fbfcfe;
+}
+
+.ls-pv {
+  animation: st-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* aperçu 亚马逊 : galerie à gauche, « About this item » à droite */
+.ls-pv-amazon {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 26px;
+  padding: 22px;
+  border-radius: 12px;
+  font-family: 'Amazon Ember', Arial, sans-serif;
+  color: #0f1111;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e6e6;
+}
+
+.ls-az-gal {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 10px;
+  align-self: start;
+}
+
+.ls-az-thumbs {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.ls-az-thumbs img {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #d5d9d9;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.ls-az-thumbs img:first-child {
+  border-color: #e77600;
+  box-shadow: 0 0 0 2px rgba(228, 121, 17, 0.3);
+}
+
+.ls-az-main img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.ls-az-info h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ls-az-brand {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #007185;
+}
+
+.ls-az-price {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e3e6e6;
+  font-size: 24px;
+}
+
+.ls-pv-amazon h3 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ls-az-info ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.ls-az-desc {
+  grid-column: 1 / -1;
+  padding-top: 6px;
+  border-top: 1px solid #e3e6e6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ls-az-desc p {
+  margin: 0 0 8px;
+}
+
+/* aperçu TikTok : le téléphone avec la légende, et le découpage plan par plan */
+.ls-pv-tiktok {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.ls-tt-phone {
+  position: relative;
+  aspect-ratio: 9 / 17;
+  overflow: hidden;
+  border: 8px solid #111;
+  border-radius: 34px;
+  background: #222;
+  box-shadow: 0 30px 50px -30px rgba(15, 27, 51, 0.6);
+}
+
+.ls-tt-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-tt-ui {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 6px;
+  padding: 40px 12px 14px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75));
+}
+
+.ls-tt-user {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ls-tt-cap {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.45;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.ls-tt-shop {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 1px 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.ls-tt-shop svg {
+  grid-row: span 2;
+  width: 18px;
+}
+
+.ls-tt-shop b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ls-tt-shop small {
+  color: #ffd6df;
+}
+
+.ls-tt-board h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3a4664;
+}
+
+.ls-tt-board h3:not(:first-child) {
+  margin-top: 18px;
+}
+
+.ls-tt-board ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ls-tt-board li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.ls-tt-n {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #25f4ee -20%, #000 45%, #fe2c55 120%);
+}
+
+.ls-tt-board li small {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.ls-tt-board li p,
+.ls-tt-desc {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.ls-tt-desc {
+  margin-bottom: 6px;
+}
+
+.ls-tt-none {
+  color: var(--soft);
+}
+
+/* aperçu 独立站 : une page produit, dans une fenêtre de navigateur */
+.ls-pv-site {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 44px -30px rgba(24, 40, 90, 0.45);
+}
+
+.ls-site-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f1f3f7;
+}
+
+.ls-site-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d7dbe4;
+}
+
+.ls-site-bar span {
+  flex: 1;
+  max-width: 320px;
+  margin-left: 10px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--soft);
+  background: #fff;
+}
+
+.ls-site-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 30px;
+  padding: 28px;
+}
+
+.ls-site-img img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f3f4f8;
+}
+
+.ls-site-brand {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.ls-pv-site h2 {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ls-site-price {
+  margin: 10px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ls-site-buy {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #111;
+}
+
+.ls-site-hero ul {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ls-site-hero li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.ls-site-hero li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid #10966e;
+  border-bottom: 2px solid #10966e;
+  rotate: -45deg;
+}
+
+.ls-site-desc {
+  padding: 0 28px 26px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #3a4664;
+}
+
+.ls-site-desc p {
+  margin: 0 0 10px;
+}
+
+/* --- actions --- */
+.ls-actions {
+  margin-top: 0;
+}
+
+.ls-actions .ls-again {
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .ls-from ul {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-product {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ls-stat {
+    grid-column: 1 / -1;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .ls-pv-amazon,
+  .ls-site-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-pv-tiktok {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-tt-phone {
+    width: min(250px, 100%);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .ls-draft.is-preview {
+    padding: 12px;
+  }
+
+  .ls-pv-amazon,
+  .ls-site-hero {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .ls-site-desc {
+    padding: 0 16px 18px;
+  }
+
+  .ls-bar2 .ls-tabs button {
+    padding: 4px 10px 4px 4px;
+    font-size: 13.5px;
+  }
+
+  .ls-go-row {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .ls-actions .ls-again {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-ring circle + circle,
+  .ls-pv {
+    animation: none;
+  }
+}
+
+/* réglages fins (les anciennes règles « .ls-plat span » écrasaient les écarts) */
+.ls-plat .ls-plat-top {
+  gap: 10px;
+}
+
+.ls-plat .ls-gets {
+  gap: 6px 16px;
+}
+
+.ls-from li mark {
+  justify-self: start;
+}
+
+.ls-stat-ring b {
+  font-size: 11.5px;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- « 说中了吗 » : les 3 soucis trouvés dans 卖点之门, cherchés dans le texte ---------- */
+.ls .ls-hl {
+  --hl: rgba(245, 180, 40, 0.38);
+  padding: 0 1px;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  background: linear-gradient(180deg, transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ls .ls-hl[data-p='1'] {
+  --hl: rgba(70, 140, 255, 0.3);
+}
+
+.ls .ls-hl[data-p='2'] {
+  --hl: rgba(40, 190, 120, 0.32);
+}
+
+.ls-fit {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.ls-fit-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ls-fit-head .ls-label {
+  margin: 0;
+}
+
+.ls-fit-score {
+  flex: none;
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.ls-fit-score b {
+  font-size: 26px;
+  color: var(--text);
+}
+
+.ls-fit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ls-fit-list li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7f9fc;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+  animation: ls-fit-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards;
+}
+
+.ls-fit-list li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.ls-fit-list li:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes ls-fit-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.ls-fit-list li.is-miss {
+  background: #fffaf2;
+  box-shadow: inset 0 0 0 1px rgba(220, 140, 30, 0.22);
+}
+
+.ls-fit-k {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.ls .ls-fit-k mark {
+  justify-self: start;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ls-fit-k small {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.ls-fit-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #137a4b;
+}
+
+.ls-fit-r i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: #1f9d61 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+.is-miss .ls-fit-r {
+  color: #b45d0b;
+}
+
+.is-miss .ls-fit-r i {
+  background: #e58a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M12 6.5v7M12 17.5v.01'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+.ls-fit-q {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.ls-fit-copy {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f4fd1;
+  background: none;
+  cursor: pointer;
+}
+
+.ls-fit-copy:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ls-fit-tip {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid #f0b43c;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.ls-fit-show {
+  justify-self: start;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1f4fd1;
+  background: #eef3ff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ls-fit-show:hover {
+  background: #e2eaff;
+}
+
+.ls-fit-show[aria-pressed='true'] {
+  color: #fff;
+  background: #1f4fd1;
+}
+
+.ls-fit.is-empty {
+  gap: 10px;
+}
+
+.ls-fit-none {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+.ls-fit-go {
+  justify-self: start;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f4fd1;
+}
+
+@media (max-width: 760px) {
+  .ls-fit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-fit-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

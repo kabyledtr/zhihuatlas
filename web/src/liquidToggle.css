@@ -1,0 +1,81 @@
+/* ════ l'interrupteur liquide ═══════════════════════════════
+   (d'après Bencho, licence MIT). Les « jetons » de l'original sont pris dans l'appli, posés sur le composant
+   lui-même pour que rien ne fuie :
+     --fill-on   → l'encre bleue de l'appli (le rail quand c'est allumé)
+     --fill-slab → le blanc des cartes (le rail éteint, la goutte allumée)
+     --pane-edge → le filet des cartes (--line)
+
+   NOIR ET BLANC, PAS DE COULEUR À LUI. Un interrupteur n'a pas besoin d'une teinte pour dire « allumé » : il
+   s'inverse. Rail clair et goutte grise, puis rail encre et goutte blanche — la chose la plus forte que deux
+   couleurs puissent dire, et la seule que ce composant ait à dire. */
+
+.liq-label > i.liq-sw {
+  --fill-on: var(--ink-blue, #1f3f8f);
+  --fill-slab: #fff;
+  --pane-edge: var(--line, rgba(15, 23, 42, 0.22));
+  position: relative;
+  flex: none;
+  display: block;
+  /* toujours une pilule : c'est la forme qui porte le geste */
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  /* ÉTEINT, C'EST LA DALLE, PAS UN GRIS. Le rail porte l'état, la goutte suit. Nos cartes sont blanches : sans le
+     fond gris de l'original, le rail éteint a besoin de son filet pour exister. */
+  background: var(--fill-slab);
+  box-shadow: 0 0 0 1px var(--pane-edge);
+  cursor: pointer;
+  /* un rail qu'on pousse, pas seulement un bouton */
+  touch-action: none;
+  /* la goutte reste dans le rail, quoi qu'il arrive (elle ne peut jamais agrandir la page) */
+  overflow: hidden;
+  contain: layout paint;
+  transition:
+    background 420ms ease,
+    box-shadow 420ms ease;
+}
+
+.liq-label > i.liq-sw::after {
+  display: none;
+}
+
+.liq-label > i.liq-sw[data-on='true'] {
+  background: var(--fill-on);
+  box-shadow: 0 0 0 1px var(--fill-on);
+}
+
+/* La goutte, et c'est le SEUL corps. `left: 0` n'est pas facultatif : c'est un élément en ligne, et sans lui il
+   irait où la ligne le pose. OPAQUE exprès (un color-mix, pas une transparence). 20 dans un rail de 26 : trois
+   pixels de rail tout autour, le même écart aux bouts et dessus-dessous — une goutte posée, pas un bouton enfoncé. */
+.liq-sw .liq-thumb {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fill-on) 19%, var(--fill-slab));
+  will-change: transform;
+  /* la transformation appartient au ressort (liquidToggle.ts) : seule la couleur s'anime en CSS */
+  transition: background 420ms ease;
+}
+
+/* ALLUMÉ inverse la paire : rail encre, goutte dalle */
+.liq-sw[data-on='true'] .liq-thumb {
+  background: var(--fill-slab);
+}
+
+.liq-label:has(input:focus-visible) > i.liq-sw {
+  outline: 2px solid var(--fill-on);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liq-sw .liq-thumb {
+    transition-duration: 160ms;
+  }
+}

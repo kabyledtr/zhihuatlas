@@ -1,0 +1,74 @@
+/* bouton « 中 / FR » de l'équipe (développement seulement) */
+.dev-lang {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  pointer-events: none;
+}
+
+.dev-lang button {
+  display: flex;
+  padding: 3px;
+  border: 1px solid rgba(24, 37, 74, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px -6px rgba(24, 37, 74, 0.35);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.dev-lang b {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #66728c;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dev-lang:not(.is-fr) b:first-child,
+.dev-lang.is-fr b:last-child {
+  color: #fff;
+  background: #18254a;
+}
+
+.dev-lang-msg {
+  max-width: 260px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #fff;
+  background: #18254a;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.dev-lang-msg[hidden] {
+  display: none;
+}
+
+/* en français, les textes sont plus longs : on les laisse passer à la ligne */
+html.dev-fr .ch,
+html.dev-fr .title-line {
+  white-space: normal;
+}
+
+/* téléphone : collé au bord gauche, à mi-hauteur, pour ne cacher aucun bouton des barres du bas */
+@media (max-width: 760px) {
+  .dev-lang {
+    left: 4px;
+    bottom: 50%;
+    opacity: 0.85;
+  }
+}
+
+/* quand l'écran a son propre choix « 中文 | Français » (studio, cours, 实战演练), le bouton du bas disparaît */
+html:has(.fr-switch) .dev-lang button {
+  display: none;
+}

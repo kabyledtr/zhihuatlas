@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "market": "de",
+  "place": "德国",
+  "company": "ARNTREAL",
+  "product": "旅行包",
+  "title": "实战演练 · 德国（示例）",
+  "customers": [
+    {
+      "id": "c1",
+      "name": "Anna",
+      "age": 32,
+      "city": "柏林",
+      "look": "骑自行车上班的设计师",
+      "gender": "f",
+      "want": "想找一款耐用、好看的旅行包",
+      "mood": "neutral"
+    },
+    {
+      "id": "c2",
+      "name": "Lukas",
+      "age": 28,
+      "city": "慕尼黑",
+      "look": "穿户外夹克的程序员",
+      "gender": "m",
+      "want": "在比较几个牌子的旅行包",
+      "mood": "doubt"
+    }
+  ],
+  "opening": [
+    {
+      "who": "liu",
+      "text": "欢迎来到德国！今天我们要把ARNTREAL的旅行包卖给当地顾客。",
+      "mood": "happy"
+    },
+    {
+      "who": "liu",
+      "text": "他们的问题都来自课程里的真实数据。选对回答，就能成交！",
+      "mood": "happy"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "customerId": "c1",
+      "topic": "耐用性",
+      "intro": [
+        {
+          "who": "narrator",
+          "text": "柏林，Anna（32岁，骑自行车上班的设计师）走了过来。"
+        },
+        {
+          "who": "customer",
+          "text": "我对你们的旅行包挺感兴趣的，不过有件事想先问清楚。",
+          "mood": "neutral"
+        }
+      ],
+      "objection": {
+        "who": "customer",
+        "text": "我在亚马逊买家评价上看到有人说：「用了一个月拉链就坏了，这个价位不应该这样。」你们的旅行包在耐用性上怎么样？",
+        "mood": "doubt"
+      },
+      "choices": [
+        {
+          "id": "r1a",
+          "text": "我们现在有优惠，便宜 15%，您先买一个试试？",
+          "quality": "ok",
+          "points": 1,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "便宜一点是不错……可我担心的问题还在。",
+              "mood": "doubt"
+            }
+          ],
+          "tip": "打折能留住人，但没有回答顾客真正担心的「耐用性」。",
+          "proof": {
+            "label": "耐用性",
+            "text": "用了一个月拉链就坏了，这个价位不应该这样。",
+            "where": "亚马逊买家评价 · www.amazon.de",
+            "url": null
+          }
+        },
+        {
+          "id": "r1b",
+          "text": "您担心的是用久了会坏。我给您看关键部位的用料和做工，坏了怎么处理也先跟您讲清楚。",
+          "quality": "good",
+          "points": 3,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "嗯，这样说我就放心多了，我想试试。",
+              "mood": "happy"
+            }
+          ],
+          "tip": "答对了！德国有 39% 的网友聊到「耐用性」，其中 34% 是负面评价。先承认顾虑，再把容易坏的地方摊开讲，最能打消顾虑。",
+          "proof": {
+            "label": "耐用性",
+            "text": "用了一个月拉链就坏了，这个价位不应该这样。",
+            "where": "亚马逊买家评价 · www.amazon.de",
+            "url": null
+          }
+        },
+        {
+          "id": "r1c",
+          "text": "这个问题不大，大部分人都不在意的。",
+          "quality": "bad",
+          "points": 0,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "这样说我可不信。我还是去看看别家吧。",
+              "mood": "angry"
+            }
+          ],
+          "tip": "29 位网友专门聊到「耐用性」，可不能说“没人在意”。",
+          "proof": {
+            "label": "耐用性",
+            "text": "用了一个月拉链就坏了，这个价位不应该这样。",
+            "where": "亚马逊买家评价 · www.amazon.de",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "customerId": "c2",
+      "topic": "尺寸",
+      "intro": [
+        {
+          "who": "narrator",
+          "text": "慕尼黑，Lukas（28岁，穿户外夹克的程序员）走了过来。"
+        },
+        {
+          "who": "customer",
+          "text": "我对你们的旅行包挺感兴趣的，不过有件事想先问清楚。",
+          "mood": "doubt"
+        }
+      ],
+      "objection": {
+        "who": "customer",
+        "text": "我在 Reddit 上看到有人说：「说是登机箱尺寸，结果廉航不让带上飞机。」你们的旅行包在尺寸上怎么样？",
+        "mood": "doubt"
+      },
+      "choices": [
+        {
+          "id": "r2a",
+          "text": "那是别家的产品，我们的不会有这种问题。",
+          "quality": "bad",
+          "points": 0,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "你好像没听懂我在担心什么。",
+              "mood": "angry"
+            }
+          ],
+          "tip": "18 位网友专门聊到「尺寸」，空口保证没人信，顾客要看到证据。",
+          "proof": {
+            "label": "尺寸",
+            "text": "说是登机箱尺寸，结果廉航不让带上飞机。",
+            "where": "Reddit · r/onebag",
+            "url": null
+          }
+        },
+        {
+          "id": "r2b",
+          "text": "我们送您一个小赠品，您先试试？",
+          "quality": "ok",
+          "points": 1,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "好吧，我再考虑一下。",
+              "mood": "neutral"
+            }
+          ],
+          "tip": "赠品能讨人喜欢，但没有回答顾客真正担心的「尺寸」。",
+          "proof": {
+            "label": "尺寸",
+            "text": "说是登机箱尺寸，结果廉航不让带上飞机。",
+            "where": "Reddit · r/onebag",
+            "url": null
+          }
+        },
+        {
+          "id": "r2c",
+          "text": "尺寸写不清最容易出问题。我把准确的长宽高和重量给您，咱们对照您要用的场合看看合不合适。",
+          "quality": "good",
+          "points": 3,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "原来如此！讲得很清楚，那我买一个。",
+              "mood": "happy"
+            }
+          ],
+          "tip": "答对了！德国有 24% 的网友聊到「尺寸」，其中 40% 是负面评价。先承认顾虑，再给准确的数字，帮顾客对照自己的用途，最能打消顾虑。",
+          "proof": {
+            "label": "尺寸",
+            "text": "说是登机箱尺寸，结果廉航不让带上飞机。",
+            "where": "Reddit · r/onebag",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "customerId": "c1",
+      "topic": "退货规定",
+      "intro": [
+        {
+          "who": "narrator",
+          "text": "Anna又回来了，还有一个问题。"
+        },
+        {
+          "who": "customer",
+          "text": "我买东西比较谨慎，想先确认一件事。",
+          "mood": "neutral"
+        }
+      ],
+      "objection": {
+        "who": "customer",
+        "text": "关于退货规定，你们符合这里的规定吗？出了问题怎么办？",
+        "mood": "doubt"
+      },
+      "choices": [
+        {
+          "id": "r3a",
+          "text": "符合的。我们按当地要求做好了准备：在商品页和包装里写明 14 天退货流程。",
+          "quality": "good",
+          "points": 3,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "嗯，这样说我就放心多了，我想试试。",
+              "mood": "happy"
+            }
+          ],
+          "tip": "专业！这条是德国的硬性要求：欧盟网购享有 14 天无理由退货的权利，卖家必须清楚告知。",
+          "proof": {
+            "label": "退货规定",
+            "text": "欧盟网购享有 14 天无理由退货的权利，卖家必须清楚告知。",
+            "where": "Your Europe · 退货权利",
+            "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
+          }
+        },
+        {
+          "id": "r3b",
+          "text": "放心吧，这些规定没人查的。",
+          "quality": "bad",
+          "points": 0,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "这样说我可不信。我还是去看看别家吧。",
+              "mood": "angry"
+            }
+          ],
+          "tip": "千万别这么说：欧盟网购享有 14 天无理由退货的权利，卖家必须清楚告知。",
+          "proof": {
+            "label": "退货规定",
+            "text": "欧盟网购享有 14 天无理由退货的权利，卖家必须清楚告知。",
+            "where": "Your Europe · 退货权利",
+            "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
+          }
+        },
+        {
+          "id": "r3c",
+          "text": "这个我回去确认一下，再答复您。",
+          "quality": "ok",
+          "points": 1,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "便宜一点是不错……可我担心的问题还在。",
+              "mood": "doubt"
+            }
+          ],
+          "tip": "诚实，但会丢掉这一单。这些规定应该在出海前就准备好。",
+          "proof": {
+            "label": "退货规定",
+            "text": "欧盟网购享有 14 天无理由退货的权利，卖家必须清楚告知。",
+            "where": "Your Europe · 退货权利",
+            "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "customerId": "c2",
+      "topic": "价格",
+      "intro": [
+        {
+          "who": "narrator",
+          "text": "Lukas又回来了，还有一个问题。"
+        },
+        {
+          "who": "customer",
+          "text": "东西看着不错，我们来谈谈价格吧。",
+          "mood": "doubt"
+        }
+      ],
+      "objection": {
+        "who": "customer",
+        "text": "€149？我看网上同类产品大多在 €45–€99。你们是不是贵了点？",
+        "mood": "doubt"
+      },
+      "choices": [
+        {
+          "id": "r4a",
+          "text": "那我直接给您打八折吧。",
+          "quality": "ok",
+          "points": 1,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "好吧，我再考虑一下。",
+              "mood": "neutral"
+            }
+          ],
+          "tip": "马上降价能成交，但会拉低利润，也让人怀疑原价是不是虚高。",
+          "proof": {
+            "label": "网友提到的价格",
+            "text": "网友提到的价格，一半落在 €45–€99，中位数 €69。"
+          }
+        },
+        {
+          "id": "r4b",
+          "text": "便宜的东西质量都不行，一分钱一分货。",
+          "quality": "bad",
+          "points": 0,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "你好像没听懂我在担心什么。",
+              "mood": "angry"
+            }
+          ],
+          "tip": "贬低别家会让人反感。主流价格是 €45–€99，买家很清楚行情。",
+          "proof": {
+            "label": "网友提到的价格",
+            "text": "网友提到的价格，一半落在 €45–€99，中位数 €69。"
+          }
+        },
+        {
+          "id": "r4c",
+          "text": "我理解。我们的价格确实偏高，但多出来的价值在这里——我给您逐条对比一下。",
+          "quality": "good",
+          "points": 3,
+          "reaction": [
+            {
+              "who": "customer",
+              "text": "原来如此！讲得很清楚，那我买一个。",
+              "mood": "happy"
+            }
+          ],
+          "tip": "说得好！德国网友提到的价格中位数是 €69。讲清楚“值在哪里”，比单纯降价更有说服力。",
+          "proof": {
+            "label": "网友提到的价格",
+            "text": "网友提到的价格，一半落在 €45–€99，中位数 €69。"
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "min": 0,
+      "title": "还需练习",
+      "text": "顾客的顾虑还没被打消。回头看看课程里的数据，再来一次吧！"
+    },
+    {
+      "min": 6,
+      "title": "渐入佳境",
+      "text": "你已经抓住了一半的要点。把剩下的顾虑也回应好，就能稳稳成交。"
+    },
+    {
+      "min": 10,
+      "title": "金牌销售",
+      "text": "太棒了！你懂德国的顾客，可以准备正式上市了。"
+    }
+  ],
+  "takeaways": [
+    "「耐用性」是德国买家最常提的顾虑之一：先承认，再拿证据回应。",
+    "「尺寸」是德国买家最常提的顾虑之一：先承认，再拿证据回应。",
+    "出海前先查清「退货规定」：在商品页和包装里写明 14 天退货流程。"
+  ],
+  "maxScore": 12,
+  "engine": "rules"
+}

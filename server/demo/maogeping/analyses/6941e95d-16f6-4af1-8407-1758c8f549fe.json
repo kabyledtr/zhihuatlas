@@ -1,0 +1,246 @@
+{
+  "id": "6941e95d-16f6-4af1-8407-1758c8f549fe",
+  "createdAt": "2026-12-06T18:30:27.872Z",
+  "quick": {
+    "url": "https://www.maogeping.com/",
+    "name": "毛戈平化妆品股份有限公司",
+    "description": "毛戈平化妆品股份有限公司（以下简称毛戈平公司）成立于2000年7月，是由中国著名化妆大师毛戈平先生亲自创办，主要拥有MAOGEPING毛戈平和 LOVE KEEPS至爱·终生两大美妆品牌及毛戈平形象设计艺术学校。公司现拥有员工约3700人，其中女性员工占比近90%。公司注册地点及管理总部设于杭州上城区钱江新城，注册资本2亿元。",
+    "hasLogo": true,
+    "language": null,
+    "products": {
+      "count": 28,
+      "source": "links",
+      "approx": false
+    },
+    "prices": null,
+    "categories": [
+      "底妆",
+      "眼部彩妆",
+      "唇部彩妆",
+      "卸妆洁面",
+      "护肤"
+    ],
+    "location": {
+      "city": "杭州",
+      "country": "中国",
+      "source": "page"
+    },
+    "productList": [
+      {
+        "name": "臻爱秘钥焕肤水",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/37.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439113371738vx6u3.jpg"
+      },
+      {
+        "name": "臻爱秘钥焕颜精华",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/38.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439113371738vx6u3.jpg"
+      },
+      {
+        "name": "臻爱秘钥精华面霜",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/39.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439113371738vx6u3.jpg"
+      },
+      {
+        "name": "罗望子焕颜卸妆膏",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/33.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439113371738vx6u3.jpg"
+      },
+      {
+        "name": "女神塑颜高光粉膏",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/23.html",
+        "image": null
+      },
+      {
+        "name": "净颜深层卸妆油",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/19.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439113371738vx6u3.jpg"
+      },
+      {
+        "name": "净柔眼唇卸妆液",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/18.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439113371738vx6u3.jpg"
+      },
+      {
+        "name": "纯爱薄纱光润粉饼",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/12.html",
+        "image": "http://lovekeeps.com/upload/2022/06/30/165657490864tp44y.jpg"
+      },
+      {
+        "name": "诱吻丝缎唇膏",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/8.html",
+        "image": "http://lovekeeps.com/upload/2018/12/04/15439166023077pd1iq.jpg"
+      },
+      {
+        "name": "睫毛夹",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/49.html",
+        "image": null
+      },
+      {
+        "name": "轻透无痕蜜粉5g装",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/46.html",
+        "image": null
+      },
+      {
+        "name": "焕彩柔润保湿隔离乳",
+        "price": null,
+        "currency": null,
+        "url": "http://lovekeeps.com/products/info/44.html",
+        "image": null
+      }
+    ]
+  },
+  "deep": {
+    "status": "done",
+    "engine": "claude",
+    "startedAt": "2026-12-06T18:30:28.064Z",
+    "finishedAt": "2026-12-06T18:31:35.440Z",
+    "pagesRead": 8,
+    "result": {
+      "summary": "毛戈平是杭州的高端国货美妆品牌，主要卖底妆、彩妆，也卖护肤和卸妆产品。客户是愿意在高端百货花钱的城市女性，以及想学化妆的人。它靠三样东西立足：毛戈平本人30年化妆经验总结出的“光影美学”，与故宫文创、中国国家队的合作带来的东方文化背书，以及全国405个自营专柜加3100多名美妆顾问提供的一对一化妆服务。",
+      "category": "高端彩妆与护肤（另有美妆职业培训）",
+      "priceTier": "高端",
+      "targetCustomers": [
+        "一二线城市25–45岁、习惯在高端百货购物的职场女性",
+        "注重底妆效果、需要专业改妆指导的熟龄女性",
+        "喜欢国风、东方文化，愿意为文化IP和礼盒买单的消费者",
+        "想入行化妆造型的学员（毛戈平美妆教育）"
+      ],
+      "valueProps": [
+        "“光影美学”化妆体系，主打修饰脸型轮廓、改善肌肤质感",
+        "专柜美妆顾问一对一教化妆，先体验化妆服务再买产品",
+        "故宫文创“气蕴东方”系列、中国国家队官方美妆服务供应商，文化和国家级背书",
+        "与意大利、瑞士等地实验室联合研发"
+      ],
+      "tone": "以东方美学为核心、由化妆大师主导的高端国货品牌，气质庄重精致。",
+      "strengths": [
+        "毛戈平本人IP强：参与北京奥运会开闭幕式化妆造型、杭州亚运会闭幕式造型总设计，四次获中国影视化妆金像奖",
+        "以直营专柜为主（120个城市405个自营专柜），线下服务门槛高，别人难以模仿",
+        "已在港交所上市，号称“国货高端美妆第一股”，2025上半年营收25.88亿元、同比增长31%，有钱扩张",
+        "美妆学校在9个城市布局，累计培养超15万名化妆造型人才，带来专业口碑和客源"
+      ],
+      "risks": [
+        "研发投入长期不到营收的1%，依赖代工生产，海外很难用技术和产品力去打国际大牌",
+        "品牌高度依赖毛戈平个人IP，海外非华人消费者对他和“光影美学”认知很低",
+        "东南亚彩妆市场以低价为主（20元以下产品占比多在六成以上），高端定价能吸引的人群很窄",
+        "依赖专柜和美妆顾问的直营模式在海外复制成本高，扩张速度慢"
+      ],
+      "competitors": [
+        "雅诗兰黛",
+        "香奈儿",
+        "YSL圣罗兰",
+        "阿玛尼美妆",
+        "花西子"
+      ],
+      "keywords": [
+        "高端国货彩妆",
+        "光影美学",
+        "东方美学",
+        "故宫文创",
+        "中国国家队",
+        "专柜服务",
+        "底妆",
+        "化妆大师IP",
+        "港股上市",
+        "美妆教育"
+      ],
+      "homeMarkets": [
+        {
+          "name": "上海",
+          "why": "首个专柜2003年就开在上海，高端百货最密集，与国际大牌同场竞争能直接拉高品牌形象。"
+        },
+        {
+          "name": "杭州及江浙地区",
+          "why": "总部和首家旗舰店都在杭州，本地亚运会资源和认知度最强，银泰等渠道基础扎实。"
+        },
+        {
+          "name": "北京",
+          "why": "奥运会、国家队等国家级背书在北京最有共鸣，SKP等顶级百货能支撑高端定价。"
+        },
+        {
+          "name": "深圳、广州（大湾区）",
+          "why": "消费力高、年轻职场女性多，深圳已有美妆学校，可以把培训和零售联动起来。"
+        },
+        {
+          "name": "香港",
+          "why": "海港城首家旗舰店已经开业，香港是出海支点，既能卖给内地游客，也能面向海外华人做展示。"
+        }
+      ],
+      "abroadMarkets": [
+        {
+          "name": "新加坡",
+          "why": "华人比例高、消费力强，高端商场集中，最适合复制“专柜+化妆服务”模式。"
+        },
+        {
+          "name": "马来西亚",
+          "why": "华人群体大、认同中华文化，故宫国风系列和礼盒容易引起共鸣。"
+        },
+        {
+          "name": "美国",
+          "why": "华人和亚裔的高端消费群体大，已有国货彩妆进入美国线下，可以先在华人社区和电商试水。"
+        },
+        {
+          "name": "澳大利亚",
+          "why": "华人和留学生多，高端百货体系成熟，适合作为英语市场的第二站。"
+        }
+      ],
+      "location": {
+        "city": "杭州",
+        "country": "中国",
+        "source": "ai"
+      },
+      "productLines": [
+        {
+          "name": "底妆（粉饼、蜜粉、高光粉膏、隔离等）",
+          "priceRange": "未知",
+          "note": "核心品类，代表品有纯爱薄纱光润粉饼、轻透无痕蜜粉、女神塑颜高光粉膏。"
+        },
+        {
+          "name": "唇部与眼部彩妆",
+          "priceRange": "未知",
+          "note": "包括诱吻丝缎唇膏，以及故宫“气蕴东方”、国家队“盛彩之光”等联名系列。"
+        },
+        {
+          "name": "护肤（臻爱秘钥系列）",
+          "priceRange": "未知",
+          "note": "包括焕肤水、焕颜精华、精华面霜，属于延伸品类，声量还不大。"
+        },
+        {
+          "name": "卸妆洁面",
+          "priceRange": "未知",
+          "note": "罗望子焕颜卸妆膏、净颜深层卸妆油、净柔眼唇卸妆液，属于日常复购的配套产品。"
+        },
+        {
+          "name": "化妆工具",
+          "priceRange": "未知",
+          "note": "睫毛夹等配件。"
+        }
+      ]
+    },
+    "error": null
+  },
+  "company": null,
+  "markets": []
+}

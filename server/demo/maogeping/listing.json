@@ -1,0 +1,425 @@
+{
+ "kit": {
+  "id": "demo-maogeping",
+  "status": "ready",
+  "progress": 1,
+  "error": null,
+  "market": "us",
+  "product": {
+   "name": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）",
+   "image": null,
+   "price": null
+  },
+  "drafts": [
+   {
+    "platform": "amazon",
+    "language": "en",
+    "title": {
+     "text": "Goddess Fix Highlight Foundation, Cream Highlighter for Face, Model L01, 10g Net Content",
+     "textZh": "Goddess Fix 高光粉膏，面部膏状高光，型号 L01，净含量 10g",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "CREAM HIGHLIGHTER FORMAT: A cream-texture highlight product, as the name suggests, made for face highlighting.",
+      "textZh": "膏状高光：膏状质地的高光产品（据品名推断），用于面部提亮。",
+      "source": {
+       "kind": "product",
+       "ref": "category",
+       "quote": "彩妆 / 底妆：高光膏"
+      },
+      "risk": null
+     },
+     {
+      "text": "CONTOURED LOOK: Designed to brighten and help create a dimensional, sculpted look on the face.",
+      "textZh": "塑造立体感：用于提亮并塑造立体轮廓（据品名推断）。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "膏状高光，主打塑颜提亮"
+      },
+      "risk": null
+     },
+     {
+      "text": "EVERYDAY PLACEMENT: Use it on the cheekbones and the bridge of the nose for daily makeup looks.",
+      "textZh": "日常用法：日常妆容中用在颧骨、鼻梁提亮。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "日常妆容中在颧骨、鼻梁等部位提亮"
+      },
+      "risk": null
+     },
+     {
+      "text": "SCULPTED MAKEUP LOOKS: Suited to looks where you want a more defined, dimensional face.",
+      "textZh": "立体妆容：适合需要打造立体轮廓的妆容。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[1]",
+       "quote": "需要打造立体轮廓的妆容"
+      },
+      "risk": null
+     },
+     {
+      "text": "CLEAR DETAILS: Model L01, 10g net content, from brand owner Hangzhou Zhiai Zhongsheng Cosmetics Co., Ltd.",
+      "textZh": "清晰规格：型号 L01，净含量 10g，品牌方为杭州至爱终生化妆品有限公司。",
+      "source": {
+       "kind": "product",
+       "ref": "specs[1]",
+       "quote": "产品型号：L01"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Goddess Fix Highlight Foundation is a cream highlight product from Hangzhou Zhiai Zhongsheng Cosmetics Co., Ltd. It comes in a 10g size, model L01.",
+      "textZh": "Goddess Fix 高光粉膏是杭州至爱终生化妆品有限公司的膏状高光产品，10g，型号 L01。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "女神塑颜高光粉膏是杭州至爱终生化妆品有限公司推出的膏状高光产品，型号 L01，净含量 10g，官网售价 ￥295。官网仅提供名称、型号、规格和价格，成分、色号和功效细节均未披露。"
+      },
+      "risk": null
+     },
+     {
+      "text": "It is positioned for brightening and sculpting the face, and it is listed as a featured star product on the brand's official site.",
+      "textZh": "定位为面部提亮和塑造轮廓，并被官网列为明星产品。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "膏状高光，主打塑颜提亮"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "cream highlighter",
+     "highlight foundation",
+     "face highlighter",
+     "cheekbone highlight",
+     "sculpting highlight",
+     "Goddess Fix"
+    ]
+   },
+   {
+    "platform": "tiktok",
+    "language": "en",
+    "title": {
+     "text": "Goddess Fix Cream Highlighter, 10g",
+     "textZh": "Goddess Fix 膏状高光，10g",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "Cream highlighter for your face.",
+      "textZh": "面部膏状高光。",
+      "source": {
+       "kind": "product",
+       "ref": "category",
+       "quote": "彩妆 / 底妆：高光膏"
+      },
+      "risk": null
+     },
+     {
+      "text": "Place it on cheekbones and nose bridge.",
+      "textZh": "用在颧骨和鼻梁。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "日常妆容中在颧骨、鼻梁等部位提亮"
+      },
+      "risk": null
+     },
+     {
+      "text": "Great for sculpted, dimensional looks.",
+      "textZh": "适合立体轮廓妆容。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[1]",
+       "quote": "需要打造立体轮廓的妆容"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Goddess Fix Highlight Foundation, model L01, 10g. Made to brighten and sculpt.",
+      "textZh": "Goddess Fix 高光粉膏，型号 L01，10g，用于提亮和塑形。",
+      "source": {
+       "kind": "product",
+       "ref": "name",
+       "quote": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）"
+      },
+      "risk": null
+     }
+    ],
+    "script": [
+     {
+      "shot": "特写产品包装，手持展示",
+      "line": {
+       "text": "Meet Goddess Fix Highlight Foundation.",
+       "textZh": "认识 Goddess Fix 高光粉膏。",
+       "source": {
+        "kind": "product",
+        "ref": "name",
+        "quote": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "展示 10g 规格和型号 L01",
+      "line": {
+       "text": "It's a cream highlighter. 10g, model L01.",
+       "textZh": "膏状高光，10g，型号 L01。",
+       "source": {
+        "kind": "product",
+        "ref": "features[0]",
+        "quote": "膏状质地的高光产品（据品名推断）"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "在颧骨上点涂并推开",
+      "line": {
+       "text": "Dab it on your cheekbones.",
+       "textZh": "点在颧骨上。",
+       "source": {
+        "kind": "product",
+        "ref": "useCases[0]",
+        "quote": "日常妆容中在颧骨、鼻梁等部位提亮"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "在鼻梁上点涂",
+      "line": {
+       "text": "Add a touch on your nose bridge.",
+       "textZh": "鼻梁也点一点。",
+       "source": {
+        "kind": "product",
+        "ref": "useCases[0]",
+        "quote": "日常妆容中在颧骨、鼻梁等部位提亮"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "对比妆前妆后的侧脸",
+      "line": {
+       "text": "Brighten up and build a sculpted look.",
+       "textZh": "提亮，打造立体感。",
+       "source": {
+        "kind": "product",
+        "ref": "sellingPoints[1]",
+        "quote": "膏状高光，主打塑颜提亮"
+       },
+       "risk": null
+      }
+     }
+    ],
+    "keywords": [
+     "cream highlighter",
+     "cheekbone highlight",
+     "makeup",
+     "highlighter",
+     "Goddess Fix"
+    ]
+   },
+   {
+    "platform": "site",
+    "language": "en",
+    "title": {
+     "text": "Goddess Fix Highlight Foundation: Cream Glow for Sculpted Looks",
+     "textZh": "Goddess Fix 高光粉膏：打造立体妆容的膏状光感",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "A cream highlight product meant for brightening the face.",
+      "textZh": "用于面部提亮的膏状高光产品。",
+      "source": {
+       "kind": "product",
+       "ref": "category",
+       "quote": "彩妆 / 底妆：高光膏"
+      },
+      "risk": null
+     },
+     {
+      "text": "Positioned to brighten and sculpt for a more dimensional look.",
+      "textZh": "主打塑颜提亮，让妆容更立体。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "膏状高光，主打塑颜提亮"
+      },
+      "risk": null
+     },
+     {
+      "text": "Made for cheekbones and the bridge of the nose in everyday makeup.",
+      "textZh": "适合日常妆容中颧骨和鼻梁提亮。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "日常妆容中在颧骨、鼻梁等部位提亮"
+      },
+      "risk": null
+     },
+     {
+      "text": "Model L01, 10g net content.",
+      "textZh": "型号 L01，净含量 10g。",
+      "source": {
+       "kind": "product",
+       "ref": "specs[1]",
+       "quote": "产品型号：L01"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Goddess Fix Highlight Foundation is a cream highlight product from Hangzhou Zhiai Zhongsheng Cosmetics Co., Ltd., and a star product on the brand's official site.",
+      "textZh": "Goddess Fix 高光粉膏来自杭州至爱终生化妆品有限公司，是品牌官网的明星单品。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "女神塑颜高光粉膏是杭州至爱终生化妆品有限公司推出的膏状高光产品，型号 L01，净含量 10g，官网售价 ￥295。官网仅提供名称、型号、规格和价格，成分、色号和功效细节均未披露。"
+      },
+      "risk": null
+     },
+     {
+      "text": "Use it in daily makeup to catch light on the cheekbones and nose bridge, or in looks where you want a more sculpted face.",
+      "textZh": "日常妆容中用于颧骨、鼻梁提亮，或用于需要立体轮廓的妆容。",
+      "source": {
+       "kind": "product",
+       "ref": "useCases[0]",
+       "quote": "日常妆容中在颧骨、鼻梁等部位提亮"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "cream highlighter",
+     "highlight foundation",
+     "sculpted makeup",
+     "Goddess Fix",
+     "face highlight"
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "field": "材质",
+    "ask": "请补充材质",
+    "why": "Amazon 详情页必填，买家也最常问"
+   },
+   {
+    "field": "尺寸",
+    "ask": "请补充尺寸",
+    "why": "Amazon 详情页必填"
+   },
+   {
+    "field": "重量",
+    "ask": "请补充重量",
+    "why": "影响运费，也是买家比较的依据"
+   },
+   {
+    "field": "认证证书",
+    "ask": "请补充认证证书",
+    "why": "当地规定：据FDA资料，列入21 CFR第74部分和第82部分的色素须经FDA逐批检验认…"
+   }
+  ],
+  "images": [],
+  "engine": "claude"
+ },
+ "product": {
+  "url": "http://lovekeeps.com/products/info/23.html",
+  "name": "女神塑颜高光粉膏",
+  "image": null,
+  "price": null,
+  "currency": null,
+  "status": "done",
+  "engine": "claude",
+  "detail": {
+   "name": "女神塑颜高光粉膏（Goddess Fix Highlight Foundation）",
+   "category": "彩妆 / 底妆：高光膏",
+   "materials": [],
+   "manufacturing": null,
+   "origin": null,
+   "dimensions": null,
+   "weight": null,
+   "capacity": "净含量 10g",
+   "colors": [],
+   "sizes": [
+    "10g"
+   ],
+   "specs": [
+    {
+     "label": "英文名",
+     "value": "Goddess Fix Highlight Foundation"
+    },
+    {
+     "label": "产品型号",
+     "value": "L01"
+    },
+    {
+     "label": "净含量",
+     "value": "10g"
+    },
+    {
+     "label": "官网价格",
+     "value": "￥295 / 10g"
+    },
+    {
+     "label": "品牌方",
+     "value": "杭州至爱终生化妆品有限公司"
+    }
+   ],
+   "features": [
+    "膏状质地的高光产品（据品名推断）",
+    "用于面部高光提亮、塑造立体轮廓（据品名推断）",
+    "官网将其列为品牌“明星产品”"
+   ],
+   "care": null,
+   "certifications": [],
+   "useCases": [
+    "日常妆容中在颧骨、鼻梁等部位提亮",
+    "需要打造立体轮廓的妆容"
+   ],
+   "sellingPoints": [
+    "品牌官网主推的明星单品",
+    "膏状高光，主打塑颜提亮"
+   ],
+   "exportNotes": [
+    "页面未公布成分表，出海前须取得完整成分清单（INCI 名称），并逐项核对目标市场的禁用、限用物质及着色剂许可清单，如欧盟 EC 1223/2009 附录、美国 FDA 色素规定。",
+    "按目标市场完成合规手续：欧盟需指定责任人、完成 CPNP 通报并准备 PIF/安全评估；美国需按 MoCRA 完成工厂注册和产品列名。",
+    "外包装标签需按当地语言标注成分、净含量（10g / 0.35 oz）、开封后保质期（PAO）或保质期、批号及责任人信息。",
+    "高光类产品常用云母等珠光颜料，若配方含有，需核查原料来源合规性和重金属检测报告。"
+   ],
+   "summary": "女神塑颜高光粉膏是杭州至爱终生化妆品有限公司推出的膏状高光产品，型号 L01，净含量 10g，官网售价 ￥295。官网仅提供名称、型号、规格和价格，成分、色号和功效细节均未披露。"
+  },
+  "error": null,
+  "addedAt": "2026-12-06T18:31:38.579Z",
+  "analyzedAt": "2026-12-06T18:32:11.134Z"
+ }
+}

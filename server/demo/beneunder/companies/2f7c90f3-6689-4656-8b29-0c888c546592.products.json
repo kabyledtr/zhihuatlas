@@ -1,0 +1,91 @@
+[
+  {
+    "url": "https://beneunder.com/products/flow-womens-cooling-quick-dry-sun-jacket-upf100-aff-sale",
+    "name": "Flow - Women's Cooling Quick-Dry Sun Jacket UPF100+（AFF-Sale）",
+    "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156",
+    "price": 115,
+    "currency": "USD",
+    "status": "done",
+    "engine": "claude",
+    "detail": {
+      "name": "Beneunder Flow 女款凉感速干防晒外套 UPF100+",
+      "category": "女款防晒外套（户外服装）",
+      "materials": [],
+      "manufacturing": null,
+      "origin": null,
+      "dimensions": null,
+      "weight": "230g",
+      "capacity": null,
+      "colors": [
+        "黄色（Yellow）",
+        "浅紫色（Light Purple）",
+        "蓝色（Blue）",
+        "白色（White）"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "specs": [
+        {
+          "label": "防晒等级",
+          "value": "UPF100+"
+        },
+        {
+          "label": "紫外线防护率",
+          "value": "99.7%"
+        },
+        {
+          "label": "防晒耐洗性",
+          "value": "洗涤 100 次后仍具防护效果"
+        },
+        {
+          "label": "重量",
+          "value": "230g"
+        },
+        {
+          "label": "结构配置",
+          "value": "大号可调节帽兜、面罩、拇指孔、下摆抽绳"
+        },
+        {
+          "label": "透气设计",
+          "value": "高出汗区域配网眼面板"
+        }
+      ],
+      "features": [
+        "UPF100+ 面料，紫外线防护率 99.7%，洗涤 100 次后防护仍有效",
+        "凉感面料可把身体热量从皮肤导出，速干吸湿，剧烈运动时也能保持干爽",
+        "高出汗区域配网眼面板，增强透气和排湿",
+        "大号可调节帽兜加面罩，可遮挡头部、面部、颈部和手部",
+        "拇指孔加下摆抽绳，可调节贴合度，手背也能得到防护",
+        "面料抗撕裂，适合高频户外使用，兼顾耐用和活动灵活性"
+      ],
+      "care": null,
+      "certifications": [],
+      "useCases": [
+        "春夏徒步、骑行等户外运动的女性",
+        "海边散步、沿海出行等强日晒场景",
+        "需要从头到手全方位防晒的户外爱好者",
+        "应对春夏多变天气的日常户外穿搭"
+      ],
+      "sellingPoints": [
+        "UPF100+、99.7% 防紫外线，洗 100 次仍有效，防晒数据具体可信",
+        "帽兜、面罩、拇指孔一件搞定头、脸、颈、手的全覆盖防晒",
+        "仅 230g，凉感速干又透气，炎热天气长时间穿着也不闷"
+      ],
+      "exportNotes": [
+        "页面未标注面料成分，出口须补充纤维成分标签（美国 FTC 纺织品标签规则、欧盟 1007/2011 纺织品纤维名称法规均有强制要求）",
+        "UPF100+ 和 99.7% 防护率属于功能性宣称，须备好第三方检测报告（如 AS/NZS 4399、EN 13758、AATCC 183/ASTM D6544）；澳洲、欧盟对 UPF 标注和最高等级写法有具体规范，例如澳洲常以 50+ 为最高标注",
+        "凉感、抗撕裂等宣称须有测试依据，防止被认定为虚假宣传；如果面料含功能性整理剂，须核查欧盟 REACH 有害物质限制（如 PFAS、偶氮染料）",
+        "须补齐原产地标签、洗涤保养标识（页面未提供）及各国尺码对照表"
+      ],
+      "summary": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+    },
+    "error": null,
+    "addedAt": "2026-12-05T12:32:47.522Z",
+    "analyzedAt": "2026-12-05T12:33:01.118Z"
+  }
+]

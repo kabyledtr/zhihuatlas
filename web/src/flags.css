@@ -1,0 +1,53 @@
+/* Drapeaux (voir flags.ts) : partagés par la carte et le studio. */
+
+/* petit drapeau (listes) et drapeau qui flotte au vent */
+.flag {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  background-size: 100% 100%;
+  box-shadow: 0 0 0 1px rgba(36, 50, 79, 0.12);
+}
+
+/* :where() = sans poids : les règles des pages (drapeau planté en haut du mât, coffre…) passent toujours devant */
+:where(.flag-wave) {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 42px;
+  height: 28px;
+  aspect-ratio: 3 / 2;
+  filter: drop-shadow(0 2px 3px rgba(36, 50, 79, 0.25));
+}
+
+/* une bande = le drapeau entier, découpé par clip-path (voir flags.ts) ; 24 bandes décalées de 0,05 s */
+.flag-wave i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  animation: m-flag 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--k) * -0.0525s);
+}
+
+/* chaque bande monte et descend un peu, avec une ombre qui passe : l'étoffe ondule */
+@keyframes m-flag {
+  0%,
+  100% {
+    transform: translateY(-1.5px);
+    filter: brightness(1.05);
+  }
+  50% {
+    transform: translateY(1.5px);
+    filter: brightness(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag-wave i {
+    animation: none;
+  }
+}

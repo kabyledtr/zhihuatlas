@@ -1,0 +1,45 @@
+/* lien démo (voir demo.ts) : la phrase mise en avant, la mention « 演示案例 » et le bouton « 演示导览 » */
+
+/* la phrase mise en avant (« UPF100+ » dans le 出海内容包) */
+.demo-spot {
+  border-radius: 10px;
+  outline: 2px solid #1772f6;
+  outline-offset: 6px;
+  animation: demo-spot 1.6s ease-in-out 2;
+}
+
+@keyframes demo-spot {
+  50% {
+    outline-color: rgba(23, 114, 246, 0.25);
+  }
+}
+
+/* « 演示案例，与品牌无关 » : du texte simple, passé au surligneur (pas de pastille) */
+.st-demo-note {
+  margin-left: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3a4664;
+  background: linear-gradient(180deg, transparent 55%, rgba(23, 114, 246, 0.18) 55%, rgba(23, 114, 246, 0.18) 92%, transparent 92%);
+  white-space: nowrap;
+}
+
+.st-demo-again {
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: #1772f6;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-spot {
+    animation: none;
+    transition: none;
+  }
+}

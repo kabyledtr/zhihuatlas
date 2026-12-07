@@ -1,0 +1,285 @@
+{
+  "id": "c3b4719b-3b6d-4462-bf4f-4db3ec17b4dd",
+  "schema": 1,
+  "origin": "site",
+  "createdAt": "2026-12-06T18:30:26.939Z",
+  "updatedAt": "2026-12-06T18:35:47.852Z",
+  "confirmedAt": null,
+  "identity": {
+    "name": "九阳官网",
+    "website": "https://www.joyoung.com/",
+    "logoUrl": "/api/analyze/c3b4719b-3b6d-4462-bf4f-4db3ec17b4dd/logo",
+    "city": "济南",
+    "country": "中国",
+    "language": "zh-CN",
+    "about": "九阳，品质小家电领导品牌。太空科技，悦享健康。九阳发明世界第一台豆浆机，专注健康饮食创新，产品涵盖豆浆机、破壁机、空气炸锅、净水器、电蒸锅等厨房电器。"
+  },
+  "offer": {
+    "category": "厨房小家电 / 健康饮食电器",
+    "categories": [
+      "九阳",
+      "豆浆机",
+      "破壁机",
+      "空气炸锅",
+      "净水器",
+      "电饭煲"
+    ],
+    "productCount": 10,
+    "priceRange": null,
+    "priceTier": "中端",
+    "products": [
+      {
+        "name": "九阳（Joyoung）炒菜机机器人家用多用途锅电炒锅自动翻炒无油烟精准控温智能烹",
+        "price": null,
+        "currency": null,
+        "url": "https://item.jd.com/100007429713.html",
+        "image": null
+      },
+      {
+        "name": "九阳空气炸锅",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85",
+        "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-aa7e729e-38d8-4559-b2ab-5cd6751dd237.png?x-oss-process=image/resize,w_360,limit_0/format,webp"
+      },
+      {
+        "name": "九阳豆浆机",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E8%B1%86%E6%B5%86%E6%9C%BA",
+        "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp"
+      },
+      {
+        "name": "九阳净水器",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E5%87%80%E6%B0%B4%E5%99%A8",
+        "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-50ea2f4d-20fb-4cf2-bc79-c09c6583f7ac.png?x-oss-process=image/resize,w_360,limit_0/format,webp"
+      },
+      {
+        "name": "九阳电蒸锅",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E7%94%B5%E8%92%B8%E9%94%85",
+        "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-2a2988c0-c231-4c8b-a6bb-f9726551949e.png?x-oss-process=image/resize,w_360,limit_0/format,webp"
+      },
+      {
+        "name": "九阳纤体小魔方原汁机",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E7%BA%A4%E4%BD%93%E5%B0%8F%E9%AD%94%E6%96%B9%E5%8E%9F%E6%B1%81%E6%9C%BA",
+        "image": "https://res.joyoung.com/33/01/4a7977c0-0884-4534-897c-c36362f92392-b2f0c4f0-e5c4-4fd2-8d1f-047122b24815.png?x-oss-process=image/resize,w_720,limit_0/format,webp"
+      },
+      {
+        "name": "九阳小蛮腰纤体杯",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E5%B0%8F%E8%9B%AE%E8%85%B0%E7%BA%A4%E4%BD%93%E6%9D%AF",
+        "image": "https://res.joyoung.com/33/01/4a7977c0-0884-4534-897c-c36362f92392-1fd1174b-7feb-413f-9bbc-8b8ab69e345f.png?x-oss-process=image/resize,w_720,limit_0/format,webp"
+      },
+      {
+        "name": "九阳太空舱钛钢IH电蒸锅",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E5%A4%AA%E7%A9%BA%E8%88%B1%E9%92%9B%E9%92%A2IH%E7%94%B5%E8%92%B8%E9%94%85",
+        "image": "https://res.joyoung.com/33/01/4a7977c0-0884-4534-897c-c36362f92392-d56e24ca-92eb-43bd-ae30-261cf9630a75.png?x-oss-process=image/resize,w_720,limit_0/format,webp"
+      },
+      {
+        "name": "九阳传承铁锅CF30-C961(TB)",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E4%BC%A0%E6%89%BF%E9%93%81%E9%94%85CF30-C961(TB)",
+        "image": "https://res.joyoung.com/33/01/4a7977c0-0884-4534-897c-c36362f92392-042c00a7-7768-4e33-8782-ec3ecdd8245e.png?x-oss-process=image/resize,w_960,limit_0/format,webp"
+      },
+      {
+        "name": "九阳明月保温壶B20-WF502T",
+        "price": null,
+        "currency": null,
+        "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E6%98%8E%E6%9C%88%E4%BF%9D%E6%B8%A9%E5%A3%B6B20-WF502T",
+        "image": "https://res.joyoung.com/33/01/4a7977c0-0884-4534-897c-c36362f92392-bf1902e7-900f-4c07-b5c3-d7b3790223b3.png?x-oss-process=image/resize,w_960,limit_0/format,webp"
+      }
+    ],
+    "productLines": [
+      {
+        "name": "豆浆机 / 破壁机",
+        "priceRange": "未知",
+        "note": "看家品类，品牌心智的核心，主打免手洗和轻音。"
+      },
+      {
+        "name": "电蒸锅 / 电饭煲 / 空气炸锅等烹饪电器",
+        "priceRange": "未知",
+        "note": "太空舱钛钢IH电蒸锅是新品旗舰，靠“太空科技”包装。"
+      },
+      {
+        "name": "原汁机 / 便携榨汁杯",
+        "priceRange": "未知",
+        "note": "纤体小魔方原汁机、小蛮腰纤体杯，瞄准年轻人的轻食控糖需求。"
+      },
+      {
+        "name": "净水饮水（净水器、茶吧机）",
+        "priceRange": "未知",
+        "note": "主打“航天品质净饮水”，2026年天净系列获奖。"
+      },
+      {
+        "name": "炊具水杯、清洁个护、母婴喂养",
+        "priceRange": "未知",
+        "note": "拓展品类，包括传承铁锅、明月保温壶、Q7洗地机、BB煲等。"
+      }
+    ]
+  },
+  "positioning": {
+    "summary": "九阳主要卖厨房小家电，核心是豆浆机、破壁机、空气炸锅、电蒸锅和净水器，也做锅具、水杯、洗地机和母婴喂养产品。目标客户是注重健康饮食的中国家庭。它的底气来自三点：1994年发明世界第一台豆浆机、累计专利超过1000项，以及“第一次太空做饭”的航天背书。",
+    "targetCustomers": [
+      "25–45岁、重视健康饮食的城市家庭主厨",
+      "有早餐、豆浆、辅食需求的有娃家庭",
+      "在意控糖、轻食、减脂的年轻上班族（原汁机、纤体杯）",
+      "关心饮水安全的家庭（净水器、茶吧机）"
+    ],
+    "valueProps": [
+      "豆浆机的发明者，30年只做健康小家电",
+      "有航天背书：太空厨房同源技术，钛钢、0涂层内胆让人用着放心",
+      "免手洗设计，配变频轻音无刷电机和智能温控，用起来省事",
+      "品类齐全，从厨房电器到净水、母婴、清洁一个品牌全包"
+    ],
+    "tone": "讲科技也讲家常：拿“太空科技”和健康安全打动人，整体温暖、有烟火气。",
+    "strengths": [
+      "品牌知名度高，豆浆机几乎是九阳的代名词",
+      "专利超过1000项，有自研电机和温控技术",
+      "天猫、京东、抖音全渠道覆盖，线下服务网点多",
+      "已经卖到全球60多个国家和地区，2026年还拿了德国IFA的奖，有出海经验"
+    ],
+    "risks": [
+      "国内小家电竞争白热化，价格战压缩利润",
+      "豆浆机、破壁机已是成熟品类，增长要靠新品类和新卖点",
+      "海外品牌认知弱，欧美市场有飞利浦、Ninja等本土强势品牌",
+      "各国电压、认证标准和饮食习惯不同，产品要逐一改造"
+    ],
+    "competitors": [
+      "美的",
+      "苏泊尔",
+      "小熊电器",
+      "摩飞",
+      "飞利浦"
+    ],
+    "keywords": [
+      "豆浆机",
+      "破壁机",
+      "空气炸锅",
+      "电蒸锅",
+      "净水器",
+      "健康饮食",
+      "太空科技",
+      "免手洗",
+      "0涂层",
+      "小家电"
+    ],
+    "engine": "claude"
+  },
+  "markets": {
+    "chosen": [],
+    "suggestedHome": [
+      {
+        "name": "上海",
+        "why": "高收入家庭多，愿意为健康和品质家电多花钱，是新品首发、讲高端故事的首选城市。"
+      },
+      {
+        "name": "广州",
+        "why": "粤式饮食爱煲汤、讲养生、喝早茶，电蒸锅、养生壶、豆浆机都很对路。"
+      },
+      {
+        "name": "深圳",
+        "why": "年轻家庭和上班族集中，免手洗、智能化、轻食控糖这些卖点容易打中。"
+      },
+      {
+        "name": "杭州",
+        "why": "九阳在杭州设有工业旅游站，本地运营基础好，加上电商和直播资源密集。"
+      },
+      {
+        "name": "成都",
+        "why": "新一线城市消费活跃，年轻人多，炒菜机、空气炸锅这类“懒人”电器需求在涨。"
+      }
+    ],
+    "suggestedAbroad": [
+      {
+        "name": "越南",
+        "why": "本地有喝豆浆和米糊的习惯，中产在扩大，豆浆机、破壁机直接对上需求。"
+      },
+      {
+        "name": "马来西亚",
+        "why": "华人多，熟悉豆浆和蒸煮饮食，对中国品牌接受度高，可作为东南亚的据点。"
+      },
+      {
+        "name": "新加坡",
+        "why": "收入高、华人占比高，中端偏上的健康家电有溢价空间，能给区域市场做样板。"
+      },
+      {
+        "name": "泰国",
+        "why": "电商渗透快，空气炸锅和净水需求旺，中国家电认知度在上升。"
+      },
+      {
+        "name": "美国",
+        "why": "华人和亚裔社区对豆浆机需求刚性，植物奶健康潮流也能带动主流人群。"
+      }
+    ]
+  },
+  "documents": [],
+  "provenance": {
+    "name": "site",
+    "city": "site",
+    "country": "site",
+    "about": "site"
+  },
+  "productDetails": [
+    {
+      "url": "https://www.joyoung.com/#%E4%B9%9D%E9%98%B3%E8%B1%86%E6%B5%86%E6%9C%BA",
+      "name": "九阳豆浆机",
+      "image": "https://res.joyoung.com/33/01/24857ba9-d1fc-44ca-93f3-759931a4c5ec-9822d183-7a72-4bc7-8a7b-92e15988cb54.png?x-oss-process=image/resize,w_360,limit_0/format,webp",
+      "price": null,
+      "currency": null,
+      "status": "done",
+      "engine": "claude",
+      "detail": {
+        "name": "九阳豆浆机",
+        "category": "厨房小家电 / 豆浆机",
+        "materials": [],
+        "manufacturing": null,
+        "origin": null,
+        "dimensions": null,
+        "weight": null,
+        "capacity": null,
+        "colors": [],
+        "sizes": [],
+        "specs": [],
+        "features": [
+          "品牌级核心技术（页面未说明是否用于该豆浆机）：变频轻音无刷电机",
+          "品牌级核心技术（页面未说明是否用于该豆浆机）：智能温控",
+          "品牌级核心技术（页面未说明是否用于该豆浆机）：0涂层内胆",
+          "九阳主营“免手洗”厨房小家电，豆浆机被列为品牌主营品类之一",
+          "豆浆机被列入官网“太空科技专区”"
+        ],
+        "care": null,
+        "certifications": [],
+        "useCases": [
+          "家庭厨房自制豆浆等饮品",
+          "注重健康饮食的家庭用户"
+        ],
+        "sellingPoints": [
+          "品牌起源背书：九阳于1994年发明世界第一台豆浆机，30年专注健康小家电研发与制造",
+          "航天科技背书：九阳自称“第一次太空做饭的开创者”，豆浆机属于官网“太空科技专区”产品",
+          "品牌实力：累计专利超过1000项，产品远销全球60多个国家和地区，2026年获德国IFA相关奖项"
+        ],
+        "exportNotes": [
+          "当前页面是九阳官网首页，没有该豆浆机的具体型号和参数。出海前需取得具体型号的规格书，核实额定电压/频率、功率、容量和插头制式。国内机型通常按220V/50Hz设计，此项需以规格书为准；目标市场电压不同时需另行确认适配。",
+          "确认目标市场的电气安全与电磁兼容认证，例如欧盟 CE（LVD/EMC）、北美 UL/ETL 与 FCC、CB 体系。页面未提及任何认证。",
+          "内胆、刀头等接触食品的部件需符合目标市场的食品接触材料法规，例如美国 FDA、欧盟 EU 1935/2004、德国 LFGB。",
+          "核查电子电气废弃物及有害物质要求（欧盟 WEEE、RoHS），以及多语种说明书和铭牌标签要求。品牌宣传语（如“太空科技”“0涂层”）在海外使用时需有据可证，避免广告合规风险。"
+        ],
+        "summary": "九阳豆浆机是九阳股份旗下的厨房小家电，九阳于1994年发明了世界第一台豆浆机，并以航天“太空做饭”作为品牌背书。当前页面只是官网首页，没有该产品的型号、材质、容量、功率等具体参数，需要另行获取产品详情页才能完善档案。"
+      },
+      "error": null,
+      "addedAt": "2026-12-06T18:31:47.371Z",
+      "analyzedAt": "2026-12-06T18:32:02.749Z"
+    }
+  ],
+  "edited": []
+}

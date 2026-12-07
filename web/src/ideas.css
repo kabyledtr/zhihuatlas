@@ -1,0 +1,3033 @@
+/* Parcours « 还没有生意？ » */
+
+.ideas {
+  --id-ink: #0f1b33;
+  --id-soft: #5d6a82;
+  --id-line: rgba(15, 27, 51, 0.08);
+  --id-blue: #0a5cff;
+}
+
+/* --- la carte de l'étape --- */
+
+/* la colonne de l'étape, dans la partie droite du tableau de bord (comme le studio) */
+.id-card {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.id-card[data-step='3'] {
+  width: min(880px, 100%);
+}
+
+.id-card.is-in > * {
+  animation: id-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.id-card.is-in > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.id-card.is-in > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.id-card.is-in > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.id-card.is-in > :nth-child(n + 5) {
+  animation-delay: 0.24s;
+}
+
+@keyframes id-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+.id-title h2,
+.id-hero h1,
+.id-done h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--id-ink);
+}
+
+.id-title h2 {
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.id-title p,
+.id-hero p,
+.id-done p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--id-soft);
+}
+
+.id-title {
+  margin-bottom: 22px;
+}
+
+/* --- 1. connexion --- */
+
+.id-hero {
+  text-align: center;
+}
+
+.id-zh-logo,
+.id-login-ic {
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  color: #fff;
+  background: var(--id-blue);
+}
+
+.id-zh-logo {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  font-size: 28px;
+  box-shadow: 0 12px 24px -12px rgba(10, 92, 255, 0.7);
+}
+
+.id-hero h1 {
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1.3;
+}
+
+.id-hero p {
+  max-width: 520px;
+  margin: 12px auto 0;
+}
+
+.id-perks {
+  display: grid;
+  gap: 8px;
+  width: fit-content;
+  margin: 22px auto 26px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.id-perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--id-ink);
+}
+
+.id-perks svg {
+  flex: none;
+  padding: 3px;
+  border-radius: 50%;
+  color: #fff;
+  background: #1f9d63;
+  box-sizing: content-box;
+}
+
+.id-login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(360px, 100%);
+  height: 54px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, #1f6bff, #084fe0);
+  box-shadow: 0 14px 28px -14px rgba(10, 92, 255, 0.8);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+}
+
+.id-login:hover {
+  transform: translateY(-2px);
+}
+
+.id-login-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--id-blue);
+  background: #fff;
+}
+
+.id-login .id-spin {
+  display: none;
+}
+
+.id-login.is-busy .id-spin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: id-spin 0.7s linear infinite;
+}
+
+.id-login.is-ok {
+  background: linear-gradient(180deg, #25b06f, #1a8f58);
+  box-shadow: 0 14px 28px -14px rgba(31, 157, 99, 0.8);
+}
+
+@keyframes id-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.id-small {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  color: #98a1b3;
+}
+
+/* --- 2. formulaire --- */
+
+.id-field {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.id-field > b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--id-ink);
+}
+
+.id-field > b small {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #98a1b3;
+}
+
+.id-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.id-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--id-line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--id-ink);
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, scale 0.15s;
+}
+
+.id-chip:hover {
+  border-color: rgba(10, 92, 255, 0.35);
+}
+
+.id-chip:active {
+  scale: 0.96;
+}
+
+.id-chip.is-on {
+  border-color: var(--id-blue);
+  color: #fff;
+  background: var(--id-blue);
+}
+
+.id-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--id-line);
+  border-radius: 14px;
+  outline: 0;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--id-ink);
+  background: #fff;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.id-field textarea:focus {
+  border-color: rgba(10, 92, 255, 0.5);
+  box-shadow: 0 0 0 4px rgba(10, 92, 255, 0.08);
+}
+
+/* --- boutons du bas --- */
+
+.id-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--id-line);
+}
+
+.id-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--id-soft);
+  background: none;
+  cursor: pointer;
+}
+
+.id-back:hover {
+  color: var(--id-ink);
+}
+
+.id-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(180deg, #1f6bff, #084fe0);
+  box-shadow: 0 12px 24px -12px rgba(10, 92, 255, 0.75);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+}
+
+.id-next:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.id-next:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* --- 3. cours --- */
+
+.id-making {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 34px 0 26px;
+}
+
+.id-making[hidden] {
+  display: none;
+}
+
+/* Liu tape sur son ordinateur, une bulle « … » au-dessus ; la barre se remplit dessous */
+.id-typing {
+  position: relative;
+  width: min(170px, 42vw);
+}
+
+.id-typing img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.id-bubble {
+  position: absolute;
+  top: -10%;
+  right: -12%;
+  display: flex;
+  gap: 5px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 6px 16px -8px rgba(28, 72, 160, 0.45);
+}
+
+.id-bubble::before,
+.id-bubble::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px -6px rgba(28, 72, 160, 0.45);
+}
+
+.id-bubble::before {
+  left: 4px;
+  bottom: -9px;
+  width: 10px;
+  height: 10px;
+}
+
+.id-bubble::after {
+  left: -3px;
+  bottom: -17px;
+  width: 6px;
+  height: 6px;
+}
+
+.id-bubble i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--id-blue);
+  animation: id-dot 1.2s ease-in-out infinite;
+}
+
+.id-bubble i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.id-bubble i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes id-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+
+.id-load {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(300px, 70vw);
+}
+
+.id-load-bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(10, 92, 255, 0.1);
+}
+
+.id-load-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--id-blue);
+}
+
+.id-load b {
+  min-width: 3.2em;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--id-soft);
+}
+
+.id-making-t {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--id-soft);
+}
+
+.id-enter {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #eef2fb, #dfe6f5);
+  cursor: pointer;
+  animation: id-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.id-enter[hidden] {
+  display: none;
+}
+
+.id-enter-board {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  width: 72%;
+  aspect-ratio: 1564 / 971;
+  pointer-events: none;
+}
+
+.id-enter-pet {
+  position: absolute;
+  left: 5%;
+  bottom: 3%;
+  width: 19%;
+  pointer-events: none;
+}
+
+.id-enter-pet .costume-img {
+  display: block;
+  width: 100%;
+}
+
+.id-enter-cta {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: #fff;
+  background: rgba(15, 27, 51, 0.25);
+  transition: background 0.3s;
+}
+
+.id-enter:hover .id-enter-cta {
+  background: rgba(15, 27, 51, 0.35);
+}
+
+.id-enter-cta i {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--id-blue);
+  background: #fff;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.id-enter:hover .id-enter-cta i {
+  scale: 1.08;
+}
+
+.id-enter-cta b {
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.id-enter-cta small {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.id-outline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.id-outline li {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f5f7fc;
+}
+
+.id-outline em {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--id-blue);
+}
+
+.id-outline b {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--id-ink);
+}
+
+.id-outline span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--id-soft);
+}
+
+/* --- 2. la niche + ce qui va se passer --- */
+
+.id-later {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.id-later li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #f3f7ff;
+}
+
+.id-later i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--id-blue);
+}
+
+.id-later b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14.5px;
+}
+
+.id-later span {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--id-soft);
+}
+
+/* --- 3. l'agent se crée pendant le cours --- */
+
+.id-build {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  list-style: none;
+  background: #f3f7ff;
+}
+
+.id-build-h {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--id-blue);
+}
+
+.id-build li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--id-soft);
+  opacity: 0.45;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+.id-build li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(10, 92, 255, 0.25);
+  border-radius: 50%;
+}
+
+.id-build li.is-run {
+  opacity: 1;
+}
+
+.id-build li.is-run i {
+  border-top-color: var(--id-blue);
+  animation: id-spin 0.7s linear infinite;
+}
+
+.id-build li.is-ok {
+  opacity: 1;
+  color: inherit;
+}
+
+.id-build li.is-ok i {
+  border-color: var(--id-blue);
+  color: #fff;
+  background: var(--id-blue);
+}
+
+/* --- 4. agent --- */
+
+.id-agent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+.id-qr {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--id-line);
+}
+
+.id-qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.id-qr-ph {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #07c160;
+}
+
+.id-qr-ph small {
+  font-size: 11.5px;
+  color: var(--id-soft);
+}
+
+.id-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  background: #07c160;
+  cursor: pointer;
+}
+
+.id-save.is-ok {
+  color: #137a4b;
+  background: #e5f6ee;
+}
+
+.id-phone {
+  overflow: hidden;
+  border: 8px solid #1c2230;
+  border-radius: 34px;
+  background: #ededed;
+  box-shadow: 0 30px 50px -30px rgba(15, 27, 51, 0.6);
+}
+
+.id-phone-bar {
+  padding: 28px 12px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #191919;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ddd;
+}
+
+.id-phone-chat {
+  min-height: 300px;
+  padding: 12px 10px;
+}
+
+.id-phone-time {
+  margin: 0 0 10px;
+  font-size: 11px;
+  text-align: center;
+  color: #999;
+}
+
+.id-phone-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.id-phone-ava {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.id-phone-ava > * {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 150%;
+  translate: -50% 0;
+}
+
+.id-phone-msg p {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: #191919;
+  background: #fff;
+}
+
+/* --- fin --- */
+
+.id-done {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.id-done-pet {
+  width: 140px;
+  margin-bottom: 6px;
+}
+
+.id-done h2 {
+  font-size: 28px;
+}
+
+.id-done p {
+  max-width: 460px;
+  margin-bottom: 18px;
+}
+
+/* --- 商机雷达 : les trouvailles du 商机助手, chacune mène à la fiche entreprise --- */
+
+.id-finds {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--id-line);
+}
+
+.id-finds:empty {
+  display: none;
+}
+
+.id-finds-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.id-finds-h > i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: #0a5cff;
+  background: rgba(10, 92, 255, 0.08);
+}
+
+.id-finds-h b {
+  display: block;
+  font-size: 16px;
+}
+
+.id-finds-h span {
+  font-size: 13px;
+  color: var(--id-soft);
+}
+
+.id-finds-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.id-find {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--id-line);
+  border-radius: 16px;
+  background: #fff;
+  animation: id-find-in 0.4s both;
+}
+
+.id-find:nth-child(2) { animation-delay: 0.06s; }
+.id-find:nth-child(3) { animation-delay: 0.12s; }
+.id-find:nth-child(4) { animation-delay: 0.18s; }
+.id-find:nth-child(5) { animation-delay: 0.24s; }
+
+@keyframes id-find-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.id-find-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.id-find-top b {
+  font-size: 16px;
+}
+
+.id-find-top em {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  color: #b4530a;
+  background: #fff3e6;
+}
+
+.id-find-top em.is-recommend {
+  color: #0a5cff;
+  background: rgba(10, 92, 255, 0.08);
+}
+
+.id-find-top em.is-pain {
+  color: #c2311f;
+  background: #fdecea;
+}
+
+.id-find-top small {
+  font-size: 12.5px;
+  color: var(--id-soft);
+}
+
+.id-find q {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a4152;
+}
+
+.id-find-act {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.id-find-act a {
+  font-size: 13px;
+  color: var(--id-soft);
+}
+
+.id-find-act button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  background: #0a5cff;
+  cursor: pointer;
+  transition: scale 0.15s, background 0.2s;
+}
+
+.id-find-act button:hover {
+  background: #0849cc;
+}
+
+.id-find-act button:active {
+  scale: 0.96;
+}
+
+.id-finds-empty {
+  margin: 0;
+  font-size: 14px;
+}
+
+.id-finds-alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.id-finds-alt a.id-chip {
+  text-decoration: none;
+}
+
+.id-finds-wait {
+  display: flex;
+  gap: 6px;
+  padding: 6px 46px;
+}
+
+.id-finds-wait i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0a5cff;
+  animation: id-dot 1s infinite alternate;
+}
+
+.id-finds-wait i:nth-child(2) { animation-delay: 0.2s; }
+.id-finds-wait i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes id-dot {
+  to {
+    opacity: 0.2;
+    translate: 0 -4px;
+  }
+}
+
+/* --- fin : trois sorties vers le reste du site --- */
+
+.id-exits {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 520px);
+  text-align: left;
+}
+
+.id-exit {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--id-line);
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--id-ink);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, translate 0.2s;
+}
+
+.id-exit:hover {
+  border-color: rgba(10, 92, 255, 0.4);
+  translate: 0 -1px;
+}
+
+.id-exit i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #0a5cff;
+  background: rgba(10, 92, 255, 0.08);
+}
+
+.id-exit b {
+  font-size: 15px;
+}
+
+.id-exit span {
+  font-size: 12.5px;
+  color: var(--id-soft);
+}
+
+.id-exit.is-main {
+  border-color: transparent;
+  color: #fff;
+  background: #0a5cff;
+}
+
+.id-exit.is-main i {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.id-exit.is-main span {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.id-home {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--id-soft);
+}
+
+/* --- téléphone et tablette --- */
+
+@media (max-width: 860px) {
+  .id-agent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .id-phone {
+    width: min(280px, 100%);
+    justify-self: center;
+  }
+
+  .id-outline {
+    grid-template-columns: 1fr;
+  }
+
+  .id-outline li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .id-outline b {
+    margin: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  /* les boutons du bas restent à portée de pouce */
+  .id-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin: 22px -14px 0;
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+  }
+
+  .id-next {
+    height: 46px;
+    padding: 0 20px;
+  }
+
+  .id-enter {
+    aspect-ratio: 4 / 3;
+  }
+
+  .id-enter-board {
+    top: 6%;
+    right: 4%;
+    width: 80%;
+  }
+
+  .id-enter-pet {
+    width: 24%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-card.is-in > *,
+  .id-enter {
+    animation: none;
+  }
+}
+
+/* ================================================================
+   Cadre « tableau de bord » : le même que le studio (studio.css : .studio, .st-side, .st-main…).
+   À gauche les 4 étapes ; à droite le fil d'Ariane, puis l'étape en cours.
+   ================================================================ */
+
+/* une étape faite : coche verte à la place du numéro ; une étape pas encore atteinte : grisée, cadenas */
+.ideas .st-nav a .st-badge {
+  display: none;
+}
+
+.ideas .st-nav a.is-done .st-badge {
+  display: inline-block;
+}
+
+.ideas .st-nav a.is-done i {
+  border-color: #1f9d63;
+  color: #fff;
+  background: #1f9d63;
+}
+
+.ideas .st-nav a.is-locked {
+  pointer-events: none;
+}
+
+.ideas .st-project-logo {
+  font-family: var(--font-display);
+}
+
+/* titres d'étape : comme les titres du studio (bleu encre, gras, centrés) */
+.ideas .id-title,
+.ideas .id-hero {
+  text-align: center;
+}
+
+.ideas .id-title h2,
+.ideas .id-hero h1 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 900;
+  line-height: 1.3;
+  color: #1f3f8f;
+}
+
+.ideas .id-title p,
+.ideas .id-hero p {
+  max-width: 640px;
+  margin: 12px auto 0;
+  text-wrap: balance;
+}
+
+.ideas .id-title {
+  margin-bottom: 30px;
+}
+
+/* ================================================================
+   Étape 1 : une page seule, plein écran, épurée (pas de barre de gauche, pas de fil d'Ariane)
+   ================================================================ */
+
+.ideas.is-intro {
+  display: block;
+}
+
+.ideas.is-intro .st-side,
+.ideas.is-intro .st-top {
+  display: none;
+}
+
+.ideas.is-intro .st-main {
+  display: grid;
+  min-height: 100svh;
+  padding: 0;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(5, 109, 232, 0.07), transparent 70%),
+    #fff;
+}
+
+.ideas.is-intro .id-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: 96px clamp(20px, 6vw, 96px) 64px;
+  box-sizing: border-box;
+}
+
+.id-intro-brand {
+  position: absolute;
+  top: 28px;
+  left: clamp(20px, 4vw, 56px);
+}
+
+.id-intro-brand .zl {
+  --zl-h: 34px;
+}
+
+.ideas.is-intro .id-hero {
+  width: min(880px, 100%);
+}
+
+.ideas.is-intro .id-zh-logo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  font-size: 38px;
+  background: #056de8;
+  box-shadow: 0 18px 36px -18px rgba(5, 109, 232, 0.8);
+}
+
+.ideas.is-intro .id-hero h1 {
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  color: #0f1b33;
+}
+
+.ideas.is-intro .id-hero p {
+  max-width: 600px;
+  margin: 20px auto 0;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.75;
+  color: var(--id-soft);
+}
+
+/* le bouton : bleu Zhihu, plein, un seul niveau d'ombre, la pastille « 知 » à gauche */
+.ideas.is-intro .id-login {
+  gap: 14px;
+  width: auto;
+  min-width: 300px;
+  height: 60px;
+  margin: 40px auto 0;
+  padding: 0 34px 0 12px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: #056de8;
+  box-shadow: 0 12px 28px -14px rgba(5, 109, 232, 0.9);
+  transition:
+    background 0.2s,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s;
+}
+
+.ideas.is-intro .id-login:hover {
+  background: #0460cf;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px -16px rgba(5, 109, 232, 0.95);
+}
+
+.ideas.is-intro .id-login:active {
+  transform: translateY(0);
+}
+
+.ideas.is-intro .id-login:focus-visible {
+  outline: 3px solid rgba(5, 109, 232, 0.35);
+  outline-offset: 3px;
+}
+
+.ideas.is-intro .id-login-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 19px;
+  color: #056de8;
+  background: #fff;
+}
+
+.ideas.is-intro .id-login.is-busy {
+  cursor: progress;
+}
+
+.id-login-err {
+  margin: 14px 0 0 !important;
+  font-size: 14px !important;
+  color: #c2410c !important;
+}
+
+/* trois promesses en ligne, séparées par des filets fins */
+.ideas.is-intro .id-perks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: min(720px, 100%);
+  margin: 72px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.ideas.is-intro .id-perks li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px;
+}
+
+.ideas.is-intro .id-perks li + li {
+  border-left: 1px solid var(--id-line);
+}
+
+.ideas.is-intro .id-perks b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #1f3f8f;
+}
+
+.ideas.is-intro .id-perks span {
+  font-size: 14px;
+  color: var(--id-soft);
+}
+
+@media (max-width: 640px) {
+  .ideas.is-intro .id-card {
+    padding: 96px 22px 40px;
+  }
+
+  .id-intro-brand {
+    top: 22px;
+    left: 22px;
+  }
+
+  .id-intro-brand .zl {
+    --zl-h: 28px;
+  }
+
+  .ideas.is-intro .id-zh-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 24px;
+    border-radius: 17px;
+    font-size: 32px;
+  }
+
+  .ideas.is-intro .id-hero h1 {
+    font-size: 30px;
+  }
+
+  .ideas.is-intro .id-hero p {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .ideas.is-intro .id-login {
+    width: 100%;
+    min-width: 0;
+    height: 58px;
+    margin-top: 36px;
+  }
+
+  .ideas.is-intro .id-perks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 44px;
+    text-align: left;
+  }
+
+  .ideas.is-intro .id-perks li {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 2px;
+  }
+
+  .ideas.is-intro .id-perks li + li {
+    border-left: 0;
+    border-top: 1px solid var(--id-line);
+  }
+
+  .ideas.is-intro .id-perks b {
+    font-size: 17px;
+  }
+}
+
+/* une expression entre guillemets ne se coupe pas en deux */
+.id-nw {
+  white-space: nowrap;
+}
+
+/* ---------- pages plein écran : barre du haut (logo · retour) ---------- */
+
+.id-intro-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 4vw, 56px);
+}
+
+.id-intro-bar .id-intro-brand {
+  position: static;
+}
+
+.id-intro-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border: 1px solid rgba(15, 27, 51, 0.1);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--id-soft);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.id-intro-back:hover {
+  color: var(--id-ink);
+  border-color: rgba(15, 27, 51, 0.2);
+  background: #fff;
+}
+
+.id-intro-back svg {
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-intro-back:hover svg {
+  translate: -3px 0;
+}
+
+/* ---------- entrées et sorties ---------- */
+
+/* sortie d'une étape : elle s'efface en remontant un peu */
+.id-card.is-out {
+  opacity: 0;
+  translate: 0 -10px;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease;
+}
+
+/* entrée : chaque bloc arrive l'un après l'autre, en montant et en se précisant */
+.id-card.is-in .id-hero > *,
+.id-card.is-in .nc > * {
+  animation: id-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.id-card.is-in .id-hero > :nth-child(1),
+.id-card.is-in .nc > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.id-card.is-in .id-hero > :nth-child(2),
+.id-card.is-in .nc > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.id-card.is-in .id-hero > :nth-child(3),
+.id-card.is-in .nc > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+
+.id-card.is-in .id-hero > :nth-child(4),
+.id-card.is-in .nc > :nth-child(4) {
+  animation-delay: 0.35s;
+}
+
+.id-card.is-in .id-hero > :nth-child(n + 5),
+.id-card.is-in .nc > :nth-child(n + 5) {
+  animation-delay: 0.45s;
+}
+
+/* le logo « 知 » arrive en rebondissant */
+.id-card.is-in .id-zh-logo {
+  animation: id-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes id-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes id-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+}
+
+/* ---------- 2. les niches en carrousel (même allure que le choix des produits, shelf.css) ---------- */
+
+.ideas.is-intro .id-card[data-step='1'] {
+  padding-top: 104px;
+}
+
+.nc {
+  display: grid;
+  justify-items: center;
+  width: min(1100px, 100%);
+}
+
+.nc .id-title {
+  margin-bottom: 26px;
+}
+
+/* les tuiles lointaines sortent de la colonne : la page les coupe sans défiler de côté */
+.ideas.is-intro .st-main {
+  overflow-x: clip;
+}
+
+.nc-stage {
+  --w: clamp(150px, 15vw, 210px);
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) * 1.12);
+  outline: 0;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.nc-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.nc-track {
+  position: absolute;
+  inset: 0;
+  translate: var(--drag, 0px) 0;
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nc-stage.is-dragging .nc-track {
+  transition: none;
+}
+
+/* un article : juste la tuile arrondie, sans cadre ; les voisines plus petites, les plus loin floues */
+.nc-item {
+  position: absolute;
+  top: calc(var(--w) * 0.06);
+  left: 50%;
+  z-index: calc(20 - var(--a, 0));
+  width: var(--w);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  translate: calc(-50% + var(--x, 0) * var(--w) * 1.32) calc(var(--a, 0) * 5%);
+  scale: max(0.42, calc(1 - var(--a, 0) * 0.26));
+  opacity: clamp(0, calc(1.7 - var(--a, 0) * 0.5), 1);
+  /* les voisines déjà floues, les plus loin encore plus */
+  filter: blur(calc(var(--a, 0) * 3.5px));
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s,
+    filter 0.4s;
+  animation: nc-in 0.9s calc(0.2s + var(--k, 0) * 0.05s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nc-item:not(.is-center):hover {
+  opacity: 1;
+}
+
+@keyframes nc-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.nc-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 30%;
+  color: #fff;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 62%, #fff), var(--c) 75%);
+  box-shadow:
+    0 24px 44px -26px var(--c),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s;
+}
+
+.nc-tile > svg {
+  width: 40%;
+  height: 40%;
+  stroke-width: 1.6;
+}
+
+.nc-item.is-center:hover .nc-tile {
+  transform: translateY(-4px);
+}
+
+/* la coche, en haut à droite : un rond vide sur l'article du milieu, plein quand il est choisi */
+.nc-check {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: transparent;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.2s,
+    scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s,
+    color 0.2s;
+}
+
+.nc-item.is-center .nc-check,
+.nc-item.is-on .nc-check {
+  opacity: 1;
+  scale: 1;
+}
+
+.nc-item.is-on .nc-check {
+  color: var(--c);
+  background: #fff;
+  box-shadow: 0 4px 10px -4px rgba(15, 27, 51, 0.4);
+}
+
+.nc-item.is-pop .nc-tile {
+  animation: nc-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes nc-pop {
+  40% {
+    transform: scale(1.07);
+  }
+}
+
+/* flèches : ronds blancs sans contour, de part et d'autre des tuiles */
+.nc-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--id-ink);
+  background: #fff;
+  box-shadow: 0 10px 26px -12px rgba(28, 72, 160, 0.45);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: scale 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nc-arrow:hover {
+  scale: 1.06;
+}
+
+/* collées à la tuile du milieu, de part et d'autre */
+.nc-arrow.is-prev {
+  left: calc(50% - var(--w) * 0.5 - 68px);
+}
+
+.nc-arrow.is-next {
+  right: calc(50% - var(--w) * 0.5 - 68px);
+}
+
+.nc-arrow[hidden] {
+  display: none;
+}
+
+/* sous les tuiles : le nom du milieu, ses exemples */
+.nc-info {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 58px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.nc-name {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 800;
+  color: var(--id-ink);
+}
+
+.nc-ex {
+  font-size: 14px;
+  color: var(--id-soft);
+}
+
+.nc-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.nc-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d5dbe7;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    scale 0.2s;
+}
+
+.nc-dots button.is-on {
+  background: #9cc2f5;
+}
+
+.nc-dots button.is-at {
+  background: #056de8;
+  scale: 1.3;
+}
+
+.nc-sum {
+  min-height: 20px;
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: var(--id-soft);
+}
+
+.nc-sum.is-some {
+  font-weight: 600;
+}
+
+.nc-sum b {
+  color: #056de8;
+}
+
+/* la phrase libre : une pilule blanche, ombre douce, pas de contour */
+.nc-own {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(520px, 100%);
+  margin: 28px auto 0;
+  padding: 4px 6px 4px 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(15, 27, 51, 0.05),
+    0 8px 22px -14px rgba(28, 72, 160, 0.4);
+  box-sizing: border-box;
+  transition: box-shadow 0.2s;
+}
+
+.nc-own:focus-within {
+  box-shadow:
+    0 0 0 2px rgba(5, 109, 232, 0.35),
+    0 8px 22px -14px rgba(28, 72, 160, 0.4);
+}
+
+.nc-own span {
+  flex: none;
+  font-size: 13px;
+  color: #98a1b3;
+}
+
+.nc-own input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--id-ink);
+  background: none;
+}
+
+.nc-go {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.nc-go .id-next {
+  height: 56px;
+  padding: 0 38px;
+  border-radius: 999px;
+  font-size: 16px;
+  background: #056de8;
+  box-shadow: 0 12px 28px -14px rgba(5, 109, 232, 0.9);
+}
+
+/* « retour » sans contour non plus */
+.id-intro-back {
+  border: 0;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(15, 27, 51, 0.05),
+    0 6px 16px -12px rgba(28, 72, 160, 0.4);
+}
+
+@media (max-width: 640px) {
+  .id-intro-bar {
+    padding: 18px 18px;
+  }
+
+  .id-intro-back {
+    height: 36px;
+    padding: 0 12px 0 10px;
+    font-size: 13px;
+  }
+
+  .ideas.is-intro .id-card[data-step='1'] {
+    padding: 88px 0 32px;
+  }
+
+  .nc .id-title {
+    padding: 0 22px;
+  }
+
+  .nc-stage {
+    --w: 46vw;
+  }
+
+  .nc-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nc-arrow.is-prev {
+    left: calc(50% - var(--w) * 0.5 - 48px);
+  }
+
+  .nc-arrow.is-next {
+    right: calc(50% - var(--w) * 0.5 - 48px);
+  }
+
+  .nc-own {
+    width: calc(100% - 44px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 20px 2px;
+    border-radius: 22px;
+  }
+
+  .nc-go {
+    padding: 0 22px;
+  }
+
+  .nc-go .id-next {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-card.is-in .id-hero > *,
+  .id-card.is-in .nc > *,
+  .id-card.is-in .id-zh-logo,
+  .nc-item {
+    animation: none;
+  }
+}
+
+/* ---------- bas de la barre : le compte Zhihu relié (pseudo + photo) ---------- */
+
+.id-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 10px;
+  border-top: 1px solid var(--line, rgba(15, 23, 42, 0.12));
+}
+
+.id-me[hidden] {
+  display: none;
+}
+
+.id-me-ava {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(160deg, #4b93f5, #056de8);
+}
+
+.id-me-ava img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.id-me b {
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text, #1c2a4a);
+}
+
+.id-me small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: #98a1b3;
+}
+
+/* téléphone : dans le menu déroulant, sous « 回到首页 » */
+@media (max-width: 860px) {
+  .id-me {
+    margin-top: 0;
+  }
+}
+
+/* ---------- étape 2 : un seul domaine ; refus = message orange, tuile et bouton bleu qui tremblent ---------- */
+
+.nc-sum.is-err {
+  font-weight: 600;
+  color: #c2410c;
+}
+
+.nc-sum.is-shake,
+.nc-go .id-next.is-shake {
+  animation: id-shake 0.4s;
+}
+
+.nc-item.is-shake .nc-tile {
+  animation: id-shake 0.4s;
+}
+
+@keyframes id-shake {
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* ---------- 3. le cours : tableau lisible, chapitres, une phrase vraie sur la suite ---------- */
+
+.ideas .id-card[data-step='2'] {
+  width: min(1180px, 100%);
+}
+
+/* la salle de classe en grand, sans bloc gris : le mur s'efface en blanc sur les bords */
+.ideas .id-enter {
+  margin-top: -6px;
+  border-radius: 0;
+  background: radial-gradient(ellipse 58% 62% at 52% 46%, #dfe6f4 0%, #e9eef8 45%, #fff 100%);
+  -webkit-mask: radial-gradient(ellipse 72% 78% at 50% 48%, #000 62%, transparent 100%);
+  mask: radial-gradient(ellipse 72% 78% at 50% 48%, #000 62%, transparent 100%);
+  box-shadow: none;
+}
+
+/* « 进入课堂 » : une pastille blanche, lisible sur l'écriture du tableau */
+.ideas .id-enter-cta {
+  background: none;
+}
+
+.ideas .id-enter:hover .id-enter-cta {
+  background: none;
+}
+
+.id-enter-pill {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 10px 26px 10px 10px;
+  border-radius: 999px;
+  color: var(--id-ink);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 40px -18px rgba(15, 27, 51, 0.55);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ideas .id-enter:hover .id-enter-pill {
+  transform: scale(1.04);
+}
+
+.ideas .id-enter-pill i {
+  grid-row: span 2;
+  width: 54px;
+  height: 54px;
+  color: #fff;
+  background: #056de8;
+  box-shadow: none;
+}
+
+.ideas .id-enter-pill b {
+  font-size: 19px;
+  text-align: left;
+  text-shadow: none;
+}
+
+.ideas .id-enter-pill small {
+  font-size: 12.5px;
+  text-align: left;
+  color: var(--id-soft);
+  opacity: 1;
+}
+
+/* les 5 chapitres : tuiles arrondies, sans contour */
+.ideas .id-outline {
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ideas .id-outline li {
+  padding: 14px 14px 16px;
+  border-radius: 18px;
+  background: #f4f7fd;
+  transition:
+    background 0.2s,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ideas .id-outline li:hover {
+  background: #eaf1fd;
+  transform: translateY(-2px);
+}
+
+.ideas .id-outline em {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #fff;
+  background: #056de8;
+}
+
+.ideas .id-outline b {
+  margin-top: 10px;
+  font-size: 14.5px;
+}
+
+.ideas .id-outline span {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* la phrase sur la suite : discrète, une icône, pas de cadre */
+.id-next-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 26px 0 0;
+  font-size: 14px;
+  color: var(--id-soft);
+}
+
+.id-next-hint i {
+  display: grid;
+  color: #056de8;
+}
+
+/* boutons du bas : sans filet, le bouton principal arrondi au bleu Zhihu */
+.ideas .st-main .id-nav {
+  border-top: 0;
+  margin-top: 14px;
+}
+
+.ideas .st-main .id-next {
+  border-radius: 999px;
+  background: #056de8;
+  box-shadow: 0 12px 28px -14px rgba(5, 109, 232, 0.9);
+}
+
+@media (max-width: 640px) {
+  .id-enter-pill {
+    column-gap: 10px;
+    padding: 8px 18px 8px 8px;
+  }
+
+  .ideas .id-enter-pill i {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ideas .id-enter-pill b {
+    font-size: 16px;
+  }
+
+  .id-next-hint {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .ideas .st-main .id-nav {
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+.ideas .id-outline li { cursor: pointer; }
+
+/* ---------- barre de gauche : chapitres du cours, compte Zhihu ---------- */
+
+.ideas .id-sub[hidden] {
+  display: none;
+}
+
+.ideas .id-sub a i {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+
+/* le compte Zhihu : une carte claire, photo ronde, pseudo, « 已连接 » avec un point vert */
+.ideas .id-me {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-top: 0;
+  border-radius: 16px;
+  background: #f4f7fd;
+}
+
+.ideas .id-me-ava {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgba(5, 109, 232, 0.6);
+}
+
+.ideas .id-me b {
+  font-size: 14.5px;
+}
+
+.ideas .id-me small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ideas .id-me small::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c08a;
+  box-shadow: 0 0 0 3px rgba(34, 192, 138, 0.18);
+}
+
+/* version de travail : le bouton « 中 / FR » de l'équipe est en bas à gauche, on laisse sa place */
+@media (min-width: 861px) {
+  body:has(.dev-lang) .ideas .st-side {
+    padding-bottom: 58px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ideas .id-enter {
+    margin: 0 -14px;
+    width: calc(100% + 28px);
+  }
+}
+
+/* PC : la classe se règle sur la hauteur de l'écran, pour que le bouton bleu du bas soit visible sans défiler
+   (avant, il tombait sous le bord de l'écran et paraissait coupé) */
+@media (min-width: 861px) {
+  .ideas .id-card[data-step='2'] .id-enter {
+    width: min(100%, calc((100svh - 380px) * 16 / 9));
+    margin-inline: auto;
+  }
+}
+
+/* ---------- 3. téléphone : la page remplit l'écran, la classe au milieu, les boutons tout en bas ---------- */
+@media (max-width: 860px) {
+  .ideas:not(.is-intro) .st-main {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 61px);
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  .ideas .id-card[data-step='2'] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  /* la classe juste sous le titre (plus de vide au-dessus du tableau), les boutons tout en bas */
+  .ideas .id-card[data-step='2'] .id-enter,
+  .ideas .id-card[data-step='2'] .id-making {
+    margin-top: 0;
+  }
+
+  .ideas .id-card[data-step='2'] .id-nav {
+    margin-top: auto;
+  }
+
+  .ideas .id-card[data-step='2'] .id-next-hint {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* la classe plus haute : le tableau et 刘看山 en grand */
+  .ideas .id-card[data-step='2'] .id-enter {
+    aspect-ratio: 1 / 1.02;
+  }
+
+  /* le tableau en haut, le bouton « 进入课堂 » pile au milieu du tableau */
+  .ideas .id-card[data-step='2'] .id-enter-board {
+    top: 5%;
+    right: 4%;
+    width: 92%;
+  }
+
+  .ideas .id-card[data-step='2'] .id-enter-pet {
+    left: 3%;
+    bottom: 4%;
+    width: 34%;
+  }
+
+  /* milieu du tableau : 5 % + la moitié de sa hauteur (92 % × 971/1564 de la largeur) ; padding en % = de la largeur */
+  .ideas .id-card[data-step='2'] .id-enter-cta {
+    place-content: start center;
+    padding-top: calc(5.1% + 28.56% - 22px);
+  }
+
+  .ideas .id-card[data-step='2'] .id-enter-pill {
+    column-gap: 8px;
+    padding: 6px 14px 6px 6px;
+  }
+
+  .ideas .id-card[data-step='2'] .id-enter-pill i {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ideas .id-card[data-step='2'] .id-enter-pill b {
+    font-size: 14px;
+  }
+
+  .ideas .id-card[data-step='2'] .id-enter-pill small {
+    font-size: 10.5px;
+  }
+}
+
+.ideas .id-enter-pill b,
+.ideas .id-enter-pill small {
+  white-space: nowrap;
+}
+
+/* ---------- 4. 商机助手 : sans bloc, posé sur la page — 3 étapes numérotées à gauche, l'aperçu WeChat à droite (l'iPhone 3D du studio) ---------- */
+.ideas .ag {
+  display: grid;
+  grid-template-columns: auto 290px;
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  width: min(900px, 100%);
+  margin: 0 auto;
+  animation: id-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ag-steps {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* le fil qui relie un numéro au suivant (s'arrête au dernier) */
+.ag-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: -26px;
+  width: 2px;
+  background: #dbe7fb;
+}
+
+.ag-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ag-n {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: #056de8;
+  box-shadow: 0 0 0 5px #fff, 0 6px 14px -6px rgba(5, 109, 232, 0.8);
+}
+
+.ag-body {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.ag-body > small {
+  max-width: 320px;
+  margin-top: -4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--id-soft);
+}
+
+.ag-body > b {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--id-ink);
+}
+
+.ideas .ag .id-chips {
+  gap: 8px;
+}
+
+.ideas .ag .id-chip {
+  border: 0;
+  background: #f1f4fa;
+}
+
+.ideas .ag .id-chip.is-on {
+  color: #fff;
+  background: #056de8;
+}
+
+.ideas .ag .id-qr {
+  width: 132px;
+  height: 132px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px #edf0f6, 0 10px 24px -16px rgba(15, 27, 51, 0.45);
+}
+
+.ideas .ag .id-save {
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  background: #056de8;
+  box-shadow: 0 12px 26px -14px rgba(5, 109, 232, 0.9);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ideas .ag .id-save:hover {
+  transform: translateY(-1px);
+}
+
+.ideas .ag .id-save.is-ok {
+  color: #137a4b;
+  background: #e5f6ee;
+  box-shadow: none;
+}
+
+/* l'iPhone 3D du studio (studio.css, .wx-stage), en un peu plus petit pour tenir dans l'écran */
+.ideas .ag-stage .wx-phone {
+  width: 268px;
+  padding: 10px;
+  border-radius: 50px;
+}
+
+.ideas .ag-stage .wx-screen {
+  height: clamp(430px, calc(100svh - 370px), 540px);
+  border-radius: 40px;
+}
+
+.ideas .ag-stage .wx-bubble {
+  max-width: 82%;
+  font-size: 12.5px;
+  white-space: pre-line;
+}
+
+.ideas .ag-stage .wx-msg .id-phone-ava {
+  border-radius: 6px;
+}
+
+.ideas .ag-stage .wx-cap {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+/* « 评委版 » : du texte, surligné (pas de pastille) */
+.ag-jury {
+  margin: 18px 0 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--id-soft);
+}
+
+.ag-jury[hidden] {
+  display: none;
+}
+
+.ag-jury mark {
+  padding: 0 3px;
+  font-weight: 700;
+  color: #1f3f8f;
+  background: linear-gradient(transparent 55%, #cfe0fb 55%);
+}
+
+.ideas .id-card[data-step='3'] .id-finds {
+  width: min(860px, 100%);
+  margin-inline: auto;
+}
+
+@media (max-width: 860px) {
+  .ideas .ag {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .ideas .ag-stage .wx-screen {
+    height: 470px;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .ag-steps {
+    gap: 22px;
+  }
+
+  .ideas .ag .id-save {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ag-body {
+    justify-items: stretch;
+  }
+
+  .ag-body .id-qr {
+    justify-self: start;
+  }
+}
+
+/* PC : les boutons du bas restent visibles (collés en bas de l'écran, sur un fondu blanc) — le bouton bleu
+   n'est plus jamais sous le bord de l'écran */
+@media (min-width: 861px) {
+  .ideas:not(.is-intro) .st-main .id-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    margin-top: 20px;
+    padding: 26px 0 22px;
+    background: linear-gradient(rgba(255, 255, 255, 0), #fff 42%);
+  }
+}
+
+/* barre de gauche : la connexion et la niche, faites, ne se rouvrent pas (seul le cours se revoit) */
+.ideas .st-nav > a.is-fixed {
+  cursor: default;
+}
+
+.ideas .st-nav > a.is-fixed:hover {
+  background: none;
+}
+
+/* étape 4 : tout centré sous l'iPhone (mention 评委版, radar) */
+.ideas .id-card[data-step='3'] .id-finds-h {
+  justify-content: center;
+  text-align: left;
+}
+
+.ideas .id-card[data-step='3'] .id-finds-alt {
+  justify-content: center;
+}
+
+.ideas .id-card[data-step='3'] .id-finds:empty {
+  display: none;
+}
+
+/* téléphone : les 3 étapes centrées (le numéro au-dessus, le texte et le bouton au milieu, plus de décalage à droite) */
+@media (max-width: 640px) {
+  .ag-steps {
+    gap: 34px;
+  }
+
+  .ag-steps li {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .ag-steps li:not(:last-child)::before {
+    display: none;
+  }
+
+  .ag-body {
+    justify-items: center;
+    padding-top: 0;
+  }
+
+  .ag-body > small {
+    margin-top: 0;
+  }
+
+  .ag-body .id-qr {
+    justify-self: center;
+  }
+
+  .ideas .ag .id-chips {
+    justify-content: center;
+  }
+}
+
+/* téléphone : enregistrer le code WeChat (on ne peut pas scanner son propre écran) */
+.ag-dl {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #056de8;
+  background: #eaf2fe;
+}
+
+/* ---------- 5. 商机雷达 : les idées en carrousel, comme les directions de l'étape 2 ---------- */
+.ideas .rd {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ideas .rd-meta {
+  min-height: 22px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--id-soft);
+}
+
+.ideas .rd-meta b { color: var(--id-ink); }
+
+.ideas .rd-more {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #056de8;
+  background: none;
+  cursor: pointer;
+}
+
+.ideas .rd-more:disabled { color: var(--id-soft); cursor: default; }
+
+.ideas .rd-scan {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 0 10px;
+  text-align: center;
+}
+
+.ideas .rd-scan[hidden],
+.ideas .rd-show[hidden],
+.ideas .rd-note[hidden] { display: none; }
+
+.ideas .rd-sweep {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 46%, rgba(5, 109, 232, 0.1) 47%, transparent 48%),
+    radial-gradient(circle, transparent 68%, rgba(5, 109, 232, 0.1) 69%, transparent 70%),
+    rgba(5, 109, 232, 0.04);
+}
+
+.ideas .rd-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(5, 109, 232, 0.28), transparent 25%);
+  animation: rd-turn 1.6s linear infinite;
+}
+
+@keyframes rd-turn {
+  to { rotate: 1turn; }
+}
+
+/* Liu à la longue-vue, avec son œil (et un clignement de temps en temps) */
+.ideas .rd-liu {
+  position: relative;
+  width: 104px;
+  aspect-ratio: 1053 / 968;
+}
+
+.ideas .rd-liu img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ideas .rd-liu img.rd-blink {
+  inset: auto;
+  left: 39.22%;
+  top: 25.83%;
+  width: 9.31%;
+  height: auto;
+  opacity: 0;
+  animation: rd-blink 4.5s 1s infinite;
+}
+
+@keyframes rd-blink {
+  0%, 95%, 100% { opacity: 0; }
+  96.5% { opacity: 1; }
+}
+
+.ideas .rd-scan b { font-size: 16px; }
+.ideas .rd-scan small { font-size: 13px; color: var(--id-soft); }
+
+.ideas .rd-note {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--id-soft);
+}
+
+.ideas .rd-show {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.ideas .rd-stage { --w: clamp(160px, 15vw, 210px); }
+
+/* la tuile : sobre, blanche, le nom au centre ; la couleur du besoin reste dans le texte surligné dessous */
+.ideas .rd-item { text-decoration: none; }
+
+.ideas .rd-item .nc-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10%;
+  text-align: center;
+  color: var(--id-ink);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.07),
+    0 18px 40px -22px rgba(28, 72, 160, 0.35);
+}
+
+.ideas .rd-item.is-center .nc-tile {
+  box-shadow:
+    0 0 0 1.5px rgba(5, 109, 232, 0.35),
+    0 22px 44px -22px rgba(5, 109, 232, 0.45);
+}
+
+.ideas .rd-item .nc-tile b {
+  display: block;
+  width: 100%;
+  /* les noms longs rapetissent pour tenir sur la tuile */
+  font-size: min(calc(var(--w) * 0.13), calc(var(--w) * 0.72 / var(--n, 5)));
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ideas .rd-item .nc-tile small {
+  font-size: calc(var(--w) * 0.068);
+  color: var(--id-soft);
+}
+
+.ideas .rd-item .nc-tile i {
+  position: absolute;
+  bottom: 11%;
+  left: 0;
+  right: 0;
+  font-size: calc(var(--w) * 0.062);
+  font-style: normal;
+  font-weight: 600;
+  color: #056de8;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.ideas .rd-item.is-center .nc-tile i { opacity: 1; }
+
+.ideas .rd-item .nc-tile em {
+  position: absolute;
+  top: 11%;
+  left: 0;
+  right: 0;
+  font-size: calc(var(--w) * 0.06);
+  font-style: normal;
+  font-weight: 700;
+  color: #056de8;
+}
+
+/* gardée : elle monte et s'efface ; jetée : elle tombe */
+.ideas .rd-item.is-out-up,
+.ideas .rd-item.is-out-down {
+  opacity: 0;
+  transition: translate 0.3s ease-in, opacity 0.3s;
+}
+
+.ideas .rd-item.is-out-up { translate: -50% -40px; }
+.ideas .rd-item.is-out-down { translate: -50% 60px; }
+
+/* sous la carte : le type de besoin surligné, puis la phrase de Zhihu */
+.ideas .rd-info {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 520px);
+  min-height: 86px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.ideas .rd-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--id-soft);
+}
+
+.ideas .rd-kind {
+  font-weight: 700;
+  color: #9a4a06;
+  background: linear-gradient(transparent 55%, rgba(255, 170, 60, 0.38) 55%);
+}
+
+.ideas .rd-kind.is-recommend {
+  color: #0a4fbf;
+  background: linear-gradient(transparent 55%, rgba(5, 109, 232, 0.2) 55%);
+}
+
+.ideas .rd-kind.is-pain {
+  color: #b02a19;
+  background: linear-gradient(transparent 55%, rgba(230, 70, 50, 0.22) 55%);
+}
+
+.ideas .rd-need {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3a4152;
+}
+
+.ideas .rd-btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ideas .rd-btns button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, scale 0.15s, color 0.2s;
+}
+
+.ideas .rd-btns svg { width: 17px; height: 17px; }
+.ideas .rd-btns button:active { scale: 0.96; }
+
+.ideas .rd-no {
+  color: #5b6475;
+  background: #f1f3f7;
+}
+
+.ideas .rd-no:hover { color: #c2311f; background: #fdecea; }
+
+.ideas .rd-yes {
+  color: #fff;
+  background: #056de8;
+  box-shadow: 0 10px 22px -12px rgba(5, 109, 232, 0.7);
+}
+
+.ideas .rd-yes:hover { background: #0459c0; }
+
+.ideas .rd-yes.is-soft {
+  color: #056de8;
+  background: rgba(5, 109, 232, 0.08);
+  box-shadow: none;
+}
+
+.ideas .rd-yes.is-soft:hover { background: rgba(5, 109, 232, 0.14); }
+
+.ideas .rd-note a { color: #056de8; }
+
+/* barre de gauche : 已收藏 et 回收站 sous 商机雷达, une étoile ou une corbeille dans le rond */
+.ideas .id-rsub a i {
+  display: grid;
+  place-items: center;
+  color: #8d96a8;
+}
+
+.ideas .id-rsub a i svg { width: 12px; height: 12px; }
+.ideas .id-rsub a.is-on { color: #056de8; font-weight: 600; }
+.ideas .id-rsub a.is-on i { color: #056de8; }
+
+@media (max-width: 760px) {
+  .ideas .rd-stage { --w: clamp(150px, 44vw, 190px); }
+  .ideas .rd-need { font-size: 14px; }
+}
+
+/* 商机雷达 sur téléphone : « 上一步 » tout en bas à gauche, les boutons 丢掉 / 收藏 un peu plus bas */
+@media (max-width: 860px) {
+  .ideas .id-card[data-step='4'] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .ideas .id-card[data-step='4'] .id-nav {
+    margin-top: auto;
+    padding-top: 10px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .ideas .id-card[data-step='4'] .rd-btns {
+    margin-top: 30px;
+    margin-bottom: 24px;
+  }
+}
+
+/* 商机雷达 sur ordinateur : toute la largeur et toute la hauteur de l'écran, plus d'air entre les blocs ;
+   les cartes plus grandes ; « 上一步 » tout en bas à gauche */
+@media (min-width: 861px) {
+  .ideas .st-main:has(> * .id-card[data-step='4']),
+  .ideas .st-main:has(> .id-card[data-step='4']) {
+    padding-bottom: 0;
+  }
+
+  .ideas .id-card[data-step='4'] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: calc(100svh - 85px);
+    padding: 0 clamp(28px, 4vw, 64px);
+    box-sizing: border-box;
+  }
+
+  .ideas .id-card[data-step='4'] .id-title {
+    margin-top: clamp(8px, 3svh, 36px);
+    margin-bottom: clamp(10px, 2.5svh, 28px);
+  }
+
+  .ideas .id-card[data-step='4'] .rd {
+    flex: 1;
+    align-content: center;
+    gap: clamp(10px, 2svh, 22px);
+  }
+
+  .ideas .id-card[data-step='4'] .rd-meta {
+    margin: 0 0 clamp(6px, 1.5svh, 18px);
+  }
+
+  .ideas .id-card[data-step='4'] .rd-stage {
+    --w: clamp(220px, 17vw, 280px);
+    width: min(100%, 1180px);
+  }
+
+  .ideas .id-card[data-step='4'] .rd-info {
+    width: min(100%, 720px);
+    gap: 12px;
+    margin-top: clamp(14px, 3svh, 34px);
+  }
+
+  .ideas .id-card[data-step='4'] .rd-facts {
+    font-size: 14px;
+  }
+
+  .ideas .id-card[data-step='4'] .rd-need {
+    font-size: 17px;
+  }
+
+  .ideas .id-card[data-step='4'] .rd-btns {
+    gap: 16px;
+    margin-top: clamp(16px, 3svh, 32px);
+  }
+
+  .ideas .id-card[data-step='4'] .rd-btns button {
+    padding: 13px 30px;
+    font-size: 16px;
+  }
+
+  .ideas:not(.is-intro) .st-main .id-card[data-step='4'] .id-nav {
+    position: static;
+    justify-content: flex-start;
+    margin-top: auto;
+    padding: 18px 0 28px;
+    background: none;
+  }
+}
+
+/* petit écran d'ordinateur (peu de hauteur) : cartes un peu plus petites, pour que tout tienne sans défiler */
+@media (min-width: 861px) and (max-height: 800px) {
+  .ideas .id-card[data-step='4'] .rd-stage {
+    --w: clamp(180px, 26svh, 240px);
+  }
+
+  .ideas:not(.is-intro) .st-main .id-card[data-step='4'] .id-nav {
+    padding: 6px 0 14px;
+  }
+}

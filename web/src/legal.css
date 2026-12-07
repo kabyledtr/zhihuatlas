@@ -1,0 +1,116 @@
+/* 用户协议 et 隐私政策 (legal.ts) : une page de lecture simple, blanche, centrée */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1b2536;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lg-top {
+  display: flex;
+  justify-content: center;
+  padding: 28px 28px 8px;
+}
+
+.lg-brand {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.lg {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+  line-height: 1.85;
+  font-size: 15.5px;
+}
+
+.lg h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+}
+
+.lg-date {
+  margin: 6px 0 26px;
+  color: #6b7891;
+  font-size: 14px;
+}
+
+.lg-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: #f3f7ff;
+  font-size: 14px;
+}
+
+.lg-toc a,
+.lg-foot a,
+.lg a {
+  color: #1f4fd1;
+  text-decoration: none;
+}
+
+.lg a:hover {
+  text-decoration: underline;
+}
+
+.lg section {
+  scroll-margin-top: 20px;
+}
+
+.lg h2 {
+  margin: 34px 0 8px;
+  font-size: 20px;
+}
+
+.lg p {
+  margin: 0 0 10px;
+}
+
+.lg ul {
+  margin: 0 0 10px;
+  padding-left: 1.3em;
+}
+
+.lg li {
+  margin-bottom: 4px;
+}
+
+.lg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e9f4;
+  color: #6b7891;
+  font-size: 14px;
+}
+
+.lg-foot span {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .lg-top {
+    padding: 18px 16px 4px;
+  }
+
+  .lg {
+    padding: 12px 18px 48px;
+  }
+
+  .lg h1 {
+    font-size: 28px;
+  }
+}

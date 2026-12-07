@@ -1,0 +1,465 @@
+{
+ "kit": {
+  "id": "demo-beneunder",
+  "status": "ready",
+  "progress": 1,
+  "error": null,
+  "market": "us",
+  "product": {
+   "name": "Beneunder Flow 女款凉感速干防晒外套 UPF100+",
+   "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156",
+   "price": "USD 115"
+  },
+  "drafts": [
+   {
+    "platform": "amazon",
+    "language": "en",
+    "title": {
+     "text": "Beneunder Flow Women's Sun Protection Jacket UPF100+, Cooling Quick-Dry Lightweight Hooded Jacket with Face Cover and Thumb Holes, 230g",
+     "textZh": "Beneunder Flow 女款防晒外套 UPF100+，凉感速干轻量连帽外套，带面罩和拇指孔，230g",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "Beneunder Flow 女款凉感速干防晒外套 UPF100+"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "UPF100+ SUN PROTECTION: Fabric blocks 99.7% of UV rays and keeps its protection after 100 washes, for hiking, cycling and beach days.",
+      "textZh": "UPF100+ 防晒：面料紫外线防护率 99.7%，洗 100 次后仍有效，适合徒步、骑行和海边。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[0]",
+       "quote": "UPF100+、99.7% 防紫外线，洗 100 次仍有效，防晒数据具体可信"
+      },
+      "risk": null
+     },
+     {
+      "text": "HEAD-TO-HAND COVERAGE: Large adjustable hood, face cover and thumb holes protect your head, face, neck and the backs of your hands.",
+      "textZh": "从头到手全覆盖：大号可调节帽兜、面罩和拇指孔，保护头、脸、颈和手背。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "帽兜、面罩、拇指孔一件搞定头、脸、颈、手的全覆盖防晒"
+      },
+      "risk": null
+     },
+     {
+      "text": "COOL AND QUICK-DRY: Cooling fabric moves body heat away from skin and wicks moisture, so you stay drier during hard effort.",
+      "textZh": "凉感速干：凉感面料把身体热量从皮肤导出，吸湿速干，剧烈运动时保持干爽。",
+      "source": {
+       "kind": "product",
+       "ref": "features[1]",
+       "quote": "凉感面料可把身体热量从皮肤导出，速干吸湿，剧烈运动时也能保持干爽"
+      },
+      "risk": null
+     },
+     {
+      "text": "LIGHTWEIGHT 230g BREATHABLE BUILD: Mesh panels in high-sweat areas add airflow and moisture release, so it feels light in hot weather.",
+      "textZh": "230g 轻量透气：高出汗区域配网眼面板，增强透气和排湿，炎热天气穿着轻便。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "仅 230g，凉感速干又透气，炎热天气长时间穿着也不闷"
+      },
+      "risk": null
+     },
+     {
+      "text": "COLORS, SIZES AND DURABILITY: Choose Yellow, Light Purple, Blue or White in sizes S to XXL. Tear-resistant fabric suits frequent outdoor use, and the hem drawcord lets you adjust the fit.",
+      "textZh": "颜色、尺码与耐用：黄、浅紫、蓝、白四色，S 到 XXL。面料抗撕裂，适合高频户外使用，下摆抽绳可调节贴合度。",
+      "source": {
+       "kind": "product",
+       "ref": "features[5]",
+       "quote": "面料抗撕裂，适合高频户外使用，兼顾耐用和活动灵活性"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Beneunder Flow is a 230g lightweight sun protection jacket for women. It uses UPF100+ fabric with 99.7% UV protection, plus cooling, quick-dry and breathable mesh design.",
+      "textZh": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料，紫外线防护率 99.7%，兼具凉感、速干和透气网眼设计。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+      },
+      "risk": null
+     },
+     {
+      "text": "The adjustable hood, face cover and thumb holes give full coverage from head to hand. It is made for spring and summer hiking, cycling and seaside outings.",
+      "textZh": "可调节帽兜、面罩和拇指孔提供从头到手的全覆盖，适合春夏徒步、骑行和海边出行。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "women's sun protection jacket",
+     "UPF100+ jacket",
+     "cooling quick-dry jacket",
+     "hooded sun jacket with face cover",
+     "lightweight hiking jacket",
+     "thumb hole jacket"
+    ]
+   },
+   {
+    "platform": "tiktok",
+    "language": "en",
+    "title": {
+     "text": "UPF100+ Cooling Sun Jacket, Just 230g",
+     "textZh": "UPF100+ 凉感防晒外套，仅 230g",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "Beneunder Flow 女款凉感速干防晒外套 UPF100+"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "UPF100+ blocks 99.7% of UV and still works after 100 washes.",
+      "textZh": "UPF100+ 防 99.7% 紫外线，洗 100 次仍有效。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[0]",
+       "quote": "UPF100+、99.7% 防紫外线，洗 100 次仍有效，防晒数据具体可信"
+      },
+      "risk": null
+     },
+     {
+      "text": "Hood, face cover and thumb holes cover you from head to hand.",
+      "textZh": "帽兜、面罩、拇指孔，从头到手全覆盖。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "帽兜、面罩、拇指孔一件搞定头、脸、颈、手的全覆盖防晒"
+      },
+      "risk": null
+     },
+     {
+      "text": "Only 230g, cooling and quick-dry, with mesh panels for airflow.",
+      "textZh": "仅 230g，凉感速干，网眼面板透气。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "仅 230g，凉感速干又透气，炎热天气长时间穿着也不闷"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "A 230g cooling sun jacket with UPF100+ and full head-to-hand coverage. Pick from 4 colors.",
+      "textZh": "230g 凉感防晒外套，UPF100+，从头到手全覆盖，有 4 种颜色。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+      },
+      "risk": null
+     }
+    ],
+    "script": [
+     {
+      "shot": "特写女生在海边戴上帽兜和面罩，阳光很强",
+      "line": {
+       "text": "Hot sun at the beach? This jacket has you covered.",
+       "textZh": "海边太阳大？这件外套帮你全遮住。",
+       "source": {
+        "kind": "product",
+        "ref": "useCases[1]",
+        "quote": "海边散步、沿海出行等强日晒场景"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "展示拇指孔，把手背盖住",
+      "line": {
+       "text": "Thumb holes protect the backs of your hands too.",
+       "textZh": "拇指孔连手背也能保护。",
+       "source": {
+        "kind": "product",
+        "ref": "features[4]",
+        "quote": "拇指孔加下摆抽绳，可调节贴合度，手背也能得到防护"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "用手托起外套或放在秤上，显示 230g",
+      "line": {
+       "text": "It weighs just 230 grams. Super light.",
+       "textZh": "只有 230 克，超轻。",
+       "source": {
+        "kind": "product",
+        "ref": "specs[3]",
+        "quote": "重量：230g"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "徒步或骑行中，镜头拍背部网眼面板",
+      "line": {
+       "text": "Mesh panels and cooling fabric help you stay dry.",
+       "textZh": "网眼面板加凉感面料，帮你保持干爽。",
+       "source": {
+        "kind": "product",
+        "ref": "features[1]",
+        "quote": "凉感面料可把身体热量从皮肤导出，速干吸湿，剧烈运动时也能保持干爽"
+       },
+       "risk": null
+      }
+     },
+     {
+      "shot": "四种颜色依次展示：黄、浅紫、蓝、白",
+      "line": {
+       "text": "Yellow, light purple, blue or white. Which one is yours?",
+       "textZh": "黄、浅紫、蓝、白，你选哪个？",
+       "source": {
+        "kind": "product",
+        "ref": "colors",
+        "quote": "黄色（Yellow）、浅紫色（Light Purple）、蓝色（Blue）、白色（White）"
+       },
+       "risk": null
+      }
+     }
+    ],
+    "keywords": [
+     "sun protection jacket",
+     "UPF100+",
+     "cooling jacket",
+     "hiking outfit",
+     "women's outdoor"
+    ]
+   },
+   {
+    "platform": "site",
+    "language": "en",
+    "title": {
+     "text": "Beneunder Flow: Cooling UPF100+ Sun Jacket for Women",
+     "textZh": "Beneunder Flow：女款凉感 UPF100+ 防晒外套",
+     "source": {
+      "kind": "product",
+      "ref": "name",
+      "quote": "Beneunder Flow 女款凉感速干防晒外套 UPF100+"
+     },
+     "risk": null
+    },
+    "bullets": [
+     {
+      "text": "UPF100+ fabric with 99.7% UV protection that lasts through 100 washes.",
+      "textZh": "UPF100+ 面料，紫外线防护率 99.7%，洗 100 次仍有效。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[0]",
+       "quote": "UPF100+、99.7% 防紫外线，洗 100 次仍有效，防晒数据具体可信"
+      },
+      "risk": null
+     },
+     {
+      "text": "Hood, face cover and thumb holes protect your head, face, neck and hands.",
+      "textZh": "帽兜、面罩和拇指孔保护头、脸、颈和手。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[1]",
+       "quote": "帽兜、面罩、拇指孔一件搞定头、脸、颈、手的全覆盖防晒"
+      },
+      "risk": null
+     },
+     {
+      "text": "Just 230g, with cooling, quick-dry fabric and mesh panels where you sweat most.",
+      "textZh": "仅 230g，凉感速干面料，高出汗区域配网眼面板。",
+      "source": {
+       "kind": "product",
+       "ref": "sellingPoints[2]",
+       "quote": "仅 230g，凉感速干又透气，炎热天气长时间穿着也不闷"
+      },
+      "risk": null
+     },
+     {
+      "text": "Tear-resistant fabric made for frequent outdoor use.",
+      "textZh": "抗撕裂面料，适合高频户外使用。",
+      "source": {
+       "kind": "product",
+       "ref": "features[5]",
+       "quote": "面料抗撕裂，适合高频户外使用，兼顾耐用和活动灵活性"
+      },
+      "risk": null
+     },
+     {
+      "text": "Available in Yellow, Light Purple, Blue and White, sizes S to XXL.",
+      "textZh": "有黄、浅紫、蓝、白四色，S 到 XXL。",
+      "source": {
+       "kind": "product",
+       "ref": "colors",
+       "quote": "黄色（Yellow）、浅紫色（Light Purple）、蓝色（Blue）、白色（White）"
+      },
+      "risk": null
+     }
+    ],
+    "description": [
+     {
+      "text": "Long days outside should not mean choosing between sun protection and comfort. Beneunder Flow is a 230g jacket with UPF100+ fabric that blocks 99.7% of UV rays.",
+      "textZh": "户外一整天，不必在防晒和舒适之间二选一。Beneunder Flow 重 230g，UPF100+ 面料防紫外线 99.7%。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+      },
+      "risk": null
+     },
+     {
+      "text": "Hiking, cycling or walking by the coast, the adjustable hood, face cover and thumb holes cover you from head to hand. A hem drawcord lets you adjust the fit.",
+      "textZh": "无论徒步、骑行还是海边散步，可调节帽兜、面罩和拇指孔都能从头到手遮挡，下摆抽绳可调节贴合度。",
+      "source": {
+       "kind": "product",
+       "ref": "summary",
+       "quote": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+      },
+      "risk": null
+     },
+     {
+      "text": "Cooling, quick-dry fabric and mesh panels help you stay dry when you work hard in warm weather. Pick the color you love from four options.",
+      "textZh": "凉感速干面料和网眼面板帮助你在温暖天气下用力运动时保持干爽，四种颜色任选。",
+      "source": {
+       "kind": "product",
+       "ref": "features[1]",
+       "quote": "凉感面料可把身体热量从皮肤导出，速干吸湿，剧烈运动时也能保持干爽"
+      },
+      "risk": null
+     }
+    ],
+    "script": null,
+    "keywords": [
+     "women's sun jacket",
+     "UPF100+",
+     "cooling quick-dry",
+     "hiking jacket",
+     "sun protection hoodie",
+     "Beneunder"
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "field": "材质",
+    "ask": "请补充材质",
+    "why": "Amazon 详情页必填，买家也最常问"
+   },
+   {
+    "field": "尺寸",
+    "ask": "请补充尺寸",
+    "why": "Amazon 详情页必填"
+   },
+   {
+    "field": "防水等级",
+    "ask": "请补充防水等级",
+    "why": "当地买家关心防水，没有等级就不能写防水"
+   }
+  ],
+  "images": [
+   {
+    "kind": "original",
+    "url": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156"
+   }
+  ],
+  "engine": "claude"
+ },
+ "product": {
+  "url": "https://beneunder.com/products/flow-womens-cooling-quick-dry-sun-jacket-upf100-aff-sale",
+  "name": "Flow - Women's Cooling Quick-Dry Sun Jacket UPF100+（AFF-Sale）",
+  "image": "https://cdn.shopify.com/s/files/1/0598/6979/0387/files/LightPurple_4.jpg?v=1752736156",
+  "price": 115,
+  "currency": "USD",
+  "status": "done",
+  "engine": "claude",
+  "detail": {
+   "name": "Beneunder Flow 女款凉感速干防晒外套 UPF100+",
+   "category": "女款防晒外套（户外服装）",
+   "materials": [],
+   "manufacturing": null,
+   "origin": null,
+   "dimensions": null,
+   "weight": "230g",
+   "capacity": null,
+   "colors": [
+    "黄色（Yellow）",
+    "浅紫色（Light Purple）",
+    "蓝色（Blue）",
+    "白色（White）"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "specs": [
+    {
+     "label": "防晒等级",
+     "value": "UPF100+"
+    },
+    {
+     "label": "紫外线防护率",
+     "value": "99.7%"
+    },
+    {
+     "label": "防晒耐洗性",
+     "value": "洗涤 100 次后仍具防护效果"
+    },
+    {
+     "label": "重量",
+     "value": "230g"
+    },
+    {
+     "label": "结构配置",
+     "value": "大号可调节帽兜、面罩、拇指孔、下摆抽绳"
+    },
+    {
+     "label": "透气设计",
+     "value": "高出汗区域配网眼面板"
+    }
+   ],
+   "features": [
+    "UPF100+ 面料，紫外线防护率 99.7%，洗涤 100 次后防护仍有效",
+    "凉感面料可把身体热量从皮肤导出，速干吸湿，剧烈运动时也能保持干爽",
+    "高出汗区域配网眼面板，增强透气和排湿",
+    "大号可调节帽兜加面罩，可遮挡头部、面部、颈部和手部",
+    "拇指孔加下摆抽绳，可调节贴合度，手背也能得到防护",
+    "面料抗撕裂，适合高频户外使用，兼顾耐用和活动灵活性"
+   ],
+   "care": null,
+   "certifications": [],
+   "useCases": [
+    "春夏徒步、骑行等户外运动的女性",
+    "海边散步、沿海出行等强日晒场景",
+    "需要从头到手全方位防晒的户外爱好者",
+    "应对春夏多变天气的日常户外穿搭"
+   ],
+   "sellingPoints": [
+    "UPF100+、99.7% 防紫外线，洗 100 次仍有效，防晒数据具体可信",
+    "帽兜、面罩、拇指孔一件搞定头、脸、颈、手的全覆盖防晒",
+    "仅 230g，凉感速干又透气，炎热天气长时间穿着也不闷"
+   ],
+   "exportNotes": [
+    "页面未标注面料成分，出口须补充纤维成分标签（美国 FTC 纺织品标签规则、欧盟 1007/2011 纺织品纤维名称法规均有强制要求）",
+    "UPF100+ 和 99.7% 防护率属于功能性宣称，须备好第三方检测报告（如 AS/NZS 4399、EN 13758、AATCC 183/ASTM D6544）；澳洲、欧盟对 UPF 标注和最高等级写法有具体规范，例如澳洲常以 50+ 为最高标注",
+    "凉感、抗撕裂等宣称须有测试依据，防止被认定为虚假宣传；如果面料含功能性整理剂，须核查欧盟 REACH 有害物质限制（如 PFAS、偶氮染料）",
+    "须补齐原产地标签、洗涤保养标识（页面未提供）及各国尺码对照表"
+   ],
+   "summary": "Beneunder Flow 是一款 230g 的女款轻量防晒外套，采用 UPF100+ 面料（紫外线防护率 99.7%），兼具凉感、速干和透气网眼设计。外套配有可调节帽兜、面罩和拇指孔，提供从头到手的全覆盖防晒，适合春夏徒步、骑行、海边等户外活动。"
+  },
+  "error": null,
+  "addedAt": "2026-12-05T12:32:47.522Z",
+  "analyzedAt": "2026-12-05T12:33:01.118Z"
+ }
+}
